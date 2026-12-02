@@ -11,6 +11,15 @@ SLUG=2026-10-16-technology-ai                              # <date>-<body>-<topi
 D=~/Movies/BetaNYC/council-hearings/$SLUG                  # raw files; never inside the repo
 ```
 
+**Committee on Technology hearings run on their own up to the first person step.**
+`scripts/hearing_pipeline.py` (see [`scripts/README.md`](../scripts/README.md#technology-hearings-automatically-watch_hearingspy-hearing_lexiconpy-hearing_pipelinepy))
+finds each new Technology hearing, joint hearings included, in the local Legistar index, does
+stages 1 and 2 with their checks, drafts the keyterm list in `$D/lexicon-draft.txt`, and stops.
+A person edits that list and approves it (`hearing_pipeline.py approve <slug> --by <name> --yes`),
+which is also the yes to pay for transcription; the next run then does stage 3. Copy the approved
+`$D/lexicon.txt` into `hearings/$SLUG/lexicon.txt` when publishing. Everything from stage 4 on is
+still done by a person.
+
 ## 1. Legistar documents (scripted)
 
 - [ ] Find the event id on the Council's Legistar calendar (`MeetingDetail.aspx?LEGID=<id>`).

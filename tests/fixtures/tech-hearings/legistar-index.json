@@ -1,0 +1,2605 @@
+{
+ "_about": "Rows copied from BetaNYC's local Legistar index (nyc-council-mcp, built from jehiah/nyc_legislation) on 2026-12-02: events source_json cut to the fields the finder reads, office_records and people for the committees involved. Public Council records.",
+ "events": [
+  {
+   "ID": 21805,
+   "BodyID": 5213,
+   "BodyName": "Committee on Technology",
+   "Date": "2025-08-14T11:30:00-04:00",
+   "Comment": "VOTE*",
+   "AgendaStatusName": "Final",
+   "VideoPath": "https://councilnyc.viebit.com/vod/?s=true&v=NYCC-PV-CH-CHA_250814-113027.mp4",
+   "VideoStatus": "Public",
+   "InSiteURL": "https://legistar.council.nyc.gov/MeetingDetail.aspx?LEGID=21805&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+   "Items": [
+    {
+     "AgendaSequence": 1,
+     "MatterID": 73157,
+     "MatterFile": "Int 0422-2024",
+     "MatterName": "Requiring the commissioner of information technology and telecommunications to create a separate 311 category for rooftop activity complaints and to require the commissioner of buildings to report annually regarding certain rooftop spaces.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring the commissioner of information technology and telecommunications to create a separate 311 category for rooftop activity complaints and to require the commissioner of buildings to report annually regarding certain rooftop spaces"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": null,
+     "MatterFile": null,
+     "MatterName": null,
+     "Title": "Roll Call"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 73157,
+     "MatterFile": "Int 0422-2024",
+     "MatterName": "Requiring the commissioner of information technology and telecommunications to create a separate 311 category for rooftop activity complaints and to require the commissioner of buildings to report annually regarding certain rooftop spaces.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring the commissioner of information technology and telecommunications to create a separate 311 category for rooftop activity complaints and to require the commissioner of buildings to report annually regarding certain rooftop spaces"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 73157,
+     "MatterFile": "Int 0422-2024",
+     "MatterName": "Requiring the commissioner of information technology and telecommunications to create a separate 311 category for rooftop activity complaints and to require the commissioner of buildings to report annually regarding certain rooftop spaces.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring the commissioner of information technology and telecommunications to create a separate 311 category for rooftop activity complaints and to require the commissioner of buildings to report annually regarding certain rooftop spaces"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 73157,
+     "MatterFile": "Int 0422-2024",
+     "MatterName": "Requiring the commissioner of information technology and telecommunications to create a separate 311 category for rooftop activity complaints and to require the commissioner of buildings to report annually regarding certain rooftop spaces.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring the commissioner of information technology and telecommunications to create a separate 311 category for rooftop activity complaints and to require the commissioner of buildings to report annually regarding certain rooftop spaces"
+    }
+   ]
+  },
+  {
+   "ID": 22205,
+   "BodyID": 5213,
+   "BodyName": "Committee on Technology",
+   "Date": "2026-02-19T10:00:00-05:00",
+   "Comment": null,
+   "AgendaStatusName": "Deferred",
+   "VideoPath": null,
+   "VideoStatus": "Public",
+   "InSiteURL": "https://legistar.council.nyc.gov/MeetingDetail.aspx?LEGID=22205&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+   "Items": [
+    {
+     "AgendaSequence": 1,
+     "MatterID": 77122,
+     "MatterFile": "Int 0213-2026",
+     "MatterName": "Prohibiting places or providers of public accommodation from using biometric recognition technology and protecting any biometric identifier information collected.",
+     "Title": "A Local Law to amend the administrative code of the city of New York in relation to prohibiting places or providers of public accommodation from using biometric recognition technology and protecting any biometric identifier information collected"
+    },
+    {
+     "AgendaSequence": 2,
+     "MatterID": 77817,
+     "MatterFile": "Int 0428-2026",
+     "MatterName": "Limiting the use of facial recognition technology in residential buildings.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to limiting the use of facial recognition technology in residential buildings"
+    }
+   ]
+  },
+  {
+   "ID": 22554,
+   "BodyID": 9,
+   "BodyName": "Committee on Education",
+   "Date": "2026-06-24T13:00:00-04:00",
+   "Comment": "Jointly with the Committee on Technology.",
+   "AgendaStatusName": "Final",
+   "VideoPath": "https://councilnyc.viebit.com/vod/?s=true&v=NYCC-PV-CH-CHA_260624-130421.mp4",
+   "VideoStatus": "Public",
+   "InSiteURL": "https://legistar.council.nyc.gov/MeetingDetail.aspx?LEGID=22554&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+   "Items": [
+    {
+     "AgendaSequence": 1,
+     "MatterID": 79037,
+     "MatterFile": "T2026-2084",
+     "MatterName": "Oversight - Artificial Intelligence, Student Data, and Privacy in NYC Public Schools.",
+     "Title": "Oversight - Artificial Intelligence, Student Data, and Privacy in NYC Public Schools."
+    },
+    {
+     "AgendaSequence": 3,
+     "MatterID": 76923,
+     "MatterFile": "Int 0684-2026",
+     "MatterName": "Study on how language access needs and geographic location affect access to early elementary gifted and talented programs.",
+     "Title": "A Local Law in relation to requiring a study on how language access needs and geographic location affect access to early elementary gifted and talented programs"
+    },
+    {
+     "AgendaSequence": 4,
+     "MatterID": 78617,
+     "MatterFile": "Int 0853-2026",
+     "MatterName": "Requiring a study on how language access needs, income, and geographic location affect access to special education programs and services.",
+     "Title": "A Local Law in relation to requiring a study on how language access needs, income, and geographic location affect access to special education programs and services"
+    },
+    {
+     "AgendaSequence": 7,
+     "MatterID": null,
+     "MatterFile": null,
+     "MatterName": null,
+     "Title": "Jointly with the Committee on Technology"
+    },
+    {
+     "AgendaSequence": 5,
+     "MatterID": 79082,
+     "MatterFile": "T2026-2129",
+     "MatterName": "Annual reporting on algorithmic tools approved for use in schools.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to annual reporting on algorithmic tools approved for use in schools"
+    },
+    {
+     "AgendaSequence": 6,
+     "MatterID": 79083,
+     "MatterFile": "T2026-2130",
+     "MatterName": "Quarterly reporting on data breaches of algorithmic tools in schools.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to quarterly reporting on data breaches of algorithmic tools in schools"
+    },
+    {
+     "AgendaSequence": 2,
+     "MatterID": 77730,
+     "MatterFile": "Int 0412-2026",
+     "MatterName": "Requiring the disclosure of school admissions policies and procedures.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring the disclosure of school admissions policies and procedures"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": null,
+     "MatterFile": null,
+     "MatterName": null,
+     "Title": "Roll Call"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": null,
+     "MatterFile": null,
+     "MatterName": null,
+     "Title": ""
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79083,
+     "MatterFile": "T2026-2130",
+     "MatterName": "Quarterly reporting on data breaches of algorithmic tools in schools.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to quarterly reporting on data breaches of algorithmic tools in schools"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79037,
+     "MatterFile": "T2026-2084",
+     "MatterName": "Oversight - Artificial Intelligence, Student Data, and Privacy in NYC Public Schools.",
+     "Title": "Oversight - Artificial Intelligence, Student Data, and Privacy in NYC Public Schools."
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 77730,
+     "MatterFile": "Int 0412-2026",
+     "MatterName": "Requiring the disclosure of school admissions policies and procedures.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring the disclosure of school admissions policies and procedures"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 76923,
+     "MatterFile": "Int 0684-2026",
+     "MatterName": "Study on how language access needs and geographic location affect access to early elementary gifted and talented programs.",
+     "Title": "A Local Law in relation to requiring a study on how language access needs and geographic location affect access to early elementary gifted and talented programs"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 78617,
+     "MatterFile": "Int 0853-2026",
+     "MatterName": "Requiring a study on how language access needs, income, and geographic location affect access to special education programs and services.",
+     "Title": "A Local Law in relation to requiring a study on how language access needs, income, and geographic location affect access to special education programs and services"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79082,
+     "MatterFile": "T2026-2129",
+     "MatterName": "Annual reporting on algorithmic tools approved for use in schools.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to annual reporting on algorithmic tools approved for use in schools"
+    }
+   ]
+  },
+  {
+   "ID": 22555,
+   "BodyID": 5213,
+   "BodyName": "Committee on Technology",
+   "Date": "2026-06-24T13:00:00-04:00",
+   "Comment": "Jointly with the Committee on Education",
+   "AgendaStatusName": "Final",
+   "VideoPath": null,
+   "VideoStatus": "Public",
+   "InSiteURL": "https://legistar.council.nyc.gov/MeetingDetail.aspx?LEGID=22555&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+   "Items": [
+    {
+     "AgendaSequence": 1,
+     "MatterID": 79038,
+     "MatterFile": "T2026-2085",
+     "MatterName": "Oversight - Artificial Intelligence, Student Data, and Privacy in NYC Public Schools.",
+     "Title": "Oversight - Artificial Intelligence, Student Data, and Privacy in NYC Public Schools."
+    },
+    {
+     "AgendaSequence": 3,
+     "MatterID": 76923,
+     "MatterFile": "Int 0684-2026",
+     "MatterName": "Study on how language access needs and geographic location affect access to early elementary gifted and talented programs.",
+     "Title": "A Local Law in relation to requiring a study on how language access needs and geographic location affect access to early elementary gifted and talented programs"
+    },
+    {
+     "AgendaSequence": 4,
+     "MatterID": 78617,
+     "MatterFile": "Int 0853-2026",
+     "MatterName": "Requiring a study on how language access needs, income, and geographic location affect access to special education programs and services.",
+     "Title": "A Local Law in relation to requiring a study on how language access needs, income, and geographic location affect access to special education programs and services"
+    },
+    {
+     "AgendaSequence": 7,
+     "MatterID": null,
+     "MatterFile": null,
+     "MatterName": null,
+     "Title": "Jointly with the Committee on Education"
+    },
+    {
+     "AgendaSequence": 2,
+     "MatterID": 77730,
+     "MatterFile": "Int 0412-2026",
+     "MatterName": "Requiring the disclosure of school admissions policies and procedures.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring the disclosure of school admissions policies and procedures"
+    },
+    {
+     "AgendaSequence": 5,
+     "MatterID": 79082,
+     "MatterFile": "T2026-2129",
+     "MatterName": "Annual reporting on algorithmic tools approved for use in schools.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to annual reporting on algorithmic tools approved for use in schools"
+    },
+    {
+     "AgendaSequence": 6,
+     "MatterID": 79083,
+     "MatterFile": "T2026-2130",
+     "MatterName": "Quarterly reporting on data breaches of algorithmic tools in schools.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to quarterly reporting on data breaches of algorithmic tools in schools"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": null,
+     "MatterFile": null,
+     "MatterName": null,
+     "Title": "Roll Call"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": null,
+     "MatterFile": null,
+     "MatterName": null,
+     "Title": ""
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79038,
+     "MatterFile": "T2026-2085",
+     "MatterName": "Oversight - Artificial Intelligence, Student Data, and Privacy in NYC Public Schools.",
+     "Title": "Oversight - Artificial Intelligence, Student Data, and Privacy in NYC Public Schools."
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 77730,
+     "MatterFile": "Int 0412-2026",
+     "MatterName": "Requiring the disclosure of school admissions policies and procedures.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring the disclosure of school admissions policies and procedures"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79083,
+     "MatterFile": "T2026-2130",
+     "MatterName": "Quarterly reporting on data breaches of algorithmic tools in schools.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to quarterly reporting on data breaches of algorithmic tools in schools"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79082,
+     "MatterFile": "T2026-2129",
+     "MatterName": "Annual reporting on algorithmic tools approved for use in schools.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to annual reporting on algorithmic tools approved for use in schools"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 78617,
+     "MatterFile": "Int 0853-2026",
+     "MatterName": "Requiring a study on how language access needs, income, and geographic location affect access to special education programs and services.",
+     "Title": "A Local Law in relation to requiring a study on how language access needs, income, and geographic location affect access to special education programs and services"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 76923,
+     "MatterFile": "Int 0684-2026",
+     "MatterName": "Study on how language access needs and geographic location affect access to early elementary gifted and talented programs.",
+     "Title": "A Local Law in relation to requiring a study on how language access needs and geographic location affect access to early elementary gifted and talented programs"
+    }
+   ]
+  },
+  {
+   "ID": 22636,
+   "BodyID": 5268,
+   "BodyName": "Committee on Transportation and Infrastructure",
+   "Date": "2026-09-30T10:00:00-04:00",
+   "Comment": "Jointly with the Committee on Consumer and Worker Protection and the Committee on Public Safety.",
+   "AgendaStatusName": "Final",
+   "VideoPath": "https://councilnyc.viebit.com/vod/?s=true&v=NYCC-PV-CH-COM_260930-173047.mp4",
+   "VideoStatus": "Public",
+   "InSiteURL": "https://legistar.council.nyc.gov/MeetingDetail.aspx?LEGID=22636&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+   "Items": [
+    {
+     "AgendaSequence": 1,
+     "MatterID": 79263,
+     "MatterFile": "T2026-2310",
+     "MatterName": "Oversight - Micromobility in New York City - Regulation, Accountability, and Safety.",
+     "Title": "Oversight - Micromobility in New York City - Regulation, Accountability, and Safety."
+    },
+    {
+     "AgendaSequence": 25,
+     "MatterID": null,
+     "MatterFile": null,
+     "MatterName": null,
+     "Title": "Jointly with the Committee on Consumer and Worker Protection and the Committee on Public Safety"
+    },
+    {
+     "AgendaSequence": 2,
+     "MatterID": 77336,
+     "MatterFile": "Int 0078-2026",
+     "MatterName": "The retention of delivery data.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to the retention of delivery data"
+    },
+    {
+     "AgendaSequence": 3,
+     "MatterID": 77239,
+     "MatterFile": "Int 0095-2026",
+     "MatterName": "Requiring moped retailers to provide ownership information at point of sale.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring moped retailers to provide ownership information at point of sale"
+    },
+    {
+     "AgendaSequence": 4,
+     "MatterID": 77356,
+     "MatterFile": "Int 0110-2026",
+     "MatterName": "Delivery devices used for commercial purposes, and to repeal section 10-157.1 of such code, relating to signs with bicycle safety procedures.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to delivery devices used for commercial purposes, and to repeal section 10-157.1 of such code, relating to signs with bicycle safety procedures"
+    },
+    {
+     "AgendaSequence": 6,
+     "MatterID": 77806,
+     "MatterFile": "Int 0244-2026",
+     "MatterName": "Prohibiting the sale and rental of class three bicycles with electric assist.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to prohibiting the sale and rental of class three bicycles with electric assist"
+    },
+    {
+     "AgendaSequence": 7,
+     "MatterID": 77855,
+     "MatterFile": "Int 0389-2026",
+     "MatterName": "Requiring third-party food delivery services to verify the registration of mopeds used by food delivery workers.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring third-party food delivery services to verify the registration of mopeds used by food delivery workers"
+    },
+    {
+     "AgendaSequence": 8,
+     "MatterID": 78450,
+     "MatterFile": "Int 0787-2026",
+     "MatterName": "Reporting on targeted traffic enforcement operations by the police department.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to reporting on targeted traffic enforcement operations by the police department"
+    },
+    {
+     "AgendaSequence": 9,
+     "MatterID": 79003,
+     "MatterFile": "Int 0950-2026",
+     "MatterName": "Licensing delivery services.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to licensing delivery services"
+    },
+    {
+     "AgendaSequence": 24,
+     "MatterID": 77343,
+     "MatterFile": "Res 0044-2026",
+     "MatterName": "Increasing the penalty for leaving the scene of an accident involving an e-scooter and further calling upon the New York State Legislature to include e-bikes in such legislation. (A.1679/S.561)",
+     "Title": "Resolution calling on the New York State Legislature to pass, and the Governor to sign, A.1679/S.561, in relation to increasing the penalty for leaving the scene of an accident involving an e-scooter and further calling upon the New York State Legislature to include e-bikes in such legislation"
+    },
+    {
+     "AgendaSequence": 10,
+     "MatterID": 79301,
+     "MatterFile": "Int 0985-2026",
+     "MatterName": "Establishment of a trade-in program concerning powered bicycles.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to the establishment of a trade-in program concerning powered bicycles"
+    },
+    {
+     "AgendaSequence": 11,
+     "MatterID": 79323,
+     "MatterFile": "Int 0986-2026",
+     "MatterName": "Using micromobility dynamometers to test micromobility devices operating in the city.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to using micromobility dynamometers to test micromobility devices operating in the city"
+    },
+    {
+     "AgendaSequence": 12,
+     "MatterID": 79300,
+     "MatterFile": "Int 0988-2026",
+     "MatterName": "Prohibiting the advertisement of vehicles required to be registered with the department of motor vehicles as powered bicycles or powered mobility devices and related outreach.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to prohibiting the advertisement of vehicles required to be registered with the department of motor vehicles as powered bicycles or powered mobility devices and related outreach"
+    },
+    {
+     "AgendaSequence": 13,
+     "MatterID": 79316,
+     "MatterFile": "Int 0989-2026",
+     "MatterName": "Bike share safety reporting.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to bike share safety reporting"
+    },
+    {
+     "AgendaSequence": 14,
+     "MatterID": 79324,
+     "MatterFile": "Int 0994-2026",
+     "MatterName": "Requiring third-party food delivery services to maintain liability insurance.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring third-party food delivery services to maintain liability insurance"
+    },
+    {
+     "AgendaSequence": 15,
+     "MatterID": 79319,
+     "MatterFile": "Int 1004-2026",
+     "MatterName": "Pedestrian safety.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to pedestrian safety"
+    },
+    {
+     "AgendaSequence": 5,
+     "MatterID": 77119,
+     "MatterFile": "Int 0214-2026",
+     "MatterName": "Requiring micromobility share system operators to display rules of the road for safe operation.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring micromobility share system operators to display rules of the road for safe operation"
+    },
+    {
+     "AgendaSequence": 23,
+     "MatterID": 77340,
+     "MatterFile": "Res 0043-2026",
+     "MatterName": "Commercial E-Bike Licensing Act. (S.7587/A.7833)",
+     "Title": "Resolution calling on the New York State Legislature to pass, and the New York State Governor to sign, S.7587/A.7833, known as the “Commercial E-Bike Licensing Act,” which requires the registration of bicycles with electric assist used for commercial purposes and creates liability for employers for certain violations"
+    },
+    {
+     "AgendaSequence": 17,
+     "MatterID": 79465,
+     "MatterFile": "Int 1052-2026",
+     "MatterName": "Reporting data about micromobility device crashes.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to reporting data about micromobility device crashes"
+    },
+    {
+     "AgendaSequence": 18,
+     "MatterID": 79320,
+     "MatterFile": "Int 1066-2026",
+     "MatterName": "Installation of traffic calming devices in bicycle lanes.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to the installation of traffic calming devices in bicycle lanes"
+    },
+    {
+     "AgendaSequence": 16,
+     "MatterID": 79355,
+     "MatterFile": "Int 1021-2026",
+     "MatterName": "Safety reports and plans required of third-party food delivery services.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to safety reports and plans required of third-party food delivery services"
+    },
+    {
+     "AgendaSequence": 20,
+     "MatterID": 79543,
+     "MatterFile": "T2026-2590",
+     "MatterName": "Installation of sidewalk riding detection technology on electric bicycles and electric scooters that are part of share systems.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to the installation of sidewalk riding detection technology on electric bicycles and electric scooters that are part of share systems"
+    },
+    {
+     "AgendaSequence": 19,
+     "MatterID": 79523,
+     "MatterFile": "Int 1069-2026",
+     "MatterName": "Study of safe delivery times by contracted delivery workers and the promulgation of safe delivery time standards.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to the study of safe delivery times by contracted delivery workers and the promulgation of safe delivery time standards"
+    },
+    {
+     "AgendaSequence": 22,
+     "MatterID": 79540,
+     "MatterFile": "T2026-2587",
+     "MatterName": "Requiring third-party delivery services to track and notify certain food delivery workers of certain unsafe traffic behaviors.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring third-party delivery services to track and notify certain food delivery workers of certain unsafe traffic behaviors"
+    },
+    {
+     "AgendaSequence": 21,
+     "MatterID": 79314,
+     "MatterFile": "T2026-2361",
+     "MatterName": "Prohibiting the operation of class 3 e-bicycles.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to prohibiting the operation of class 3 e-bicycles"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": null,
+     "MatterFile": null,
+     "MatterName": null,
+     "Title": "Roll Call"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": null,
+     "MatterFile": null,
+     "MatterName": null,
+     "Title": ""
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 77343,
+     "MatterFile": "Res 0044-2026",
+     "MatterName": "Increasing the penalty for leaving the scene of an accident involving an e-scooter and further calling upon the New York State Legislature to include e-bikes in such legislation. (A.1679/S.561)",
+     "Title": "Resolution calling on the New York State Legislature to pass, and the Governor to sign, A.1679/S.561, in relation to increasing the penalty for leaving the scene of an accident involving an e-scooter and further calling upon the New York State Legislature to include e-bikes in such legislation"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 77340,
+     "MatterFile": "Res 0043-2026",
+     "MatterName": "Commercial E-Bike Licensing Act. (S.7587/A.7833)",
+     "Title": "Resolution calling on the New York State Legislature to pass, and the New York State Governor to sign, S.7587/A.7833, known as the “Commercial E-Bike Licensing Act,” which requires the registration of bicycles with electric assist used for commercial purposes and creates liability for employers for certain violations"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79540,
+     "MatterFile": "T2026-2587",
+     "MatterName": "Requiring third-party delivery services to track and notify certain food delivery workers of certain unsafe traffic behaviors.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring third-party delivery services to track and notify certain food delivery workers of certain unsafe traffic behaviors"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79314,
+     "MatterFile": "T2026-2361",
+     "MatterName": "Prohibiting the operation of class 3 e-bicycles.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to prohibiting the operation of class 3 e-bicycles"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79543,
+     "MatterFile": "T2026-2590",
+     "MatterName": "Installation of sidewalk riding detection technology on electric bicycles and electric scooters that are part of share systems.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to the installation of sidewalk riding detection technology on electric bicycles and electric scooters that are part of share systems"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79523,
+     "MatterFile": "Int 1069-2026",
+     "MatterName": "Study of safe delivery times by contracted delivery workers and the promulgation of safe delivery time standards.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to the study of safe delivery times by contracted delivery workers and the promulgation of safe delivery time standards"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79320,
+     "MatterFile": "Int 1066-2026",
+     "MatterName": "Installation of traffic calming devices in bicycle lanes.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to the installation of traffic calming devices in bicycle lanes"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79465,
+     "MatterFile": "Int 1052-2026",
+     "MatterName": "Reporting data about micromobility device crashes.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to reporting data about micromobility device crashes"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79355,
+     "MatterFile": "Int 1021-2026",
+     "MatterName": "Safety reports and plans required of third-party food delivery services.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to safety reports and plans required of third-party food delivery services"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79319,
+     "MatterFile": "Int 1004-2026",
+     "MatterName": "Pedestrian safety.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to pedestrian safety"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79324,
+     "MatterFile": "Int 0994-2026",
+     "MatterName": "Requiring third-party food delivery services to maintain liability insurance.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring third-party food delivery services to maintain liability insurance"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79316,
+     "MatterFile": "Int 0989-2026",
+     "MatterName": "Bike share safety reporting.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to bike share safety reporting"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79300,
+     "MatterFile": "Int 0988-2026",
+     "MatterName": "Prohibiting the advertisement of vehicles required to be registered with the department of motor vehicles as powered bicycles or powered mobility devices and related outreach.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to prohibiting the advertisement of vehicles required to be registered with the department of motor vehicles as powered bicycles or powered mobility devices and related outreach"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79323,
+     "MatterFile": "Int 0986-2026",
+     "MatterName": "Using micromobility dynamometers to test micromobility devices operating in the city.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to using micromobility dynamometers to test micromobility devices operating in the city"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79301,
+     "MatterFile": "Int 0985-2026",
+     "MatterName": "Establishment of a trade-in program concerning powered bicycles.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to the establishment of a trade-in program concerning powered bicycles"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79301,
+     "MatterFile": "Int 0985-2026",
+     "MatterName": "Establishment of a trade-in program concerning powered bicycles.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to the establishment of a trade-in program concerning powered bicycles"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79301,
+     "MatterFile": "Int 0985-2026",
+     "MatterName": "Establishment of a trade-in program concerning powered bicycles.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to the establishment of a trade-in program concerning powered bicycles"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79003,
+     "MatterFile": "Int 0950-2026",
+     "MatterName": "Licensing delivery services.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to licensing delivery services"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 78450,
+     "MatterFile": "Int 0787-2026",
+     "MatterName": "Reporting on targeted traffic enforcement operations by the police department.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to reporting on targeted traffic enforcement operations by the police department"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 77855,
+     "MatterFile": "Int 0389-2026",
+     "MatterName": "Requiring third-party food delivery services to verify the registration of mopeds used by food delivery workers.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring third-party food delivery services to verify the registration of mopeds used by food delivery workers"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 77806,
+     "MatterFile": "Int 0244-2026",
+     "MatterName": "Prohibiting the sale and rental of class three bicycles with electric assist.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to prohibiting the sale and rental of class three bicycles with electric assist"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 77119,
+     "MatterFile": "Int 0214-2026",
+     "MatterName": "Requiring micromobility share system operators to display rules of the road for safe operation.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring micromobility share system operators to display rules of the road for safe operation"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 77356,
+     "MatterFile": "Int 0110-2026",
+     "MatterName": "Delivery devices used for commercial purposes, and to repeal section 10-157.1 of such code, relating to signs with bicycle safety procedures.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to delivery devices used for commercial purposes, and to repeal section 10-157.1 of such code, relating to signs with bicycle safety procedures"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 77239,
+     "MatterFile": "Int 0095-2026",
+     "MatterName": "Requiring moped retailers to provide ownership information at point of sale.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring moped retailers to provide ownership information at point of sale"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 77336,
+     "MatterFile": "Int 0078-2026",
+     "MatterName": "The retention of delivery data.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to the retention of delivery data"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79263,
+     "MatterFile": "T2026-2310",
+     "MatterName": "Oversight - Micromobility in New York City - Regulation, Accountability, and Safety.",
+     "Title": "Oversight - Micromobility in New York City - Regulation, Accountability, and Safety."
+    }
+   ]
+  },
+  {
+   "ID": 22637,
+   "BodyID": 5269,
+   "BodyName": "Committee on Consumer and Worker Protection",
+   "Date": "2026-09-30T10:00:00-04:00",
+   "Comment": "Jointly with the Committee on Transportation and Infrastructure and the Committee on Public Safety",
+   "AgendaStatusName": "Final",
+   "VideoPath": null,
+   "VideoStatus": "Public",
+   "InSiteURL": "https://legistar.council.nyc.gov/MeetingDetail.aspx?LEGID=22637&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+   "Items": [
+    {
+     "AgendaSequence": 1,
+     "MatterID": 79264,
+     "MatterFile": "T2026-2311",
+     "MatterName": "Oversight - Micromobility in New York City - Regulation, Accountability, and Safety.",
+     "Title": "Oversight - Micromobility in New York City - Regulation, Accountability, and Safety."
+    },
+    {
+     "AgendaSequence": 25,
+     "MatterID": null,
+     "MatterFile": null,
+     "MatterName": null,
+     "Title": "Jointly with the Committee on Transportation and Infrastructure and the Committee on Public Safety"
+    },
+    {
+     "AgendaSequence": 2,
+     "MatterID": 77336,
+     "MatterFile": "Int 0078-2026",
+     "MatterName": "The retention of delivery data.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to the retention of delivery data"
+    },
+    {
+     "AgendaSequence": 3,
+     "MatterID": 77239,
+     "MatterFile": "Int 0095-2026",
+     "MatterName": "Requiring moped retailers to provide ownership information at point of sale.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring moped retailers to provide ownership information at point of sale"
+    },
+    {
+     "AgendaSequence": 4,
+     "MatterID": 77356,
+     "MatterFile": "Int 0110-2026",
+     "MatterName": "Delivery devices used for commercial purposes, and to repeal section 10-157.1 of such code, relating to signs with bicycle safety procedures.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to delivery devices used for commercial purposes, and to repeal section 10-157.1 of such code, relating to signs with bicycle safety procedures"
+    },
+    {
+     "AgendaSequence": 6,
+     "MatterID": 77806,
+     "MatterFile": "Int 0244-2026",
+     "MatterName": "Prohibiting the sale and rental of class three bicycles with electric assist.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to prohibiting the sale and rental of class three bicycles with electric assist"
+    },
+    {
+     "AgendaSequence": 7,
+     "MatterID": 77855,
+     "MatterFile": "Int 0389-2026",
+     "MatterName": "Requiring third-party food delivery services to verify the registration of mopeds used by food delivery workers.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring third-party food delivery services to verify the registration of mopeds used by food delivery workers"
+    },
+    {
+     "AgendaSequence": 8,
+     "MatterID": 78450,
+     "MatterFile": "Int 0787-2026",
+     "MatterName": "Reporting on targeted traffic enforcement operations by the police department.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to reporting on targeted traffic enforcement operations by the police department"
+    },
+    {
+     "AgendaSequence": 9,
+     "MatterID": 79003,
+     "MatterFile": "Int 0950-2026",
+     "MatterName": "Licensing delivery services.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to licensing delivery services"
+    },
+    {
+     "AgendaSequence": 24,
+     "MatterID": 77343,
+     "MatterFile": "Res 0044-2026",
+     "MatterName": "Increasing the penalty for leaving the scene of an accident involving an e-scooter and further calling upon the New York State Legislature to include e-bikes in such legislation. (A.1679/S.561)",
+     "Title": "Resolution calling on the New York State Legislature to pass, and the Governor to sign, A.1679/S.561, in relation to increasing the penalty for leaving the scene of an accident involving an e-scooter and further calling upon the New York State Legislature to include e-bikes in such legislation"
+    },
+    {
+     "AgendaSequence": 10,
+     "MatterID": 79301,
+     "MatterFile": "Int 0985-2026",
+     "MatterName": "Establishment of a trade-in program concerning powered bicycles.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to the establishment of a trade-in program concerning powered bicycles"
+    },
+    {
+     "AgendaSequence": 11,
+     "MatterID": 79323,
+     "MatterFile": "Int 0986-2026",
+     "MatterName": "Using micromobility dynamometers to test micromobility devices operating in the city.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to using micromobility dynamometers to test micromobility devices operating in the city"
+    },
+    {
+     "AgendaSequence": 12,
+     "MatterID": 79300,
+     "MatterFile": "Int 0988-2026",
+     "MatterName": "Prohibiting the advertisement of vehicles required to be registered with the department of motor vehicles as powered bicycles or powered mobility devices and related outreach.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to prohibiting the advertisement of vehicles required to be registered with the department of motor vehicles as powered bicycles or powered mobility devices and related outreach"
+    },
+    {
+     "AgendaSequence": 13,
+     "MatterID": 79316,
+     "MatterFile": "Int 0989-2026",
+     "MatterName": "Bike share safety reporting.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to bike share safety reporting"
+    },
+    {
+     "AgendaSequence": 14,
+     "MatterID": 79324,
+     "MatterFile": "Int 0994-2026",
+     "MatterName": "Requiring third-party food delivery services to maintain liability insurance.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring third-party food delivery services to maintain liability insurance"
+    },
+    {
+     "AgendaSequence": 15,
+     "MatterID": 79319,
+     "MatterFile": "Int 1004-2026",
+     "MatterName": "Pedestrian safety.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to pedestrian safety"
+    },
+    {
+     "AgendaSequence": 5,
+     "MatterID": 77119,
+     "MatterFile": "Int 0214-2026",
+     "MatterName": "Requiring micromobility share system operators to display rules of the road for safe operation.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring micromobility share system operators to display rules of the road for safe operation"
+    },
+    {
+     "AgendaSequence": 23,
+     "MatterID": 77340,
+     "MatterFile": "Res 0043-2026",
+     "MatterName": "Commercial E-Bike Licensing Act. (S.7587/A.7833)",
+     "Title": "Resolution calling on the New York State Legislature to pass, and the New York State Governor to sign, S.7587/A.7833, known as the “Commercial E-Bike Licensing Act,” which requires the registration of bicycles with electric assist used for commercial purposes and creates liability for employers for certain violations"
+    },
+    {
+     "AgendaSequence": 17,
+     "MatterID": 79465,
+     "MatterFile": "Int 1052-2026",
+     "MatterName": "Reporting data about micromobility device crashes.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to reporting data about micromobility device crashes"
+    },
+    {
+     "AgendaSequence": 18,
+     "MatterID": 79320,
+     "MatterFile": "Int 1066-2026",
+     "MatterName": "Installation of traffic calming devices in bicycle lanes.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to the installation of traffic calming devices in bicycle lanes"
+    },
+    {
+     "AgendaSequence": 16,
+     "MatterID": 79355,
+     "MatterFile": "Int 1021-2026",
+     "MatterName": "Safety reports and plans required of third-party food delivery services.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to safety reports and plans required of third-party food delivery services"
+    },
+    {
+     "AgendaSequence": 20,
+     "MatterID": 79543,
+     "MatterFile": "T2026-2590",
+     "MatterName": "Installation of sidewalk riding detection technology on electric bicycles and electric scooters that are part of share systems.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to the installation of sidewalk riding detection technology on electric bicycles and electric scooters that are part of share systems"
+    },
+    {
+     "AgendaSequence": 19,
+     "MatterID": 79523,
+     "MatterFile": "Int 1069-2026",
+     "MatterName": "Study of safe delivery times by contracted delivery workers and the promulgation of safe delivery time standards.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to the study of safe delivery times by contracted delivery workers and the promulgation of safe delivery time standards"
+    },
+    {
+     "AgendaSequence": 21,
+     "MatterID": 79314,
+     "MatterFile": "T2026-2361",
+     "MatterName": "Prohibiting the operation of class 3 e-bicycles.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to prohibiting the operation of class 3 e-bicycles"
+    },
+    {
+     "AgendaSequence": 22,
+     "MatterID": 79540,
+     "MatterFile": "T2026-2587",
+     "MatterName": "Requiring third-party delivery services to track and notify certain food delivery workers of certain unsafe traffic behaviors.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring third-party delivery services to track and notify certain food delivery workers of certain unsafe traffic behaviors"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": null,
+     "MatterFile": null,
+     "MatterName": null,
+     "Title": "Roll Call"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": null,
+     "MatterFile": null,
+     "MatterName": null,
+     "Title": ""
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79301,
+     "MatterFile": "Int 0985-2026",
+     "MatterName": "Establishment of a trade-in program concerning powered bicycles.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to the establishment of a trade-in program concerning powered bicycles"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79301,
+     "MatterFile": "Int 0985-2026",
+     "MatterName": "Establishment of a trade-in program concerning powered bicycles.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to the establishment of a trade-in program concerning powered bicycles"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79301,
+     "MatterFile": "Int 0985-2026",
+     "MatterName": "Establishment of a trade-in program concerning powered bicycles.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to the establishment of a trade-in program concerning powered bicycles"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 77343,
+     "MatterFile": "Res 0044-2026",
+     "MatterName": "Increasing the penalty for leaving the scene of an accident involving an e-scooter and further calling upon the New York State Legislature to include e-bikes in such legislation. (A.1679/S.561)",
+     "Title": "Resolution calling on the New York State Legislature to pass, and the Governor to sign, A.1679/S.561, in relation to increasing the penalty for leaving the scene of an accident involving an e-scooter and further calling upon the New York State Legislature to include e-bikes in such legislation"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 77340,
+     "MatterFile": "Res 0043-2026",
+     "MatterName": "Commercial E-Bike Licensing Act. (S.7587/A.7833)",
+     "Title": "Resolution calling on the New York State Legislature to pass, and the New York State Governor to sign, S.7587/A.7833, known as the “Commercial E-Bike Licensing Act,” which requires the registration of bicycles with electric assist used for commercial purposes and creates liability for employers for certain violations"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79540,
+     "MatterFile": "T2026-2587",
+     "MatterName": "Requiring third-party delivery services to track and notify certain food delivery workers of certain unsafe traffic behaviors.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring third-party delivery services to track and notify certain food delivery workers of certain unsafe traffic behaviors"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79314,
+     "MatterFile": "T2026-2361",
+     "MatterName": "Prohibiting the operation of class 3 e-bicycles.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to prohibiting the operation of class 3 e-bicycles"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79543,
+     "MatterFile": "T2026-2590",
+     "MatterName": "Installation of sidewalk riding detection technology on electric bicycles and electric scooters that are part of share systems.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to the installation of sidewalk riding detection technology on electric bicycles and electric scooters that are part of share systems"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79523,
+     "MatterFile": "Int 1069-2026",
+     "MatterName": "Study of safe delivery times by contracted delivery workers and the promulgation of safe delivery time standards.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to the study of safe delivery times by contracted delivery workers and the promulgation of safe delivery time standards"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79320,
+     "MatterFile": "Int 1066-2026",
+     "MatterName": "Installation of traffic calming devices in bicycle lanes.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to the installation of traffic calming devices in bicycle lanes"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79465,
+     "MatterFile": "Int 1052-2026",
+     "MatterName": "Reporting data about micromobility device crashes.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to reporting data about micromobility device crashes"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79355,
+     "MatterFile": "Int 1021-2026",
+     "MatterName": "Safety reports and plans required of third-party food delivery services.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to safety reports and plans required of third-party food delivery services"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79319,
+     "MatterFile": "Int 1004-2026",
+     "MatterName": "Pedestrian safety.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to pedestrian safety"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79324,
+     "MatterFile": "Int 0994-2026",
+     "MatterName": "Requiring third-party food delivery services to maintain liability insurance.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring third-party food delivery services to maintain liability insurance"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79316,
+     "MatterFile": "Int 0989-2026",
+     "MatterName": "Bike share safety reporting.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to bike share safety reporting"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79300,
+     "MatterFile": "Int 0988-2026",
+     "MatterName": "Prohibiting the advertisement of vehicles required to be registered with the department of motor vehicles as powered bicycles or powered mobility devices and related outreach.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to prohibiting the advertisement of vehicles required to be registered with the department of motor vehicles as powered bicycles or powered mobility devices and related outreach"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79323,
+     "MatterFile": "Int 0986-2026",
+     "MatterName": "Using micromobility dynamometers to test micromobility devices operating in the city.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to using micromobility dynamometers to test micromobility devices operating in the city"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79003,
+     "MatterFile": "Int 0950-2026",
+     "MatterName": "Licensing delivery services.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to licensing delivery services"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 78450,
+     "MatterFile": "Int 0787-2026",
+     "MatterName": "Reporting on targeted traffic enforcement operations by the police department.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to reporting on targeted traffic enforcement operations by the police department"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 77855,
+     "MatterFile": "Int 0389-2026",
+     "MatterName": "Requiring third-party food delivery services to verify the registration of mopeds used by food delivery workers.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring third-party food delivery services to verify the registration of mopeds used by food delivery workers"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 77806,
+     "MatterFile": "Int 0244-2026",
+     "MatterName": "Prohibiting the sale and rental of class three bicycles with electric assist.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to prohibiting the sale and rental of class three bicycles with electric assist"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 77119,
+     "MatterFile": "Int 0214-2026",
+     "MatterName": "Requiring micromobility share system operators to display rules of the road for safe operation.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring micromobility share system operators to display rules of the road for safe operation"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 77356,
+     "MatterFile": "Int 0110-2026",
+     "MatterName": "Delivery devices used for commercial purposes, and to repeal section 10-157.1 of such code, relating to signs with bicycle safety procedures.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to delivery devices used for commercial purposes, and to repeal section 10-157.1 of such code, relating to signs with bicycle safety procedures"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 77239,
+     "MatterFile": "Int 0095-2026",
+     "MatterName": "Requiring moped retailers to provide ownership information at point of sale.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring moped retailers to provide ownership information at point of sale"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 77336,
+     "MatterFile": "Int 0078-2026",
+     "MatterName": "The retention of delivery data.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to the retention of delivery data"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79264,
+     "MatterFile": "T2026-2311",
+     "MatterName": "Oversight - Micromobility in New York City - Regulation, Accountability, and Safety.",
+     "Title": "Oversight - Micromobility in New York City - Regulation, Accountability, and Safety."
+    }
+   ]
+  },
+  {
+   "ID": 22668,
+   "BodyID": 19,
+   "BodyName": "Committee on Public Safety",
+   "Date": "2026-09-30T10:00:00-04:00",
+   "Comment": "Jointly with the Committee on Transportation and Infrastructure and the Committee on Consumer and Worker Protection",
+   "AgendaStatusName": "Final",
+   "VideoPath": null,
+   "VideoStatus": "Public",
+   "InSiteURL": "https://legistar.council.nyc.gov/MeetingDetail.aspx?LEGID=22668&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+   "Items": [
+    {
+     "AgendaSequence": 25,
+     "MatterID": null,
+     "MatterFile": null,
+     "MatterName": null,
+     "Title": "Jointly with the Committee on Transportation and Infrastructure and the Committee on Consumer and Worker Protection"
+    },
+    {
+     "AgendaSequence": 1,
+     "MatterID": 79348,
+     "MatterFile": "T2026-2395",
+     "MatterName": "Oversight - Micromobility in New York City - Regulation, Accountability, and Safety.",
+     "Title": "Oversight - Micromobility in New York City - Regulation, Accountability, and Safety."
+    },
+    {
+     "AgendaSequence": 2,
+     "MatterID": 77336,
+     "MatterFile": "Int 0078-2026",
+     "MatterName": "The retention of delivery data.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to the retention of delivery data"
+    },
+    {
+     "AgendaSequence": 3,
+     "MatterID": 77239,
+     "MatterFile": "Int 0095-2026",
+     "MatterName": "Requiring moped retailers to provide ownership information at point of sale.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring moped retailers to provide ownership information at point of sale"
+    },
+    {
+     "AgendaSequence": 4,
+     "MatterID": 77356,
+     "MatterFile": "Int 0110-2026",
+     "MatterName": "Delivery devices used for commercial purposes, and to repeal section 10-157.1 of such code, relating to signs with bicycle safety procedures.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to delivery devices used for commercial purposes, and to repeal section 10-157.1 of such code, relating to signs with bicycle safety procedures"
+    },
+    {
+     "AgendaSequence": 6,
+     "MatterID": 77806,
+     "MatterFile": "Int 0244-2026",
+     "MatterName": "Prohibiting the sale and rental of class three bicycles with electric assist.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to prohibiting the sale and rental of class three bicycles with electric assist"
+    },
+    {
+     "AgendaSequence": 7,
+     "MatterID": 77855,
+     "MatterFile": "Int 0389-2026",
+     "MatterName": "Requiring third-party food delivery services to verify the registration of mopeds used by food delivery workers.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring third-party food delivery services to verify the registration of mopeds used by food delivery workers"
+    },
+    {
+     "AgendaSequence": 8,
+     "MatterID": 78450,
+     "MatterFile": "Int 0787-2026",
+     "MatterName": "Reporting on targeted traffic enforcement operations by the police department.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to reporting on targeted traffic enforcement operations by the police department"
+    },
+    {
+     "AgendaSequence": 9,
+     "MatterID": 79003,
+     "MatterFile": "Int 0950-2026",
+     "MatterName": "Licensing delivery services.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to licensing delivery services"
+    },
+    {
+     "AgendaSequence": 24,
+     "MatterID": 77343,
+     "MatterFile": "Res 0044-2026",
+     "MatterName": "Increasing the penalty for leaving the scene of an accident involving an e-scooter and further calling upon the New York State Legislature to include e-bikes in such legislation. (A.1679/S.561)",
+     "Title": "Resolution calling on the New York State Legislature to pass, and the Governor to sign, A.1679/S.561, in relation to increasing the penalty for leaving the scene of an accident involving an e-scooter and further calling upon the New York State Legislature to include e-bikes in such legislation"
+    },
+    {
+     "AgendaSequence": 10,
+     "MatterID": 79301,
+     "MatterFile": "Int 0985-2026",
+     "MatterName": "Establishment of a trade-in program concerning powered bicycles.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to the establishment of a trade-in program concerning powered bicycles"
+    },
+    {
+     "AgendaSequence": 11,
+     "MatterID": 79323,
+     "MatterFile": "Int 0986-2026",
+     "MatterName": "Using micromobility dynamometers to test micromobility devices operating in the city.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to using micromobility dynamometers to test micromobility devices operating in the city"
+    },
+    {
+     "AgendaSequence": 12,
+     "MatterID": 79300,
+     "MatterFile": "Int 0988-2026",
+     "MatterName": "Prohibiting the advertisement of vehicles required to be registered with the department of motor vehicles as powered bicycles or powered mobility devices and related outreach.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to prohibiting the advertisement of vehicles required to be registered with the department of motor vehicles as powered bicycles or powered mobility devices and related outreach"
+    },
+    {
+     "AgendaSequence": 13,
+     "MatterID": 79316,
+     "MatterFile": "Int 0989-2026",
+     "MatterName": "Bike share safety reporting.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to bike share safety reporting"
+    },
+    {
+     "AgendaSequence": 14,
+     "MatterID": 79324,
+     "MatterFile": "Int 0994-2026",
+     "MatterName": "Requiring third-party food delivery services to maintain liability insurance.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring third-party food delivery services to maintain liability insurance"
+    },
+    {
+     "AgendaSequence": 15,
+     "MatterID": 79319,
+     "MatterFile": "Int 1004-2026",
+     "MatterName": "Pedestrian safety.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to pedestrian safety"
+    },
+    {
+     "AgendaSequence": 5,
+     "MatterID": 77119,
+     "MatterFile": "Int 0214-2026",
+     "MatterName": "Requiring micromobility share system operators to display rules of the road for safe operation.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring micromobility share system operators to display rules of the road for safe operation"
+    },
+    {
+     "AgendaSequence": 23,
+     "MatterID": 77340,
+     "MatterFile": "Res 0043-2026",
+     "MatterName": "Commercial E-Bike Licensing Act. (S.7587/A.7833)",
+     "Title": "Resolution calling on the New York State Legislature to pass, and the New York State Governor to sign, S.7587/A.7833, known as the “Commercial E-Bike Licensing Act,” which requires the registration of bicycles with electric assist used for commercial purposes and creates liability for employers for certain violations"
+    },
+    {
+     "AgendaSequence": 17,
+     "MatterID": 79465,
+     "MatterFile": "Int 1052-2026",
+     "MatterName": "Reporting data about micromobility device crashes.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to reporting data about micromobility device crashes"
+    },
+    {
+     "AgendaSequence": 18,
+     "MatterID": 79320,
+     "MatterFile": "Int 1066-2026",
+     "MatterName": "Installation of traffic calming devices in bicycle lanes.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to the installation of traffic calming devices in bicycle lanes"
+    },
+    {
+     "AgendaSequence": 16,
+     "MatterID": 79355,
+     "MatterFile": "Int 1021-2026",
+     "MatterName": "Safety reports and plans required of third-party food delivery services.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to safety reports and plans required of third-party food delivery services"
+    },
+    {
+     "AgendaSequence": 20,
+     "MatterID": 79543,
+     "MatterFile": "T2026-2590",
+     "MatterName": "Installation of sidewalk riding detection technology on electric bicycles and electric scooters that are part of share systems.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to the installation of sidewalk riding detection technology on electric bicycles and electric scooters that are part of share systems"
+    },
+    {
+     "AgendaSequence": 19,
+     "MatterID": 79523,
+     "MatterFile": "Int 1069-2026",
+     "MatterName": "Study of safe delivery times by contracted delivery workers and the promulgation of safe delivery time standards.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to the study of safe delivery times by contracted delivery workers and the promulgation of safe delivery time standards"
+    },
+    {
+     "AgendaSequence": 21,
+     "MatterID": 79314,
+     "MatterFile": "T2026-2361",
+     "MatterName": "Prohibiting the operation of class 3 e-bicycles.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to prohibiting the operation of class 3 e-bicycles"
+    },
+    {
+     "AgendaSequence": 22,
+     "MatterID": 79540,
+     "MatterFile": "T2026-2587",
+     "MatterName": "Requiring third-party delivery services to track and notify certain food delivery workers of certain unsafe traffic behaviors.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring third-party delivery services to track and notify certain food delivery workers of certain unsafe traffic behaviors"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": null,
+     "MatterFile": null,
+     "MatterName": null,
+     "Title": "Roll Call"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 77343,
+     "MatterFile": "Res 0044-2026",
+     "MatterName": "Increasing the penalty for leaving the scene of an accident involving an e-scooter and further calling upon the New York State Legislature to include e-bikes in such legislation. (A.1679/S.561)",
+     "Title": "Resolution calling on the New York State Legislature to pass, and the Governor to sign, A.1679/S.561, in relation to increasing the penalty for leaving the scene of an accident involving an e-scooter and further calling upon the New York State Legislature to include e-bikes in such legislation"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 77340,
+     "MatterFile": "Res 0043-2026",
+     "MatterName": "Commercial E-Bike Licensing Act. (S.7587/A.7833)",
+     "Title": "Resolution calling on the New York State Legislature to pass, and the New York State Governor to sign, S.7587/A.7833, known as the “Commercial E-Bike Licensing Act,” which requires the registration of bicycles with electric assist used for commercial purposes and creates liability for employers for certain violations"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79540,
+     "MatterFile": "T2026-2587",
+     "MatterName": "Requiring third-party delivery services to track and notify certain food delivery workers of certain unsafe traffic behaviors.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring third-party delivery services to track and notify certain food delivery workers of certain unsafe traffic behaviors"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79314,
+     "MatterFile": "T2026-2361",
+     "MatterName": "Prohibiting the operation of class 3 e-bicycles.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to prohibiting the operation of class 3 e-bicycles"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79543,
+     "MatterFile": "T2026-2590",
+     "MatterName": "Installation of sidewalk riding detection technology on electric bicycles and electric scooters that are part of share systems.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to the installation of sidewalk riding detection technology on electric bicycles and electric scooters that are part of share systems"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79523,
+     "MatterFile": "Int 1069-2026",
+     "MatterName": "Study of safe delivery times by contracted delivery workers and the promulgation of safe delivery time standards.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to the study of safe delivery times by contracted delivery workers and the promulgation of safe delivery time standards"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79320,
+     "MatterFile": "Int 1066-2026",
+     "MatterName": "Installation of traffic calming devices in bicycle lanes.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to the installation of traffic calming devices in bicycle lanes"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79465,
+     "MatterFile": "Int 1052-2026",
+     "MatterName": "Reporting data about micromobility device crashes.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to reporting data about micromobility device crashes"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79355,
+     "MatterFile": "Int 1021-2026",
+     "MatterName": "Safety reports and plans required of third-party food delivery services.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to safety reports and plans required of third-party food delivery services"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79319,
+     "MatterFile": "Int 1004-2026",
+     "MatterName": "Pedestrian safety.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to pedestrian safety"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79324,
+     "MatterFile": "Int 0994-2026",
+     "MatterName": "Requiring third-party food delivery services to maintain liability insurance.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring third-party food delivery services to maintain liability insurance"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79316,
+     "MatterFile": "Int 0989-2026",
+     "MatterName": "Bike share safety reporting.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to bike share safety reporting"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79300,
+     "MatterFile": "Int 0988-2026",
+     "MatterName": "Prohibiting the advertisement of vehicles required to be registered with the department of motor vehicles as powered bicycles or powered mobility devices and related outreach.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to prohibiting the advertisement of vehicles required to be registered with the department of motor vehicles as powered bicycles or powered mobility devices and related outreach"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79323,
+     "MatterFile": "Int 0986-2026",
+     "MatterName": "Using micromobility dynamometers to test micromobility devices operating in the city.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to using micromobility dynamometers to test micromobility devices operating in the city"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79301,
+     "MatterFile": "Int 0985-2026",
+     "MatterName": "Establishment of a trade-in program concerning powered bicycles.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to the establishment of a trade-in program concerning powered bicycles"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79003,
+     "MatterFile": "Int 0950-2026",
+     "MatterName": "Licensing delivery services.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to licensing delivery services"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 78450,
+     "MatterFile": "Int 0787-2026",
+     "MatterName": "Reporting on targeted traffic enforcement operations by the police department.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to reporting on targeted traffic enforcement operations by the police department"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 77855,
+     "MatterFile": "Int 0389-2026",
+     "MatterName": "Requiring third-party food delivery services to verify the registration of mopeds used by food delivery workers.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring third-party food delivery services to verify the registration of mopeds used by food delivery workers"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 77806,
+     "MatterFile": "Int 0244-2026",
+     "MatterName": "Prohibiting the sale and rental of class three bicycles with electric assist.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to prohibiting the sale and rental of class three bicycles with electric assist"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 77119,
+     "MatterFile": "Int 0214-2026",
+     "MatterName": "Requiring micromobility share system operators to display rules of the road for safe operation.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring micromobility share system operators to display rules of the road for safe operation"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 77356,
+     "MatterFile": "Int 0110-2026",
+     "MatterName": "Delivery devices used for commercial purposes, and to repeal section 10-157.1 of such code, relating to signs with bicycle safety procedures.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to delivery devices used for commercial purposes, and to repeal section 10-157.1 of such code, relating to signs with bicycle safety procedures"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 77239,
+     "MatterFile": "Int 0095-2026",
+     "MatterName": "Requiring moped retailers to provide ownership information at point of sale.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring moped retailers to provide ownership information at point of sale"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 77336,
+     "MatterFile": "Int 0078-2026",
+     "MatterName": "The retention of delivery data.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to the retention of delivery data"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79348,
+     "MatterFile": "T2026-2395",
+     "MatterName": "Oversight - Micromobility in New York City - Regulation, Accountability, and Safety.",
+     "Title": "Oversight - Micromobility in New York City - Regulation, Accountability, and Safety."
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79301,
+     "MatterFile": "Int 0985-2026",
+     "MatterName": "Establishment of a trade-in program concerning powered bicycles.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to the establishment of a trade-in program concerning powered bicycles"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79301,
+     "MatterFile": "Int 0985-2026",
+     "MatterName": "Establishment of a trade-in program concerning powered bicycles.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to the establishment of a trade-in program concerning powered bicycles"
+    }
+   ]
+  },
+  {
+   "ID": 22687,
+   "BodyID": 5239,
+   "BodyName": "Committee on Fire and Emergency Management",
+   "Date": "2026-09-09T10:00:00-04:00",
+   "Comment": "Jointly with the Committee on Technology, the Committee on Public Safety and the Committee on Governmental Operations, State & Federal Legislation",
+   "AgendaStatusName": "Final",
+   "VideoPath": null,
+   "VideoStatus": "Public",
+   "InSiteURL": "https://legistar.council.nyc.gov/MeetingDetail.aspx?LEGID=22687&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+   "Items": [
+    {
+     "AgendaSequence": 1,
+     "MatterID": 79436,
+     "MatterFile": "T2026-2483",
+     "MatterName": "Oversight - Examining New York City’s 911 Emergency System Outage.",
+     "Title": "Oversight - Examining New York City’s 911 Emergency System Outage."
+    },
+    {
+     "AgendaSequence": 2,
+     "MatterID": null,
+     "MatterFile": null,
+     "MatterName": null,
+     "Title": "Jointly with the Committee on Technology, the Committee on Public Safety and the Committee on Governmental Operations, State & Federal Legislation"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": null,
+     "MatterFile": null,
+     "MatterName": null,
+     "Title": "Roll Call"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": null,
+     "MatterFile": null,
+     "MatterName": null,
+     "Title": ""
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79436,
+     "MatterFile": "T2026-2483",
+     "MatterName": "Oversight - Examining New York City’s 911 Emergency System Outage.",
+     "Title": "Oversight - Examining New York City’s 911 Emergency System Outage."
+    }
+   ]
+  },
+  {
+   "ID": 22696,
+   "BodyID": 5213,
+   "BodyName": "Committee on Technology",
+   "Date": "2026-09-09T10:00:00-04:00",
+   "Comment": "Jointly with the Committee on Public Safety, the Committee on Fire and Emergency Management and the Committee on Governmental Operations, State & Federal Legislation.",
+   "AgendaStatusName": "Final",
+   "VideoPath": "https://councilnyc.viebit.com/vod/?s=true&v=NYCC-PV-CH-CHA_260909-102709.mp4",
+   "VideoStatus": "Public",
+   "InSiteURL": "https://legistar.council.nyc.gov/MeetingDetail.aspx?LEGID=22696&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+   "Items": [
+    {
+     "AgendaSequence": 1,
+     "MatterID": 79434,
+     "MatterFile": "T2026-2481",
+     "MatterName": "Oversight - Examining New York City’s 911 Emergency System Outage.",
+     "Title": "Oversight - Examining New York City’s 911 Emergency System Outage."
+    },
+    {
+     "AgendaSequence": 2,
+     "MatterID": null,
+     "MatterFile": null,
+     "MatterName": null,
+     "Title": "Jointly with the Committee on Public Safety, the Committee on Fire and Emergency Management and the Committee on Governmental Operations, State & Federal Legislation"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": null,
+     "MatterFile": null,
+     "MatterName": null,
+     "Title": "Roll Call"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": null,
+     "MatterFile": null,
+     "MatterName": null,
+     "Title": ""
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79434,
+     "MatterFile": "T2026-2481",
+     "MatterName": "Oversight - Examining New York City’s 911 Emergency System Outage.",
+     "Title": "Oversight - Examining New York City’s 911 Emergency System Outage."
+    }
+   ]
+  },
+  {
+   "ID": 22697,
+   "BodyID": 19,
+   "BodyName": "Committee on Public Safety",
+   "Date": "2026-09-09T10:00:00-04:00",
+   "Comment": "Jointly with the Committee on Technology, the Committee on Fire and Emergency Management and the Committee on Governmental Operations, State & Federal Legislation",
+   "AgendaStatusName": "Final",
+   "VideoPath": null,
+   "VideoStatus": "Public",
+   "InSiteURL": "https://legistar.council.nyc.gov/MeetingDetail.aspx?LEGID=22697&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+   "Items": [
+    {
+     "AgendaSequence": 1,
+     "MatterID": 79435,
+     "MatterFile": "T2026-2482",
+     "MatterName": "Oversight - Examining New York City’s 911 Emergency System Outage.",
+     "Title": "Oversight - Examining New York City’s 911 Emergency System Outage."
+    },
+    {
+     "AgendaSequence": 2,
+     "MatterID": null,
+     "MatterFile": null,
+     "MatterName": null,
+     "Title": "Jointly with the Committee on Technology, the Committee on Fire and Emergency Management and the Committee on Governmental Operations, State & Federal Legislation"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": null,
+     "MatterFile": null,
+     "MatterName": null,
+     "Title": "Roll Call"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79435,
+     "MatterFile": "T2026-2482",
+     "MatterName": "Oversight - Examining New York City’s 911 Emergency System Outage.",
+     "Title": "Oversight - Examining New York City’s 911 Emergency System Outage."
+    }
+   ]
+  },
+  {
+   "ID": 22698,
+   "BodyID": 5293,
+   "BodyName": "Committee on Governmental Operations, State & Federal Legislation",
+   "Date": "2026-09-09T10:00:00-04:00",
+   "Comment": "Jointly with the Committee on Technology, the Committee on Public Safety and the Committee on Fire and Emergency Management",
+   "AgendaStatusName": "Final",
+   "VideoPath": null,
+   "VideoStatus": "Public",
+   "InSiteURL": "https://legistar.council.nyc.gov/MeetingDetail.aspx?LEGID=22698&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+   "Items": [
+    {
+     "AgendaSequence": 1,
+     "MatterID": 79437,
+     "MatterFile": "T2026-2484",
+     "MatterName": "Oversight - Examining New York City’s 911 Emergency System Outage.",
+     "Title": "Oversight - Examining New York City’s 911 Emergency System Outage."
+    },
+    {
+     "AgendaSequence": 2,
+     "MatterID": null,
+     "MatterFile": null,
+     "MatterName": null,
+     "Title": "Jointly with the Committee on Technology, the Committee on Public Safety and the Committee on Fire and Emergency Management "
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": null,
+     "MatterFile": null,
+     "MatterName": null,
+     "Title": "Roll Call"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79437,
+     "MatterFile": "T2026-2484",
+     "MatterName": "Oversight - Examining New York City’s 911 Emergency System Outage.",
+     "Title": "Oversight - Examining New York City’s 911 Emergency System Outage."
+    }
+   ]
+  },
+  {
+   "ID": 22733,
+   "BodyID": 5213,
+   "BodyName": "Committee on Technology",
+   "Date": "2026-09-30T13:00:00-04:00",
+   "Comment": null,
+   "AgendaStatusName": "Final",
+   "VideoPath": "https://councilnyc.viebit.com/vod/?s=true&v=NYCC-250-8-3_260930-131436.mp4",
+   "VideoStatus": "Public",
+   "InSiteURL": "https://legistar.council.nyc.gov/MeetingDetail.aspx?LEGID=22733&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+   "Items": [
+    {
+     "AgendaSequence": 1,
+     "MatterID": 79509,
+     "MatterFile": "T2026-2556",
+     "MatterName": "Oversight - New York City’s 311 System.",
+     "Title": " Oversight - New York City’s 311 System."
+    },
+    {
+     "AgendaSequence": 2,
+     "MatterID": 77305,
+     "MatterFile": "Int 0173-2026",
+     "MatterName": "Use of global positioning system coordinates for 311 complaints and service requests.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to the use of global positioning system coordinates for 311 complaints and service requests"
+    },
+    {
+     "AgendaSequence": 3,
+     "MatterID": 77892,
+     "MatterFile": "Int 0669-2026",
+     "MatterName": "Referring 311 non-emergency traffic condition complaints to the transportation bureau of the police department.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to referring 311 non-emergency traffic condition complaints to the transportation bureau of the police department"
+    },
+    {
+     "AgendaSequence": 4,
+     "MatterID": 76994,
+     "MatterFile": "Int 0800-2026",
+     "MatterName": "Requiring the 311 customer service center to redirect requests for service or complaints to the appropriate agency.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring the 311 customer service center to redirect requests for service or complaints to the appropriate agency"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": null,
+     "MatterFile": null,
+     "MatterName": null,
+     "Title": "Roll Call"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": null,
+     "MatterFile": null,
+     "MatterName": null,
+     "Title": ""
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79509,
+     "MatterFile": "T2026-2556",
+     "MatterName": "Oversight - New York City’s 311 System.",
+     "Title": " Oversight - New York City’s 311 System."
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 77305,
+     "MatterFile": "Int 0173-2026",
+     "MatterName": "Use of global positioning system coordinates for 311 complaints and service requests.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to the use of global positioning system coordinates for 311 complaints and service requests"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 77892,
+     "MatterFile": "Int 0669-2026",
+     "MatterName": "Referring 311 non-emergency traffic condition complaints to the transportation bureau of the police department.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to referring 311 non-emergency traffic condition complaints to the transportation bureau of the police department"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 76994,
+     "MatterFile": "Int 0800-2026",
+     "MatterName": "Requiring the 311 customer service center to redirect requests for service or complaints to the appropriate agency.",
+     "Title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring the 311 customer service center to redirect requests for service or complaints to the appropriate agency"
+    }
+   ]
+  },
+  {
+   "ID": 22795,
+   "BodyID": 5213,
+   "BodyName": "Committee on Technology",
+   "Date": "2026-10-16T10:00:00-04:00",
+   "Comment": null,
+   "AgendaStatusName": "Final",
+   "VideoPath": "https://councilnyc.viebit.com/vod/?s=true&v=NYCC-PV-CH-CHA_261016-101016.mp4",
+   "VideoStatus": "Public",
+   "InSiteURL": "https://legistar.council.nyc.gov/MeetingDetail.aspx?LEGID=22795&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+   "Items": [
+    {
+     "AgendaSequence": 1,
+     "MatterID": 79637,
+     "MatterFile": "T2026-2684",
+     "MatterName": "Oversight - Continuing Discussion about the Risks Posed by Artificial Intelligence.",
+     "Title": "Oversight - Continuing Discussion about the Risks Posed by Artificial Intelligence."
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": null,
+     "MatterFile": null,
+     "MatterName": null,
+     "Title": "Roll Call"
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": null,
+     "MatterFile": null,
+     "MatterName": null,
+     "Title": ""
+    },
+    {
+     "AgendaSequence": 0,
+     "MatterID": 79637,
+     "MatterFile": "T2026-2684",
+     "MatterName": "Oversight - Continuing Discussion about the Risks Posed by Artificial Intelligence.",
+     "Title": "Oversight - Continuing Discussion about the Risks Posed by Artificial Intelligence."
+    }
+   ]
+  }
+ ],
+ "office_records": [
+  [
+   5923,
+   7799,
+   9,
+   "Committee on Education",
+   "committee",
+   "CHAIRPERSON",
+   "PRIMARY COUNCIL MEMBERS",
+   "chair",
+   "2026-01-15",
+   "2029-12-31"
+  ],
+  [
+   5924,
+   5259,
+   9,
+   "Committee on Education",
+   "committee",
+   "Committee Member",
+   "PRIMARY COUNCIL MEMBERS",
+   "member",
+   "2026-01-15",
+   "2029-12-31"
+  ],
+  [
+   5925,
+   7810,
+   9,
+   "Committee on Education",
+   "committee",
+   "Committee Member",
+   "PRIMARY COUNCIL MEMBERS",
+   "member",
+   "2026-01-15",
+   "2029-12-31"
+  ],
+  [
+   5926,
+   7821,
+   9,
+   "Committee on Education",
+   "committee",
+   "Committee Member",
+   "PRIMARY COUNCIL MEMBERS",
+   "member",
+   "2026-01-15",
+   "2029-12-31"
+  ],
+  [
+   5927,
+   7815,
+   9,
+   "Committee on Education",
+   "committee",
+   "Committee Member",
+   "PRIMARY COUNCIL MEMBERS",
+   "member",
+   "2026-01-15",
+   "2029-12-31"
+  ],
+  [
+   5928,
+   7814,
+   9,
+   "Committee on Education",
+   "committee",
+   "Committee Member",
+   "PRIMARY COUNCIL MEMBERS",
+   "member",
+   "2026-01-15",
+   "2029-12-31"
+  ],
+  [
+   5929,
+   7785,
+   9,
+   "Committee on Education",
+   "committee",
+   "Committee Member",
+   "PRIMARY COUNCIL MEMBERS",
+   "member",
+   "2026-01-15",
+   "2029-12-31"
+  ],
+  [
+   5930,
+   7829,
+   9,
+   "Committee on Education",
+   "committee",
+   "Committee Member",
+   "PRIMARY COUNCIL MEMBERS",
+   "member",
+   "2026-01-15",
+   "2029-12-31"
+  ],
+  [
+   5931,
+   7818,
+   9,
+   "Committee on Education",
+   "committee",
+   "Committee Member",
+   "PRIMARY COUNCIL MEMBERS",
+   "member",
+   "2026-01-15",
+   "2029-12-31"
+  ],
+  [
+   5932,
+   7900,
+   9,
+   "Committee on Education",
+   "committee",
+   "Committee Member",
+   "PRIMARY COUNCIL MEMBERS",
+   "member",
+   "2026-01-15",
+   "2029-12-31"
+  ],
+  [
+   5933,
+   7867,
+   9,
+   "Committee on Education",
+   "committee",
+   "Committee Member",
+   "PRIMARY COUNCIL MEMBERS",
+   "member",
+   "2026-01-15",
+   "2029-12-31"
+  ],
+  [
+   6135,
+   7806,
+   9,
+   "Committee on Education",
+   "committee",
+   "Committee Member",
+   "PRIMARY COUNCIL MEMBERS",
+   "member",
+   "2026-01-15",
+   "2029-12-31"
+  ],
+  [
+   6136,
+   7827,
+   9,
+   "Committee on Education",
+   "committee",
+   "Committee Member",
+   "PRIMARY COUNCIL MEMBERS",
+   "member",
+   "2026-01-15",
+   "2029-12-31"
+  ],
+  [
+   5954,
+   7819,
+   5239,
+   "Committee on Fire and Emergency Management",
+   "committee",
+   "CHAIRPERSON",
+   "PRIMARY COUNCIL MEMBERS",
+   "chair",
+   "2026-01-15",
+   "2029-12-31"
+  ],
+  [
+   5955,
+   7806,
+   5239,
+   "Committee on Fire and Emergency Management",
+   "committee",
+   "Committee Member",
+   "PRIMARY COUNCIL MEMBERS",
+   "member",
+   "2026-01-15",
+   "2029-12-31"
+  ],
+  [
+   5956,
+   5289,
+   5239,
+   "Committee on Fire and Emergency Management",
+   "committee",
+   "Committee Member",
+   "PRIMARY COUNCIL MEMBERS",
+   "member",
+   "2026-01-15",
+   "2026-05-14"
+  ],
+  [
+   5957,
+   7899,
+   5239,
+   "Committee on Fire and Emergency Management",
+   "committee",
+   "Committee Member",
+   "PRIMARY COUNCIL MEMBERS",
+   "member",
+   "2026-01-15",
+   "2026-05-14"
+  ],
+  [
+   5958,
+   7894,
+   5239,
+   "Committee on Fire and Emergency Management",
+   "committee",
+   "Committee Member",
+   "PRIMARY COUNCIL MEMBERS",
+   "member",
+   "2026-01-15",
+   "2029-12-31"
+  ],
+  [
+   5959,
+   7811,
+   5239,
+   "Committee on Fire and Emergency Management",
+   "committee",
+   "Committee Member",
+   "PRIMARY COUNCIL MEMBERS",
+   "member",
+   "2026-01-15",
+   "2029-12-31"
+  ],
+  [
+   5960,
+   7808,
+   5239,
+   "Committee on Fire and Emergency Management",
+   "committee",
+   "Committee Member",
+   "PRIMARY COUNCIL MEMBERS",
+   "member",
+   "2026-01-15",
+   "2029-12-31"
+  ],
+  [
+   5961,
+   7818,
+   5239,
+   "Committee on Fire and Emergency Management",
+   "committee",
+   "Committee Member",
+   "PRIMARY COUNCIL MEMBERS",
+   "member",
+   "2026-01-15",
+   "2029-12-31"
+  ],
+  [
+   5962,
+   7900,
+   5239,
+   "Committee on Fire and Emergency Management",
+   "committee",
+   "Committee Member",
+   "PRIMARY COUNCIL MEMBERS",
+   "member",
+   "2026-01-15",
+   "2029-12-31"
+  ],
+  [
+   5970,
+   5259,
+   5293,
+   "Committee on Governmental Operations, State & Federal Legislation",
+   "committee",
+   "CHAIRPERSON",
+   "PRIMARY COUNCIL MEMBERS",
+   "chair",
+   "2026-01-15",
+   "2026-01-16"
+  ],
+  [
+   5971,
+   7799,
+   5293,
+   "Committee on Governmental Operations, State & Federal Legislation",
+   "committee",
+   "Committee Member",
+   "PRIMARY COUNCIL MEMBERS",
+   "member",
+   "2026-01-15",
+   "2029-12-31"
+  ],
+  [
+   5972,
+   7798,
+   5293,
+   "Committee on Governmental Operations, State & Federal Legislation",
+   "committee",
+   "Committee Member",
+   "PRIMARY COUNCIL MEMBERS",
+   "member",
+   "2026-01-15",
+   "2029-12-31"
+  ],
+  [
+   5973,
+   7899,
+   5293,
+   "Committee on Governmental Operations, State & Federal Legislation",
+   "committee",
+   "Committee Member",
+   "PRIMARY COUNCIL MEMBERS",
+   "member",
+   "2026-01-15",
+   "2026-05-14"
+  ],
+  [
+   5974,
+   7887,
+   5293,
+   "Committee on Governmental Operations, State & Federal Legislation",
+   "committee",
+   "Committee Member",
+   "PRIMARY COUNCIL MEMBERS",
+   "member",
+   "2026-01-15",
+   "2029-12-31"
+  ],
+  [
+   5975,
+   7809,
+   5293,
+   "Committee on Governmental Operations, State & Federal Legislation",
+   "committee",
+   "Committee Member",
+   "PRIMARY COUNCIL MEMBERS",
+   "member",
+   "2026-01-15",
+   "2029-12-31"
+  ],
+  [
+   5976,
+   7867,
+   5293,
+   "Committee on Governmental Operations, State & Federal Legislation",
+   "committee",
+   "Committee Member",
+   "PRIMARY COUNCIL MEMBERS",
+   "member",
+   "2026-01-15",
+   "2029-12-31"
+  ],
+  [
+   6205,
+   5259,
+   5293,
+   "Committee on Governmental Operations, State & Federal Legislation",
+   "committee",
+   "CHAIRPERSON",
+   "PRIMARY COUNCIL MEMBERS",
+   "chair",
+   "2026-01-15",
+   "2029-12-31"
+  ],
+  [
+   6225,
+   7874,
+   5293,
+   "Committee on Governmental Operations, State & Federal Legislation",
+   "committee",
+   "Committee Member",
+   "PRIMARY COUNCIL MEMBERS",
+   "member",
+   "2026-05-15",
+   "2029-12-31"
+  ],
+  [
+   6056,
+   7798,
+   19,
+   "Committee on Public Safety",
+   "committee",
+   "CHAIRPERSON",
+   "PRIMARY COUNCIL MEMBERS",
+   "chair",
+   "2026-01-15",
+   "2029-12-31"
+  ],
+  [
+   6057,
+   7819,
+   19,
+   "Committee on Public Safety",
+   "committee",
+   "Committee Member",
+   "PRIMARY COUNCIL MEMBERS",
+   "member",
+   "2026-01-15",
+   "2029-12-31"
+  ],
+  [
+   6058,
+   7895,
+   19,
+   "Committee on Public Safety",
+   "committee",
+   "Committee Member",
+   "PRIMARY COUNCIL MEMBERS",
+   "member",
+   "2026-01-15",
+   "2026-05-14"
+  ],
+  [
+   6059,
+   7821,
+   19,
+   "Committee on Public Safety",
+   "committee",
+   "Committee Member",
+   "PRIMARY COUNCIL MEMBERS",
+   "member",
+   "2026-01-15",
+   "2029-12-31"
+  ],
+  [
+   6060,
+   7899,
+   19,
+   "Committee on Public Safety",
+   "committee",
+   "Committee Member",
+   "PRIMARY COUNCIL MEMBERS",
+   "member",
+   "2026-01-15",
+   "2029-12-31"
+  ],
+  [
+   6061,
+   7832,
+   19,
+   "Committee on Public Safety",
+   "committee",
+   "Committee Member",
+   "PRIMARY COUNCIL MEMBERS",
+   "member",
+   "2026-01-15",
+   "2029-12-31"
+  ],
+  [
+   6062,
+   7824,
+   19,
+   "Committee on Public Safety",
+   "committee",
+   "Committee Member",
+   "PRIMARY COUNCIL MEMBERS",
+   "member",
+   "2026-01-15",
+   "2029-12-31"
+  ],
+  [
+   6063,
+   7897,
+   19,
+   "Committee on Public Safety",
+   "committee",
+   "Committee Member",
+   "PRIMARY COUNCIL MEMBERS",
+   "member",
+   "2026-01-15",
+   "2029-12-31"
+  ],
+  [
+   6064,
+   7900,
+   19,
+   "Committee on Public Safety",
+   "committee",
+   "Committee Member",
+   "PRIMARY COUNCIL MEMBERS",
+   "member",
+   "2026-01-15",
+   "2029-12-31"
+  ],
+  [
+   6065,
+   7802,
+   19,
+   "Committee on Public Safety",
+   "committee",
+   "Committee Member",
+   "PRIMARY COUNCIL MEMBERS",
+   "member",
+   "2026-01-15",
+   "2026-02-03"
+  ],
+  [
+   6066,
+   7825,
+   19,
+   "Committee on Public Safety",
+   "committee",
+   "Committee Member",
+   "PRIMARY COUNCIL MEMBERS",
+   "member",
+   "2026-01-15",
+   "2026-01-29"
+  ],
+  [
+   6179,
+   7864,
+   19,
+   "Committee on Public Safety",
+   "committee",
+   "Committee Member",
+   "PRIMARY COUNCIL MEMBERS",
+   "member",
+   "2026-01-30",
+   "2029-12-31"
+  ],
+  [
+   6091,
+   7806,
+   5213,
+   "Committee on Technology",
+   "committee",
+   "CHAIRPERSON",
+   "PRIMARY COUNCIL MEMBERS",
+   "chair",
+   "2026-01-15",
+   "2029-12-31"
+  ],
+  [
+   6092,
+   7826,
+   5213,
+   "Committee on Technology",
+   "committee",
+   "Committee Member",
+   "PRIMARY COUNCIL MEMBERS",
+   "member",
+   "2026-01-15",
+   "2029-12-31"
+  ],
+  [
+   6093,
+   7810,
+   5213,
+   "Committee on Technology",
+   "committee",
+   "Committee Member",
+   "PRIMARY COUNCIL MEMBERS",
+   "member",
+   "2026-01-15",
+   "2026-01-29"
+  ],
+  [
+   6094,
+   7821,
+   5213,
+   "Committee on Technology",
+   "committee",
+   "Committee Member",
+   "PRIMARY COUNCIL MEMBERS",
+   "member",
+   "2026-01-15",
+   "2029-12-31"
+  ],
+  [
+   6095,
+   7816,
+   5213,
+   "Committee on Technology",
+   "committee",
+   "Committee Member",
+   "PRIMARY COUNCIL MEMBERS",
+   "member",
+   "2026-01-15",
+   "2029-12-31"
+  ],
+  [
+   6180,
+   7794,
+   5213,
+   "Committee on Technology",
+   "committee",
+   "Committee Member",
+   "PRIMARY COUNCIL MEMBERS",
+   "member",
+   "2026-01-30",
+   "2029-12-31"
+  ],
+  [
+   5829,
+   7803,
+   1,
+   "City Council",
+   "council",
+   "The Speaker",
+   "PRIMARY SPEAKER",
+   "member",
+   "2026-01-01",
+   "2029-12-31"
+  ]
+ ],
+ "people": [
+  [
+   5259,
+   "Gale A. Brewer",
+   "Gale A.",
+   "Brewer",
+   1
+  ],
+  [
+   5289,
+   "Simcha Felder",
+   "Simcha",
+   "Felder",
+   1
+  ],
+  [
+   7785,
+   "Farah N. Louis",
+   "Farah",
+   "Louis",
+   1
+  ],
+  [
+   7794,
+   "Kevin C. Riley",
+   "Kevin C.",
+   "Riley",
+   1
+  ],
+  [
+   7798,
+   "Oswald J. Feliz",
+   "Oswald J.",
+   "Feliz",
+   1
+  ],
+  [
+   7799,
+   "Eric Dinowitz",
+   "Eric",
+   "Dinowitz",
+   1
+  ],
+  [
+   7802,
+   "Erik D. Bottcher",
+   "Erik D. ",
+   "Bottcher",
+   0
+  ],
+  [
+   7803,
+   "Julie Menin",
+   "Julie",
+   "Menin",
+   1
+  ],
+  [
+   7806,
+   "Carmen N. De La Rosa",
+   "Carmen N. ",
+   "De La Rosa",
+   1
+  ],
+  [
+   7808,
+   "Pierina Ana Sanchez",
+   "Pierina Ana",
+   "Sanchez",
+   1
+  ],
+  [
+   7809,
+   "Althea V.  Stevens",
+   "Althea V. ",
+   "Stevens",
+   1
+  ],
+  [
+   7810,
+   "Amanda C. Farías",
+   "Amanda C.",
+   "Farías",
+   1
+  ],
+  [
+   7811,
+   "Vickie Paladino",
+   "Vickie",
+   "Paladino",
+   1
+  ],
+  [
+   7814,
+   "Linda Lee",
+   "Linda",
+   "Lee",
+   1
+  ],
+  [
+   7815,
+   "Shekar Krishnan",
+   "Shekar",
+   "Krishnan",
+   1
+  ],
+  [
+   7816,
+   "Julie Won",
+   "Julie",
+   "Won",
+   1
+  ],
+  [
+   7818,
+   "Lynn C. Schulman",
+   "Lynn C.",
+   "Schulman",
+   1
+  ],
+  [
+   7819,
+   "Joann Ariola",
+   "Joann",
+   "Ariola",
+   1
+  ],
+  [
+   7821,
+   "Jennifer Gutiérrez",
+   "Jennifer",
+   "Gutiérrez",
+   1
+  ],
+  [
+   7824,
+   "Sandy Nurse",
+   "Sandy",
+   "Nurse",
+   1
+  ],
+  [
+   7825,
+   "Alexa Avilés",
+   "Alexa",
+   "Avilés",
+   1
+  ],
+  [
+   7826,
+   "Shahana K. Hanif",
+   "Shahana K.",
+   "Hanif",
+   1
+  ],
+  [
+   7827,
+   "Rita C. Joseph",
+   "Rita C.",
+   "Joseph",
+   1
+  ],
+  [
+   7829,
+   "Mercedes Narcisse",
+   "Mercedes",
+   "Narcisse",
+   1
+  ],
+  [
+   7832,
+   "Kamillah Hanks",
+   "Kamillah",
+   "Hanks",
+   1
+  ],
+  [
+   7864,
+   "Chris Banks",
+   "Chris",
+   "Banks",
+   1
+  ],
+  [
+   7867,
+   "Susan Zhuang",
+   "Susan",
+   "Zhuang",
+   1
+  ],
+  [
+   7874,
+   "Carl Wilson",
+   "Carl",
+   "Wilson",
+   1
+  ],
+  [
+   7887,
+   "Frank Morano",
+   "Frank",
+   "Morano",
+   1
+  ],
+  [
+   7894,
+   "Virginia Maloney",
+   "Virginia",
+   "Maloney",
+   1
+  ],
+  [
+   7895,
+   "Elsie Encarnación",
+   "Elsie",
+   "Encarnación",
+   1
+  ],
+  [
+   7897,
+   "Justin E. Sanchez",
+   "Justin E.",
+   "Sanchez",
+   1
+  ],
+  [
+   7899,
+   "Ty Hankerson",
+   "Ty",
+   "Hankerson",
+   1
+  ],
+  [
+   7900,
+   "Phil Wong",
+   "Phil",
+   "Wong",
+   1
+  ]
+ ]
+}

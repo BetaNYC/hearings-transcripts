@@ -50,3 +50,6 @@ jobs:
 
       - name: Council pacing tests (2-second gap, no retry on 403 or 429)
         run: python3 -m unittest scripts/test_council_http.py -v
+
+      - name: Technology hearings automation tests (finder, keyterm draft, pipeline gates)
+        run: python3 -m unittest scripts/test_tech_hearings.py -v
