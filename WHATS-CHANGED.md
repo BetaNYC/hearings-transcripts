@@ -7,6 +7,12 @@ This page lists the changes to BetaNYC's NYC Council hearing transcripts that a 
 
 These are machine transcripts, not an official record of the Council. To report a wrong name, a wrong word or a missing document, use the "Open an issue on GitHub" link at the bottom of any page, or [open an issue](https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml).
 
+## 2026-12-02: State legislators in the civic dictionary
+
+- **Tags:** Data
+- **What changed:** The NYC civic dictionary now spells the names of 538 New York State Senate and Assembly members, from the 2009 to 2025 sessions, as the State Senate's Open Legislation service publishes them. It holds 4,093 names in all.
+- **More detail:** [The dictionary](lexicon/civic-dictionary/README.md)
+
 ## 2026-12-02: A dictionary of NYC civic names
 
 - **Tags:** Data
