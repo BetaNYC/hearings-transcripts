@@ -44,3 +44,6 @@ jobs:
 
       - name: Page tests (structure, footer link on every page, the two checks above)
         run: python3 -m unittest scripts/test_whats_changed.py -v
+
+      - name: Civic dictionary tests (terms.csv matches its sources; no Green Book staff columns)
+        run: python3 -m unittest scripts/test_civic_dictionary.py -v

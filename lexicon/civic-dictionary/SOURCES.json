@@ -52,6 +52,16 @@
     "rows": 267,
     "url": "https://data.cityofnewyork.us/d/9nt8-h7nd"
   },
+  "nys": {
+    "corpus_synced_at": "2026-12-02T06:28:07-05:00",
+    "name": "New York State Senate and Assembly members",
+    "publisher": "New York State Senate (Open Legislation)",
+    "pulled": "2026-12-02",
+    "rows": 538,
+    "sessions": "2009-2025",
+    "url": "https://legislation.nysenate.gov/",
+    "via": "nys-openlegislation-mcp local corpus"
+  },
   "pdd-1993-reviewed": {
     "name": "1993 Public Data Directory, words a person checked against the scan",
     "note": "data/wordlists/reviewed-keep.txt, reviewed 2026-12-02",

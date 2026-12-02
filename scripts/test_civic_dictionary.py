@@ -30,7 +30,8 @@ class BuildTest(unittest.TestCase):
                 cd.write("a", [("DCAS", "acronym", "Department of Citywide Administrative Services"),
                                ("Deputy Commissioner", "title", ""),
                                ("DEPARTMENT OF FINANCE", "agency", ""),  # ALL-CAPS copy: dropped
-                               ("Bedford-Stuyvesant (West)", "neighborhood", "")], {}, meta)
+                               ("Bedford-Stuyvesant (West)", "neighborhood", ""),
+                               ("Andrea Stewart-Cousins", "state-senator", "")], {}, meta)
                 cd.write("b", [("DCAS", "acronym", ""), ("  Fire   Department ", "agency", "")], {}, meta)
                 (d / "sources" / "extra.txt").write_text("ulurp\n")
                 terms, words, hot = cd.build()
@@ -40,8 +41,9 @@ class BuildTest(unittest.TestCase):
             self.assertNotIn("DEPARTMENT OF FINANCE", terms)
             self.assertTrue({"bedford", "stuyvesant", "west", "dcas", "ulurp"} <= words)
             self.assertIn("Bedford-Stuyvesant (West)", hot)
+            self.assertIn("Andrea Stewart-Cousins", hot)
             self.assertNotIn("Deputy Commissioner", hot)  # titles are ordinary words
-            self.assertEqual(meta["a"]["rows"], 3)
+            self.assertEqual(meta["a"]["rows"], 4)
 
 
 class CommittedOutputsTest(unittest.TestCase):

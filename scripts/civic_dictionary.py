@@ -22,6 +22,8 @@ Sources and how each is reached (see the folder README):
     nyc-checkbook-mcp and saved as JSON (--checkbook-dir): agency names and
     the 59 community boards. Checkbook is never called from this script; its
     limits only allow access through the MCP's own pacer.
+  New York State legislators, from nys-openlegislation-mcp's local corpus
+    (--nys-corpus): Senate and Assembly member names since the 2009 session.
   Word lists copied in by hand (lowercase words, words.txt only):
     sources/charter-code-rules.txt, sources/pdd-1993-reviewed.txt
 
@@ -159,6 +161,18 @@ def pull_council(db, terms_file, sources):
         "terms_fetched_at": terms.get("fetched_at"), "terms_rows_updated_at": terms.get("rows_updated_at")}, sources)
 
 
+def pull_nys(db, sources):
+    con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+    synced = dict(con.execute("select key, value from sync_state")).get("last_synced_at")
+    kind = {"SENATE": "state-senator", "ASSEMBLY": "state-assembly-member"}
+    out = [(n, kind[ch], "") for n, ch in con.execute("select distinct full_name, chamber from members where full_name is not null")]
+    years = con.execute("select min(session_year), max(session_year) from members").fetchone()
+    write("nys", out, {
+        "name": "New York State Senate and Assembly members", "publisher": "New York State Senate (Open Legislation)",
+        "url": "https://legislation.nysenate.gov/", "via": "nys-openlegislation-mcp local corpus",
+        "sessions": f"{years[0]}-{years[1]}", "corpus_synced_at": synced}, sources)
+
+
 BOROUGH_CB = re.compile(r"^(Manhattan|Bronx|Brooklyn|Queens|Staten Island) Community Board #(\d+)$")
 
 
@@ -183,11 +197,14 @@ def pull(args):
     SRC.mkdir(parents=True, exist_ok=True)
     meta_file = DIR / "SOURCES.json"
     sources = json.loads(meta_file.read_text()) if meta_file.exists() else {}
-    pull_greenbook(sources)
-    pull_agencies(sources)
-    pull_neighborhoods(sources)
+    if not args.no_open_data:
+        pull_greenbook(sources)
+        pull_agencies(sources)
+        pull_neighborhoods(sources)
     if args.legistar_db and args.council_terms:
         pull_council(args.legistar_db, args.council_terms, sources)
+    if args.nys_corpus:
+        pull_nys(args.nys_corpus, sources)
     if args.checkbook_dir:
         pull_checkbook(args.checkbook_dir, sources)
     meta_file.write_text(json.dumps(sources, indent=2, sort_keys=True) + "\n")
@@ -221,7 +238,7 @@ def build(_args=None):
     (DIR / "words.txt").write_text("\n".join(sorted(words)) + "\n")
     # Hotwords: the names a speech-to-text model is likely to get wrong. Job titles
     # are ordinary words and stay out.
-    proper = {"council-member", "neighborhood", "borough", "community-board", "acronym", "acronym-former", "agency", "agency-former"}
+    proper = {"council-member", "state-senator", "state-assembly-member", "neighborhood", "borough", "community-board", "acronym", "acronym-former", "agency", "agency-former"}
     hot = sorted((t for t, v in terms.items() if v["kinds"] & proper), key=str.lower)
     (DIR / "hotwords.txt").write_text("\n".join(hot) + "\n")
     print(f"terms.csv: {len(terms)} · words.txt: {len(words)} · hotwords.txt: {len(hot)}")
@@ -235,6 +252,8 @@ if __name__ == "__main__":
     pp.add_argument("--legistar-db")
     pp.add_argument("--council-terms")
     pp.add_argument("--checkbook-dir")
+    pp.add_argument("--nys-corpus", help="nys-openlegislation-mcp data/corpus.db")
+    pp.add_argument("--no-open-data", action="store_true", help="keep the current NYC Open Data files")
     sub.add_parser("build")
     a = p.parse_args()
     pull(a) if a.cmd == "pull" else build(a)
