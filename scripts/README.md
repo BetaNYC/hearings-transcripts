@@ -52,6 +52,9 @@ to disk). Network: `webapi.legistar.com` and Legistar's file hosts only.
 python3 scripts/fetch_legistar.py 22795 --out "$D/legistar" [--out <copy>]
 ```
 
+Every request is paced by `council_http.py` (see [Pacing](#pacing-the-councils-websites)): a 403 or
+429 stops the run with exit code 4 and no retry.
+
 Calls `GET v1/nyc/Events/{id}?EventItems=1&AgendaNote=1&MinutesNote=1&EventItemAttachments=1`,
 then `Matters/{id}` and `Matters/{id}/Attachments` for each agenda item
 ([reference](https://webapi.legistar.com/Help)). Writes `event.json` (the API responses),
@@ -70,6 +73,8 @@ Python 3.11 to 3.14, standard library only, plus `ffmpeg` and `ffprobe`. Network
 python3 scripts/fetch_media.py --event-json "$D/legistar/event.json" --out "$D"
 ```
 
+Paced by `council_http.py`, like step 1: a 403 or 429 stops the run with exit code 4 and no retry.
+
 Reads the Viebit page's embedded `pageConfig` (video id, original file name such as
 `NYCC-PV-CH-CHA_261016-101016.mp4`, caption track), checks the MP4 beside the captions with a
 one-byte range request, downloads the MP4 (resumable) and the Council's `.vtt`, then runs:
@@ -81,6 +86,19 @@ ffmpeg -y -v error -i <video>.mp4 -vn -ac 1 -c:a libopus -b:a 16k "$D/hearing-au
 
 and writes `media.json`: URLs, the ffmpeg commands and version, and bytes, duration and sha256
 for every file. How the URLs were found is in the script's docstring.
+
+## Pacing the Council's websites
+
+`council_http.py` is the one way these scripts reach the Council's sites (`webapi.legistar.com`,
+the Legistar file hosts, `councilnyc.viebit.com`, `vbfast-vod.viebit.com`). BetaNYC's rule,
+set 2026-12-02, because none of these sites publishes a rate limit:
+
+- one request at a time (opening a second while one is open raises);
+- at least 2 seconds from the end of one request to the start of the next;
+- a 403 or 429 stops the run at once: no retry, exit code 4, the URL (with any token removed)
+  and the code in the message. Wait, and let a person decide what to do next.
+
+Other errors (a 5xx, a dropped connection) keep the scripts' few paced retries.
 
 ## 3. Deepgram transcription
 
@@ -270,6 +288,10 @@ excludes the two chairs, that each group's and person's top 45 phrases equal the
 "RAISE Act" forms as one phrase, that each person page counts only that person's turns, that every
 page parses with six working group links, that all relative links resolve, and that the build
 is idempotent.
+
+`test_council_http.py` checks the pacing rule with a fake clock: the 2-second gap, counted from
+the end of a long download; one request at a time; a 403 or 429 stops `fetch_legistar.py` and
+`fetch_media.py` after one request; no token in an error message.
 
 `test_fetch.py` checks the pure parts of steps 1 to 3 without network access: attachment
 file names against the 2026-10-05 manifest, manifest columns, agenda-first ordering and
