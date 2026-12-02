@@ -20,7 +20,8 @@ inside this repository) and a state file `pipeline.json` in it. Stages, in order
 | lexicon-drafted | `hearing_lexicon.py` wrote `lexicon-draft.txt`; the run stops here | **a person**: edit, then `approve` |
 | approved | `lexicon.txt` and its sha256 recorded: the yes to pay for transcription | the next run, if it has `--transcriber` |
 | transcribing | the paid call has been started; never started twice | the transcriber |
-| transcribed | `deepgram-intermediate.json`, the raw transcript, and their checks | phase 2 (AI drafts) or a person |
+| transcribed | `deepgram-intermediate.json`, the raw transcript, and their checks | the next run with `--ai-cmd`, or a person |
+| drafts-ready | AI drafts in `drafts/` passed their checks (`hearing_drafts.py`); `drafts/REVIEW.md` | **a person** reviews (PIPELINE.md stage 8) |
 
 What it never does: merge, publish, upload, make a release, or call a paid API without an
 approval whose checksum still matches the file. Network calls go only to the Council's sites,
@@ -348,7 +349,36 @@ def stage_transcribe(run: Run, hdir: Path, st: dict, transcriber: Path, py: str)
     run.notice("done", f"Technology hearing {st['date']} transcribed ({d}); ready for speaker naming.")
 
 
-def advance(run: Run, hdir: Path, db: Path, today: Date, transcriber: Path | None, transcriber_py: str) -> None:
+def stage_drafts(run: Run, hdir: Path, st: dict, db: Path, ai: dict) -> None:
+    """Phase 2: AI drafts of names, panels and the clean edit. Tried once; never re-run alone."""
+    import hearing_drafts as hd
+    if st.get("drafts_attempted_at"):
+        return
+    st["drafts_attempted_at"] = now_utc()
+    save(hdir, st)
+    try:
+        checks = hd.draft(hdir, st, db, ai["cmd"], ai.get("operator", "unknown"), ai.get("machine", "unknown"))
+    except (OSError, ValueError, KeyError, json.JSONDecodeError) as e:
+        set_stage(st, "needs-person", f"AI drafts stopped: {type(e).__name__}: {e}")
+        run.notice("failure", f"{st['slug']}: AI drafts stopped: {e}")
+        return
+    hd.write_review(hdir, st, checks)
+    st["checks"]["drafts"] = {k: {"ok": v["ok"], "errors": len(v["errors"]), "warnings": len(v["warnings"])}
+                              for k, v in checks.items()}
+    review = hdir / "drafts" / "REVIEW.md"
+    if hd.all_ok(checks):
+        n = len((checks.get("names") or {}).get("errors", []))
+        set_stage(st, "drafts-ready", f"AI drafts passed their structural checks; {n} names need a source")
+        run.notice("done", f"Technology hearing {st['date']}: AI drafts of names, panels and the clean edit are "
+                           f"ready for review ({n} names need a source). Start with {review}")
+    else:
+        bad = [k for k in hd.STRUCTURAL if not (checks.get(k) or {}).get("ok")]
+        set_stage(st, "needs-person", f"AI drafts failed checks: {', '.join(bad)}")
+        run.notice("failure", f"{st['slug']}: AI drafts failed checks ({', '.join(bad)}); see {review}")
+
+
+def advance(run: Run, hdir: Path, db: Path, today: Date, transcriber: Path | None, transcriber_py: str,
+            ai: dict | None = None) -> None:
     st = load(hdir)
     try:
         if st["stage"] == "queued" and stage_fetch(run, hdir, st):
@@ -357,6 +387,8 @@ def advance(run: Run, hdir: Path, db: Path, today: Date, transcriber: Path | Non
             stage_lexicon(run, hdir, st, db)
         if st["stage"] == "approved" and transcriber:
             stage_transcribe(run, hdir, st, transcriber, transcriber_py)
+        if st["stage"] == "transcribed" and ai and ai.get("cmd"):
+            stage_drafts(run, hdir, st, db, ai)
         elif st["stage"] == "transcribing":
             set_stage(st, "needs-person", "found mid-transcription from an earlier run; not retried")
             run.notice("failure", f"{st['slug']}: an earlier transcription did not finish; not retried")
@@ -386,7 +418,8 @@ def cmd_run(a) -> int:
             if hdir:
                 new.append(h.slug)
     for slug, hdir in sorted(known(root).items(), key=lambda kv: kv[0], reverse=True):
-        advance(run, hdir, a.db, today, a.transcriber, a.transcriber_python)
+        advance(run, hdir, a.db, today, a.transcriber, a.transcriber_python,
+                {"cmd": a.ai_cmd, "operator": a.operator, "machine": a.machine} if a.ai_cmd else None)
     summary = {"at": now_utc(), "queued": new, "notices": run.notices,
                "stages": {s: load(d)["stage"] for s, d in known(root).items()},
                "blocked": run.blocked}
@@ -492,6 +525,11 @@ def main(argv: list[str] | None = None) -> int:
                    help="path to BetaNYC's workspace deepgram_transcribe.py; without it, approved hearings wait")
     r.add_argument("--transcriber-python", default=sys.executable,
                    help="Python that runs the transcriber (it needs the Deepgram SDK)")
+    r.add_argument("--ai-cmd", help="AI command for the phase 2 drafts (prompt on stdin), e.g. 'claude -p ...'; "
+                                    "without it, transcribed hearings wait for a person")
+    r.add_argument("--operator", default=os.environ.get("HEARINGS_OPERATOR", "unknown"),
+                   help="who runs this, written into the AI prompts")
+    r.add_argument("--machine", default=os.environ.get("HEARINGS_MACHINE", "unknown"))
     f = sub.add_parser("fetch", help="download and check one queued hearing now")
     f.add_argument("hearing", help="slug or Legistar event id")
     p = sub.add_parser("approve", help="approve a hearing's keyterm list, and so its paid transcription")

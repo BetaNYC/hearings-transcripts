@@ -183,6 +183,21 @@ def roster(db: Path, committees: list[str], date: str) -> list[tuple[str, str]]:
     return out
 
 
+def council_members(db: Path, date: str) -> list[str]:
+    """Every Council Member in office on `date` (local index, middle initials dropped).
+
+    For checking names, not for keyterms: the keyterm list holds only this hearing's people."""
+    con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+    try:
+        rows = con.execute(
+            "SELECT DISTINCT p.full_name FROM office_records o JOIN people p USING (person_id) "
+            "WHERE o.body_name = 'City Council' AND (o.start IS NULL OR o.start <= ?) "
+            "AND (o.end IS NULL OR o.end >= ?) ORDER BY p.last_name", (date, date)).fetchall()
+    finally:
+        con.close()
+    return [drop_initials(r[0]) for r in rows]
+
+
 # ---- tier 1 matches ----------------------------------------------------------------------
 def tier1_terms(terms_csv: Path = TERMS_CSV, hotwords: Path = HOTWORDS) -> list[tuple[str, str]]:
     hot = {line.strip() for line in hotwords.read_text(encoding="utf-8").splitlines() if line.strip()}

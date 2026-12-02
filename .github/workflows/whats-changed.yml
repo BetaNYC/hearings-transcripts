@@ -53,3 +53,6 @@ jobs:
 
       - name: Technology hearings automation tests (finder, keyterm draft, pipeline gates)
         run: python3 -m unittest scripts/test_tech_hearings.py -v
+
+      - name: AI drafts checks (labels, names, panels, clean edit)
+        run: python3 -m unittest scripts/test_hearing_drafts.py -v

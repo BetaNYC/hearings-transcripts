@@ -153,6 +153,41 @@ terms, the rest become suggestions. `hearing_lexicon.py check <file>` enforces 1
 tokens, a source comment for every term, no duplicates, an optional deny list (`--deny-file`),
 and warns on any term not found in the hearing's own sources.
 
+## hearing_drafts.py: AI drafts of names, panels and the clean edit, checked automatically
+
+Python 3.11 to 3.15, standard library only. The AI is a command passed in (`--ai-cmd`, for
+example `claude -p ...`); this script fills the prompts in [`docs/prompts/`](../docs/prompts/)
+(speaker naming, panels, clean verbatim) from the hearing's own files and the local Legistar
+index, runs the command once per chunk with the prompt on standard input, and checks what it
+wrote. A placeholder with no value from the hearing's sources is an error, never a guess.
+
+```sh
+python3 scripts/hearing_drafts.py prepare "$D"                        # write the filled prompts only
+python3 scripts/hearing_drafts.py draft "$D" --ai-cmd "<command>"     # run the AI steps that are missing
+python3 scripts/hearing_drafts.py check "$D"                          # check the drafts; write drafts/REVIEW.md
+python3 scripts/hearing_pipeline.py run --ai-cmd "<command>" ...      # the same, after transcription, once
+```
+
+Everything goes to `$D/drafts/` and nothing is committed. The checks, in `drafts/checks.json` and
+`drafts/REVIEW.md`:
+
+| Check | Fails when |
+|---|---|
+| `speaker_labels` | not one label per turn, `i` not its position, a confidence other than high/medium/low, no name or evidence, a role with no category rule in `build_hearing.py` |
+| `named_transcript` | a turn's `[HH:MM:SS] Name:` prefix is not exactly what the build expects from the timings and labels |
+| `panels` | anything `build_hearing.py --panels` would stop on (a turn in two panels, panels out of order), or a member who is not a labeled speaker |
+| `clean` | `validate_clean.py` fails (turn count, prefixes). Turns cut by more than 40%, and capitalized words the edit added that no source has, are listed |
+| `names` | a name is in none of this hearing's sources: the committee roster, every Council Member in office that day, the Council's documents (including its official transcript and testimony when posted), the captions and the raw transcript. A name found only as separate words is listed for checking |
+
+The first four must pass for the pipeline to call the drafts ready (`drafts-ready`). The names
+check is reported, not required, because a name read from a video frame (a Zoom tile, a banner)
+is in no text source; `REVIEW.md` lists those names first, for a person. Run against the published
+2026-10-16 hearing's own files on 2026-12-02, the four structural checks passed and the names
+check listed six witnesses whose names came from Zoom tiles, which is the review a person did.
+
+The pipeline runs the drafts once per hearing (`drafts_attempted_at` in `pipeline.json`) and
+never again on its own; a failure stops for a person.
+
 ## Pacing the Council's websites
 
 `council_http.py` is the one way these scripts reach the Council's sites (`webapi.legistar.com`,
@@ -367,6 +402,12 @@ and its checks; and the pipeline with fake stage scripts: the fetch checks, a 40
 every download until `unblock`, one hearing's downloads per run, `approve` needing `--yes` and a
 checksum, a list edited after approval refused, transcription only with a transcriber, never
 twice and never over an earlier output, and the post-hearing re-fetch.
+
+`test_hearing_drafts.py` checks `hearing_drafts.py` with a fake AI command: every prompt
+placeholder filled from the hearing's own files, a missing value an error; each check's failures
+(labels, traced and untraced names, overlapping panels, a moved timestamp, an added name); and
+the pipeline step: good drafts reach `drafts-ready`, broken ones stop for a person, and neither is
+re-run on its own.
 
 `test_fetch.py` checks the pure parts of steps 1 to 3 without network access: attachment
 file names against the 2026-10-05 manifest, manifest columns, agenda-first ordering and

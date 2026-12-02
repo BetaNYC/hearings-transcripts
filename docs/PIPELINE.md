@@ -82,6 +82,11 @@ the published data but cannot rerun a published hearing from scratch.
 
 ## 4. Speaker naming and panels (manual, AI-assisted)
 
+For Committee on Technology hearings, `hearing_pipeline.py run --ai-cmd …` can make the first
+drafts of stages 4 and 5 on its own (`scripts/hearing_drafts.py`): it fills the prompts below from
+the hearing's files, runs them, and checks the results. The drafts land in `$D/drafts/` with a
+`REVIEW.md`. Start there; every step below still applies to them.
+
 - [ ] Split the raw transcript into chunks of about 2.5 hours of video, one line per turn
       (`#<i> [HH:MM:SS] S<n>: text`), and label each chunk with an AI agent using
       [`docs/prompts/speaker-naming.md`](prompts/speaker-naming.md). Fill its placeholders from
