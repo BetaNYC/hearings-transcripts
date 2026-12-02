@@ -7,6 +7,12 @@ This page lists the changes to BetaNYC's NYC Council hearing transcripts that a 
 
 These are machine transcripts, not an official record of the Council. To report a wrong name, a wrong word or a missing document, use the "Open an issue on GitHub" link at the bottom of any page, or [open an issue](https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml).
 
+## 2026-12-02: A dictionary of NYC civic names
+
+- **Tags:** Data
+- **What changed:** A new list of about 3,600 New York City names spelled the way the City spells them: agencies and their acronyms, job titles, Council Members and committees, community boards and neighborhoods. Each name says where it came from: NYC Open Data, the Comptroller's Checkbook NYC, and the Council's Legistar records. We use it to pick the names a transcription tool should listen for at each hearing, and to check spellings. Anyone can download it.
+- **More detail:** [The dictionary](lexicon/civic-dictionary/README.md)
+
 ## 2026-11-12: A What's changed page
 
 - **Tags:** Site
