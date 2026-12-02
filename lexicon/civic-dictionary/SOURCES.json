@@ -1,0 +1,62 @@
+{
+  "agencies": {
+    "dataset": "t3jq-9nkf",
+    "name": "NYC Governance Organizations",
+    "publisher": "Mayor's Office of Data Analytics (MODA)",
+    "pulled": "2026-12-02",
+    "rows": 665,
+    "url": "https://data.cityofnewyork.us/d/t3jq-9nkf"
+  },
+  "charter-code-rules": {
+    "name": "NYC Charter, Administrative Code and Rules",
+    "note": "lowercase words seen at least twice; copied from BetaNYC/nyc-public-data-directory-1993 data/wordlists/ (built 2026-12-01)",
+    "publisher": "American Legal Publishing (text), via BetaNYC/nyc-charter-laws-rules",
+    "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/overview",
+    "words": 30544
+  },
+  "checkbook": {
+    "budget_rows_read": 197650,
+    "name": "Checkbook NYC budget, agency names",
+    "publisher": "Office of the New York City Comptroller",
+    "pulled": "2026-12-02",
+    "rows": 136,
+    "url": "https://www.checkbooknyc.com/data-feeds/api",
+    "via": "nyc-checkbook-mcp search_budget, fiscal_year 2026, all pages"
+  },
+  "council": {
+    "index_source": "jehiah/nyc_legislation@7d5cbe7d",
+    "name": "NYC Council members, committees and other bodies",
+    "publisher": "New York City Council (Legistar), via jehiah/nyc_legislation and NYC Open Data uvw5-9znb",
+    "pulled": "2026-12-02",
+    "rows": 413,
+    "terms_dataset": "https://data.cityofnewyork.us/d/uvw5-9znb",
+    "terms_fetched_at": "2026-11-13T02:13:52Z",
+    "terms_rows_updated_at": "2026-04-10T18:00:29Z",
+    "url": "https://legistar.council.nyc.gov/",
+    "via": "nyc-council-mcp local index"
+  },
+  "greenbook": {
+    "columns": "agency_acronym, office_title, division_name, parent_division, grand_parent_division (no staff names)",
+    "dataset": "mdcw-n682",
+    "name": "The Green Book",
+    "publisher": "Department of Citywide Administrative Services (DCAS)",
+    "pulled": "2026-12-02",
+    "rows": 2355,
+    "url": "https://data.cityofnewyork.us/d/mdcw-n682"
+  },
+  "neighborhoods": {
+    "dataset": "9nt8-h7nd",
+    "name": "2020 Neighborhood Tabulation Areas (NTAs)",
+    "publisher": "Department of City Planning (DCP)",
+    "pulled": "2026-12-02",
+    "rows": 267,
+    "url": "https://data.cityofnewyork.us/d/9nt8-h7nd"
+  },
+  "pdd-1993-reviewed": {
+    "name": "1993 Public Data Directory, words a person checked against the scan",
+    "note": "data/wordlists/reviewed-keep.txt, reviewed 2026-12-02",
+    "publisher": "BetaNYC",
+    "url": "https://github.com/BetaNYC/nyc-public-data-directory-1993",
+    "words": 94
+  }
+}

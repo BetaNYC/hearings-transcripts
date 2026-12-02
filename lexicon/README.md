@@ -16,13 +16,14 @@ Reference: Deepgram, Keyterm Prompting, https://developers.deepgram.com/docs/key
 
 | Tier | Where | Status |
 |---|---|---|
-| 1. NYC and NYS reference list | `lexicon/` (this folder) | **Planned, not built.** |
+| 1. NYC reference list | [`lexicon/civic-dictionary/`](civic-dictionary/) | Built 2026-12-02. NYS names not yet added. |
 | 2. Per-hearing list | `hearings/<slug>/lexicon.txt` | In use from the 2026-10-16 hearing on. |
 
-**Tier 1** will be a large reference of correctly spelled names: Council Members and staff
-from the Legistar roster, State legislators from NYS Open Legislation, and City agency names
-from the City's agency registry (NYC Open Data `t3jq-9nkf`). It is a list to pick from, not a
-list to send. There are no tier 1 files yet.
+**Tier 1** is the [NYC civic dictionary](civic-dictionary/): about 3,600 correctly spelled
+City names (agencies and their acronyms, titles, Council Members and committees, community
+boards and neighborhoods), each with its public source. It is a list to pick from, not a list
+to send. It is also a word list for checking scanned documents. State legislators from NYS Open
+Legislation are not in it yet.
 
 **Tier 2** is the list actually sent to Deepgram for one hearing: only the people,
 organizations and terms in that hearing, taken from that hearing's Legistar roster, committee
