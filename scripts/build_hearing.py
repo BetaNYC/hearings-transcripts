@@ -105,7 +105,11 @@ WITNESS_PREFIX = "Witness — "
 # (subpoenaed for 2026-10-05, testified 2026-10-16). Other companies' witnesses are "witness".
 AI_COMPANY_ORGS = {"openai", "anthropic", "meta", "google", "company panel", "spacexai"}
 CITY_AGENCY_ORGS = {"oti", "nyc cyber command / oti", "dcwp", "nyc emergency management",
-                    "nyc equal employment practices commission"}
+                    "nyc equal employment practices commission",
+                    # 2026 Committee on Technology backfill (2026-03-02 to 2026-09-09)
+                    "hpd", "nypd", "fdny", "nyc public schools",
+                    "mayor's office to end domestic and gender-based violence (endgbv)",
+                    "commission on gender equity (cge)"}
 ELECTED_WITNESS_ORGS = {"ny state senate"}
 
 
@@ -162,6 +166,13 @@ def human_bytes(n: int) -> str:
 ARCHIVE_PENDING_NOTE = ("The Internet Archive copy is still being processed and may not play yet; "
                         "until it does, watch the Council's video.")
 RELEASE_PENDING_NOTE = "The GitHub Release may not exist yet."
+OPUS_PENDING_NOTE = "The small Opus audio file has not been published yet."
+
+
+def opus_published(meta: dict) -> bool:
+    """True when the hearing's Opus file is in the repository. A hearing can be built before its
+    audio is published (PIPELINE.md stage 9); the pages then say so instead of linking it."""
+    return (REPO / "hearings" / meta["slug"] / meta["media"]["audio_opus"]["path"]).is_file()
 
 
 def archive_note(meta: dict) -> str:
@@ -555,13 +566,16 @@ def hearing_readme(meta: dict, stats: dict, speakers: list[dict], manifest: list
     cat_lines = "\n".join(f"| `{k}` | {CATEGORIES[k][0]} | {cats.get(k, 0)} |" for k in CATEGORIES)
     docs = len({m["filename"] for m in manifest if is_hosted(m)})
     linked = len({m["filename"] for m in manifest if not is_hosted(m)})
+    linked_notes = {m["note"] for m in manifest if not is_hosted(m)}
+    why = ("because they include a member of the public's personal contact details"
+           if all("personal contact details" in n for n in linked_notes) else "for the reason in its `note` column")
     linked_note = (f". {linked} more are listed in `manifest.csv` and link to the Council's site instead of being "
-                   f"copied here, because they include a member of the public's personal contact details"
-                   if linked else "")
+                   f"copied here, {why}" if linked else "")
     notes = [archive_note(meta) if meta["video"].get("internet_archive_url")
              else "The video has not been uploaded to the Internet Archive yet.",
              release_note(meta) if meta["media"]["audio_mp3"].get("release_url")
-             else "The full-quality MP3 has not been published as a GitHub Release yet."]
+             else "The full-quality MP3 has not been published as a GitHub Release yet.",
+             "" if opus_published(meta) else OPUS_PENDING_NOTE]
     pending = "".join(f"- {n}\n" for n in notes if n)
     unid = stats["unidentified_turns"]
     unid_line = ("No turn is labeled Unidentified." if unid == 0 else
@@ -590,7 +604,7 @@ record.** Check the video before quoting anyone.
 | `transcript/captions.vtt` | WebVTT captions, speaker in a `<v>` tag, cues of 7 seconds or less |
 | `speakers.csv` | One row per speaker: `{', '.join(SPEAKER_FIELDS)}` |
 | `legistar/` | {docs} documents from Legistar plus `manifest.csv` with each document's Legistar URL and last-modified time{linked_note} |
-| `media/` | 16 kbps Opus audio, and pointers to the video and the full-quality MP3 |
+| `media/` | {'16 kbps Opus audio, and pointers' if opus_published(meta) else 'Pointers'} to the video and the full-quality MP3{'' if opus_published(meta) else ' (the 16 kbps Opus audio is not published yet)'} |
 {panels_file_rows(meta['slug'])}
 Times are seconds from the start of the Council's recording (00:00:00 is the first frame,
 not {clock_12h(meta['start_time_local'])}).
@@ -641,7 +655,7 @@ license does not cover them.
 |---|---|
 | Video (Internet Archive copy) | {(meta['video']['internet_archive_url'] + ' ' + archive_note(meta)) if meta['video']['internet_archive_url'] else 'Not uploaded yet.'} |
 | Video (Council source) | {meta['video']['council_source_url']} |
-| Audio, small | `{Path(opus['path']).name}` in this folder. {opus['format']} |
+| Audio, small | {('`' + Path(opus['path']).name + '` in this folder. ' + opus['format']) if opus_published(meta) else opus['format'] + ': not published yet.'} |
 | Audio, full quality | GitHub Release `{mp3['release_tag']}`, asset `{mp3['asset_name']}` ({human_bytes(mp3['bytes'])}, {mp3['format']}): {(mp3['release_url'] + ' ' + release_note(meta)) if mp3['release_url'] else 'not published yet.'} |
 
 The MP3 is the file that was transcribed. MP3s are never committed: git holds only the small
@@ -876,9 +890,13 @@ def hearing_card(slug: str) -> str:
         ("speakers.csv", "Speakers and talk time", "CSV"),
         ("hearing.json", "Hearing metadata", "JSON"),
         ("legistar/manifest.csv", "Legistar document list", "CSV"),
-        (meta["media"]["audio_opus"]["path"], "Audio, small", meta["media"]["audio_opus"]["format"]),
     ]
+    opus = meta["media"]["audio_opus"]
+    if opus_published(meta):
+        files.append((opus["path"], "Audio, small", opus["format"]))
     file_items = "\n".join(file_row(REPO, p + rel, label, fmt) for rel, label, fmt in files)
+    if not opus_published(meta):
+        file_items += f'\n<li>Audio, small (not published yet) <span class="meta">{esc(opus["format"])}</span></li>'
     mp3 = meta["media"]["audio_mp3"]
     if (hdir / "panels.json").is_file():
         file_items += "\n" + file_row(REPO, p + "panels.json", "Panels and their turns", "JSON")

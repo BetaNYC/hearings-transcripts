@@ -1,0 +1,290 @@
+# DRAFT Deepgram keyterms for the 2026-06-24 hearing (Legistar event 22555): Committee on Technology, Committee on Education.
+# Written by scripts/hearing_lexicon.py from this hearing's own sources. A person reads it,
+# edits it and approves it (hearing_pipeline.py approve) before anything is sent to Deepgram.
+# Rules: lexicon/README.md. Commented-out lines are suggestions, not terms.
+# Topic: Oversight - Artificial Intelligence, Student Data, and Privacy in NYC Public Schools
+# NOTE: read 15 identical attachment copies once each.
+# NOTE: skipped 11 Stated Meeting file(s), not this hearing's: int-0412-2026-hearing-transcript-stated-meeting-1-29-26.pdf, int-0412-2026-january-29-2026-stated-meeting-agenda.pdf, int-0412-2026-minutes-of-the-stated-meeting-january-29-2026.pdf, int-0684-2026-february-12-2026-stated-meeting-agenda.pdf, int-0684-2026-hearing-transcript-stated-meeting-10-8-26.pdf, int-0684-2026-hearing-transcript-stated-meeting-2-12-26.pdf, int-0684-2026-minutes-of-the-stated-meeting-february-12-2026.pdf, int-0684-2026-october-8-2026-stated-meeting-agenda.pdf, int-0853-2026-april-16-2026-stated-meeting-agenda.pdf, int-0853-2026-hearing-transcript-stated-meeting-4-16-26.pdf, int-0853-2026-october-22-2026-stated-meeting-agenda.pdf.
+
+# source: Legistar OfficeRecords, Committee on Technology (body 5213), CHAIRPERSON, active 2026-06-24. Middle initials dropped: they are not spoken.
+Carmen De La Rosa
+
+# source: Legistar OfficeRecords, Committee on Technology (body 5213), Committee Member, active 2026-06-24. Middle initials dropped: they are not spoken.
+Jennifer Gutiérrez
+Shahana Hanif
+Kevin Riley
+Julie Won
+
+# source: Legistar OfficeRecords, Committee on Education (body 9), CHAIRPERSON, active 2026-06-24. Middle initials dropped: they are not spoken.
+Eric Dinowitz
+
+# source: Legistar OfficeRecords, Committee on Education (body 9), Committee Member, active 2026-06-24. Middle initials dropped: they are not spoken.
+Gale Brewer
+Amanda Farías
+Rita Joseph
+Shekar Krishnan
+Linda Lee
+Farah Louis
+Mercedes Narcisse
+Lynn Schulman
+Phil Wong
+Susan Zhuang
+
+# source: Legistar OfficeRecords, City Council, The Speaker, active 2026-06-24. Middle initials dropped: they are not spoken.
+Julie Menin
+
+# The Council's official transcript (legistar/int-0684-2026-hearing-transcript-6-24-26.pdf): 62 speaker labels. Each
+# name below opened at least one turn there; its spelling is the same document's.
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 20: speaker label 'DANIELLE GIUNTA', 74 turns; spelling from the appearance list
+Danielle Giunta
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 32: speaker label 'MIATHERESA PATE', 23 turns; spelling from the appearance list
+Miatheresa Pate
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 33: speaker label 'MARIBEL HULLA', 3 turns; spelling from the appearance list
+Maribel Hulla
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 34: speaker label 'SCOTT STRICKLAND', 51 turns; spelling from the appearance list
+Scott Strickland
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 38: speaker label 'ALAN CHENG', 15 turns; spelling from the appearance list
+Alan Cheng
+# official transcript label 'SCOTT STICKLAND' (page 54) has no mixed-case spelling in the document; write it from another source before adding it
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 58: speaker label 'DENNIS DOYLE', 73 turns; spelling from the appearance list
+Dennis Doyle
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 67: speaker label 'VERONICA CHELLAR', 8 turns; spelling from the appearance list
+Veronica Chellar
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 70: speaker label 'LIANNA WRIGHT', 7 turns; spelling from the appearance list
+Lianna Wright
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 73: speaker label 'SUZANNE SANCHEZ', 5 turns; spelling from the appearance list
+Suzanne Sanchez
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 88: speaker label 'TARA CARROZZA', 8 turns; spelling from the appearance list
+Tara Carrozza
+# official transcript label 'COUNCIL MEMBER JOSEPH' (page 95) has no mixed-case spelling in the document; write it from another source before adding it
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 109: speaker label 'COUNCIL MEMBER MALONEY', 6 turns; spelling from the appearance list
+Virginia Maloney
+# official transcript label 'CHAIRPERSON DINOWITIZ' (page 166) has no mixed-case spelling in the document; write it from another source before adding it
+# official transcript label 'CHAIRPERSON DINOWTIZ' (page 179) has no mixed-case spelling in the document; write it from another source before adding it
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 181: speaker label 'YELANI JOSEPH', 1 turn; spelling from the appearance list
+Yelani Joseph
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 183: speaker label 'ODIN ADLER', 3 turns; spelling from the appearance list
+Odin Adler
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 186: speaker label 'ARIANA AHMED MISHA', 1 turn; spelling from the appearance list
+Ariana Ahmed Misha
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 188: speaker label 'SELINA WU', 2 turns; spelling from the appearance list
+Selina Wu
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 194: speaker label 'VINNY DONS', 4 turns; spelling from the appearance list
+Vinny Dons
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 197: speaker label 'TANAYA NASSER FREDERICK', 4 turns; spelling from the appearance list
+Tanaya Nasser Frederick
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 199: speaker label 'EDGAR TROUDT', 2 turns; spelling from the appearance list
+Edgar Troudt
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 201: speaker label 'TRAVIS PROOF', 1 turn; spelling from the appearance list
+Travis Proof
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 207: speaker label 'LIZBETH LUCERO', 2 turns; spelling from the page 207
+Lizbeth Lucero
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 209: speaker label 'LARRY LIEBERMAN', 2 turns; spelling from the appearance list
+Larry Lieberman
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 211: speaker label 'GRACIE MESSIER', 1 turn; spelling from the appearance list
+Gracie Messier
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 213: speaker label 'MATT HENNING', 1 turn; spelling from the appearance list
+Matt Henning
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 216: speaker label 'MICHELLE BLOMINGVILLE', 2 turns; spelling from the appearance list
+Michelle Blomingville
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 216: speaker label 'YIATIN CHU', 1 turn; spelling from the appearance list
+Yiatin Chu
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 220: speaker label 'SHANNON RITCHIE', 2 turns; spelling from the appearance list
+Shannon Ritchie
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 222: speaker label 'JULIE ZENG', 2 turns; spelling from the appearance list
+Julie Zeng
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 224: speaker label 'LAINEY HAMSON', 3 turns; spelling from the appearance list
+Lainey Hamson
+# official transcript label 'KAISER' (page 226) has no mixed-case spelling in the document; write it from another source before adding it
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 229: speaker label 'MOLLY SENACK', 1 turn; spelling from the appearance list
+Molly Senack
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 231: speaker label 'LISA WALKER', 1 turn; spelling from the appearance list
+Lisa Walker
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 232: speaker label 'JAY EDITON', 1 turn; spelling from the appearance list
+Jay Editon
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 234: speaker label 'STEPHEN STOWE', 1 turn; spelling from the appearance list
+Stephen Stowe
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 236: speaker label 'EFFIE ZACHARY', 1 turn; spelling from the appearance list
+Effie Zachary
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 238: speaker label 'GREG PACK', 2 turns; spelling from the appearance list
+# suggestion (over the 50-term target): Greg Pack
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 240: speaker label 'ARIANA REBELINI', 6 turns; spelling from the appearance list
+# suggestion (over the 50-term target): Ariana Rebelini
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 243: speaker label 'IMAN GAD', 2 turns; spelling from the appearance list
+# suggestion (over the 50-term target): Iman Gad
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 245: speaker label 'CHARLOTTE POPE', 2 turns; spelling from the appearance list
+# suggestion (over the 50-term target): Charlotte Pope
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 247: speaker label 'ANDREA ORTIZ', 1 turn; spelling from the appearance list
+# suggestion (over the 50-term target): Andrea Ortiz
+# official transcript label 'KALIDIS-SALAS RAMIREZ' (page 250) has no mixed-case spelling in the document; write it from another source before adding it
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 252: speaker label 'JULIA STOJANOVIC', 3 turns; spelling from the appearance list
+# suggestion (over the 50-term target): Julia Stojanovic
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 254: speaker label 'AYISHA IRFAN', 1 turn; spelling from the appearance list
+# suggestion (over the 50-term target): Ayisha Irfan
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 256: speaker label 'OLYMPIA KAZI', 3 turns; spelling from the page 256
+# suggestion (over the 50-term target): Olympia Kazi
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 259: speaker label 'MARIELA BENAVIDES', 2 turns; spelling from the appearance list
+# suggestion (over the 50-term target): Mariela Benavides
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 260: speaker label 'SONALI THAKKAR', 1 turn; spelling from the appearance list
+# suggestion (over the 50-term target): Sonali Thakkar
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 263: speaker label 'JANE HATTERER', 2 turns; spelling from the appearance list
+# suggestion (over the 50-term target): Jane Hatterer
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 265: speaker label 'DAVID MONAHAN', 2 turns; spelling from the appearance list
+# suggestion (over the 50-term target): David Monahan
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 267: speaker label 'MADDY DWYER', 1 turn; spelling from the appearance list
+# suggestion (over the 50-term target): Maddy Dwyer
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 269: speaker label 'ALYSSA EAST', 1 turn; spelling from the appearance list
+# suggestion (over the 50-term target): Alyssa East
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 271: speaker label 'ANITA RAO', 1 turn; spelling from the appearance list
+# suggestion (over the 50-term target): Anita Rao
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 273: speaker label 'JOSEPH SENDA', 2 turns; spelling from the appearance list
+# suggestion (over the 50-term target): Joseph Senda
+
+# source: the Council's official transcript, legistar/int-0684-2026-hearing-transcript-6-24-26.pdf, page 275: speaker label 'KAMALA CARMEN', 1 turn; spelling from the appearance list
+# suggestion (over the 50-term target): Kamala Carmen
+
+# source: NYC civic dictionary (lexicon tier 1), used 166 times in this hearing's sources (legistar/int-0412-2026-hearing-testimony-6-24-26.pdf: 118, legistar/meeting-minutes.pdf: 13, legistar/int-0412-2026-hearing-transcript-6-24-26.pdf: 9)
+# suggestion (over the 50-term target): City Council
+
+# source: NYC civic dictionary (lexicon tier 1), used 154 times in this hearing's sources (legistar/int-0412-2026-hearing-testimony-6-24-26.pdf: 154)
+# suggestion (over the 50-term target): DYCD
+
+# source: NYC civic dictionary (lexicon tier 1), used 125 times in this hearing's sources (legistar/int-0412-2026-hearing-testimony-6-24-26.pdf: 125)
+# suggestion (over the 50-term target): NYCPS
+
+# source: NYC civic dictionary (lexicon tier 1), used 58 times in this hearing's sources (legistar/int-0412-2026-hearing-testimony-6-24-26.pdf: 15, NYCC-PV-CH-CHA_260624-130421.vtt: 7, legistar/int-0412-2026-committee-report-6-24-26.docx: 4)
+# suggestion (over the 50-term target): Department of Education
+
+# source: NYC civic dictionary (lexicon tier 1), used 54 times in this hearing's sources (legistar/int-0412-2026-hearing-testimony-6-24-26.pdf: 32, legistar/int-0412-2026-hearing-transcript-6-24-26.pdf: 20, NYCC-PV-CH-CHA_260624-130421.vtt: 2)
+# suggestion (over the 50-term target): New York City Public Schools
+
+# source: NYC civic dictionary (lexicon tier 1), used 42 times in this hearing's sources (legistar/int-0412-2026-hearing-testimony-6-24-26.pdf: 24, legistar/int-0412-2026-hearing-transcript-6-24-26.pdf: 3, legistar/meeting-minutes.pdf: 3)
+# suggestion (over the 50-term target): New York City Council
+
+# source: NYC civic dictionary (lexicon tier 1), used 24 times in this hearing's sources (legistar/int-0412-2026-hearing-transcript-6-24-26.pdf: 18, legistar/int-0412-2026-committee-report-6-24-26.docx: 6)
+# suggestion (over the 50-term target): OTI
+
+# source: NYC civic dictionary (lexicon tier 1), used 15 times in this hearing's sources (legistar/int-0412-2026-hearing-testimony-6-24-26.pdf: 15)
+# suggestion (over the 50-term target): NYPD
+
+# source: NYC civic dictionary (lexicon tier 1), used 10 times in this hearing's sources (legistar/int-0412-2026-hearing-testimony-6-24-26.pdf: 6, legistar/int-0412-2026-hearing-transcript-6-24-26.pdf: 1, legistar/int-0959-2026-int-no-959.docx: 1)
+# suggestion (over the 50-term target): Public Advocate
+
+# source: NYC civic dictionary (lexicon tier 1), used 6 times in this hearing's sources (legistar/int-0412-2026-committee-report-6-24-26.docx: 2, legistar/int-0412-2026-hearing-testimony-6-24-26.pdf: 2, legistar/int-0853-2026-fiscal-impact-statement-city-council.docx: 2)
+# suggestion (over the 50-term target): Mayor's Office for People with Disabilities
+
+# source: NYC civic dictionary (lexicon tier 1), used 6 times in this hearing's sources (legistar/int-0412-2026-hearing-testimony-6-24-26.pdf: 6)
+# suggestion (over the 50-term target): PPB
+
+# source: NYC civic dictionary (lexicon tier 1), used 4 times in this hearing's sources (legistar/int-0412-2026-hearing-testimony-6-24-26.pdf: 4)
+# suggestion (over the 50-term target): CUNY
+
+# source: NYC civic dictionary (lexicon tier 1), used 4 times in this hearing's sources (legistar/int-0412-2026-hearing-testimony-6-24-26.pdf: 4)
+# suggestion (over the 50-term target): SCA
+
+# source: NYC civic dictionary (lexicon tier 1), used 3 times in this hearing's sources (legistar/int-0412-2026-committee-report-6-24-26.docx: 2, legistar/int-0412-2026-hearing-testimony-6-24-26.pdf: 1)
+# suggestion (over the 50-term target): DOHMH
+
+# source: NYC civic dictionary (lexicon tier 1), used 3 times in this hearing's sources (legistar/int-0412-2026-hearing-testimony-6-24-26.pdf: 3)
+# suggestion (over the 50-term target): Procurement Policy Board
+
+# source: NYC civic dictionary (lexicon tier 1), used 3 times in this hearing's sources (legistar/int-0412-2026-hearing-testimony-6-24-26.pdf: 3)
+# suggestion (over the 50-term target): School Construction Authority
+
+# source: NYC civic dictionary (lexicon tier 1), used 2 times in this hearing's sources (legistar/int-0412-2026-hearing-testimony-6-24-26.pdf: 2)
+# suggestion (over the 50-term target): ACS
+
+# source: NYC civic dictionary (lexicon tier 1), used 2 times in this hearing's sources (legistar/int-0412-2026-committee-report-6-24-26.docx: 1, legistar/int-0412-2026-hearing-testimony-6-24-26.pdf: 1)
+# suggestion (over the 50-term target): Administration for Children's Services
+
+# source: NYC civic dictionary (lexicon tier 1), used 2 times in this hearing's sources (legistar/int-0412-2026-hearing-testimony-6-24-26.pdf: 2)
+# suggestion (over the 50-term target): DOI
+
+# source: NYC civic dictionary (lexicon tier 1), used 2 times in this hearing's sources (legistar/int-0412-2026-hearing-testimony-6-24-26.pdf: 2)
+# suggestion (over the 50-term target): Department of Youth and Community Development
+
+# source: NYC civic dictionary (lexicon tier 1), used 2 times in this hearing's sources (legistar/int-0684-2026-fiscal-impact-statement-city-council-2.docx: 2)
+# suggestion (over the 50-term target): OCCECE
+
+# source: NYC civic dictionary (lexicon tier 1), used 2 times in this hearing's sources (legistar/int-0412-2026-committee-report-6-24-26.docx: 1, legistar/int-0412-2026-hearing-transcript-6-24-26.pdf: 1)
+# suggestion (over the 50-term target): Office of Technology and Innovation
+
+# source: NYC civic dictionary (lexicon tier 1), used 2 times in this hearing's sources (legistar/int-0412-2026-hearing-testimony-6-24-26.pdf: 2)
+# suggestion (over the 50-term target): Office of the Comptroller
+
+# source: NYC civic dictionary (lexicon tier 1), used 2 times in this hearing's sources (legistar/int-0412-2026-hearing-testimony-6-24-26.pdf: 2)
+# suggestion (over the 50-term target): Office of the Mayor
+
+# source: NYC civic dictionary (lexicon tier 1), used 2 times in this hearing's sources (legistar/int-0412-2026-committee-report-6-24-26.docx: 1, legistar/int-0412-2026-hearing-testimony-6-24-26.pdf: 1)
+# suggestion (over the 50-term target): Police Department
+# suggestion (tier 1, used 2 times: legistar/int-0412-2026-hearing-testimony-6-24-26.pdf: 2): SCI
+# suggestion (tier 1, used 2 times: legistar/int-0412-2026-hearing-testimony-6-24-26.pdf: 2): Zohran Mamdani
+# suggestion (tier 1, used once: legistar/int-0412-2026-hearing-testimony-6-24-26.pdf: 1): Civil Service Commission
+# suggestion (tier 1, used once: legistar/int-0412-2026-hearing-transcript-6-24-26.pdf: 1): Cyber Command
+# suggestion (tier 1, used once: legistar/int-0412-2026-hearing-testimony-6-24-26.pdf: 1): DCAS
+# suggestion (tier 1, used once: legistar/int-0412-2026-committee-report-6-24-26.docx: 1): Department of Buildings
+# suggestion (tier 1, used once: legistar/int-0412-2026-committee-report-6-24-26.docx: 1): Department of Health and Mental Hygiene
+# suggestion (tier 1, used once: legistar/int-0412-2026-committee-report-6-24-26.docx: 1): Department of Investigation
+# suggestion (tier 1, used once: legistar/int-0684-2026-committee-report-10-7-26.docx: 1): Independent Budget Office
+# suggestion (tier 1, used once: legistar/int-0412-2026-hearing-testimony-6-24-26.pdf: 1): MOPD
+# suggestion (tier 1, used once: legistar/int-0412-2026-committee-report-6-24-26.docx: 1): Office of Information Privacy
+
+# Self-introductions in the Council's captions. Captions are in capitals: write the
+# spelling from another source (testimony, the committee report, a Zoom tile) before
+# un-commenting one. Never add a name from memory. One that matches a name in the
+# official transcript takes that spelling and is active.
+# suggestion (NYCC-PV-CH-CHA_260624-130421.vtt 00:37:13): DR ALAN CHANG
+# suggestion (NYCC-PV-CH-CHA_260624-130421.vtt 01:14:24): LEE ANA
+# caption (NYCC-PV-CH-CHA_260624-130421.vtt 03:21:17): ODIN ADELA = official transcript 'Odin Adler', active above
+# suggestion (NYCC-PV-CH-CHA_260624-130421.vtt 03:25:34): LINA WOO
+# caption (NYCC-PV-CH-CHA_260624-130421.vtt 03:46:31): ELIZABETH LUCERO = official transcript 'Lizbeth Lucero', active above
+# caption (NYCC-PV-CH-CHA_260624-130421.vtt 03:49:01): LARRY LIEBERMAN = official transcript 'Larry Lieberman', active above

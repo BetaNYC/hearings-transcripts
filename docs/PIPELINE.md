@@ -222,6 +222,8 @@ Checklist:
 
 - [ ] `hearings/$SLUG/lexicon.txt` stays in git: it records what Deepgram was told.
 - [ ] Opus audio goes into git (`hearings/$SLUG/media/hearing-audio-16k.opus`, well under 100 MB).
+      A hearing can be built and reviewed before this: without `--audio-opus` the pages say the
+      small audio is not published yet. Rebuild with `--audio-opus` to add it.
 - [ ] MP3 goes to a GitHub Release tagged `$SLUG`, asset `hearing-audio-64k.mp3`; then set
       `media.audio_mp3.release_url` and `release_published: true` in the meta file and rebuild.
 - [ ] Upload the MP4 to the Internet Archive; set `video.internet_archive_url`, and

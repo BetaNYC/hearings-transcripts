@@ -1,0 +1,88 @@
+{
+  "slug": "2026-03-18-technology-preliminary-budget-hearing-technology",
+  "title": "Preliminary Budget Hearing - Technology",
+  "body": "NYC Council Committee on Technology",
+  "date": "2026-03-18",
+  "start_time_local": "11:30",
+  "timezone": "America/New_York",
+  "location": "250 Broadway, 8th Floor, Hearing Room 2, New York, NY",
+  "legistar": {
+    "event_id": 22268,
+    "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22268&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+    "agenda_url": "https://nyc.legistar1.com/nyc/meetings/2026/3/22268_A_Committee_on_Technology_26-03-18_Committee_Agenda.pdf"
+  },
+  "legistar_not_hosted": {
+    "t2026-1364-hearing-testimony.pdf": "it is BetaNYC's own written testimony"
+  },
+  "video": {
+    "duration_hms": "01:54:16",
+    "council_source_url": "https://councilnyc.viebit.com/vod/?s=true&v=NYCC-250-8-2_260318-114223.mp4",
+    "internet_archive_url": "",
+    "archive_playable": false
+  },
+  "oversight_topic": {
+    "file": "T2026-1364",
+    "name": "Preliminary Budget Hearing - Technology"
+  },
+  "bills": [],
+  "media": {
+    "audio_opus": {
+      "path": "media/hearing-audio-16k.opus",
+      "format": "Opus audio, 16 kbps mono"
+    },
+    "audio_mp3": {
+      "release_tag": "2026-03-18-technology-preliminary-budget-hearing-technology",
+      "release_url": "",
+      "asset_name": "hearing-audio-64k.mp3",
+      "bytes": 54855981,
+      "format": "MP3 audio, 64 kbps mono, 16 kHz",
+      "release_published": false
+    }
+  },
+  "transcription": {
+    "engine": "Deepgram",
+    "model": "nova-3",
+    "diarized": true,
+    "generated": "2026-12-03",
+    "keyterms": "hearings/2026-03-18-technology-preliminary-budget-hearing-technology/lexicon.txt (40 terms, sources in the file); BetaNYC's organization list not used.",
+    "turn_merge_rule": "Consecutive Deepgram segments merged into one turn when they share a speaker cluster and the gap between them is under 5 seconds.",
+    "runs": "One run (2026-12-03), with the hearing's own keyterm list."
+  },
+  "disclosure": "BetaNYC, which built these pages, submitted written testimony for this hearing (in the Council's hearing testimony attachment). It did not speak at the hearing.",
+  "chair": "Carmen De La Rosa",
+  "council_members_present": [
+    {
+      "name": "Carmen De La Rosa",
+      "role": "Council Member"
+    },
+    {
+      "name": "Linda Lee",
+      "role": "Council Member"
+    },
+    {
+      "name": "Shahana Hanif",
+      "role": "Council Member"
+    },
+    {
+      "name": "Kevin Riley",
+      "role": "Council Member"
+    },
+    {
+      "name": "Jennifer Gutiérrez",
+      "role": "Council Member"
+    },
+    {
+      "name": "Gale Brewer",
+      "role": "Council Member"
+    }
+  ],
+  "council_members_present_source": "From the speaker labels (who is heard on the recording), not the committee roster. Carmen De La Rosa chairs the Committee on Technology (Legistar).",
+  "mixed_turns": 27,
+  "naming_sources": "self-introductions, the chair calling on people, the Council's own captions, the Council's official transcript and its list of appearances, and voice clusters",
+  "witness_spelling": "OTI witnesses' names follow the list of appearances in the Council's official transcript (Legistar attachment \"Hearing Transcript\"), except \"Lisa Gelobter\": that list prints \"Geloter\", while the same transcript's text and the September 9 hearing's list spell it Gelobter. The official transcript was used as a second source for names and disputed words; corrections are welcome as GitHub issues.",
+  "known_gaps": [
+    "Speaker names, panels and the clean verbatim edit are AI drafts that passed the automatic checks (scripts/hearing_drafts.py, on the open pull request #26). A person has not yet reviewed every name and every meaning-changing edit against the video (docs/PIPELINE.md stage 8).",
+    "Turns 122 to 171 (01:10:30 to 01:24:21) disagree with the official transcript. These turns are labeled as Council Member Carmen De La Rosa, low confidence, because of the voice cluster and her \"I'll pass it to Council Member Gutiérrez\" at turn 171; the official transcript heads the same questions COUNCIL MEMBER HANIF. Every such turn shows [?].",
+    "The word lists for this hearing's word clouds were not reviewed by hand. They reuse the stopwords made for the 2026-10-05 hearing."
+  ]
+}

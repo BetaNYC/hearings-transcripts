@@ -1,0 +1,165 @@
+# DRAFT Deepgram keyterms for the 2026-03-02 hearing (Legistar event 22228): Committee on Technology.
+# Written by scripts/hearing_lexicon.py from this hearing's own sources. A person reads it,
+# edits it and approves it (hearing_pipeline.py approve) before anything is sent to Deepgram.
+# Rules: lexicon/README.md. Commented-out lines are suggestions, not terms.
+# Topic: Oversight - Facial Recognition Technology and the Collection of Biometric Data
+# NOTE: read 6 identical attachment copies once each.
+# NOTE: skipped 6 Stated Meeting file(s), not this hearing's: int-0213-2026-hearing-transcript-stated-meeting-1-29-26.pdf, int-0213-2026-january-29-2026-stated-meeting-agenda.pdf, int-0213-2026-minutes-of-the-stated-meeting-january-29-2026.pdf, int-0428-2026-hearing-transcript-stated-meeting-1-29-26.pdf, int-0428-2026-january-29-2026-stated-meeting-agenda.pdf, int-0428-2026-minutes-of-the-stated-meeting-january-29-2026.pdf.
+
+# source: Legistar OfficeRecords, Committee on Technology (body 5213), CHAIRPERSON, active 2026-03-02. Middle initials dropped: they are not spoken.
+Carmen De La Rosa
+
+# source: Legistar OfficeRecords, Committee on Technology (body 5213), Committee Member, active 2026-03-02. Middle initials dropped: they are not spoken.
+Jennifer Gutiérrez
+Shahana Hanif
+Kevin Riley
+Julie Won
+
+# source: Legistar OfficeRecords, City Council, The Speaker, active 2026-03-02. Middle initials dropped: they are not spoken.
+Julie Menin
+
+# The Council's official transcript (legistar/int-0213-2026-hearing-transcript-3-2-26.pdf): 19 speaker labels. Each
+# name below opened at least one turn there; its spelling is the same document's.
+
+# source: the Council's official transcript, legistar/int-0213-2026-hearing-transcript-3-2-26.pdf, page 13: speaker label 'COUNCIL MEMBER SANCHEZ', 7 turns; spelling from the appearance list
+Pierina Ana Sanchez
+# official transcript label 'COMMITTEE COUNSEL BYHOVSKY' (page 15) has no mixed-case spelling in the document; write it from another source before adding it
+
+# source: the Council's official transcript, legistar/int-0213-2026-hearing-transcript-3-2-26.pdf, page 15: speaker label 'ASSISTANT COMMISSIONER FOARD', 67 turns; spelling from the appearance list
+Alex Foard
+
+# source: the Council's official transcript, legistar/int-0213-2026-hearing-transcript-3-2-26.pdf, page 15: speaker label 'DEPUTY COMMISSIONER JOFFE', 15 turns; spelling from the appearance list
+Lucy Joffe
+
+# source: the Council's official transcript, legistar/int-0213-2026-hearing-transcript-3-2-26.pdf, page 35: speaker label 'PUBLIC ADVOCATE JUMAANE WILLIAMS', 13 turns; spelling from the appearance list
+Jumaane Williams
+
+# source: the Council's official transcript, legistar/int-0213-2026-hearing-transcript-3-2-26.pdf, page 78: speaker label 'LAURA MORAFF', 4 turns; spelling from the appearance list
+Laura Moraff
+
+# source: the Council's official transcript, legistar/int-0213-2026-hearing-transcript-3-2-26.pdf, page 82: speaker label 'NINA LASHKAJIAN', 4 turns; spelling from the appearance list
+Nina Lashkajian
+
+# source: the Council's official transcript, legistar/int-0213-2026-hearing-transcript-3-2-26.pdf, page 84: speaker label 'TALIA KAMRAN', 2 turns; spelling from the appearance list
+Talia Kamran
+
+# source: the Council's official transcript, legistar/int-0213-2026-hearing-transcript-3-2-26.pdf, page 94: speaker label 'JAKE PARKER', 24 turns; spelling from the appearance list
+Jake Parker
+
+# source: the Council's official transcript, legistar/int-0213-2026-hearing-transcript-3-2-26.pdf, page 97: speaker label 'ROBERT TAPPAN', 46 turns; spelling from the appearance list
+Robert Tappan
+
+# source: the Council's official transcript, legistar/int-0213-2026-hearing-transcript-3-2-26.pdf, page 129: speaker label 'SHRUTHI VELIDI', 4 turns; spelling from the appearance list
+Shruthi Velidi
+
+# source: the Council's official transcript, legistar/int-0213-2026-hearing-transcript-3-2-26.pdf, page 132: speaker label 'MEDHA RAMAN', 2 turns; spelling from the appearance list
+Medha Raman
+
+# source: the Council's official transcript, legistar/int-0213-2026-hearing-transcript-3-2-26.pdf, page 134: speaker label 'CYNTHIA CONTI-COOK', 4 turns; spelling from the appearance list
+Cynthia Conti-Cook
+
+# source: the Council's official transcript, legistar/int-0213-2026-hearing-transcript-3-2-26.pdf, page 140: speaker label 'CORINNE WORTHINGTON', 3 turns; spelling from the appearance list
+Corinne Worthington
+
+# source: the Council's official transcript, legistar/int-0213-2026-hearing-transcript-3-2-26.pdf, page 155: speaker label 'MICHELE BLONDMONVILLE', 1 turn; spelling from the appearance list
+Michele Anne Blondmonville
+# official transcript label 'MICHILE ANNE BLONDMONVILLE' (page 156) has no mixed-case spelling in the document; write it from another source before adding it
+
+# source: the Council's official transcript, legistar/int-0213-2026-hearing-transcript-3-2-26.pdf, page 158: speaker label 'CHRISTOPHER LEON JOHNSON', 2 turns; spelling from the appearance list
+Christopher Leon Johnson
+
+# source: NYC civic dictionary (lexicon tier 1), used 66 times in this hearing's sources (legistar/int-0213-2026-hearing-transcript-3-2-26.pdf: 65, legistar/int-0213-2026-committee-report-3-2-26.docx: 1)
+OTI
+
+# source: NYC civic dictionary (lexicon tier 1), used 55 times in this hearing's sources (legistar/int-0213-2026-hearing-testimony-3-2-26.pdf: 28, legistar/int-0213-2026-hearing-transcript-3-2-26.pdf: 23, legistar/int-0213-2026-committee-report-3-2-26.docx: 4)
+NYPD
+
+# source: NYC civic dictionary (lexicon tier 1), used 49 times in this hearing's sources (legistar/int-0213-2026-hearing-testimony-3-2-26.pdf: 16, legistar/int-0213-2026-hearing-transcript-3-2-26.pdf: 10, NYCC-250-8-2_260302-101149.vtt: 9)
+City Council
+
+# source: NYC civic dictionary (lexicon tier 1), used 27 times in this hearing's sources (legistar/int-0213-2026-hearing-transcript-3-2-26.pdf: 19, NYCC-250-8-2_260302-101149.vtt: 4, legistar/int-0213-2026-hearing-testimony-3-2-26.pdf: 1)
+Public Advocate
+
+# source: NYC civic dictionary (lexicon tier 1), used 23 times in this hearing's sources (legistar/int-0213-2026-hearing-transcript-3-2-26.pdf: 23)
+HPD
+
+# source: NYC civic dictionary (lexicon tier 1), used 17 times in this hearing's sources (legistar/int-0213-2026-hearing-testimony-3-2-26.pdf: 10, legistar/int-0213-2026-hearing-transcript-3-2-26.pdf: 6, legistar/int-0213-2026-committee-report-3-2-26.docx: 1)
+DCWP
+
+# source: NYC civic dictionary (lexicon tier 1), used 16 times in this hearing's sources (legistar/int-0213-2026-hearing-testimony-3-2-26.pdf: 6, legistar/meeting-agenda.pdf: 2, legistar/meeting-minutes.pdf: 2)
+New York City Council
+
+# source: NYC civic dictionary (lexicon tier 1), used 13 times in this hearing's sources (legistar/int-0213-2026-hearing-transcript-3-2-26.pdf: 13)
+Public Advocate Jumaane Williams
+
+# source: NYC civic dictionary (lexicon tier 1), used 8 times in this hearing's sources (legistar/int-0213-2026-hearing-transcript-3-2-26.pdf: 4, legistar/int-0213-2026-committee-report-3-2-26.docx: 2, legistar/int-0213-2026-hearing-testimony-3-2-26.pdf: 2)
+DOI
+
+# source: NYC civic dictionary (lexicon tier 1), used 7 times in this hearing's sources (legistar/int-0213-2026-hearing-testimony-3-2-26.pdf: 4, legistar/int-0213-2026-hearing-transcript-3-2-26.pdf: 2, legistar/int-0213-2026-committee-report-3-2-26.docx: 1)
+Department of Investigation
+
+# source: NYC civic dictionary (lexicon tier 1), used 5 times in this hearing's sources (NYCC-250-8-2_260302-101149.vtt: 3, legistar/int-0213-2026-hearing-transcript-3-2-26.pdf: 2)
+Cyber Command
+
+# source: NYC civic dictionary (lexicon tier 1), used 5 times in this hearing's sources (legistar/int-0213-2026-hearing-testimony-3-2-26.pdf: 3, legistar/int-0213-2026-committee-report-3-2-26.docx: 2)
+Department of Consumer and Worker Protection
+
+# source: NYC civic dictionary (lexicon tier 1), used 5 times in this hearing's sources (legistar/int-0213-2026-committee-report-3-2-26.docx: 4, legistar/int-0213-2026-hearing-testimony-3-2-26.pdf: 1)
+Police Department
+
+# source: NYC civic dictionary (lexicon tier 1), used 4 times in this hearing's sources (legistar/int-0213-2026-committee-report-3-2-26.docx: 2, legistar/int-0213-2026-hearing-transcript-3-2-26.pdf: 2)
+FDNY
+
+# source: NYC civic dictionary (lexicon tier 1), used 3 times in this hearing's sources (legistar/int-0213-2026-hearing-testimony-3-2-26.pdf: 3)
+DOC
+
+# source: NYC civic dictionary (lexicon tier 1), used 3 times in this hearing's sources (legistar/int-0213-2026-hearing-transcript-3-2-26.pdf: 2, NYCC-250-8-2_260302-101149.vtt: 1)
+Office of Data Analytics
+
+# source: NYC civic dictionary (lexicon tier 1), used 3 times in this hearing's sources (legistar/int-0213-2026-committee-report-3-2-26.docx: 2, legistar/int-0213-2026-hearing-transcript-3-2-26.pdf: 1)
+Office of Technology and Innovation
+
+# source: NYC civic dictionary (lexicon tier 1), used 2 times in this hearing's sources (legistar/int-0213-2026-committee-report-3-2-26.docx: 2)
+Department of Housing Preservation and Development
+
+# source: NYC civic dictionary (lexicon tier 1), used 2 times in this hearing's sources (legistar/int-0213-2026-committee-report-3-2-26.docx: 2)
+Housing Preservation and Development
+
+# source: NYC civic dictionary (lexicon tier 1), used 2 times in this hearing's sources (legistar/int-0213-2026-hearing-transcript-3-2-26.pdf: 1, NYCC-250-8-2_260302-101149.vtt: 1)
+Law Department
+
+# source: NYC civic dictionary (lexicon tier 1), used 2 times in this hearing's sources (legistar/int-0213-2026-committee-report-3-2-26.docx: 2)
+New York City Police Department
+
+# source: NYC civic dictionary (lexicon tier 1), used 2 times in this hearing's sources (legistar/int-0213-2026-hearing-transcript-3-2-26.pdf: 2)
+OLR
+
+# source: NYC civic dictionary (lexicon tier 1), used 2 times in this hearing's sources (legistar/int-0213-2026-hearing-transcript-3-2-26.pdf: 1, NYCC-250-8-2_260302-101149.vtt: 1)
+Office of Labor Relations
+
+# source: NYC civic dictionary (lexicon tier 1), used once in this hearing's sources (legistar/int-0213-2026-hearing-testimony-3-2-26.pdf: 1)
+City University of New York
+
+# source: NYC civic dictionary (lexicon tier 1), used once in this hearing's sources (legistar/int-0213-2026-hearing-transcript-3-2-26.pdf: 1)
+DCAS
+# suggestion (tier 1, used once: legistar/int-0213-2026-hearing-transcript-3-2-26.pdf: 1): Department of Citywide Administrative Services
+# suggestion (tier 1, used once: legistar/int-0213-2026-hearing-transcript-3-2-26.pdf: 1): Department of Correction
+# suggestion (tier 1, used once: legistar/int-0213-2026-hearing-testimony-3-2-26.pdf: 1): Department of Education
+# suggestion (tier 1, used once: legistar/int-0213-2026-committee-report-3-2-26.docx: 1): Fire Department
+# suggestion (tier 1, used once: legistar/int-0213-2026-committee-report-3-2-26.docx: 1): Fire Department of the City of New York
+# suggestion (tier 1, used once: legistar/int-0213-2026-hearing-testimony-3-2-26.pdf: 1): LAW
+# suggestion (tier 1, used once: legistar/int-0213-2026-hearing-transcript-3-2-26.pdf: 1): Office of Information Privacy
+# suggestion (tier 1, used once: legistar/int-0213-2026-hearing-transcript-3-2-26.pdf: 1): Office of the Chief Medical Examiner
+
+# Self-introductions in the Council's captions. Captions are in capitals: write the
+# spelling from another source (testimony, the committee report, a Zoom tile) before
+# un-commenting one. Never add a name from memory. One that matches a name in the
+# official transcript takes that spelling and is active.
+# caption (NYCC-250-8-2_260302-101149.vtt 00:14:20): ALEX FORD = official transcript 'Alex Foard', active above
+# caption (NYCC-250-8-2_260302-101149.vtt 00:18:47): LUCY JAFFE = official transcript 'Lucy Joffe', active above
+# suggestion (NYCC-250-8-2_260302-101149.vtt 00:35:04): MENT WILLIAMS
+# caption (NYCC-250-8-2_260302-101149.vtt 01:21:14): LAURA MERAV = official transcript 'Laura Moraff', active above
+# caption (NYCC-250-8-2_260302-101149.vtt 01:25:05): NINA KAJI = official transcript 'Nina Lashkajian', active above
+# suggestion (NYCC-250-8-2_260302-101149.vtt 02:23:19): TRUTH EVE ELODIE
+# caption (NYCC-250-8-2_260302-101149.vtt 02:26:43): MAEDA RAMEN = official transcript 'Medha Raman', active above
+# suggestion (NYCC-250-8-2_260302-101149.vtt 02:55:32): MICHELLE ANN BLAM

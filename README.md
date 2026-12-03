@@ -31,12 +31,12 @@ what, jump to the moment in the video, and count who got the floor.
 | `hearing.json` | JSON | Title, date, body, Legistar event id and URL, video links, duration, bills heard (file number, subject, lead sponsor), counts |
 | `transcript/transcript.txt` | text | Unedited machine transcript, `[HH:MM:SS] Name: text`, one turn per paragraph |
 | `transcript/transcript-clean.txt` | text | Clean verbatim edit of the same turns |
-| `transcript/turns.csv`, `turns.json` | CSV, JSON | One row per speaker turn: `turn_id, start_sec, end_sec, start_hms, end_hms, speaker_name, speaker_role, confidence, deepgram_cluster, text_clean, text_unedited`, plus `mixed` (`true`/`false`) for 2026-09-30 and 2026-10-16: the turn holds more than one voice and is credited to the person named on it |
+| `transcript/turns.csv`, `turns.json` | CSV, JSON | One row per speaker turn: `turn_id, start_sec, end_sec, start_hms, end_hms, speaker_name, speaker_role, confidence, deepgram_cluster, text_clean, text_unedited`, plus `mixed` (`true`/`false`) for 2026-09-30, 2026-10-16 and the 2026 Committee on Technology hearings added on 2026-12-03: the turn holds more than one voice and is credited to the person named on it |
 | `transcript/words.json` | JSON | `[{turn_id, word, start, end}]`, every recognized word with its timing |
 | `transcript/captions.vtt` | WebVTT | Captions with the speaker in a `<v>` tag; cues of 7 seconds or less, at most two lines |
 | `speakers.csv` | CSV | `speaker_name, speaker_role, category, turns, talk_seconds, first_heard_hms` |
 | `legistar/` | PDF, DOCX, CSV | The Council's documents for the hearing, plus `manifest.csv` (source URL and last-modified time for each). A document that shows a member of the public's personal contact details is not copied here: `manifest.csv` marks it `hosted` = `no` and the pages link to the Council's copy |
-| `media/` | Opus, README | Small audio file; links to the video and the full-quality MP3 |
+| `media/` | Opus, README | Small audio file; links to the video and the full-quality MP3. A hearing built before its audio is published has only the README, which says so |
 | `city-qa.html` | HTML | "What the City said": every question Council Members asked the administration's panel, with the full exchange from the transcript, the follow-ups the City promised and its position on each bill. Built by `scripts/build_qa.py` from `scripts/meta/<slug>-city-qa.json` |
 | `panels.json` | JSON | When present: the hearing's parts in order, `[{panel_id, title, start_hms, end_hms, turn_ids, members:[{name, role, org}]}]`; `turn_ids` are `turn_id`s in `turns.csv`, each in at most one panel |
 | `panels.html` | HTML | When `panels.json` is present: "Who spoke, panel by panel", a timeline of every turn with the panels as bands, and talk time per panel. Built by `scripts/build_panels.py` |
@@ -58,7 +58,7 @@ it has no rule for.
 | `council-staff` | Role is `Committee Counsel` or `Sergeant-at-Arms` |
 | `state-or-other-elected` | Role starts with `NY State Senator`, `NY State Assembly Member`, `NYC Public Advocate` or `UK Member of Parliament`, or is `Witness — NY State Senate` |
 | `ai-company` | `Witness — OpenAI`, `Anthropic`, `Meta`, `Google`, or `company panel` (the 2026-10-05 AI company panel), or `Witness — SpaceXAI` (2026-10-16) |
-| `city-official` | `Witness — OTI`, `NYC Cyber Command / OTI`, `DCWP`, `NYC Emergency Management`, `NYC Equal Employment Practices Commission` |
+| `city-official` | `Witness — OTI`, `NYC Cyber Command / OTI`, `DCWP`, `NYC Emergency Management`, `NYC Equal Employment Practices Commission`, `HPD`, `NYPD`, `FDNY`, `NYC Public Schools`, `Mayor's Office to End Domestic and Gender-Based Violence (ENDGBV)`, `Commission on Gender Equity (CGE)` |
 | `witness` | Any other `Witness — …` role: advocates, researchers, unions, other companies, members of the public |
 
 Smaller AI startups that testified in the public portion (for example Babble AI, Trina AI)

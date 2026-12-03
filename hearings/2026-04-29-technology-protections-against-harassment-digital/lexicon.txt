@@ -1,0 +1,106 @@
+# DRAFT Deepgram keyterms for the 2026-04-29 hearing (Legistar event 22393): Committee on Technology, Committee on Women and Gender Equity.
+# Written by scripts/hearing_lexicon.py from this hearing's own sources. A person reads it,
+# edits it and approves it (hearing_pipeline.py approve) before anything is sent to Deepgram.
+# Rules: lexicon/README.md. Commented-out lines are suggestions, not terms.
+# Topic: Oversight - Protections against harassment in digital and physical spaces for women and gender expansive people
+# NOTE: read 23 identical attachment copies once each.
+# NOTE: skipped 20 Stated Meeting file(s), not this hearing's: int-0884-2026-april-30-2026-stated-meeting-agenda.pdf, int-0884-2026-hearing-transcript-stated-meeting-4-30-26.pdf, res-0099-2026-hearing-transcript-stated-meeting-1-29-26.pdf, res-0099-2026-january-29-2026-stated-meeting-agenda.pdf, res-0099-2026-minutes-of-the-stated-meeting-january-29-2026.pdf, res-0250-2026-february-12-2026-stated-meeting-agenda.pdf, res-0250-2026-hearing-transcript-stated-meeting-2-12-26.pdf, res-0250-2026-minutes-of-the-stated-meeting-february-12-2026.pdf, res-0251-2026-february-12-2026-stated-meeting-agenda.pdf, res-0251-2026-hearing-transcript-stated-meeting-2-12-26.pdf, res-0251-2026-minutes-of-the-stated-meeting-february-12-2026.pdf, res-0252-2026-february-12-2026-stated-meeting-agenda.pdf, res-0252-2026-hearing-transcript-stated-meeting-2-12-26.pdf, res-0252-2026-minutes-of-the-stated-meeting-february-12-2026.pdf, res-0352-2026-hearing-transcript-stated-meeting-3-10-26.pdf, res-0352-2026-march-10-2026-stated-meeting-agenda.pdf, res-0393-2026-hearing-transcript-stated-meeting-3-26-26.pdf, res-0393-2026-march-26-2026-stated-meeting-agenda.pdf, res-0449-2026-april-30-2026-stated-meeting-agenda.pdf, res-0449-2026-hearing-transcript-stated-meeting-4-30-26.pdf.
+
+# source: Legistar OfficeRecords, Committee on Technology (body 5213), CHAIRPERSON, active 2026-04-29. Middle initials dropped: they are not spoken.
+Carmen De La Rosa
+
+# source: Legistar OfficeRecords, Committee on Technology (body 5213), Committee Member, active 2026-04-29. Middle initials dropped: they are not spoken.
+Jennifer Gutiérrez
+Shahana Hanif
+Kevin Riley
+Julie Won
+
+# source: Legistar OfficeRecords, Committee on Women and Gender Equity (body 5244), CHAIRPERSON, active 2026-04-29. Middle initials dropped: they are not spoken.
+Amanda Farías
+
+# source: Legistar OfficeRecords, Committee on Women and Gender Equity (body 5244), Committee Member, active 2026-04-29. Middle initials dropped: they are not spoken.
+Shirley Aldebol
+Kayla Santosuosso
+Lynn Schulman
+
+# source: Legistar OfficeRecords, City Council, The Speaker, active 2026-04-29. Middle initials dropped: they are not spoken.
+Julie Menin
+
+# The Council's official transcript (legistar/res-0099-2026-hearing-transcript-4-29-26.pdf): 10 speaker labels. Each
+# name below opened at least one turn there; its spelling is the same document's.
+
+# source: the Council's official transcript, legistar/res-0099-2026-hearing-transcript-4-29-26.pdf, page 19: speaker label 'DEPUTY COMMISSIONER DECARLI', 39 turns; spelling from the appearance list
+Jennifer Decarli
+
+# source: the Council's official transcript, legistar/res-0099-2026-hearing-transcript-4-29-26.pdf, page 28: speaker label 'MS. MARIE', 3 turns; spelling from the appearance list
+Jeanine Marie
+
+# source: the Council's official transcript, legistar/res-0099-2026-hearing-transcript-4-29-26.pdf, page 53: speaker label 'LINDSEY SONG', 7 turns; spelling from the appearance list
+Lindsey Song
+
+# source: the Council's official transcript, legistar/res-0099-2026-hearing-transcript-4-29-26.pdf, page 58: speaker label 'KEVIN COENEN', 8 turns; spelling from the appearance list
+Kevin Coenen
+
+# source: the Council's official transcript, legistar/res-0099-2026-hearing-transcript-4-29-26.pdf, page 60: speaker label 'PAULINA COHEN', 1 turn; spelling from the appearance list
+Paulina Cohen
+# official transcript label 'GALLOWAY' (page 65) has no mixed-case spelling in the document; write it from another source before adding it
+
+# source: the Council's official transcript, legistar/res-0099-2026-hearing-transcript-4-29-26.pdf, page 67: speaker label 'CHRISTINA SPARROCK', 2 turns; spelling from the appearance list
+Christina Sparrock
+
+# source: NYC civic dictionary (lexicon tier 1), used 47 times in this hearing's sources (legistar/int-0884-2026-hearing-transcript-4-29-26.pdf: 31, legistar/int-0884-2026-committee-report-12-3-26.docx: 7, legistar/int-0884-2026-committee-report-4-29-26.docx: 7)
+ENDGBV
+
+# source: NYC civic dictionary (lexicon tier 1), used 31 times in this hearing's sources (legistar/int-0884-2026-hearing-testimony-4-29-26.pdf: 9, legistar/meeting-minutes.pdf: 6, legistar/int-0884-2026-hearing-transcript-4-29-26.pdf: 4)
+City Council
+
+# source: NYC civic dictionary (lexicon tier 1), used 16 times in this hearing's sources (legistar/int-0884-2026-hearing-transcript-4-29-26.pdf: 15, legistar/int-0884-2026-committee-report-12-3-26.docx: 1)
+NYPD
+
+# source: NYC civic dictionary (lexicon tier 1), used 15 times in this hearing's sources (legistar/int-0884-2026-committee-report-12-3-26.docx: 4, legistar/int-0884-2026-committee-report-4-29-26.docx: 3, legistar/int-0884-2026-proposed-int-no-884-a-11-25-26.docx: 3)
+Department of Citywide Administrative Services
+
+# source: NYC civic dictionary (lexicon tier 1), used 15 times in this hearing's sources (legistar/int-0884-2026-hearing-testimony-4-29-26.pdf: 4, legistar/meeting-minutes.pdf: 4, legistar/meeting-agenda.pdf: 3)
+New York City Council
+
+# source: NYC civic dictionary (lexicon tier 1), used 13 times in this hearing's sources (legistar/int-0884-2026-committee-report-4-29-26.docx: 4, legistar/int-0884-2026-committee-report-12-3-26.docx: 3, legistar/int-0884-2026-hearing-transcript-4-29-26.pdf: 2)
+DCAS
+
+# source: NYC civic dictionary (lexicon tier 1), used 9 times in this hearing's sources (legistar/int-0884-2026-committee-report-4-29-26.docx: 3, legistar/int-0884-2026-committee-report-12-3-26.docx: 2, legistar/int-0884-2026-int-no-884.docx: 2)
+Commission on Human Rights
+
+# source: NYC civic dictionary (lexicon tier 1), used 8 times in this hearing's sources (legistar/int-0884-2026-hearing-transcript-4-29-26.pdf: 7, legistar/int-0884-2026-committee-report-4-29-26.docx: 1)
+CGE
+
+# source: NYC civic dictionary (lexicon tier 1), used 6 times in this hearing's sources (legistar/int-0884-2026-committee-report-4-29-26.docx: 3, legistar/res-0252-2026-res-no-252.docx: 3)
+STAR
+
+# source: NYC civic dictionary (lexicon tier 1), used 4 times in this hearing's sources (legistar/int-0884-2026-hearing-testimony-4-29-26.pdf: 2, legistar/int-0884-2026-committee-report-12-3-26.docx: 1, legistar/int-0884-2026-proposed-int-no-884-a-11-25-26.docx: 1)
+Public Advocate
+
+# source: NYC civic dictionary (lexicon tier 1), used 3 times in this hearing's sources (legistar/int-0884-2026-hearing-transcript-4-29-26.pdf: 2, legistar/int-0884-2026-committee-report-4-29-26.docx: 1)
+Commission on Gender Equity
+
+# source: NYC civic dictionary (lexicon tier 1), used 2 times in this hearing's sources (legistar/int-0884-2026-committee-report-4-29-26.docx: 2)
+CCHR
+
+# source: NYC civic dictionary (lexicon tier 1), used 2 times in this hearing's sources (legistar/int-0884-2026-committee-report-4-29-26.docx: 1, legistar/res-0352-2026-res-no-352.docx: 1)
+Department of Health and Mental Hygiene
+
+# source: NYC civic dictionary (lexicon tier 1), used 2 times in this hearing's sources (legistar/int-0884-2026-hearing-testimony-4-29-26.pdf: 2)
+Jumaane D. Williams
+
+# source: NYC civic dictionary (lexicon tier 1), used 2 times in this hearing's sources (legistar/int-0884-2026-committee-report-12-3-26.docx: 1, legistar/int-0884-2026-committee-report-4-29-26.docx: 1)
+Mayor's Office to End Domestic and Gender-Based Violence
+
+# source: NYC civic dictionary (lexicon tier 1), used once in this hearing's sources (legistar/int-0884-2026-committee-report-12-3-26.docx: 1)
+City Commission on Human Rights
+
+# source: NYC civic dictionary (lexicon tier 1), used once in this hearing's sources (legistar/int-0884-2026-committee-report-4-29-26.docx: 1)
+Domestic Violence Fatality Review Committee
+
+# source: NYC civic dictionary (lexicon tier 1), used once in this hearing's sources (legistar/int-0884-2026-committee-report-12-3-26.docx: 1)
+Police Department
+
+# source: NYC civic dictionary (lexicon tier 1), used once in this hearing's sources (legistar/int-0884-2026-committee-report-4-29-26.docx: 1)
+Street Harassment Prevention Advisory Board
