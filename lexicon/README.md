@@ -26,7 +26,8 @@ to send. It is also a word list for checking scanned documents.
 
 **Tier 2** is the list actually sent to Deepgram for one hearing: only the people,
 organizations and terms in that hearing, taken from that hearing's Legistar roster, committee
-report and the Council's captions. Keep it short. Twenty to forty terms is normal.
+report, the Council's captions and, once posted, the Council's official transcript (every person who
+spoke there, spelled as that transcript spells them). Keep it short. Twenty to forty terms is normal.
 
 ## Do not send a big list to Deepgram
 

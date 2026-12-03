@@ -219,11 +219,142 @@ class LexiconTest(Fixture):
         self.assertIn("Zorblax", rep.warnings[0])
 
 
+# ---- the Council's official transcript ----------------------------------------------------
+OFFICIAL = """COMMITTEE ON TECHNOLOGY 1
+CITY COUNCIL
+B E F O R E: Carmen N. De La Rosa, Chairperson
+COUNCIL MEMBERS:
+Julie Won
+\fCOMMITTEE ON TECHNOLOGY 2
+A P P E A R A N C E S
+Alex Foard, Assistant Commissioner of Research
+and Collaboration in the Office of Technology
+Laura Moraff, Staff Attorney at the Legal Aid
+Society's Digital Forensics Unit
+\fCOMMITTEE ON TECHNOLOGY 3
+SERGEANT-AT-ARMS: Quiet down, please.
+CHAIRPERSON DE LA ROSA: Good morning.
+ASSISTANT COMMISSIONER FOARD: Thank you, Chair.
+\fCOMMITTEE ON TECHNOLOGY 4
+LAURA MORAFF: Good morning. My name is
+Laura Moraff.
+NINA LASHKAJIAN: Thank you for the opportunity
+to testify. My name is Nina Lashkajian, and I am the
+fellow.
+COMMITTEE COUNSEL BYHOVSKY: Thank you.
+"""
+
+INTRO_VTT = """WEBVTT
+
+01:21:14.000 --> 01:21:17.000
+GOOD MORNING. MY NAME IS LAURA MERAV I'M A STAFF ATTORNEY
+
+01:25:05.000 --> 01:25:08.000
+MY NAME IS NINA KAJI AND I AM THE FELLOW
+
+01:30:00.000 --> 01:30:03.000
+MY NAME IS JOHN NOBODY
+"""
+
+
+def write_manifest(folder: Path, rows: list[tuple[str, str]]) -> None:
+    """rows: (attachment_name, filename); each file is written with distinct bytes."""
+    folder.mkdir(parents=True, exist_ok=True)
+    lines = ["matter_file,matter_title,attachment_name,legistar_url,last_modified_utc,filename,bytes"]
+    for k, (name, fname) in enumerate(rows):
+        (folder / fname).write_bytes(f"%PDF {k} {name}".encode())
+        lines.append(f'T1,x,"{name}",u,t,{fname},{(folder / fname).stat().st_size}')
+    (folder / "manifest.csv").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def fake_pdf(path: Path) -> str:
+    return OFFICIAL if "hearing-transcript" in path.name else ""
+
+
+class OfficialTranscriptTest(Fixture):
+    def hearing_dir(self) -> Path:
+        d = self.dir / "h"
+        write_manifest(d / "legistar", [
+            ("Hearing Transcript 3/2/26", "int-0213-2026-hearing-transcript-3-2-26.pdf"),
+            ("Hearing Transcript - Stated Meeting 1-29-26", "int-0213-2026-hearing-transcript-stated-meeting-1-29-26.pdf"),
+            ("Hearing Transcript 10/7/26", "int-0213-2026-hearing-transcript-10-7-26.pdf"),
+            ("Committee Report", "int-0213-2026-committee-report.pdf")])
+        (d / "x.vtt").write_text(INTRO_VTT, encoding="utf-8")
+        return d
+
+    def test_only_this_hearings_transcript_attachment_counts(self):
+        d = self.hearing_dir()
+        files = [p.name for p in hl.official_transcript_files(d, "2026-03-02")]
+        self.assertEqual(files, ["int-0213-2026-hearing-transcript-3-2-26.pdf"])
+        self.assertEqual(hl.official_transcript_files(d, "2026-03-03"), [])
+        write_manifest(d / "legistar" / "2026-04-01-transcript-check", [("Hearing Transcript", "t2026-1-hearing-transcript.pdf")])
+        self.assertEqual(len(hl.official_transcript_files(d, "2026-03-03")), 1)  # undated: the hearing's own matter
+
+    def test_speaker_labels_take_the_documents_own_spelling(self):
+        names = {n.label: n for n in hl.parse_official(OFFICIAL)}
+        self.assertNotIn("SERGEANT-AT-ARMS", names)
+        self.assertNotIn("B E F O R E", names)
+        self.assertEqual(names["CHAIRPERSON DE LA ROSA"].name, "Carmen De La Rosa")
+        self.assertEqual(names["ASSISTANT COMMISSIONER FOARD"].name, "Alex Foard")  # title + surname
+        self.assertEqual(names["ASSISTANT COMMISSIONER FOARD"].kind, "official")
+        self.assertEqual(names["LAURA MORAFF"].spelling_from, "appearance list")
+        self.assertEqual(names["NINA LASHKAJIAN"].name, "Nina Lashkajian")  # from her own words
+        self.assertEqual(names["NINA LASHKAJIAN"].page, 4)
+        self.assertIsNone(names["COMMITTEE COUNSEL BYHOVSKY"].name)  # only capitals: never guessed
+
+    def test_match_name(self):
+        names = ["Nina Lashkajian", "Laura Moraff", "Alex Foard", "Medha Raman"]
+        self.assertEqual(hl.match_name("NINA KAJI", names), "Nina Lashkajian")
+        self.assertEqual(hl.match_name("LAURA MERAV", names), "Laura Moraff")
+        self.assertEqual(hl.match_name("ALEX FORD", names), "Alex Foard")
+        self.assertEqual(hl.match_name("MAEDA RAMEN", names), "Medha Raman")
+        self.assertIsNone(hl.match_name("JOHN NOBODY", names))
+        self.assertIsNone(hl.match_name("NINA", names))
+
+    def test_draft_adds_official_names_and_turns_on_matching_captions(self):
+        d = self.hearing_dir()
+        with mock.patch.object(hl, "pdf_text", fake_pdf):
+            text = hl.draft(d, self.db, "2026-03-02", [TECH], 22228)
+            pairs = hl.caption_disagreements(d, "2026-03-02")
+        parsed = dict(hl.parse(text))
+        for name in ("Nina Lashkajian", "Laura Moraff", "Alex Foard"):
+            self.assertIn(name, parsed)
+            self.assertIn("official transcript, legistar/int-0213-2026-hearing-transcript-3-2-26.pdf, page",
+                          parsed[name])
+        self.assertNotIn("NINA KAJI", parsed)
+        self.assertIn("NINA KAJI = official transcript 'Nina Lashkajian', active above", text)
+        self.assertIn("# suggestion (x.vtt 01:30:00): JOHN NOBODY", text)  # no official match: stays off
+        self.assertIn("'COMMITTEE COUNSEL BYHOVSKY' (page 4) has no mixed-case spelling", text)
+        self.assertEqual(pairs, [("LAURA MERAV", "Laura Moraff"), ("NINA KAJI", "Nina Lashkajian")])
+        rep = hl.check(text)
+        self.assertTrue(rep.ok)
+        self.assertLessEqual(len(rep.terms), hl.MAX_TERMS)
+
+    def test_without_an_official_transcript_captions_stay_suggestions(self):
+        d = self.dir / "h2"
+        (d / "legistar").mkdir(parents=True)
+        (d / "x.vtt").write_text(INTRO_VTT, encoding="utf-8")
+        with mock.patch.object(hl, "pdf_text", fake_pdf):
+            text = hl.draft(d, self.db, "2026-03-02", [TECH], 22228)
+        self.assertIn("# suggestion (x.vtt 01:25:05): NINA KAJI", text)
+        self.assertNotIn("Nina Lashkajian", text)
+
+    def test_short_acronyms_need_their_expansion_and_skip_headings(self):
+        hl.EXPANSIONS.update({"LPC": "Landmarks Preservation Commission", "UP": "Unity Project"})
+        self.addCleanup(lambda: [hl.EXPANSIONS.pop(k, None) for k in ("LPC", "UP")])
+        src = hl.Sources(texts={"t.pdf": "Jane Doe, MA, LPC\nMental health counselor\nA COVER-UP\nThe big COVER-UP here"})
+        self.assertEqual(hl.tier1_found(src, [("LPC", "acronym"), ("UP", "acronym")]), [])
+        src = hl.Sources(texts={"t.pdf": "The Landmarks Preservation Commission (LPC) said"})
+        self.assertEqual([t for t, _, _ in hl.tier1_found(src, [("LPC", "acronym")])], ["LPC"])
+
+
 # ---- pipeline ------------------------------------------------------------------------------
 class FakeStages:
     """Stands in for the fetch scripts and the transcriber, writing what they would write."""
 
-    def __init__(self, fetch_rc=0, media_rc=0, durations=(7048.0, 7048.2, 7048.4), transcriber_rc=0):
+    def __init__(self, fetch_rc=0, media_rc=0, durations=(7048.0, 7048.2, 7048.4), transcriber_rc=0,
+                 transcript_posted=False):
+        self.transcript_posted = transcript_posted
         self.calls: list[list[str]] = []
         self.fetch_rc, self.media_rc, self.durations, self.transcriber_rc = fetch_rc, media_rc, durations, transcriber_rc
 
@@ -235,6 +366,10 @@ class FakeStages:
                 return self.fetch_rc
             out = Path(cmd[cmd.index("--out") + 1])
             out.mkdir(parents=True, exist_ok=True)
+            if "--transcript-only" in cmd:
+                write_manifest(out, [("Hearing Transcript", "t2026-2481-hearing-transcript.pdf")]
+                               if self.transcript_posted else [])
+                return 0
             (out / "event.json").write_text(json.dumps({"event": {"EventId": int(cmd[2]),
                                                                   "EventDate": "2026-09-09T00:00:00"}}))
             write_docx(out / "report.docx", "The NYPD and the Fire Department.")
@@ -459,6 +594,85 @@ class PipelineTest(Fixture):
         fake2 = FakeStages()
         self.run_with(fake2, hdir)
         self.assertEqual(fake2.calls, [])
+
+    def test_redraft_keeps_the_previous_draft_and_refuses_after_approval(self):
+        hdir = self.queue_0909()
+        self.run_with(FakeStages(), hdir)
+        first = (hdir / "lexicon-draft.txt").read_text()
+        out = io.StringIO()
+        with redirect_stdout(out):
+            rc = hp.main(["--root", str(self.root), "--db", str(self.db), "redraft", hdir.name])
+        self.assertEqual(rc, 0)
+        kept = list(hdir.glob("lexicon-draft-before-*.txt"))
+        self.assertEqual(len(kept), 1)
+        self.assertEqual(kept[0].read_text(), first)
+        st = hp.load(hdir)
+        self.assertEqual(st["stage"], "lexicon-drafted")
+        self.assertEqual(st["checks"]["lexicon_draft"]["previous"], kept[0].name)
+        self.approve(hdir, "--yes")
+        with self.assertRaises(SystemExit), redirect_stdout(io.StringIO()):
+            hp.main(["--root", str(self.root), "--db", str(self.db), "redraft", hdir.name])
+        self.assertEqual(len(list(hdir.glob("lexicon-draft-before-*.txt"))), 1)
+
+    def refetched(self) -> Path:
+        hdir = self.queue_0909()
+        self.run_with(FakeStages(), hdir)
+        st = hp.load(hdir)
+        st["refetch_due"] = "2026-12-01"
+        hp.save(hdir, st)
+        self.run_with(FakeStages(), hdir)  # the post-hearing re-fetch takes this run's network turn
+        return hdir
+
+    def watch(self, hdir, day, posted=False):
+        fake = FakeStages(transcript_posted=posted)
+        run = hp.Run(self.root)
+        with mock.patch.object(hp, "run_cmd", fake):
+            hp.advance(run, hdir, self.db, day, None, sys.executable)
+        return fake, run, hp.load(hdir)
+
+    def test_official_transcript_checked_weekly_until_it_appears(self):
+        hdir = self.refetched()  # re-fetched on 2026-12-02: the first weekly look is 2026-12-09
+        self.assertEqual(hp.load(hdir)["official_transcript"]["next_check"], "2026-12-09")
+        fake, _, _ = self.watch(hdir, Date(2026, 12, 3))
+        self.assertEqual(fake.calls, [])  # not a week yet
+        fake, _, st = self.watch(hdir, Date(2026, 12, 9))
+        self.assertEqual(len(fake.calls), 1)
+        self.assertIn("--transcript-only", fake.calls[0])
+        self.assertEqual(st["official_transcript"]["status"], "watching")
+        self.assertEqual(st["official_transcript"]["next_check"], "2026-12-16")
+        fake, run, st = self.watch(hdir, Date(2026, 12, 16), posted=True)
+        self.assertEqual(len(fake.calls), 1)
+        ot = st["official_transcript"]
+        self.assertEqual(ot["status"], "found")
+        self.assertIn("2026-12-16-transcript-check/t2026-2481-hearing-transcript.pdf", ot["file"])
+        self.assertTrue(any("official transcript is in" in n["text"] for n in run.notices))
+        fake, _, _ = self.watch(hdir, Date(2026, 12, 23))
+        self.assertEqual(fake.calls, [])  # found: no more checks
+
+    def test_official_transcript_watch_stops_after_90_days(self):
+        hdir = self.refetched()
+        self.watch(hdir, Date(2026, 12, 9))
+        fake, run, st = self.watch(hdir, Date(2027, 3, 2))
+        self.assertEqual(fake.calls, [])
+        self.assertEqual(st["official_transcript"]["status"], "gave-up")
+        self.assertTrue(any("90 days" in n["text"] for n in run.notices))
+
+    def test_official_transcript_already_downloaded_needs_no_check(self):
+        hdir = self.refetched()
+        write_manifest(hdir / "legistar" / "2026-12-01-post-hearing",
+                       [("Hearing Transcript 9/9/26", "int-1-2026-hearing-transcript-9-9-26.pdf")])
+        fake, _, st = self.watch(hdir, Date(2026, 12, 3))
+        self.assertEqual(fake.calls, [])
+        self.assertEqual(st["official_transcript"]["status"], "found")
+
+    def test_a_403_on_the_transcript_check_blocks_downloads(self):
+        hdir = self.refetched()
+        fake = FakeStages(fetch_rc=hp.EXIT_BLOCKED)
+        run = hp.Run(self.root)
+        with mock.patch.object(hp, "run_cmd", fake):
+            hp.advance(run, hdir, self.db, Date(2026, 12, 9), None, sys.executable)
+        self.assertTrue((self.root / hp.BLOCK_FILE).is_file())
+        self.assertEqual(hp.load(hdir)["official_transcript"]["checks"], [])
 
     def test_run_command_queues_newest_first_and_writes_the_last_run_file(self):
         fake = FakeStages()
