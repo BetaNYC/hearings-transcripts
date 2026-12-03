@@ -128,6 +128,10 @@ know: a time in the video, a document or a link. We check each report against th
 it in a pull request that rebuilds the pages. The form lives in
 `.github/ISSUE_TEMPLATE/correction.yml`; the footer link is made by `scripts/feedback.py`.
 
+When the Council posts its own transcript of a Committee on Technology hearing, usually weeks
+later, `scripts/hearing_names.py` checks our speaker names against it and opens a correction pull
+request for any misspelling. A person reviews and merges it.
+
 ## License
 
 - **Data** (transcripts, speaker labels, exports, page text): [CC BY 4.0](LICENSE-DATA),
