@@ -7,6 +7,12 @@ This page lists the changes to BetaNYC's NYC Council hearing transcripts that a 
 
 These are machine transcripts, not an official record of the Council. To report a wrong name, a wrong word or a missing document, use the "Open an issue on GitHub" link at the bottom of any page, or [open an issue](https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml).
 
+## 2026-12-03: Five more Committee on Technology hearings from 2026
+
+- **Tags:** Data, Site
+- **What changed:** Five earlier 2026 hearings of the Committee on Technology, some held jointly with other committees: facial recognition and biometric data (March 2), the preliminary budget for the Office of Technology and Innovation (March 18), harassment in digital and physical spaces (April 29), AI and student data in public schools (June 24), and the September 911 outage (September 9). Each has transcripts, speaker data, the Council's documents, a panel-by-panel page and word clouds. Speaker names are first drafts made with AI tools; names we are unsure of show [?], and each hearing's README lists what is still being checked. The audio and the archive copies of the videos are not published yet.
+- **More detail:** [The hearings](https://betanyc.github.io/hearings-transcripts/)
+
 ## 2026-12-02: State legislators in the civic dictionary
 
 - **Tags:** Data

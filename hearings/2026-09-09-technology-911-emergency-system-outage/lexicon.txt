@@ -1,0 +1,140 @@
+# DRAFT Deepgram keyterms for the 2026-09-09 hearing (Legistar event 22696): Committee on Technology, Committee on Fire and Emergency Management, Committee on Governmental Operations, State & Federal Legislation, Committee on Public Safety.
+# Written by scripts/hearing_lexicon.py from this hearing's own sources. A person reads it,
+# edits it and approves it (hearing_pipeline.py approve) before anything is sent to Deepgram.
+# Rules: lexicon/README.md. Commented-out lines are suggestions, not terms.
+# Topic: Oversight - Examining New York City’s 911 Emergency System Outage
+
+# source: Legistar OfficeRecords, Committee on Technology (body 5213), CHAIRPERSON, active 2026-09-09. Middle initials dropped: they are not spoken.
+Carmen De La Rosa
+
+# source: Legistar OfficeRecords, Committee on Technology (body 5213), Committee Member, active 2026-09-09. Middle initials dropped: they are not spoken.
+Jennifer Gutiérrez
+Shahana Hanif
+Kevin Riley
+Julie Won
+
+# source: Legistar OfficeRecords, Committee on Fire and Emergency Management (body 5239), CHAIRPERSON, active 2026-09-09. Middle initials dropped: they are not spoken.
+Joann Ariola
+
+# source: Legistar OfficeRecords, Committee on Fire and Emergency Management (body 5239), Committee Member, active 2026-09-09. Middle initials dropped: they are not spoken.
+Virginia Maloney
+Vickie Paladino
+Pierina Ana Sanchez
+Lynn Schulman
+Phil Wong
+
+# source: Legistar OfficeRecords, Committee on Governmental Operations, State & Federal Legislation (body 5293), CHAIRPERSON, active 2026-09-09. Middle initials dropped: they are not spoken.
+Gale Brewer
+
+# source: Legistar OfficeRecords, Committee on Governmental Operations, State & Federal Legislation (body 5293), Committee Member, active 2026-09-09. Middle initials dropped: they are not spoken.
+Eric Dinowitz
+Oswald Feliz
+Frank Morano
+Althea Stevens
+Carl Wilson
+Susan Zhuang
+
+# source: Legistar OfficeRecords, Committee on Public Safety (body 19), Committee Member, active 2026-09-09. Middle initials dropped: they are not spoken.
+Chris Banks
+Ty Hankerson
+Kamillah Hanks
+Sandy Nurse
+Justin Sanchez
+
+# source: Legistar OfficeRecords, City Council, The Speaker, active 2026-09-09. Middle initials dropped: they are not spoken.
+Julie Menin
+
+# The Council's official transcript (legistar/t2026-2481-hearing-transcript.pdf): 22 speaker labels. Each
+# name below opened at least one turn there; its spelling is the same document's.
+
+# source: the Council's official transcript, legistar/t2026-2481-hearing-transcript.pdf, page 16: speaker label 'COMMISSIONER GELOBTER', 157 turns; spelling from the appearance list
+Lisa Gelobter
+
+# source: the Council's official transcript, legistar/t2026-2481-hearing-transcript.pdf, page 31: speaker label 'ASSISTANT CHIEF NAPOLITANO', 11 turns; spelling from the appearance list
+Richard Napolitano
+
+# source: the Council's official transcript, legistar/t2026-2481-hearing-transcript.pdf, page 45: speaker label 'DEPUTY COMMISSIONER JACKSON', 10 turns; spelling from the appearance list
+Charles Jackson
+
+# source: the Council's official transcript, legistar/t2026-2481-hearing-transcript.pdf, page 47: speaker label 'DEPUTY COMMISSIONER BARBERA', 32 turns; spelling from the appearance list
+Robert Barbera
+# official transcript label 'CHIEF OF STAFF MEROLA' (page 56) has no mixed-case spelling in the document; write it from another source before adding it
+
+# source: the Council's official transcript, legistar/t2026-2481-hearing-transcript.pdf, page 57: speaker label 'EXECUTIVE DIRECTOR MATAMOROS', 16 turns; spelling from the appearance list
+Elizabeth Matamoros
+# official transcript label 'COUNCIL MEMBER ABREU' (page 93) has no mixed-case spelling in the document; write it from another source before adding it
+# official transcript label 'COUNCIL MEMBER STEVENS' (page 98) has no mixed-case spelling in the document; write it from another source before adding it
+# official transcript label 'COUNCIL MEMBER RESTLER' (page 114) has no mixed-case spelling in the document; write it from another source before adding it
+
+# source: the Council's official transcript, legistar/t2026-2481-hearing-transcript.pdf, page 152: speaker label 'JORDYN ROSENTHAL', 3 turns; spelling from the appearance list
+Jordyn Rosenthal
+
+# source: the Council's official transcript, legistar/t2026-2481-hearing-transcript.pdf, page 154: speaker label 'MICHELE ANN BLONDMONVILLE', 2 turns; spelling from the appearance list
+Michele Blondmonville
+
+# source: the Council's official transcript, legistar/t2026-2481-hearing-transcript.pdf, page 158: speaker label 'BEVERLY BLONDMONVILLE', 1 turn; spelling from the appearance list
+Beverly Blondmonville
+
+# source: NYC civic dictionary (lexicon tier 1), used 95 times in this hearing's sources (legistar/t2026-2481-hearing-testimony.pdf: 43, legistar/t2026-2481-hearing-transcript.pdf: 40, legistar/t2026-2481-committee-report.docx: 12)
+FDNY
+
+# source: NYC civic dictionary (lexicon tier 1), used 66 times in this hearing's sources (legistar/t2026-2481-hearing-transcript.pdf: 52, legistar/t2026-2481-hearing-testimony.pdf: 8, legistar/t2026-2481-committee-report.docx: 6)
+NYPD
+
+# source: NYC civic dictionary (lexicon tier 1), used 59 times in this hearing's sources (legistar/t2026-2481-hearing-transcript.pdf: 50, legistar/t2026-2481-committee-report.docx: 5, legistar/t2026-2481-hearing-testimony.pdf: 4)
+OTI
+
+# source: NYC civic dictionary (lexicon tier 1), used 20 times in this hearing's sources (legistar/t2026-2481-hearing-testimony.pdf: 7, legistar/t2026-2481-hearing-transcript.pdf: 4, NYCC-PV-CH-CHA_260909-102709.vtt: 3)
+City Council
+
+# source: NYC civic dictionary (lexicon tier 1), used 19 times in this hearing's sources (legistar/t2026-2481-hearing-testimony.pdf: 6, legistar/t2026-2481-hearing-transcript.pdf: 6, NYCC-PV-CH-CHA_260909-102709.vtt: 5)
+Police Department
+
+# source: NYC civic dictionary (lexicon tier 1), used 18 times in this hearing's sources (legistar/t2026-2481-hearing-transcript.pdf: 10, NYCC-PV-CH-CHA_260909-102709.vtt: 8)
+Cyber Command
+
+# source: NYC civic dictionary (lexicon tier 1), used 14 times in this hearing's sources (legistar/t2026-2481-hearing-testimony.pdf: 5, legistar/t2026-2481-hearing-transcript.pdf: 5, NYCC-PV-CH-CHA_260909-102709.vtt: 3)
+Fire Department
+
+# source: NYC civic dictionary (lexicon tier 1), used 9 times in this hearing's sources (legistar/t2026-2481-hearing-testimony.pdf: 3, legistar/meeting-agenda.pdf: 2, legistar/meeting-minutes.pdf: 2)
+New York City Council
+
+# source: NYC civic dictionary (lexicon tier 1), used 7 times in this hearing's sources (legistar/t2026-2481-hearing-transcript.pdf: 7)
+NYCEM
+
+# source: NYC civic dictionary (lexicon tier 1), used 5 times in this hearing's sources (legistar/t2026-2481-committee-report.docx: 2, legistar/t2026-2481-hearing-testimony.pdf: 2, legistar/t2026-2481-hearing-transcript.pdf: 1)
+New York City Police Department
+
+# source: NYC civic dictionary (lexicon tier 1), used 4 times in this hearing's sources (legistar/t2026-2481-hearing-testimony.pdf: 3, legistar/t2026-2481-committee-report.docx: 1)
+Office of Technology and Innovation
+
+# source: NYC civic dictionary (lexicon tier 1), used 3 times in this hearing's sources (legistar/t2026-2481-hearing-testimony.pdf: 3)
+COIB
+
+# source: NYC civic dictionary (lexicon tier 1), used 2 times in this hearing's sources (legistar/t2026-2481-hearing-transcript.pdf: 1, NYCC-PV-CH-CHA_260909-102709.vtt: 1)
+First Deputy Mayor
+
+# source: NYC civic dictionary (lexicon tier 1), used 2 times in this hearing's sources (legistar/t2026-2481-hearing-testimony.pdf: 2)
+Jumaane D. Williams
+
+# source: NYC civic dictionary (lexicon tier 1), used 2 times in this hearing's sources (legistar/t2026-2481-hearing-testimony.pdf: 2)
+Public Advocate
+
+# source: NYC civic dictionary (lexicon tier 1), used once in this hearing's sources (legistar/t2026-2481-hearing-transcript.pdf: 1)
+DCAS
+
+# source: NYC civic dictionary (lexicon tier 1), used once in this hearing's sources (legistar/t2026-2481-hearing-testimony.pdf: 1)
+Department of Finance
+
+# source: NYC civic dictionary (lexicon tier 1), used once in this hearing's sources (legistar/t2026-2481-committee-report.docx: 1)
+Department of Information Technology and Telecommunications
+
+# source: NYC civic dictionary (lexicon tier 1), used once in this hearing's sources (legistar/t2026-2481-hearing-transcript.pdf: 1)
+# suggestion (over the 50-term target): Fire Department of the City of New York
+
+# Self-introductions in the Council's captions. Captions are in capitals: write the
+# spelling from another source (testimony, the committee report, a Zoom tile) before
+# un-commenting one. Never add a name from memory. One that matches a name in the
+# official transcript takes that spelling and is active.
+# caption (NYCC-PV-CH-CHA_260909-102709.vtt 03:01:22): JORDAN ROSENTHAL = official transcript 'Jordyn Rosenthal', active above
+# suggestion (NYCC-PV-CH-CHA_260909-102709.vtt 03:09:47): BEVERLY LOAN

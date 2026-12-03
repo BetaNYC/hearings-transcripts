@@ -1,0 +1,106 @@
+{
+  "slug": "2026-03-02-technology-facial-recognition-technology-collection",
+  "title": "Oversight - Facial Recognition Technology and the Collection of Biometric Data",
+  "body": "NYC Council Committee on Technology",
+  "date": "2026-03-02",
+  "start_time_local": "10:00",
+  "timezone": "America/New_York",
+  "location": "250 Broadway, 8th Floor, Hearing Room 2, New York, NY",
+  "legistar": {
+    "event_id": 22228,
+    "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22228&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+    "agenda_url": "https://nyc.legistar1.com/nyc/meetings/2026/3/22228_A_Committee_on_Technology_26-03-02_Committee_Agenda.pdf"
+  },
+  "video": {
+    "duration_hms": "03:02:26",
+    "council_source_url": "https://councilnyc.viebit.com/vod/?s=true&v=NYCC-250-8-2_260302-101149.mp4",
+    "internet_archive_url": "",
+    "archive_playable": false
+  },
+  "oversight_topic": {
+    "file": "T2026-1164",
+    "name": "Oversight - Facial Recognition Technology and the Collection of Biometric Data"
+  },
+  "bills": [
+    {
+      "file": "Int 0213-2026",
+      "name": "Prohibiting places or providers of public accommodation from using biometric recognition technology and protecting any biometric identifier information collected",
+      "lead_sponsor": "Shahana Hanif"
+    },
+    {
+      "file": "Int 0428-2026",
+      "name": "Limiting the use of facial recognition technology in residential buildings",
+      "lead_sponsor": "Pierina Sanchez"
+    }
+  ],
+  "media": {
+    "audio_opus": {
+      "path": "media/hearing-audio-16k.opus",
+      "format": "Opus audio, 16 kbps mono"
+    },
+    "audio_mp3": {
+      "release_tag": "2026-03-02-technology-facial-recognition-technology-collection",
+      "release_url": "",
+      "asset_name": "hearing-audio-64k.mp3",
+      "bytes": 87576525,
+      "format": "MP3 audio, 64 kbps mono, 16 kHz",
+      "release_published": false
+    }
+  },
+  "transcription": {
+    "engine": "Deepgram",
+    "model": "nova-3",
+    "diarized": true,
+    "generated": "2026-12-03",
+    "keyterms": "hearings/2026-03-02-technology-facial-recognition-technology-collection/lexicon.txt (46 terms, sources in the file); BetaNYC's organization list not used.",
+    "turn_merge_rule": "Consecutive Deepgram segments merged into one turn when they share a speaker cluster and the gap between them is under 5 seconds.",
+    "runs": "One run (2026-12-03), with the hearing's own keyterm list."
+  },
+  "disclosure": "",
+  "context": {
+    "text": "The committee report states that the Committee on Technology would hold an oversight hearing on facial recognition technology and the collection of biometric data, and hear Proposed Int. No. 213-A (Hanif), on prohibiting places or providers of public accommodation from using biometric recognition technology, and Int. No. 428 (Pierina Sanchez), on limiting the use of facial recognition technology in residential buildings. It states that those invited to testify included representatives from the Office of Technology and Innovation (OTI), the Department of Housing Preservation and Development (HPD) and the Department of Consumer and Worker Protection (DCWP), industry representatives and experts, and others.",
+    "source": "Committee Report, T2026-1164, Committee on Technology, March 2, 2026, Introduction (Legistar attachment, last modified 2026-03-02), legistar/t2026-1164-committee-report.docx"
+  },
+  "chair": "Carmen De La Rosa",
+  "council_members_present": [
+    {
+      "name": "Carmen De La Rosa",
+      "role": "Council Member"
+    },
+    {
+      "name": "Shahana Hanif",
+      "role": "Council Member"
+    },
+    {
+      "name": "Pierina Sanchez",
+      "role": "Council Member"
+    }
+  ],
+  "council_members_present_source": "From the speaker labels (who is heard on the recording), not the committee roster. Carmen De La Rosa chairs the Committee on Technology (Legistar). Public Advocate Jumaane Williams also spoke.",
+  "mixed_turns": 50,
+  "naming_sources": "self-introductions, the chair calling on people, the Council's own captions, the Council's official transcript and its list of appearances, and voice clusters",
+  "witness_spelling": "Witness names and affiliations follow the list of appearances in the Council's official transcript (Legistar attachment \"Hearing Transcript\"), which was also used as a second source for names and disputed words. \"Michele Anne Blondmonville\" follows that list. Corrections are welcome as GitHub issues.",
+  "known_gaps": [
+    "Speaker names, panels and the clean verbatim edit are AI drafts that passed the automatic checks (scripts/hearing_drafts.py, on the open pull request #26). A person has not yet reviewed every name and every meaning-changing edit against the video (docs/PIPELINE.md stage 8).",
+    "Turn 270 (02:55:09) is labeled \"Unidentified Witness\": the official transcript gives these words (\"Thank you\") to a member of the public, but Deepgram puts them in the chair's voice cluster, so the name is not published for this turn.",
+    "Turn 140 (Nina Lashkajian, \"Okay\") is low confidence: the official transcript gives her these words, but Deepgram groups the turn with the previous witness's voice.",
+    "The word lists for this hearing's word clouds were not reviewed by hand. They reuse the stopwords made for the 2026-10-05 hearing."
+  ],
+  "stats": {
+    "turns": 277,
+    "speakers": 22,
+    "words": 29454,
+    "duration_sec": 10947.024,
+    "confidence_counts": {
+      "high": 247,
+      "medium": 26,
+      "low": 4
+    },
+    "unidentified_turns": 3,
+    "legistar_documents": 26
+  },
+  "license": {
+    "data": "CC-BY-4.0 (BetaNYC's transcripts, labels and exports)",
+    "public_records": "Video, audio and Legistar documents are public records produced by the New York City Council."
+  }
+}

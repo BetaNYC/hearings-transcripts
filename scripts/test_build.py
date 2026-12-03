@@ -92,6 +92,9 @@ class UnitTests(unittest.TestCase):
         self.assertEqual(c("Gabriela Castillo Madrid", "Witness — SpaceXAI"), "ai-company")
         self.assertEqual(c("Devin Kim", "Witness — former xAI employee"), "witness")
         self.assertEqual(c("Sarah Milstein", "Witness — OTI"), "city-official")
+        for org in ("HPD", "NYPD", "FDNY", "NYC Public Schools", "Commission on Gender Equity (CGE)",
+                    "Mayor's Office to End Domestic and Gender-Based Violence (ENDGBV)"):
+            self.assertEqual(c("A Witness", f"Witness — {org}"), "city-official", org)
         self.assertEqual(c("Kristen Gonzalez", "NY State Senator, SD 59"), "state-or-other-elected")
         self.assertEqual(c("Jumaane Williams", "NYC Public Advocate"), "state-or-other-elected")
         self.assertEqual(c("Noel Hidalgo", "Witness — BetaNYC"), "witness")
@@ -282,6 +285,31 @@ class NotHostedTests(unittest.TestCase):
             if p.exists():
                 header = p.read_text(encoding="utf-8").splitlines()[0]
                 self.assertEqual(header, ",".join(bh.MANIFEST_FIELDS), slug)
+
+
+class UnpublishedAudioTests(unittest.TestCase):
+    """A hearing can be built before its Opus audio is published (PIPELINE.md stage 9). Its pages
+    then say so instead of linking a file that is not there."""
+
+    def test_pages_say_audio_not_published(self):
+        index = (REPO / "index.html").read_text(encoding="utf-8")
+        found = 0
+        for hdir in sorted((REPO / "hearings").iterdir()):
+            meta = json.loads((hdir / "hearing.json").read_text(encoding="utf-8"))
+            rel = meta["media"]["audio_opus"]["path"]
+            readme = (hdir / "README.md").read_text(encoding="utf-8")
+            media = (hdir / "media" / "README.md").read_text(encoding="utf-8")
+            if (hdir / rel).is_file():
+                self.assertTrue(bh.opus_published(meta), hdir.name)
+                self.assertNotIn(bh.OPUS_PENDING_NOTE, readme)
+                continue
+            found += 1
+            self.assertFalse(bh.opus_published(meta), hdir.name)
+            self.assertNotIn(f"hearings/{hdir.name}/{rel}", index)
+            self.assertIn(bh.OPUS_PENDING_NOTE, readme)
+            self.assertIn("not published yet", media)
+        if found:
+            self.assertIn("Audio, small (not published yet)", index)
 
 
 class ServeTests(unittest.TestCase):
