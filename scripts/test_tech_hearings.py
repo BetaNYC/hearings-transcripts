@@ -179,6 +179,19 @@ class LexiconTest(Fixture):
         self.assertIn("# suggestion (x.vtt 00:09:20): GABRIELLA MADRID", text)
         self.assertTrue(hl.check(text).ok)
 
+    def test_stated_meeting_attachments_are_not_this_hearings_sources(self):
+        d = self.hearing_dir()
+        write_docx(d / "legistar" / "int-0213-2026-minutes-of-the-stated-meeting-january-29-2026.docx",
+                   "Council Member Shaun Abreu. Council Member Shaun Abreu. The TLC and the TLC.")
+        src = hl.read_sources(d)
+        self.assertNotIn("legistar/int-0213-2026-minutes-of-the-stated-meeting-january-29-2026.docx", src.texts)
+        self.assertIn("legistar/report.docx", src.texts)
+        self.assertTrue(any("Stated Meeting" in n for n in src.notes))
+        with mock.patch.object(hl, "pdf_text", lambda p: ""):
+            terms = [t for t, _ in hl.parse(hl.draft(d, self.db, "2026-09-09", [TECH], 22696))]
+        self.assertNotIn("Shaun Abreu", terms)
+        self.assertNotIn("TLC", terms)
+
     def test_check_limits_sources_duplicates_and_deny_list(self):
         self.assertTrue(hl.check("# source: x\nA\nB\n").ok)
         self.assertIn("no source comment for 'A'", hl.check("A\n").errors)

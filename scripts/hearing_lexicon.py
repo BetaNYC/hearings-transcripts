@@ -135,10 +135,21 @@ class Sources:
         return "\n".join(self.texts.values())
 
 
+# A bill's Legistar attachments include the full Stated Meeting where it was introduced: agenda,
+# minutes and transcript. Those name every Council Member and dozens of agencies, none of them
+# because of this hearing, so they are not this hearing's sources (2026-03-02 test run: they
+# added LAW, DOC, TLC and two Council Members from outside the committee to the draft).
+OTHER_MEETING_RE = re.compile(r"stated-meeting", re.IGNORECASE)
+
+
 def read_sources(hearing_dir: Path) -> Sources:
     s = Sources()
     leg = hearing_dir / "legistar"
+    skipped = []
     for f in sorted(leg.rglob("*")) if leg.is_dir() else []:
+        if f.suffix.lower() in (".pdf", ".docx") and OTHER_MEETING_RE.search(f.name):
+            skipped.append(f.name)
+            continue
         if f.suffix.lower() == ".pdf":
             t = pdf_text(f)
             if t is None:
@@ -147,6 +158,8 @@ def read_sources(hearing_dir: Path) -> Sources:
             s.texts[f"legistar/{f.relative_to(leg)}"] = t
         elif f.suffix.lower() == ".docx":
             s.texts[f"legistar/{f.relative_to(leg)}"] = docx_text(f)
+    if skipped:
+        s.notes.append(f"skipped {len(skipped)} Stated Meeting file(s), not this hearing's: {', '.join(skipped)}")
     for f in sorted(hearing_dir.glob("*.vtt")):
         s.texts[f.name] = vtt_text(f)
     if not any(k.endswith(".vtt") for k in s.texts):
