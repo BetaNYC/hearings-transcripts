@@ -222,8 +222,10 @@ class LexiconTest(Fixture):
 # ---- the Council's official transcript ----------------------------------------------------
 OFFICIAL = """COMMITTEE ON TECHNOLOGY 1
 CITY COUNCIL
-B E F O R E: Carmen N. De La Rosa, Chairperson
-COUNCIL MEMBERS:
+B E F O R E:
+COMMITTEE ON TECHNOLOGY
+Hon. Carmen N. De La Rosa, Chair
+COMMITTEE ON TECHNOLOGY:
 Julie Won
 \fCOMMITTEE ON TECHNOLOGY 2
 A P P E A R A N C E S
@@ -294,6 +296,7 @@ class OfficialTranscriptTest(Fixture):
         names = {n.label: n for n in hl.parse_official(OFFICIAL)}
         self.assertNotIn("SERGEANT-AT-ARMS", names)
         self.assertNotIn("B E F O R E", names)
+        self.assertNotIn("COMMITTEE ON TECHNOLOGY", names)  # a committee's member list, not a speaker
         self.assertEqual(names["CHAIRPERSON DE LA ROSA"].name, "Carmen De La Rosa")
         self.assertEqual(names["ASSISTANT COMMISSIONER FOARD"].name, "Alex Foard")  # title + surname
         self.assertEqual(names["ASSISTANT COMMISSIONER FOARD"].kind, "official")
