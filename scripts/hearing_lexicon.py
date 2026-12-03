@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import re
 import shutil
 import sqlite3
@@ -145,11 +146,19 @@ OTHER_MEETING_RE = re.compile(r"stated-meeting", re.IGNORECASE)
 def read_sources(hearing_dir: Path) -> Sources:
     s = Sources()
     leg = hearing_dir / "legistar"
-    skipped = []
+    skipped, seen, copies = [], set(), 0
     for f in sorted(leg.rglob("*")) if leg.is_dir() else []:
         if f.suffix.lower() in (".pdf", ".docx") and OTHER_MEETING_RE.search(f.name):
             skipped.append(f.name)
             continue
+        if f.suffix.lower() in (".pdf", ".docx"):
+            # The Council attaches one committee report, testimony and transcript to every bill
+            # at the hearing; read each file once, or a name said once counts once per bill.
+            digest = hashlib.sha256(f.read_bytes()).hexdigest()
+            if digest in seen:
+                copies += 1
+                continue
+            seen.add(digest)
         if f.suffix.lower() == ".pdf":
             t = pdf_text(f)
             if t is None:
@@ -158,6 +167,8 @@ def read_sources(hearing_dir: Path) -> Sources:
             s.texts[f"legistar/{f.relative_to(leg)}"] = t
         elif f.suffix.lower() == ".docx":
             s.texts[f"legistar/{f.relative_to(leg)}"] = docx_text(f)
+    if copies:
+        s.notes.append(f"read {copies} identical attachment copies once each")
     if skipped:
         s.notes.append(f"skipped {len(skipped)} Stated Meeting file(s), not this hearing's: {', '.join(skipped)}")
     for f in sorted(hearing_dir.glob("*.vtt")):
