@@ -179,6 +179,16 @@ class LexiconTest(Fixture):
         self.assertIn("# suggestion (x.vtt 00:09:20): GABRIELLA MADRID", text)
         self.assertTrue(hl.check(text).ok)
 
+    def test_a_report_attached_to_several_bills_counts_once(self):
+        d = self.hearing_dir()
+        first = d / "legistar" / "res-0099-2026-committee-report-4-29-26.docx"
+        write_docx(first, "Representative Grace Meng wrote.")
+        for bill in ("res-0250-2026", "int-0884-2026"):  # the Council's copies are byte for byte the same
+            (d / "legistar" / f"{bill}-committee-report-4-29-26.docx").write_bytes(first.read_bytes())
+        src = hl.read_sources(d)
+        self.assertEqual(sum("committee-report" in k for k in src.texts), 1)
+        self.assertEqual(hl.tier1_found(src, [("Grace Meng", "council-member")]), [])
+
     def test_stated_meeting_attachments_are_not_this_hearings_sources(self):
         d = self.hearing_dir()
         write_docx(d / "legistar" / "int-0213-2026-minutes-of-the-stated-meeting-january-29-2026.docx",
