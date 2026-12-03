@@ -24,6 +24,10 @@ inside this repository) and a state file `pipeline.json` in it. Stages, in order
 | transcribed | `deepgram-intermediate.json`, the raw transcript, and their checks | the next run with `--ai-cmd`, or a person |
 | drafts-ready | AI drafts in `drafts/` passed their checks (`hearing_drafts.py`); `drafts/REVIEW.md` | **a person** reviews (PIPELINE.md stage 8) |
 
+When the official transcript is in and the hearing is published on origin/main, the run compares
+every published speaker name with it (`hearing_names.py`) and, for a misspelling, opens a
+correction pull request on its own branch (never merged by the pipeline).
+
 After the post-hearing re-fetch, the run looks for the Council's official transcript once a week
 (`fetch_legistar.py --transcript-only`, this hearing's own event and matters only) until it appears
 or 90 days pass, and records which in `pipeline.json` under `official_transcript`.
@@ -443,8 +447,43 @@ def stage_drafts(run: Run, hdir: Path, st: dict, db: Path, ai: dict) -> None:
         run.notice("failure", f"{st['slug']}: AI drafts failed checks ({', '.join(bad)}); see {review}")
 
 
+NAMES_FINAL = ("agree", "pr-opened", "branch-exists", "committed", "failed")
+
+
+def stage_names_recheck(run: Run, hdir: Path, st: dict, today: Date, names: dict) -> None:
+    """Once the official transcript is in and the hearing is published, compare every published
+    speaker name with it and open a correction pull request for any misspelling (hearing_names.py).
+    Done once; a hearing not yet published is tried again on later runs."""
+    if (st.get("official_transcript") or {}).get("status") != "found":
+        return
+    if (st.get("names_recheck") or {}).get("status") in NAMES_FINAL:
+        return
+    import hearing_names as hn
+    try:
+        res = hn.correct(hdir, st, today.isoformat(), names["repo"], names.get("gh", "gh"),
+                         fetch=not names.get("fetched"))
+        names["fetched"] = True  # one `git fetch` per run
+    except (RuntimeError, OSError, ValueError, KeyError) as e:
+        res = {"status": "failed", "errors": [f"{type(e).__name__}: {e}"]}
+    if res["status"] in ("not-published", "no-official-transcript"):
+        return
+    st["names_recheck"] = res | {"at": now_utc()}
+    fixes = ", ".join(f"{a} -> {b}" for a, b in res.get("fix", []))
+    if res["status"] == "agree":
+        run.notice("done", f"Technology hearing {st['date']}: every published speaker name agrees with the "
+                           f"Council's official transcript" + (f"; not in it: {', '.join(res['not_found'])}"
+                                                               if res.get("not_found") else ""))
+    elif res["status"] == "pr-opened":
+        run.notice("done", f"Technology hearing {st['date']}: name correction PR opened ({fixes}): {res.get('pr', '')}")
+    elif res["status"] == "failed":
+        run.notice("failure", f"{st['slug']}: name recheck stopped ({'; '.join(res.get('errors', []))[:300]}); "
+                              f"fixes found: {fixes or 'none'}")
+    else:
+        run.notice("done", f"{st['slug']}: name recheck {res['status']} ({fixes}) on {res.get('branch', '')}")
+
+
 def advance(run: Run, hdir: Path, db: Path, today: Date, transcriber: Path | None, transcriber_py: str,
-            ai: dict | None = None) -> None:
+            ai: dict | None = None, names: dict | None = None) -> None:
     st = load(hdir)
     try:
         if st["stage"] == "queued" and stage_fetch(run, hdir, st):
@@ -461,6 +500,8 @@ def advance(run: Run, hdir: Path, db: Path, today: Date, transcriber: Path | Non
         if st["stage"] not in ("queued",):
             stage_refetch(run, hdir, st, today)
             stage_transcript_watch(run, hdir, st, today)
+            if names:
+                stage_names_recheck(run, hdir, st, today, names)
     finally:
         save(hdir, st)
 
@@ -484,9 +525,10 @@ def cmd_run(a) -> int:
             hdir = queue(root, h)
             if hdir:
                 new.append(h.slug)
+    names = None if a.no_names_pr or a.no_network else {"repo": a.repo, "gh": a.gh}
     for slug, hdir in sorted(known(root).items(), key=lambda kv: kv[0], reverse=True):
         advance(run, hdir, a.db, today, a.transcriber, a.transcriber_python,
-                {"cmd": a.ai_cmd, "operator": a.operator, "machine": a.machine} if a.ai_cmd else None)
+                {"cmd": a.ai_cmd, "operator": a.operator, "machine": a.machine} if a.ai_cmd else None, names)
     summary = {"at": now_utc(), "queued": new, "notices": run.notices,
                "stages": {s: load(d)["stage"] for s, d in known(root).items()},
                "blocked": run.blocked}
@@ -620,6 +662,12 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--operator", default=os.environ.get("HEARINGS_OPERATOR", "unknown"),
                    help="who runs this, written into the AI prompts")
     r.add_argument("--machine", default=os.environ.get("HEARINGS_MACHINE", "unknown"))
+    r.add_argument("--repo", type=Path, default=HERE.parent,
+                   help="hearings-transcripts checkout whose origin/main is published (default: this one); "
+                        "name corrections branch from it in their own worktree")
+    r.add_argument("--gh", default="gh", help="GitHub CLI used to open a name-correction pull request")
+    r.add_argument("--no-names-pr", action="store_true",
+                   help="do not compare published names with the official transcript or open a PR")
     f = sub.add_parser("fetch", help="download and check one queued hearing now")
     f.add_argument("hearing", help="slug or Legistar event id")
     p = sub.add_parser("approve", help="approve a hearing's keyterm list, and so its paid transcription")

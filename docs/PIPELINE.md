@@ -224,7 +224,13 @@ homepage, the hearing's README, `panels.html`, the word-cloud pages and any Q&A 
 python3 -m http.server 8000      # from the repository root, then open http://localhost:8000/
 ```
 
-**f. After publishing, corrections arrive as issues.** Every page's footer links to the
+**f. The official transcript checks the names again.** For Technology hearings the pipeline keeps
+looking for the Council's official transcript after publishing. When it arrives, `hearing_names.py`
+compares every published speaker name with it and, for a misspelling, opens a correction pull
+request that changes only the names and adds a Correction entry to `WHATS-CHANGED.md`. Review it
+like any correction: check each pair against the transcript, then fix the raw inputs in `$D` too.
+
+**g. After publishing, corrections arrive as issues.** Every page's footer links to the
 correction form (`.github/ISSUE_TEMPLATE/correction.yml`) with the hearing and page filled in.
 Check each report against its source, fix the inputs (labels, clean transcript, meta), and open a
 pull request that reruns the build. Never edit generated files by hand.
@@ -254,4 +260,4 @@ Checklist:
 - [ ] Add the hearing to the table in the top-level `README.md`.
 - [ ] `python3 -m unittest discover -s scripts -v` passes.
 - [ ] The MP4 and MP3 never go into git.
-- [ ] After publishing: handle correction issues as in stage 8f.
+- [ ] After publishing: review any name-correction pull request (stage 8f) and handle correction issues as in stage 8g.

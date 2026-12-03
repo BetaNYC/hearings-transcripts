@@ -212,6 +212,39 @@ check listed six witnesses whose names came from Zoom tiles, which is the review
 The pipeline runs the drafts once per hearing (`drafts_attempted_at` in `pipeline.json`) and
 never again on its own; a failure stops for a person.
 
+## hearing_names.py: published names against the Council's official transcript
+
+Python 3.11 to 3.15, standard library only, plus `pdftotext`, `git` and `gh`.
+
+```sh
+python3 scripts/hearing_names.py check   "$D"                # compare; prints the pairs, changes nothing
+python3 scripts/hearing_names.py correct "$D" [--no-pr]      # branch, fix, check, commit, push, open a PR
+```
+
+The Council's official transcript arrives weeks after a hearing, often after we publish. When
+`hearing_pipeline.py` has found it (`official_transcript.status` is `found`) and the hearing is
+on `origin/main`, the run calls `correct` once (`names_recheck` in `pipeline.json`). Every person in
+the published `speakers.csv` and `transcript/turns.csv` is looked up in the official transcript:
+found there, or matching a title-and-surname label (`COUNCIL MEMBER RILEY:`), the name agrees; not
+found but matching exactly one official speaker (same first name and a close surname, and so on:
+"Nina Kaji" and "Nina Lashkajian") it is a misspelling; matching nobody, it is listed for a person
+and left alone.
+
+For misspellings, `correct` makes a branch `correction/<slug>-names-<date>` in its own worktree
+beside the repository (`<repo>-correction-<slug>-names-<date>`), from `origin/main`, and changes
+only names: the speaker fields of `speakers.csv`, `turns.csv` and `turns.json` (and roles that
+name the person, "counsel to ..."); the prefix of `transcript.txt`, whose words stay as heard; the
+prefix and the words of `transcript-clean.txt` and `text_clean`; the hearing's other text files,
+the site index and its `scripts/meta/` files, and tests that pin its published names. Never
+`lexicon.txt`, `words.json`, the Council's documents or the media. It rebuilds the panels, word
+cloud, Q&A and index pages from that data, checks every `[HH:MM:SS] Name:` prefix against the
+turn's start and label in both transcripts, adds a `Data, Correction` entry to
+`WHATS-CHANGED.md` and re-renders `whats-changed.html`, and runs the repository's tests in the
+worktree. Any failure stops before a commit. Then it pushes the branch and opens the pull request
+with `gh` (`hearing_pipeline.py run --gh` names the program; `--no-names-pr` turns the step off).
+The pipeline never merges it. The notice ("name correction PR opened ...") goes out with the
+run's other notices. The raw inputs in `$D` still hold the old spelling; fix them before a rebuild.
+
 ## Pacing the Council's websites
 
 `council_http.py` is the one way these scripts reach the Council's sites (`webapi.legistar.com`,
@@ -432,6 +465,13 @@ placeholder filled from the hearing's own files, a missing value an error; each 
 (labels, traced and untraced names, overlapping panels, a moved timestamp, an added name); and
 the pipeline step: good drafts reach `drafts-ready`, broken ones stop for a person, and neither is
 re-run on its own.
+
+`test_hearing_names.py` checks `hearing_names.py` and the pipeline step against a bare git
+repository in a temporary folder, with a stub `gh` that records its arguments (no real pull
+request can be opened): the misspelled pairs, a name matching nobody left alone, a hearing not yet
+published left for later, only names changed (the unedited words, `lexicon.txt` and timings
+untouched), a valid Correction entry, nothing committed when a check fails, and the pull request
+opened once.
 
 `test_fetch.py` checks the pure parts of steps 1 to 3 without network access: attachment
 file names against the 2026-10-05 manifest, manifest columns, agenda-first ordering and
