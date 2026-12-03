@@ -390,7 +390,12 @@ draft (roster, no acronyms from captions, no once-named people, suggestions only
 and its checks; and the pipeline with fake stage scripts: the fetch checks, a 403 or 429 blocking
 every download until `unblock`, one hearing's downloads per run, `approve` needing `--yes` and a
 checksum, a list edited after approval refused, transcription only with a transcriber, never
-twice and never over an earlier output, and the post-hearing re-fetch.
+twice and never over an earlier output, and the post-hearing re-fetch. Also the official
+transcript: only this hearing's "Hearing Transcript" attachment counts, each speaker label takes
+the document's own mixed-case spelling (never a guess), a caption name matching it shows the pair
+and uses the official spelling, the weekly check runs until the transcript appears or 90 days
+pass, a 403 stops it; short acronyms without their expansion are left out; and `redraft` keeps the
+previous draft and refuses after approval.
 
 `test_fetch.py` checks the pure parts of steps 1 to 3 without network access: attachment
 file names against the 2026-10-05 manifest, manifest columns, agenda-first ordering and
