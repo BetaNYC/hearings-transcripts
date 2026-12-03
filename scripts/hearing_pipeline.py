@@ -7,6 +7,7 @@ and pdftotext when present). Meant to be run on a schedule; every stage checks i
     python3 scripts/hearing_pipeline.py run     [--root DIR] [--db PATH] [--transcriber PATH] [--no-network]
     python3 scripts/hearing_pipeline.py fetch   <slug-or-event-id> [--root DIR]
     python3 scripts/hearing_pipeline.py approve <slug> --by NAME --yes [--file PATH]
+    python3 scripts/hearing_pipeline.py redraft <slug>
     python3 scripts/hearing_pipeline.py status  [<slug>]
     python3 scripts/hearing_pipeline.py unblock --by NAME
 
@@ -21,6 +22,10 @@ inside this repository) and a state file `pipeline.json` in it. Stages, in order
 | approved | `lexicon.txt` and its sha256 recorded: the yes to pay for transcription | the next run, if it has `--transcriber` |
 | transcribing | the paid call has been started; never started twice | the transcriber |
 | transcribed | `deepgram-intermediate.json`, the raw transcript, and their checks | phase 2 (AI drafts) or a person |
+
+After the post-hearing re-fetch, the run looks for the Council's official transcript once a week
+(`fetch_legistar.py --transcript-only`, this hearing's own event and matters only) until it appears
+or 90 days pass, and records which in `pipeline.json` under `official_transcript`.
 
 What it never does: merge, publish, upload, make a release, or call a paid API without an
 approval whose checksum still matches the file. Network calls go only to the Council's sites,
@@ -57,6 +62,8 @@ STATE = "pipeline.json"
 BLOCK_FILE = ".pipeline-blocked.json"
 LAST_RUN = ".pipeline-last-run.json"
 REFETCH_AFTER_DAYS = 3
+TRANSCRIPT_CHECK_EVERY_DAYS = 7   # after the re-fetch, look for the Council's official transcript weekly
+TRANSCRIPT_WATCH_DAYS = 90        # ... for at most this long after the re-fetch
 MIN_FREE_GB = 20
 DURATION_TOLERANCE_SEC = 1.0
 USD_PER_AUDIO_HOUR = 0.27  # one past Deepgram bill (workspace agent-usage log, 2026-08); an estimate
@@ -271,14 +278,29 @@ def stage_fetch(run: Run, hdir: Path, st: dict, py: str = sys.executable) -> boo
     return True
 
 
-def stage_lexicon(run: Run, hdir: Path, st: dict, db: Path) -> None:
+def keep_previous(path: Path) -> Path | None:
+    """Rename `path` to `<stem>-before-<UTC time>.<ext>` beside it, never over another file."""
+    if not path.is_file():
+        return None
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    dest, n = path.with_name(f"{path.stem}-before-{stamp}{path.suffix}"), 1
+    while dest.exists():
+        n += 1
+        dest = path.with_name(f"{path.stem}-before-{stamp}-{n}{path.suffix}")
+    path.rename(dest)
+    return dest
+
+
+def stage_lexicon(run: Run, hdir: Path, st: dict, db: Path, previous: Path | None = None) -> None:
     out = hdir / "lexicon-draft.txt"
     text = hl.draft(hdir, db, st["date"], st["committees"], st.get("tech_event_id"), st.get("topic", ""))
     out.write_text(text, encoding="utf-8")
     rep = hl.check(text)
     st["checks"]["lexicon_draft"] = {"ok": rep.ok, "detail": f"{len(rep.terms)} terms, about {rep.token_count} tokens",
                                      "errors": rep.errors, "at": now_utc()}
-    set_stage(st, "lexicon-drafted", f"draft at {out.name}")
+    if previous:
+        st["checks"]["lexicon_draft"]["previous"] = previous.name
+    set_stage(st, "lexicon-drafted", f"draft at {out.name}" + (f"; previous kept as {previous.name}" if previous else ""))
     usd = estimate_usd(hdir)
     run.notice("done", f"Technology hearing {st['date']} downloaded; keyterm list drafted ({len(rep.terms)} terms). "
                        f"Read and edit {out}, then: hearing_pipeline.py approve {st['slug']} --by <name> --yes"
@@ -302,6 +324,50 @@ def stage_refetch(run: Run, hdir: Path, st: dict, today: Date, py: str = sys.exe
         st.setdefault("history", []).append({"at": now_utc(), "stage": st["stage"], "note": f"post-hearing re-fetch: {d}"})
     else:
         run.notice("failure", f"{st['slug']}: post-hearing re-fetch exited {rc}")
+
+
+def stage_transcript_watch(run: Run, hdir: Path, st: dict, today: Date, py: str = sys.executable) -> None:
+    """After the post-hearing re-fetch, look for the Council's official transcript ("Hearing
+    Transcript") once a week until it appears or TRANSCRIPT_WATCH_DAYS pass. Each look lists only
+    this hearing's event and its own matters' attachments, paced, and downloads only the transcript.
+    The outcome is kept in pipeline.json `official_transcript`."""
+    if not st.get("refetched_at"):
+        return
+    first = (today + timedelta(days=TRANSCRIPT_CHECK_EVERY_DAYS)).isoformat()  # the re-fetch was a look
+    ot = st.setdefault("official_transcript", {"status": "watching", "since": today.isoformat(),
+                                               "next_check": first, "checks": []})
+    if ot["status"] != "watching":
+        return
+    found = hl.official_transcript_files(hdir, st["date"])
+    if found:
+        ot |= {"status": "found", "file": str(found[0].relative_to(hdir)), "found_at": now_utc()}
+        st.setdefault("history", []).append({"at": now_utc(), "stage": st["stage"],
+                                             "note": f"official transcript found: {ot['file']}"})
+        run.notice("done", f"Technology hearing {st['date']}: the Council's official transcript is in "
+                           f"({ot['file']}); speaker names can be checked against it.")
+        return
+    if today >= Date.fromisoformat(ot["since"]) + timedelta(days=TRANSCRIPT_WATCH_DAYS):
+        ot |= {"status": "gave-up", "gave_up_at": now_utc()}
+        st.setdefault("history", []).append({"at": now_utc(), "stage": st["stage"], "note":
+                                             f"no official transcript after {TRANSCRIPT_WATCH_DAYS} days; stopped looking"})
+        run.notice("done", f"Technology hearing {st['date']}: no official transcript from the Council after "
+                           f"{TRANSCRIPT_WATCH_DAYS} days of weekly checks; stopped looking.")
+        return
+    if today.isoformat() < ot["next_check"] or run.blocked or not run.take_network():
+        return
+    eid = st.get("tech_event_id") or st["video_event_id"]
+    out = hdir / "legistar" / f"{today.isoformat()}-transcript-check"
+    rc = run_cmd([py, str(HERE / "fetch_legistar.py"), str(eid), "--transcript-only", "--out", str(out)])
+    if rc == EXIT_BLOCKED:
+        run.block(st["slug"], "the weekly official-transcript check")
+        return
+    ot["checks"].append({"on": today.isoformat(), "exit": rc})
+    ot["next_check"] = (today + timedelta(days=TRANSCRIPT_CHECK_EVERY_DAYS)).isoformat()
+    if rc != 0:
+        run.notice("failure", f"{st['slug']}: official-transcript check exited {rc}; next try {ot['next_check']}")
+        return
+    if hl.official_transcript_files(hdir, st["date"]):
+        stage_transcript_watch(run, hdir, st, today, py)  # records it as found
 
 
 def approval_ok(hdir: Path, st: dict) -> tuple[bool, str]:
@@ -362,6 +428,7 @@ def advance(run: Run, hdir: Path, db: Path, today: Date, transcriber: Path | Non
             run.notice("failure", f"{st['slug']}: an earlier transcription did not finish; not retried")
         if st["stage"] not in ("queued",):
             stage_refetch(run, hdir, st, today)
+            stage_transcript_watch(run, hdir, st, today)
     finally:
         save(hdir, st)
 
@@ -453,6 +520,29 @@ def cmd_approve(a) -> int:
     return 0
 
 
+REDRAFT_STAGES = ("fetched", "lexicon-drafted", "needs-person")
+
+
+def cmd_redraft(a) -> int:
+    """Draft the keyterm list again (after a change to hearing_lexicon.py or new documents),
+    keeping the previous draft beside it. Never touches an approved list."""
+    hdir = find_hearing(a.root, a.hearing)
+    st = load(hdir)
+    if st["stage"] not in REDRAFT_STAGES or st.get("approval"):
+        sys.exit(f"ERROR: {st['slug']} is at stage {st['stage']}"
+                 + (" with an approved list" if st.get("approval") else "")
+                 + f"; redraft works at {', '.join(REDRAFT_STAGES)} before approval")
+    if not (hdir / "legistar").is_dir():
+        sys.exit(f"ERROR: {st['slug']} has no legistar/ folder; fetch it first")
+    run = Run(a.root, network=False)
+    prev = keep_previous(hdir / "lexicon-draft.txt")
+    stage_lexicon(run, hdir, st, a.db, prev)
+    save(hdir, st)
+    print(json.dumps({"slug": st["slug"], "draft": str(hdir / "lexicon-draft.txt"),
+                      "previous": str(prev) if prev else None, "check": st["checks"]["lexicon_draft"]["detail"]}))
+    return 0 if st["checks"]["lexicon_draft"]["ok"] else 1
+
+
 def cmd_status(a) -> int:
     dirs = [find_hearing(a.root, a.hearing)] if a.hearing else list(known(a.root).values())
     b = blocked_reason(a.root)
@@ -500,13 +590,15 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--yes", action="store_true", help="confirm: this approves spending on transcription")
     p.add_argument("--file", type=Path, help="list to approve (default lexicon-draft.txt)")
     p.add_argument("--deny-file", type=Path, help="names never to send (one per line)")
+    rd = sub.add_parser("redraft", help="draft a hearing's keyterm list again, keeping the previous draft")
+    rd.add_argument("hearing")
     s = sub.add_parser("status")
     s.add_argument("hearing", nargs="?")
     u = sub.add_parser("unblock", help="allow downloads again after a 403 or 429")
     u.add_argument("--by", required=True)
     a = ap.parse_args(argv)
-    return {"run": cmd_run, "fetch": cmd_fetch, "approve": cmd_approve, "status": cmd_status,
-            "unblock": cmd_unblock}[a.cmd](a)
+    return {"run": cmd_run, "fetch": cmd_fetch, "approve": cmd_approve, "redraft": cmd_redraft,
+            "status": cmd_status, "unblock": cmd_unblock}[a.cmd](a)
 
 
 if __name__ == "__main__":

@@ -37,6 +37,13 @@ still done by a person.
       Council's official transcript ("Hearing Transcript") and written testimony in the first
       download. Use the official transcript as a second source for names and disputed words, but
       not for who spoke: it sometimes runs two speakers together.
+- [ ] For Technology hearings the pipeline keeps looking for the official transcript once a week
+      after the re-fetch, for up to 90 days (`official_transcript` in `pipeline.json`), and the
+      keyterm draft takes every speaker's spelling from it when it is there. Lesson (2026-12-03,
+      2026-03-02 hearing): the captions heard "NINA KAJI" and "LAURA MERAV"; the official transcript
+      has "Nina Lashkajian" and "Laura Moraff". In-person witnesses have no name label on the video,
+      so the official transcript is the best source for their names. After a change to the draft
+      rules, `hearing_pipeline.py redraft <slug>` redrafts and keeps the old draft.
 - [ ] Before publishing, scan the Council's documents (PDF and DOCX) for personal contact details
       of members of the public: a personal email address, home phone or home address. Don't copy
       such a file; link to the Council's copy instead. Name it in the meta file's

@@ -19,8 +19,15 @@ https://developers.deepgram.com/docs/keyterm), and 20 to 50 is the target. The d
    acronyms, Council Members, State legislators) is added only when it appears in this hearing's
    own documents (`legistar/`) or the Council's captions (`*.vtt`), with the file and count.
    Acronyms must match in capitals; names match without regard to case or accents.
-3. **Self-introductions in the captions** ("MY NAME IS ...") are listed as commented-out
-   suggestions only. Captions are in capitals, so a person must write the name's spelling.
+3. **The Council's official transcript**, when this hearing's papers include it (a "Hearing
+   Transcript" attachment, dated this hearing's day or undated on the hearing's own matter). Each
+   speaker label (`NINA LASHKAJIAN:`) is a person who spoke. The spelling comes from the same
+   document in mixed case: its appearance list or its prose ("My name is Nina Lashkajian"). A label
+   that is only a title and a surname (`ASSISTANT COMMISSIONER FOARD:`) takes the full name from the
+   appearance list. A label with no mixed-case spelling anywhere stays a comment.
+4. **Self-introductions in the captions** ("MY NAME IS ...") are listed as commented-out
+   suggestions. Captions are in capitals, so a person must write the name's spelling. When a
+   caption name matches an official-transcript name, the official spelling is used and is active.
 
 Anything over the target goes in as a commented-out suggestion, not a term. The draft is a
 draft: a person reads it, edits it and approves it (`hearing_pipeline.py approve`).
@@ -54,7 +61,9 @@ TIER1_KINDS = ("agency", "acronym", "council-member", "state-senator", "state-as
 INTRO_RE = re.compile(r"\bNAME(?: IS|'S)\s+([A-Z][A-Z.'\-]+(?:\s+[A-Z][A-Z.'\-]+){1,3})")
 INTRO_STOP = {"THE", "A", "AN", "HERE", "HAPPY", "PROUD", "GOING", "NOT", "SO", "VERY", "ALSO",
               "JOINED", "CHAIR", "COUNCIL", "COUNCILMEMBER", "TESTIFYING", "SPEAKING", "HONORED",
-              "PLEASED", "GRATEFUL", "SORRY", "SURE", "GLAD", "AND", "WITH", "FROM", "ON", "IN"}
+              "PLEASED", "GRATEFUL", "SORRY", "SURE", "GLAD", "AND", "WITH", "FROM", "ON", "IN",
+              "I'M", "IM", "I", "AM", "PUBLIC", "DEPUTY", "ASSISTANT", "SENIOR", "EXECUTIVE", "DIRECTOR",
+              "COMMISSIONER", "PRESIDENT", "FOUNDER", "STAFF", "POLICY", "LEGAL", "AT", "OF", "FOR"}
 
 
 # ---- text helpers ------------------------------------------------------------------------
@@ -216,7 +225,24 @@ def tier1_terms(terms_csv: Path = TERMS_CSV, hotwords: Path = HOTWORDS) -> list[
             kinds = set((row.get("kind") or "").split(";")) | set((row.get("kind") or "").split("|"))
             if row["term"] in hot and kinds & set(TIER1_KINDS):
                 out.append((row["term"], (row.get("kind") or "")))
+                EXPANSIONS[row["term"]] = row.get("expansion") or ""
     return out
+
+
+EXPANSIONS: dict[str, str] = {}   # acronym -> what it stands for, filled by tier1_terms()
+SHORT_ACRONYM = 3                 # an acronym this short also needs its expansion in the sources
+
+
+def expansion_found(term: str, folded_all: str) -> bool:
+    """True unless `term` is a short acronym whose expansion is in none of the sources.
+
+    "LPC" after a counselor's name in testimony is a credential, not the Landmarks Preservation
+    Commission (2026-06-24 test run); the commission's full name would be there if it were meant."""
+    if not (term.isupper() and len(term) <= SHORT_ACRONYM):
+        return True
+    exp = fold(EXPANSIONS.get(term, ""))
+    exp = re.sub(r"^(new york city|nyc) ", "", exp)
+    return bool(exp) and exp in folded_all
 
 
 def is_caption(label: str) -> bool:
@@ -226,10 +252,12 @@ def is_caption(label: str) -> bool:
 def count_in(term: str, kind: str, text: str, folded: str, caption: bool = False) -> int:
     if term.isupper() and len(term) <= 6:
         # An acronym needs capitals to match, so it is never matched in the Council's captions,
-        # which are all capitals ("UP", "LAW" and "DOT" are ordinary words there).
+        # which are all capitals ("UP", "LAW" and "DOT" are ordinary words there). Nor in a line
+        # with no lower case (a heading: "COVER-UP"), nor joined to a word by a hyphen.
         if caption:
             return 0
-        return len(re.findall(rf"(?<![A-Za-z0-9]){re.escape(term)}(?![A-Za-z0-9])", text))
+        return sum(len(re.findall(rf"(?<![A-Za-z0-9\-]){re.escape(term)}(?![A-Za-z0-9\-])", line))
+                   for line in text.splitlines() if re.search(r"[a-z]", line))
     t = fold(term)
     if len(t) < 4:
         return 0  # too short to match safely without case
@@ -246,10 +274,11 @@ def tier1_found(src: Sources, candidates: list[tuple[str, str]],
     compared with middle initials dropped.
     """
     per = {label: (text, fold(text)) for label, text in src.texts.items()}
+    folded_all = re.sub(r"\s+", " ", "\n".join(ft for _, ft in per.values()))
     skip = skip or set()
     found = []
     for term, kind in candidates:
-        if fold(drop_initials(term)) in skip:
+        if fold(drop_initials(term)) in skip or not expansion_found(term, folded_all):
             continue
         counts = {label: count_in(term, kind, t, ft, is_caption(label)) for label, (t, ft) in per.items()}
         counts = {k: v for k, v in counts.items() if v}
@@ -281,7 +310,209 @@ def self_introductions(hearing_dir: Path) -> list[tuple[str, str, str]]:
     return out
 
 
+# ---- the Council's official transcript ----------------------------------------------------
+# The Council's transcript is posted weeks after a hearing as a matter attachment named
+# "Hearing Transcript" (on the hearing's own T matter) or "Hearing Transcript 3/2/26" (on each
+# bill heard). "Hearing Transcript - Stated Meeting ..." and other dates are other meetings.
+TRANSCRIPT_ATTACHMENT_RE = re.compile(r"^Hearing Transcript(?:\s+(\d{1,2})/(\d{1,2})/(\d{2,4}))?$", re.I)
+LABEL_RE = re.compile(r"^\s*([A-Z][A-Z.'’\- ]*[A-Z.])\s*:(?:\s|$)")
+NOT_SPEAKERS = {"HELD AT", "COUNCIL MEMBERS", "OTHER COUNCIL MEMBERS ATTENDING", "START", "RECESS",
+                "SERGEANT-AT-ARMS", "SERGEANT AT ARMS", "COMMITTEE CLERK", "CLERK", "UNIDENTIFIED",
+                "UNKNOWN", "MODERATOR", "AUDIENCE", "ALL", "NOTE", "ATTENDANCE", "PANEL", "VOICE"}
+COUNCIL_TITLES = ("CHAIRPERSON", "CHAIR", "COUNCIL MEMBER", "COUNCILMEMBER", "SPEAKER", "MAJORITY LEADER",
+                  "MINORITY LEADER", "PUBLIC ADVOCATE", "BOROUGH PRESIDENT", "COMPTROLLER",
+                  "COMMITTEE COUNSEL", "COUNSEL")
+TITLE_WORDS = {"COMMISSIONER", "DIRECTOR", "CHANCELLOR", "OFFICER", "PRESIDENT", "SECRETARY", "CHIEF",
+               "ADMINISTRATOR", "MANAGER", "SUPERINTENDENT", "ADVISOR", "ADVISER", "COORDINATOR",
+               "INSPECTOR", "CAPTAIN", "LIEUTENANT", "SERGEANT", "SENATOR", "ASSEMBLYMEMBER", "ASSEMBLY",
+               "MEMBER", "JUDGE", "DR.", "DR", "MR.", "MS.", "MRS.", "MX."}
+CASED_NAME_RE = re.compile(r"^((?:[A-Z][a-zA-Z.'’\-]+|de|la|del|van|von|da|y)(?: (?:[A-Z][a-zA-Z.'’\-]+|de|la|"
+                           r"del|van|von|da|y)){1,5})$")
+MY_NAME_RE = re.compile(r"\b(?:[Mm]y name is|I am|I'm)\s+((?:[A-Z][a-zA-Z.'’\-]+\s+){1,4}?[A-Z][a-zA-Z'’\-]+)")
+
+
+@dataclass
+class OfficialName:
+    label: str           # as the transcript prints it, without the colon
+    name: str | None     # mixed-case spelling from the same document, or None
+    kind: str            # "council" (Council Members, counsel) | "official" (titled) | "witness"
+    turns: int           # how many times the label opens a turn
+    page: int            # page of the first turn (form feeds in pdftotext's output)
+    spelling_from: str   # where `name` came from: "appearance list" or "page N" (prose)
+
+
+@dataclass
+class OfficialTranscript:
+    file: str                                   # path under the hearing folder
+    names: list[OfficialName]
+    text: str
+
+
+def _hearing_day(m: re.Match, date: str) -> bool:
+    if not m.group(1):
+        return True
+    y = int(m.group(3))
+    y = y + 2000 if y < 100 else y
+    return f"{y:04d}-{int(m.group(1)):02d}-{int(m.group(2)):02d}" == date
+
+
+def is_hearing_transcript(attachment_name: str, date: str) -> bool:
+    """Is this Legistar attachment the Council's transcript of the hearing held on `date`?"""
+    m = TRANSCRIPT_ATTACHMENT_RE.match((attachment_name or "").strip())
+    return bool(m) and _hearing_day(m, date)
+
+
+def official_transcript_files(hearing_dir: Path, date: str) -> list[Path]:
+    """This hearing's "Hearing Transcript" attachments, one per distinct file, from every
+    manifest.csv under `legistar/` (the first download and later re-checks)."""
+    out, seen = [], set()
+    leg = hearing_dir / "legistar"
+    for manifest in sorted(leg.rglob("manifest.csv")) if leg.is_dir() else []:
+        with open(manifest, encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f):
+                p = manifest.parent / (r.get("filename") or "")
+                if not is_hearing_transcript(r.get("attachment_name") or "", date) or not p.is_file():
+                    continue
+                digest = hashlib.sha256(p.read_bytes()).hexdigest()
+                if digest not in seen:
+                    seen.add(digest)
+                    out.append(p)
+    return out
+
+
+def _cased_names(front: str) -> list[str]:
+    """Mixed-case names at the start of front-matter lines ("Laura Moraff, Staff Attorney ...")."""
+    out = []
+    for line in front.split("\n"):
+        cand = re.sub(r"^B E F O R E:\s*", "", line.replace("\u200b", "").replace("\f", "").strip())
+        cand = cand.split(",")[0].strip()
+        if cand and not cand.isupper() and CASED_NAME_RE.match(cand):
+            out.append(drop_initials(cand))
+    return out
+
+
+def _same_person(caps: list[str], cased: str, surname_only: bool = False) -> bool:
+    """Do the capitals' words name the person in `cased`? A full name: all words, or the first
+    and last. After a title ("CHAIRPERSON DE LA ROSA"): the words end the cased name."""
+    w = fold(cased).split()
+    c = [fold(x) for x in caps]
+    if not w or not c:
+        return False
+    if surname_only:
+        return len(w) > len(c) and w[-len(c):] == c
+    return w == c or (len(c) >= 2 and c[0] == w[0] and c[-1] == w[-1])
+
+
+def parse_official(text: str) -> list[OfficialName]:
+    """Every person who opens a turn in an official transcript, with the spelling the same
+    document gives in mixed case. Never a name from anywhere else."""
+    lines = text.split("\n")  # not splitlines(): it splits at the form feeds that mark pages
+    labels: dict[str, list[int]] = {}
+    first_body = None
+    for i, line in enumerate(lines):
+        m = LABEL_RE.match(line.replace("\u200b", ""))
+        if not m:
+            continue
+        label = re.sub(r"\s+", " ", m.group(1)).strip()
+        if label in NOT_SPEAKERS or label.startswith("UNIDEN") or re.fullmatch(r"(?:[A-Z] ){2,}[A-Z]", label) or "ATTENDING" in label:
+            continue
+        if first_body is None:
+            first_body = i
+        labels.setdefault(label, []).append(i)
+    front = "\n".join(lines[:first_body or 0])
+    roster = _cased_names(front)
+    prose = [(m.group(1), text.count("\f", 0, m.start()) + 1) for m in MY_NAME_RE.finditer(text)]
+    page_of = lambda i: "\n".join(lines[:i]).count("\f") + 1  # noqa: E731
+    out = []
+    for label, at in labels.items():
+        kind, rest, titled = "witness", label, False
+        for t in COUNCIL_TITLES:
+            if label == t or label.startswith(t + " "):
+                kind, rest, titled = "council", label[len(t):].strip(), True
+                break
+        else:
+            words = label.split()
+            idx = [k for k, w in enumerate(words) if w in TITLE_WORDS]
+            if idx:
+                kind, rest, titled = "official", " ".join(words[idx[-1] + 1:]), True
+        caps = rest.split()
+        if not caps:
+            continue
+        name, where = None, ""
+        hits = sorted({c for c in roster if _same_person(caps, c) or (titled and _same_person(caps, c, True))})
+        if len(hits) == 1:
+            name, where = hits[0], "appearance list"
+        elif len(caps) >= 2:
+            for cand, page in prose:
+                if _same_person(caps, cand) and fold(cand) == fold(rest):
+                    name, where = cand, f"page {page}"
+                    break
+            if not name:
+                m = re.search(r"(?<![A-Za-z])" + r"\s+".join(re.escape(w) for w in caps) + r"(?![A-Za-z])",
+                              text, re.I)
+                while m and m.group(0).isupper():
+                    m = re.compile(m.re.pattern, re.I).search(text, m.end())
+                if m:
+                    name, where = re.sub(r"\s+", " ", m.group(0)), f"page {text.count(chr(12), 0, m.start()) + 1}"
+        out.append(OfficialName(label, name, kind, len(at), page_of(at[0]), where))
+    return out
+
+
+def official_transcript(hearing_dir: Path, date: str) -> OfficialTranscript | None:
+    files = official_transcript_files(hearing_dir, date)
+    for f in files:
+        t = pdf_text(f) if f.suffix.lower() == ".pdf" else docx_text(f)
+        if t:
+            return OfficialTranscript(str(f.relative_to(hearing_dir)), parse_official(t), t)
+    return None
+
+
+def match_name(heard: str, names: list[str]) -> str | None:
+    """The one name in `names` that `heard` (a caption or a published label) most likely means.
+
+    Same name ignoring case and accents; else the same first name and a surname that shares most
+    of its letters or contains the other ("NINA KAJI" -> "Nina Lashkajian"); else the same surname
+    and a close first name; else first and last names both close ("MAEDA RAMEN" -> "Medha Raman").
+    None when no name fits, or two fit equally well."""
+    from difflib import SequenceMatcher
+    h = fold(drop_initials(heard)).split()
+    if len(h) < 2:
+        return None
+    exact = [n for n in names if fold(drop_initials(n)).split() == h]
+    if exact:
+        return exact[0]
+    scored = []
+    for n in names:
+        w = fold(drop_initials(n)).split()
+        if len(w) < 2:
+            continue
+        last = SequenceMatcher(None, h[-1], w[-1]).ratio()
+        first = SequenceMatcher(None, h[0], w[0]).ratio()
+        if h[0] == w[0] and (last >= 0.5 or h[-1] in w[-1] or w[-1] in h[-1]):
+            scored.append((1 + last, n))
+        elif h[-1] == w[-1] and first >= 0.6:
+            scored.append((1 + first, n))
+        elif first >= 0.6 and last >= 0.6 and first + last >= 1.4:
+            scored.append(((first + last) / 2, n))
+    scored.sort(reverse=True)
+    if len(scored) == 1 or (len(scored) > 1 and scored[0][0] > scored[1][0]):
+        return scored[0][1]
+    return None
+
+
 # ---- draft -------------------------------------------------------------------------------
+def caption_disagreements(hearing_dir: Path, date: str) -> list[tuple[str, str]]:
+    """[(name as captioned, official transcript spelling)] where the two differ."""
+    off = official_transcript(hearing_dir, date)
+    names = [n.name for n in off.names if n.name] if off else []
+    out = []
+    for heard, _, _ in self_introductions(hearing_dir):
+        m = match_name(heard, names)
+        if m and fold(m) != fold(heard):
+            out.append((heard, m))
+    return out
+
+
 def draft(hearing_dir: Path, db: Path, date: str, committees: list[str], event_id: int | None,
           topic: str = "", target: int = TARGET_TERMS) -> str:
     src = read_sources(hearing_dir)
@@ -320,6 +551,21 @@ def draft(hearing_dir: Path, db: Path, date: str, committees: list[str], event_i
     for why, names in by_source.items():
         add_block(why + ". Middle initials dropped: they are not spoken.", names)
 
+    off = official_transcript(hearing_dir, date)
+    official_spelled = []
+    if off:
+        lines.extend(["", f"# The Council's official transcript ({off.file}): {len(off.names)} speaker labels. Each",
+                      "# name below opened at least one turn there; its spelling is the same document's."])
+        for n in off.names:
+            if not n.name:
+                lines.append(f"# official transcript label {n.label!r} (page {n.page}) has no mixed-case "
+                             f"spelling in the document; write it from another source before adding it")
+                continue
+            official_spelled.append(n.name)
+            add_block(f"the Council's official transcript, {off.file}, page {n.page}: speaker label "
+                      f"{n.label!r}, {n.turns} turn{'s' if n.turns != 1 else ''}; spelling from the "
+                      f"{n.spelling_from}", [n.name])
+
     for k, (term, total, where) in enumerate(tier1_found(src, tier1_terms(), set(used))):
         times = "once" if total == 1 else f"{total} times"
         if k >= TIER1_MAX:
@@ -332,9 +578,17 @@ def draft(hearing_dir: Path, db: Path, date: str, committees: list[str], event_i
     if intros:
         lines.extend(["", "# Self-introductions in the Council's captions. Captions are in capitals: write the",
                       "# spelling from another source (testimony, the committee report, a Zoom tile) before",
-                      "# un-commenting one. Never add a name from memory."])
+                      "# un-commenting one. Never add a name from memory. One that matches a name in the",
+                      "# official transcript takes that spelling and is active."])
         for name, ts, fname in intros:
-            lines.append(f"# suggestion ({fname} {ts}): {name}")
+            official = match_name(name, official_spelled)
+            if not official:
+                lines.append(f"# suggestion ({fname} {ts}): {name}")
+            elif fold(official) in used:
+                lines.append(f"# caption ({fname} {ts}): {name} = official transcript {official!r}, active above")
+            else:
+                add_block(f"caption self-introduction ({fname} {ts}) {name!r}, spelled as in the "
+                          f"official transcript ({off.file})", [official])
     lines.append("")
     return "\n".join(lines)
 
