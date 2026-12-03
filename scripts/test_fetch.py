@@ -16,6 +16,7 @@ import os
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stderr
 from unittest import mock
 from pathlib import Path
 
@@ -78,6 +79,32 @@ class LegistarHelpers(unittest.TestCase):
             with self.assertRaises(ValueError):
                 fl.download("https://nyc.legistar1.com/nyc/attachments/a.pdf", Path(d) / "a.pdf")
             self.assertFalse((Path(d) / "a.pdf").exists())
+
+    def test_a_404_attachment_is_listed_not_fatal(self):
+        atts = {79637: [att(1, "Committee Report", "https://nyc.legistar1.com/nyc/attachments/ok.docx", 1),
+                        att(2, "Gone", "https://nyc.legistar1.com/nyc/attachments/gone.pdf", 2)]}
+
+        def api_get(path, token, params=None):
+            if path.startswith("/events/"):
+                return EVENT
+            return MATTERS[79637] if path.endswith("79637") else atts[79637]
+
+        def download(url, dest):
+            if url.endswith("gone.pdf"):
+                raise fl.urllib.error.HTTPError(url, 404, "Not Found", {}, io.BytesIO(b""))
+            dest.write_bytes(b"x")
+            return 1
+
+        with tempfile.TemporaryDirectory() as d, mock.patch.dict(fl.os.environ, {"LEGISTAR_TOKEN": "t"}), \
+                mock.patch.object(fl, "api_get", api_get), mock.patch.object(fl, "download", download), \
+                redirect_stderr(io.StringIO()):
+            self.assertEqual(fl.main(["22795", "--out", d]), 0)
+            manifest = (Path(d) / "manifest.csv").read_text(encoding="utf-8")
+            readme = (Path(d) / "README.md").read_text(encoding="utf-8")
+            self.assertIn("t2026-2684-committee-report.docx", manifest)
+            self.assertNotIn("gone", manifest)
+            self.assertIn("gone.pdf (Legistar answered 404)", readme)
+            self.assertEqual(fl.main(["22795", "--out", d, "--offline"]), 0)  # offline rewrite still works
 
     def test_only_legistar_https_files_are_downloadable(self):
         self.assertTrue(fl.is_legistar_file("https://nyc.legistar1.com/nyc/attachments/a.pdf"))

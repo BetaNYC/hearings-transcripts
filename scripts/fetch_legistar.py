@@ -54,6 +54,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from council_http import EXIT_BLOCKED, CouncilBlocked, paced_urlopen  # noqa: E402
 
+GONE_CODES = (404, 410)  # an attachment Legistar lists but does not serve
+
 SCRIPT = "fetch_legistar"
 API = "https://webapi.legistar.com/v1/nyc"
 FILE_HOSTS = {"nyc.legistar1.com", "legistar.council.nyc.gov", "nyc.legistar.com"}
@@ -178,8 +180,9 @@ def readme_text(event: dict, matters: dict[int, dict], rows: list[dict], skipped
         lines.append(f"| {r['matter_file']} | [{name}]({r['legistar_url']}) | {r['last_modified_utc']} | "
                      f"`{r['filename']}` | {r['bytes']} |")
     if skipped:
-        lines += ["", "Not downloaded (not a file on Legistar):", ""]
-        lines += [f"- {s['matter_file']}: {s['attachment_name']} {s['legistar_url']}" for s in skipped]
+        lines += ["", "Not downloaded (not a file on Legistar, or Legistar did not serve it):", ""]
+        lines += [f"- {s['matter_file']}: {s['attachment_name']} {s['legistar_url']}"
+                  + (f" ({s['reason']})" if s.get("reason") else "") for s in skipped]
     lines += ["", "`manifest.csv` lists the same files with their source URLs. `event.json` holds the API responses.", ""]
     return "\n".join(lines)
 
@@ -233,6 +236,10 @@ def main(argv: list[str] | None = None) -> int:
         matters = {m["MatterId"]: m for m in raw["matters"]}
         attachments = {int(k): v for k, v in raw["matter_attachments"].items()}
         rows, skipped = plan_files(raw["event"], matters, attachments)
+        missing = [r for r in rows if not (out / r["filename"]).is_file()]
+        skipped += [{k: v for k, v in r.items() if k not in ("filename", "bytes")} | {"reason": "not downloaded"}
+                    for r in missing]
+        rows = [r for r in rows if r not in missing]
         for r in rows:
             r["bytes"] = (out / r["filename"]).stat().st_size
         (out / "manifest.csv").write_text(manifest_csv(rows), encoding="utf-8")
@@ -262,9 +269,23 @@ def main(argv: list[str] | None = None) -> int:
     rows, skipped = plan_files(event, matters, attachments)
     out = a.out[0]
     out.mkdir(parents=True, exist_ok=True)
+    kept = []
     for r in rows:
-        r["bytes"] = download(r["legistar_url"], out / r["filename"])
+        try:
+            r["bytes"] = download(r["legistar_url"], out / r["filename"])
+        except urllib.error.HTTPError as e:
+            # A file Legistar lists but no longer serves. Permanent, so no retry; record it and go on
+            # (2026-04-29 test run: one 404 used to crash the run and lose every other file).
+            # 403 and 429 never get here: paced_urlopen raises CouncilBlocked for them.
+            if e.code not in GONE_CODES:
+                raise
+            log("missing", code=e.code, file=r["filename"], url=r["legistar_url"])
+            skipped.append({k: v for k, v in r.items() if k not in ("filename", "bytes")}
+                           | {"reason": f"Legistar answered {e.code}"})
+            continue
+        kept.append(r)
         log("downloaded", file=r["filename"], bytes=r["bytes"])
+    rows = kept
 
     raw = {"fetched_utc": fetched, "api": API, "event": event,
            "matters": [matters[m] for m in matter_ids],
