@@ -341,6 +341,8 @@ TITLE_WORDS = {"COMMISSIONER", "DIRECTOR", "CHANCELLOR", "OFFICER", "PRESIDENT",
                "ADMINISTRATOR", "MANAGER", "SUPERINTENDENT", "ADVISOR", "ADVISER", "COORDINATOR",
                "INSPECTOR", "CAPTAIN", "LIEUTENANT", "SERGEANT", "SENATOR", "ASSEMBLYMEMBER", "ASSEMBLY",
                "MEMBER", "JUDGE", "DR.", "DR", "MR.", "MS.", "MRS.", "MX."}
+TITLE_STARTS = {"council", "committee", "chair", "chairperson", "commissioner", "speaker", "public",
+                "deputy", "assistant", "executive", "director", "members", "other"}  # "Council Members Aldebol"
 CASED_NAME_RE = re.compile(r"^((?:[A-Z][a-zA-Z.'’\-]+|de|la|del|van|von|da|y)(?: (?:[A-Z][a-zA-Z.'’\-]+|de|la|"
                            r"del|van|von|da|y)){1,5})$")
 MY_NAME_RE = re.compile(r"\b(?:[Mm]y name is|I am|I'm)\s+((?:[A-Z][a-zA-Z.'’\-]+\s+){1,4}?[A-Z][a-zA-Z'’\-]+)")
@@ -400,8 +402,9 @@ def _cased_names(front: str) -> list[str]:
     out = []
     for line in front.split("\n"):
         cand = re.sub(r"^B E F O R E:\s*", "", line.replace("\u200b", "").replace("\f", "").strip())
-        cand = cand.split(",")[0].strip()
-        if cand and not cand.isupper() and CASED_NAME_RE.match(cand):
+        cand = re.sub(r"^(?:Hon|Dr|Mr|Ms|Mrs|Mx)\.?\s+", "", cand.split(",")[0].strip())
+        if cand and not cand.isupper() and CASED_NAME_RE.match(cand) \
+                and fold(cand.split()[0]) not in TITLE_STARTS:
             out.append(drop_initials(cand))
     return out
 
@@ -429,7 +432,7 @@ def parse_official(text: str) -> list[OfficialName]:
         if not m:
             continue
         label = re.sub(r"\s+", " ", m.group(1)).strip()
-        if label in NOT_SPEAKERS or label.startswith("UNIDEN") or re.fullmatch(r"(?:[A-Z] ){2,}[A-Z]", label) or "ATTENDING" in label:
+        if label in NOT_SPEAKERS or label.startswith(("UNIDEN", "COMMITTEE ON ", "SUBCOMMITTEE ON ")) or re.fullmatch(r"(?:[A-Z] ){2,}[A-Z]", label) or "ATTENDING" in label:
             continue
         if first_body is None:
             first_body = i
