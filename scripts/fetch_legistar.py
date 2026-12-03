@@ -3,7 +3,7 @@
 
 Python 3.11 to 3.15, standard library only.
 
-    LEGISTAR_TOKEN=... python3 scripts/fetch_legistar.py 22795 --out <dir> [--out <copy-dir>]
+    LEGISTAR_TOKEN=... python3 scripts/fetch_legistar.py 22795 --out <dir> [--out <copy-dir>] [--transcript-only]
 
 Built against the Legistar Web API reference (Granicus), https://webapi.legistar.com/Help :
 
@@ -30,6 +30,9 @@ Writes to the first --out folder, then copies to every other --out:
 
 Every request goes through `council_http.py`: one at a time, at least 2 seconds apart, and a
 403 or 429 stops the run (exit 4) with no retry.
+
+`--transcript-only` makes the same API calls but downloads only the Council's transcript of this
+hearing, if it is posted yet: the weekly check `hearing_pipeline.py` makes until it appears.
 
 Only files on Legistar's own hosts are downloaded. An attachment that is a hyperlink to some
 other site is listed in the README, not fetched. Re-running is safe: every file is rewritten.
@@ -225,6 +228,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("event_id", type=int)
     ap.add_argument("--out", type=Path, action="append", required=True,
                     help="output folder; repeat to write copies")
+    ap.add_argument("--transcript-only", action="store_true",
+                    help="list the event's matters' attachments as usual, but download only the Council's "
+                         "transcript of this hearing (\"Hearing Transcript\", undated or dated the hearing day)")
     ap.add_argument("--offline", action="store_true",
                     help="no network: rewrite README.md and manifest.csv from the event.json and "
                          "files already in the first --out (after a format change)")
@@ -267,6 +273,12 @@ def main(argv: list[str] | None = None) -> int:
     attachments = {mid: api_get(f"/matters/{mid}/attachments", token) for mid in matter_ids}
 
     rows, skipped = plan_files(event, matters, attachments)
+    if a.transcript_only:
+        from hearing_lexicon import is_hearing_transcript
+        day = (event.get("EventDate") or "")[:10]
+        rows = [r for r in rows if is_hearing_transcript(r["attachment_name"], day)]
+        skipped = []
+        log("transcript_only", event_date=day, found=len(rows))
     out = a.out[0]
     out.mkdir(parents=True, exist_ok=True)
     kept = []

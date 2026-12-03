@@ -87,6 +87,96 @@ ffmpeg -y -v error -i <video>.mp4 -vn -ac 1 -c:a libopus -b:a 16k "$D/hearing-au
 and writes `media.json`: URLs, the ffmpeg commands and version, and bytes, duration and sha256
 for every file. How the URLs were found is in the script's docstring.
 
+## Technology hearings, automatically: watch_hearings.py, hearing_lexicon.py, hearing_pipeline.py
+
+Python 3.11 to 3.15, standard library only. These run the scripted stages for every Committee on
+Technology hearing, including joint hearings that have Technology as one of their committees,
+and stop where a person is needed. They never merge, publish, upload or make a release.
+
+```sh
+python3 scripts/watch_hearings.py check [--since 2026-01-01]       # list Technology hearings, no network
+python3 scripts/hearing_pipeline.py run [--transcriber <path>]     # find, queue and advance every hearing
+python3 scripts/hearing_pipeline.py fetch <slug-or-event-id>       # download and check one hearing now
+python3 scripts/hearing_pipeline.py approve <slug> --by <name> --yes   # approve the keyterm list: the yes to pay
+python3 scripts/hearing_pipeline.py redraft <slug>                  # draft the keyterm list again, keeping the old one
+python3 scripts/hearing_pipeline.py status                          # where every hearing is
+python3 scripts/hearing_pipeline.py unblock --by <name>             # allow downloads again after a 403 or 429
+```
+
+**Finding hearings** (`watch_hearings.py`) reads the local Legistar index that
+[nyc-council-mcp](https://github.com/BetaNYC/nyc-council-mcp) builds (`LEGISTAR_DB_PATH`), read-only,
+with no network calls. A joint hearing is one Legistar event per committee, and the video is
+linked on only one of them, often not Technology's (on 2026-06-24 it is on Education's event).
+So events at the same start time are grouped when one is Technology's or names Technology in its
+"Jointly with" note, and the video is taken from whichever event has it. A hearing is new when it
+is not Deferred, has a public video, and none of its event ids is in a `hearings/*/hearing.json`.
+
+**The pipeline** (`hearing_pipeline.py`) keeps each hearing in `<root>/<slug>/` (default
+`~/Movies/BetaNYC/council-hearings/`, or `HEARINGS_RAW_ROOT`) with its state in `pipeline.json`:
+
+| Stage | What happened | What moves it on |
+|---|---|---|
+| `queued` | found by `watch_hearings.py` | the next run downloads it |
+| `fetched` | `fetch_legistar.py` and `fetch_media.py` ran, and their checks passed | the next run drafts the keyterm list |
+| `lexicon-drafted` | `lexicon-draft.txt` written | **a person** edits it and runs `approve` |
+| `approved` | `lexicon.txt` written, its sha256 recorded | the next run with `--transcriber` |
+| `transcribing` | the paid call has started | the transcriber; never started twice |
+| `transcribed` | Deepgram output, the raw transcript and their checks | speaker naming |
+| `needs-person` | a check failed or something is unsafe to repeat | a person; the history says why |
+
+Checks, each written to `pipeline.json`: the downloaded `event.json` is the expected event and
+date; every file in `legistar/manifest.csv` exists at its listed size; `media.json` has the MP4,
+MP3 and Opus and their durations agree within a second; the MP4 is the file the Council's link
+names; at least 20 GB free before a download; after transcription, no segment ends after the
+audio, at least two voice clusters, and the raw transcript was written.
+
+Safety rules in the code: at most one hearing's downloads per run, newest hearing first. A 403 or
+429 from a Council site writes `<root>/.pipeline-blocked.json` and stops every download until a
+person runs `unblock` (logged in `.pipeline-blocks.log`). Transcription runs only with an approval
+whose sha256 still matches `lexicon.txt`, only when `--transcriber` points to BetaNYC's workspace
+`deepgram_transcribe.py` (this repository still holds no transcription code), never when a
+Deepgram output already exists, and never twice: the stage is saved as `transcribing` before the
+call, and a run that finds it there stops for a person. `approve` prints the estimated cost
+(about $0.27 an audio hour, from one past bill) and needs `--yes`. Three days after the download it
+re-fetches the documents into `legistar/<date>-post-hearing/`.
+
+**Waiting for the official transcript.** The Council posts its own transcript weeks after a
+hearing, as a "Hearing Transcript" attachment on the hearing's matters. After the re-fetch, each
+run looks for it once a week (`fetch_legistar.py --transcript-only` into
+`legistar/<date>-transcript-check/`: the same paced calls for this hearing's event and its own
+matters, downloading only that attachment) until it appears or 90 days pass. `pipeline.json`
+keeps the outcome under `official_transcript`: `status` (`watching`, `found` with its `file`, or
+`gave-up`), `since`, `next_check` and each check's date and exit code. A transcript already in an
+earlier download counts at once, with no network call. Finding it, or giving up, is a `done` notice.
+
+**Redrafting.** `redraft <slug>` drafts the keyterm list again from the files already downloaded
+(no network), for a hearing at `fetched`, `lexicon-drafted` or `needs-person` that has no approval
+yet. The previous draft is renamed `lexicon-draft-before-<UTC time>.txt` beside the new one, and
+`pipeline.json` records both.
+
+Each run writes `<root>/.pipeline-last-run.json`: what it queued, every hearing's stage, and
+`notices` (`failure` or `done` lines) for a scheduler to send to a chat channel. Exit 1 when any
+notice is a failure.
+
+**The keyterm draft** (`hearing_lexicon.py`) follows [`lexicon/README.md`](../lexicon/README.md):
+the committees' members and the Speaker on the hearing date (local index, middle initials
+dropped); names from the [civic dictionary](../lexicon/civic-dictionary/) only where this hearing's
+documents or captions use them (acronyms only in documents, since captions are all capitals, and
+never in an all-capitals line or joined to a word by a hyphen; an acronym of three letters or
+fewer also needs its expansion in the documents, so a counselor's "LPC" is not the Landmarks
+Preservation Commission; people only when named at least twice); every person who opens a turn in
+the Council's **official transcript**, when the hearing's papers include it, spelled as the same
+document spells them in mixed case (its appearance list, or "My name is ..." in its text; a label
+that is a title and a surname, `ASSISTANT COMMISSIONER FOARD:`, takes the full name from the
+appearance list), each with a source comment naming the file, page and label; and captions'
+"my name is" lines as commented-out suggestions, because a person has to write the spelling. A
+caption name that matches an official-transcript name ("NINA KAJI", "Nina Lashkajian") is shown
+beside it, and the official spelling is the active term. A label with no mixed-case spelling in the
+document stays a comment: no name is ever spelled from memory, and only people who spoke are
+added. Past 50 terms, and past 25 dictionary terms, the rest become suggestions. `hearing_lexicon.py check <file>` enforces 100 terms and 500
+tokens, a source comment for every term, no duplicates, an optional deny list (`--deny-file`),
+and warns on any term not found in the hearing's own sources.
+
 ## Pacing the Council's websites
 
 `council_http.py` is the one way these scripts reach the Council's sites (`webapi.legistar.com`,
@@ -292,6 +382,20 @@ is idempotent.
 `test_council_http.py` checks the pacing rule with a fake clock: the 2-second gap, counted from
 the end of a long download; one request at a time; a 403 or 429 stops `fetch_legistar.py` and
 `fetch_media.py` after one request; no token in an error message.
+
+`test_tech_hearings.py` checks the Technology hearings automation without network or paid calls,
+on a Legistar index rebuilt from real rows (`tests/fixtures/tech-hearings/`): joint hearings grouped
+with the video from the right event, hearings in the repo and Deferred ones skipped; the keyterm
+draft (roster, no acronyms from captions, no once-named people, suggestions only from captions)
+and its checks; and the pipeline with fake stage scripts: the fetch checks, a 403 or 429 blocking
+every download until `unblock`, one hearing's downloads per run, `approve` needing `--yes` and a
+checksum, a list edited after approval refused, transcription only with a transcriber, never
+twice and never over an earlier output, and the post-hearing re-fetch. Also the official
+transcript: only this hearing's "Hearing Transcript" attachment counts, each speaker label takes
+the document's own mixed-case spelling (never a guess), a caption name matching it shows the pair
+and uses the official spelling, the weekly check runs until the transcript appears or 90 days
+pass, a 403 stops it; short acronyms without their expansion are left out; and `redraft` keeps the
+previous draft and refuses after approval.
 
 `test_fetch.py` checks the pure parts of steps 1 to 3 without network access: attachment
 file names against the 2026-10-05 manifest, manifest columns, agenda-first ordering and

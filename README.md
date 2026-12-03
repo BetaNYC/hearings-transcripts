@@ -162,6 +162,10 @@ See [`CITATION.cff`](CITATION.cff). Short form:
   `build_wordclouds.py`, `build_qa.py`) but cannot rerun a published hearing from scratch. To
   check our work instead, compare the published `turns.csv` against the Council's video.
 
+Committee on Technology hearings, joint hearings included, are found and downloaded by
+`scripts/hearing_pipeline.py`, which stops for a person before the paid transcription and again
+after it ([`scripts/README.md`](scripts/README.md)). Other hearings start by hand.
+
 Follow the checklist in [`docs/PIPELINE.md`](docs/PIPELINE.md). In short: download the
 Council's documents with `scripts/fetch_legistar.py` and the video, captions and audio with
 `scripts/fetch_media.py`; transcribe with Deepgram and render the raw text with

@@ -106,6 +106,35 @@ class LegistarHelpers(unittest.TestCase):
             self.assertIn("gone.pdf (Legistar answered 404)", readme)
             self.assertEqual(fl.main(["22795", "--out", d, "--offline"]), 0)  # offline rewrite still works
 
+    def test_transcript_only_downloads_just_this_hearings_transcript(self):
+        day = EVENT["EventDate"][:10]
+        y, m, d_ = day.split("-")
+        dated = f"Hearing Transcript {int(m)}/{int(d_)}/{y[2:]}"
+        atts = {79637: [att(1, "Committee Report", "https://nyc.legistar1.com/nyc/attachments/r.docx", 1),
+                        att(2, "Hearing Transcript - Stated Meeting 1-29-26", "https://nyc.legistar1.com/nyc/attachments/s.pdf", 2),
+                        att(3, "Hearing Transcript 1/1/20", "https://nyc.legistar1.com/nyc/attachments/old.pdf", 3),
+                        att(4, dated, "https://nyc.legistar1.com/nyc/attachments/t.pdf", 4)]}
+        fetched = []
+
+        def api_get(path, token, params=None):
+            if path.startswith("/events/"):
+                return EVENT
+            return MATTERS[79637] if path.endswith("79637") else atts[79637]
+
+        def download(url, dest):
+            fetched.append(url)
+            dest.write_bytes(b"x")
+            return 1
+
+        with tempfile.TemporaryDirectory() as d, mock.patch.dict(fl.os.environ, {"LEGISTAR_TOKEN": "t"}), \
+                mock.patch.object(fl, "api_get", api_get), mock.patch.object(fl, "download", download), \
+                redirect_stderr(io.StringIO()):
+            self.assertEqual(fl.main(["22795", "--out", d, "--transcript-only"]), 0)
+            manifest = (Path(d) / "manifest.csv").read_text(encoding="utf-8")
+        self.assertEqual(fetched, ["https://nyc.legistar1.com/nyc/attachments/t.pdf"])
+        self.assertIn(dated, manifest)
+        self.assertNotIn("Committee Report", manifest)
+
     def test_only_legistar_https_files_are_downloadable(self):
         self.assertTrue(fl.is_legistar_file("https://nyc.legistar1.com/nyc/attachments/a.pdf"))
         self.assertFalse(fl.is_legistar_file("http://nyc.legistar1.com/nyc/attachments/a.pdf"))
