@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Download a NYC Council hearing video and captions from Viebit, then make the two audio files.
 
-Python 3.11 to 3.14, standard library only. Needs ffmpeg and ffprobe on PATH.
+Python 3.11 to 3.15, standard library only. Needs ffmpeg and ffprobe on PATH.
 
     python3 scripts/fetch_media.py --event-json <legistar-dir>/event.json --out <media-dir>
     python3 scripts/fetch_media.py --viebit-url 'https://councilnyc.viebit.com/vod/?s=true&v=NYCC-PV-CH-CHA_261016-101016.mp4' --out <media-dir>
@@ -19,6 +19,9 @@ Where the URLs come from (observed, not documented by Viebit; re-check if a step
    same file under a `/dr/` path with the same size; that endpoint returns 400 outside a browser,
    so this script does not use it. Before downloading, the script checks with a one-byte range
    request that the URL answers 206 with a video/mp4 body, and stops if not. `--mp4-url` overrides.
+
+Every request goes through `council_http.py`: one at a time, at least 2 seconds apart, and a
+403 or 429 stops the run (exit 4) with no retry. Other failed downloads are retried, paced.
 
 Downloads are data: they are written to --out and never executed. Re-running is safe: a complete
 MP4 or VTT is not fetched again, a partial MP4 (`.part`) is resumed, and audio files are rebuilt
@@ -42,6 +45,9 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from council_http import EXIT_BLOCKED, CouncilBlocked, paced_urlopen  # noqa: E402
 
 SCRIPT = "fetch_media"
 ALLOWED_HOSTS = {"councilnyc.viebit.com", "vbfast-vod.viebit.com"}
@@ -99,7 +105,7 @@ def media_urls(cfg: dict) -> dict:
 
 def http(url: str, *, headers: dict | None = None, timeout: int = 60):
     req = urllib.request.Request(check_host(url), headers={"User-Agent": USER_AGENT, **(headers or {})})
-    return urllib.request.urlopen(req, timeout=timeout)
+    return paced_urlopen(req, timeout=timeout)
 
 
 def probe_total_size(url: str) -> int:
@@ -276,5 +282,15 @@ def main(argv: list[str] | None = None) -> int:
     return 0
 
 
+def run(argv: list[str] | None = None) -> int:
+    """main(), but a 403 or 429 from the Council ends the run with EXIT_BLOCKED and one line."""
+    try:
+        return main(argv)
+    except CouncilBlocked as e:
+        log("blocked", code=e.code, url=e.url)
+        print(f"STOP: {e}", file=sys.stderr)
+        return EXIT_BLOCKED
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(run())
