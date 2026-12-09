@@ -1,0 +1,122 @@
+{
+  "slug": "2026-09-09-technology-911-emergency-system-outage",
+  "title": "Oversight - Examining New York City’s 911 Emergency System Outage",
+  "body": "NYC Council Committee on Technology, jointly with the Committees on Public Safety, Fire and Emergency Management, and Governmental Operations, State & Federal Legislation",
+  "date": "2026-09-09",
+  "start_time_local": "10:00",
+  "timezone": "America/New_York",
+  "location": "Council Chambers, City Hall, New York, NY",
+  "legistar": {
+    "event_id": 22696,
+    "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22696&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+    "agenda_url": "https://nyc.legistar1.com/nyc/meetings/2026/9/22696_A_Committee_on_Technology_26-09-09_Committee_Agenda.pdf"
+  },
+  "legistar_not_hosted": {
+    "t2026-2481-hearing-testimony.pdf": "it includes a witness's personal contact details"
+  },
+  "video": {
+    "duration_hms": "03:11:26",
+    "council_source_url": "https://councilnyc.viebit.com/vod/?s=true&v=NYCC-PV-CH-CHA_260909-102709.mp4",
+    "internet_archive_url": "",
+    "archive_playable": false
+  },
+  "oversight_topic": {
+    "file": "T2026-2481",
+    "name": "Oversight - Examining New York City’s 911 Emergency System Outage"
+  },
+  "bills": [],
+  "media": {
+    "audio_opus": {
+      "path": "media/hearing-audio-16k.opus",
+      "format": "Opus audio, 16 kbps mono"
+    },
+    "audio_mp3": {
+      "release_tag": "2026-09-09-technology-911-emergency-system-outage",
+      "release_url": "",
+      "asset_name": "hearing-audio-64k.mp3",
+      "bytes": 91889613,
+      "format": "MP3 audio, 64 kbps mono, 16 kHz",
+      "release_published": false
+    }
+  },
+  "transcription": {
+    "engine": "Deepgram",
+    "model": "nova-3",
+    "diarized": true,
+    "generated": "2026-12-03",
+    "keyterms": "hearings/2026-09-09-technology-911-emergency-system-outage/lexicon.txt (50 terms, sources in the file); BetaNYC's organization list not used.",
+    "turn_merge_rule": "Consecutive Deepgram segments merged into one turn when they share a speaker cluster and the gap between them is under 5 seconds.",
+    "runs": "One run (2026-12-03), with the hearing's own keyterm list."
+  },
+  "disclosure": "BetaNYC, which built these pages, submitted written testimony for this hearing (in the Council's hearing testimony attachment). It did not speak at the hearing.",
+  "context": {
+    "text": "The committee report states that the Committee on Technology, chaired by Council Member Carmen De La Rosa, jointly with the Committee on Public Safety (Oswald Feliz), the Committee on Fire and Emergency Management (Joann Ariola) and the Committee on Governmental Operations, State & Federal Legislation (Gale Brewer), would hold an oversight hearing examining New York City's 911 emergency system outage. It states that on August 18, 2026 about 1,700 calls failed to reach the Bronx Public Safety Answering Center (PSAC II), and that among those invited to testify were representatives from OTI, the NYPD, the FDNY, relevant stakeholders and community members.",
+    "source": "Committee Report, T2026-2481, Committee on Technology jointly with three committees, September 9, 2026, Introduction and \"The August 18 Outage\" (Legistar attachment, last modified 2026-09-09), legistar/t2026-2481-committee-report.docx"
+  },
+  "chair": "Carmen De La Rosa",
+  "council_members_present": [
+    {
+      "name": "Carmen De La Rosa",
+      "role": "Council Member"
+    },
+    {
+      "name": "Joann Ariola",
+      "role": "Council Member"
+    },
+    {
+      "name": "Oswald Feliz",
+      "role": "Council Member"
+    },
+    {
+      "name": "Gale Brewer",
+      "role": "Council Member"
+    },
+    {
+      "name": "Phil Wong",
+      "role": "Council Member"
+    },
+    {
+      "name": "Frank Morano",
+      "role": "Council Member"
+    },
+    {
+      "name": "Shahana Hanif",
+      "role": "Council Member"
+    },
+    {
+      "name": "Shaun Abreu",
+      "role": "Council Member"
+    },
+    {
+      "name": "Susan Zhuang",
+      "role": "Council Member"
+    },
+    {
+      "name": "Althea Stevens",
+      "role": "Council Member"
+    },
+    {
+      "name": "Virginia Maloney",
+      "role": "Council Member"
+    },
+    {
+      "name": "Kevin Riley",
+      "role": "Council Member"
+    },
+    {
+      "name": "Lincoln Restler",
+      "role": "Council Member"
+    }
+  ],
+  "council_members_present_source": "From the speaker labels (who is heard on the recording), not the committee roster. Carmen De La Rosa chairs the Committee on Technology (Legistar). Shaun Abreu is the Council's Majority Leader (Legistar).",
+  "mixed_turns": 82,
+  "naming_sources": "self-introductions, the chair calling on people, the Council's own captions, the Council's official transcript and its list of appearances, and voice clusters",
+  "witness_spelling": "Witness names and titles follow the list of appearances in the Council's official transcript (Legistar attachment \"Hearing Transcript\"), which was also used as a second source for names and disputed words. \"Michele Blondmonville\" follows that list for this hearing (she says \"Michele Ann\" when she introduces herself). Corrections are welcome as GitHub issues.",
+  "known_gaps": [
+    "Speaker names, panels and the clean verbatim edit are AI drafts that passed the automatic checks (scripts/hearing_drafts.py, on the open pull request #26). A person has not yet reviewed every name and every meaning-changing edit against the video (docs/PIPELINE.md stage 8).",
+    "Turns 264 and 266 (02:18:12, 02:19:11) are labeled Council Member Lincoln Restler. BetaNYC staff checked them against the video on 2026-12-09, and the label is right. The official transcript heads them COUNCIL MEMBER RILEY.",
+    "The Majority Leader is called only \"Abreu\" at the hearing; his first name, Shaun, comes from the Legistar roster.",
+    "Lincoln Restler and Shaun Abreu are not in the official transcript's list of Council Members present; the meeting minutes list both.",
+    "The word lists for this hearing's word clouds were not reviewed by hand. They reuse the stopwords made for the 2026-10-05 hearing."
+  ]
+}

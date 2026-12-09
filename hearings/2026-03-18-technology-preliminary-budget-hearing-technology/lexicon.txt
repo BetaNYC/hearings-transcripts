@@ -1,0 +1,136 @@
+# DRAFT Deepgram keyterms for the 2026-03-18 hearing (Legistar event 22268): Committee on Technology.
+# Written by scripts/hearing_lexicon.py from this hearing's own sources. A person reads it,
+# edits it and approves it (hearing_pipeline.py approve) before anything is sent to Deepgram.
+# Rules: lexicon/README.md. Commented-out lines are suggestions, not terms.
+# Topic: Preliminary Budget Hearing - Technology
+
+# source: Legistar OfficeRecords, Committee on Technology (body 5213), CHAIRPERSON, active 2026-03-18. Middle initials dropped: they are not spoken.
+Carmen De La Rosa
+
+# source: Legistar OfficeRecords, Committee on Technology (body 5213), Committee Member, active 2026-03-18. Middle initials dropped: they are not spoken.
+Jennifer Gutiérrez
+Shahana Hanif
+Kevin Riley
+Julie Won
+
+# source: Legistar OfficeRecords, City Council, The Speaker, active 2026-03-18. Middle initials dropped: they are not spoken.
+Julie Menin
+
+# The Council's official transcript (legistar/t2026-1364-hearing-transcript.pdf): 14 speaker labels. Each
+# name below opened at least one turn there; its spelling is the same document's.
+
+# source: the Council's official transcript, legistar/t2026-1364-hearing-transcript.pdf, page 8: speaker label 'LISA GELOBTER', 85 turns; spelling from the page 8
+Lisa Gelobter
+
+# source: the Council's official transcript, legistar/t2026-1364-hearing-transcript.pdf, page 26: speaker label 'RUBY CHOI', 23 turns; spelling from the appearance list
+Ruby Choi
+
+# source: the Council's official transcript, legistar/t2026-1364-hearing-transcript.pdf, page 31: speaker label 'COUNCIL MEMBER LEE', 8 turns; spelling from the appearance list
+Linda Lee
+
+# source: the Council's official transcript, legistar/t2026-1364-hearing-transcript.pdf, page 38: speaker label 'JOE MORRISROE', 22 turns; spelling from the appearance list
+Joe Morrisroe
+
+# source: the Council's official transcript, legistar/t2026-1364-hearing-transcript.pdf, page 46: speaker label 'EDWIN PEMBERTON', 24 turns; spelling from the appearance list
+Edwin Pemberton
+# official transcript label 'LISA GELOBLER' (page 47) has no mixed-case spelling in the document; write it from another source before adding it
+
+# source: the Council's official transcript, legistar/t2026-1364-hearing-transcript.pdf, page 50: speaker label 'SAMANTHA WRIGHT', 7 turns; spelling from the appearance list
+Samantha Wright
+# official transcript label 'JOE MORISROE' (page 59) has no mixed-case spelling in the document; write it from another source before adding it
+
+# source: the Council's official transcript, legistar/t2026-1364-hearing-transcript.pdf, page 65: speaker label 'CHANTEL SENATUS', 16 turns; spelling from the page 4
+Chantel Senatus
+
+# source: the Council's official transcript, legistar/t2026-1364-hearing-transcript.pdf, page 95: speaker label 'COUNCIL MEMBER BREWER', 11 turns; spelling from the appearance list
+Gale Brewer
+
+# source: the Council's official transcript, legistar/t2026-1364-hearing-transcript.pdf, page 102: speaker label 'MAURICIO DEFLIN', 3 turns; spelling from the appearance list
+Mauricio Deflin
+
+# source: NYC civic dictionary (lexicon tier 1), used 125 times in this hearing's sources (legistar/t2026-1364-hearing-transcript.pdf: 93, legistar/t2026-1364-office-of-technology-and-innovation.pdf: 25, legistar/t2026-1364-hearing-testimony.pdf: 7)
+OTI
+
+# source: NYC civic dictionary (lexicon tier 1), used 23 times in this hearing's sources (legistar/t2026-1364-hearing-transcript.pdf: 23)
+NYCHA
+
+# source: NYC civic dictionary (lexicon tier 1), used 16 times in this hearing's sources (legistar/t2026-1364-hearing-transcript.pdf: 5, legistar/meeting-agenda.pdf: 3, legistar/t2026-1364-hearing-testimony.pdf: 3)
+City Council
+
+# source: NYC civic dictionary (lexicon tier 1), used 14 times in this hearing's sources (legistar/t2026-1364-hearing-transcript.pdf: 8, legistar/meeting-minutes.pdf: 2, legistar/t2026-1364-hearing-testimony.pdf: 2)
+Office of Technology and Innovation
+
+# source: NYC civic dictionary (lexicon tier 1), used 7 times in this hearing's sources (legistar/meeting-agenda.pdf: 3, legistar/meeting-minutes.pdf: 2, legistar/t2026-1364-hearing-transcript.pdf: 1)
+New York City Council
+
+# source: NYC civic dictionary (lexicon tier 1), used 6 times in this hearing's sources (legistar/t2026-1364-office-of-technology-and-innovation.pdf: 3, NYCC-250-8-2_260318-114223.vtt: 2, legistar/t2026-1364-hearing-transcript.pdf: 1)
+Cyber Command
+
+# source: NYC civic dictionary (lexicon tier 1), used 6 times in this hearing's sources (legistar/t2026-1364-hearing-transcript.pdf: 5, legistar/t2026-1364-office-of-technology-and-innovation.pdf: 1)
+NYPD
+
+# source: NYC civic dictionary (lexicon tier 1), used 5 times in this hearing's sources (legistar/t2026-1364-hearing-transcript.pdf: 3, NYCC-250-8-2_260318-114223.vtt: 2)
+Department of Education
+
+# source: NYC civic dictionary (lexicon tier 1), used 4 times in this hearing's sources (legistar/t2026-1364-hearing-testimony.pdf: 4)
+CUNY
+
+# source: NYC civic dictionary (lexicon tier 1), used 4 times in this hearing's sources (legistar/t2026-1364-hearing-transcript.pdf: 4)
+MWBE
+
+# source: NYC civic dictionary (lexicon tier 1), used 3 times in this hearing's sources (legistar/t2026-1364-office-of-technology-and-innovation.pdf: 3)
+MOCJ
+
+# source: NYC civic dictionary (lexicon tier 1), used 3 times in this hearing's sources (legistar/t2026-1364-office-of-technology-and-innovation.pdf: 3)
+Mayor's Office of Media and Entertainment
+
+# source: NYC civic dictionary (lexicon tier 1), used 2 times in this hearing's sources (legistar/t2026-1364-hearing-transcript.pdf: 2)
+DCLA
+
+# source: NYC civic dictionary (lexicon tier 1), used 2 times in this hearing's sources (legistar/t2026-1364-hearing-transcript.pdf: 1, legistar/t2026-1364-office-of-technology-and-innovation.pdf: 1)
+DOT
+
+# source: NYC civic dictionary (lexicon tier 1), used 2 times in this hearing's sources (legistar/t2026-1364-office-of-technology-and-innovation.pdf: 2)
+MOME
+
+# source: NYC civic dictionary (lexicon tier 1), used 2 times in this hearing's sources (legistar/t2026-1364-office-of-technology-and-innovation.pdf: 2)
+Miscellaneous
+
+# source: NYC civic dictionary (lexicon tier 1), used 2 times in this hearing's sources (legistar/t2026-1364-hearing-transcript.pdf: 1, NYCC-250-8-2_260318-114223.vtt: 1)
+New York City Public Schools
+
+# source: NYC civic dictionary (lexicon tier 1), used 2 times in this hearing's sources (legistar/t2026-1364-hearing-transcript.pdf: 2)
+ODA
+
+# source: NYC civic dictionary (lexicon tier 1), used 2 times in this hearing's sources (legistar/t2026-1364-hearing-testimony.pdf: 1, NYCC-250-8-2_260318-114223.vtt: 1)
+Office of Data Analytics
+
+# source: NYC civic dictionary (lexicon tier 1), used 2 times in this hearing's sources (legistar/t2026-1364-hearing-transcript.pdf: 1, NYCC-250-8-2_260318-114223.vtt: 1)
+Office of Information Privacy
+
+# source: NYC civic dictionary (lexicon tier 1), used once in this hearing's sources (legistar/t2026-1364-hearing-transcript.pdf: 1)
+DHS
+
+# source: NYC civic dictionary (lexicon tier 1), used once in this hearing's sources (legistar/t2026-1364-office-of-technology-and-innovation.pdf: 1)
+DSS
+
+# source: NYC civic dictionary (lexicon tier 1), used once in this hearing's sources (NYCC-250-8-2_260318-114223.vtt: 1)
+Department of Cultural Affairs
+
+# source: NYC civic dictionary (lexicon tier 1), used once in this hearing's sources (legistar/t2026-1364-office-of-technology-and-innovation.pdf: 1)
+Department of Homeless Services
+
+# source: NYC civic dictionary (lexicon tier 1), used once in this hearing's sources (legistar/t2026-1364-office-of-technology-and-innovation.pdf: 1)
+Department of Social Services
+# suggestion (tier 1, used once: legistar/t2026-1364-office-of-technology-and-innovation.pdf: 1): Department of Transportation
+# suggestion (tier 1, used once: legistar/t2026-1364-office-of-technology-and-innovation.pdf: 1): Law Department
+# suggestion (tier 1, used once: legistar/t2026-1364-office-of-technology-and-innovation.pdf: 1): Mayor's Office for Economic Opportunity
+# suggestion (tier 1, used once: legistar/t2026-1364-office-of-technology-and-innovation.pdf: 1): NYC311
+# suggestion (tier 1, used once: legistar/t2026-1364-hearing-transcript.pdf: 1): NYPL
+# suggestion (tier 1, used once: NYCC-250-8-2_260318-114223.vtt: 1): Police Department
+
+# Self-introductions in the Council's captions. Captions are in capitals: write the
+# spelling from another source (testimony, the committee report, a Zoom tile) before
+# un-commenting one. Never add a name from memory. One that matches a name in the
+# official transcript takes that spelling and is active.
+# suggestion (NYCC-250-8-2_260318-114223.vtt 00:00:59): CARMEN DE LA

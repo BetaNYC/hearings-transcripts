@@ -1,0 +1,138 @@
+{
+  "slug": "2026-06-24-technology-artificial-intelligence-student-data",
+  "title": "Oversight - Artificial Intelligence, Student Data, and Privacy in NYC Public Schools",
+  "body": "NYC Council Committee on Education, jointly with the Committee on Technology",
+  "date": "2026-06-24",
+  "start_time_local": "13:00",
+  "timezone": "America/New_York",
+  "location": "Council Chambers, City Hall, New York, NY",
+  "legistar": {
+    "event_id": 22555,
+    "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22555&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+    "agenda_url": "https://nyc.legistar1.com/nyc/meetings/2026/6/22555_A_Committee_on_Technology_26-06-24_Committee_Agenda.pdf"
+  },
+  "legistar_not_hosted": {
+    "int-0412-2026-hearing-testimony-6-24-26.pdf": "it includes members of the public's personal contact details",
+    "int-0684-2026-hearing-testimony-6-24-26.pdf": "it includes members of the public's personal contact details",
+    "int-0853-2026-hearing-testimony-6-24-26.pdf": "it includes members of the public's personal contact details",
+    "int-0959-2026-hearing-testimony-6-24-26.pdf": "it includes members of the public's personal contact details",
+    "int-0960-2026-hearing-testimony-6-24-26.pdf": "it includes members of the public's personal contact details",
+    "t2026-2085-hearing-testimony.pdf": "it includes members of the public's personal contact details"
+  },
+  "video": {
+    "duration_hms": "05:09:27",
+    "council_source_url": "https://councilnyc.viebit.com/vod/?s=true&v=NYCC-PV-CH-CHA_260624-130421.mp4",
+    "internet_archive_url": "",
+    "archive_playable": false
+  },
+  "oversight_topic": {
+    "file": "T2026-2085",
+    "name": "Oversight - Artificial Intelligence, Student Data, and Privacy in NYC Public Schools"
+  },
+  "bills": [
+    {
+      "file": "Int 0412-2026",
+      "name": "Requiring the disclosure of school admissions policies and procedures",
+      "lead_sponsor": "Kevin Riley"
+    },
+    {
+      "file": "Int 0684-2026",
+      "name": "Study on how language access needs and geographic location affect access to early elementary gifted and talented programs",
+      "lead_sponsor": "Susan Zhuang"
+    },
+    {
+      "file": "Int 0853-2026",
+      "name": "Requiring a study on how social and economic factors affect access to special education programs and services",
+      "lead_sponsor": "Susan Zhuang"
+    },
+    {
+      "file": "Int 0959-2026",
+      "name": "Annual reporting on algorithmic tools approved for use in schools",
+      "lead_sponsor": "Eric Dinowitz"
+    },
+    {
+      "file": "Int 0960-2026",
+      "name": "Quarterly reporting on data breaches of algorithmic tools in schools",
+      "lead_sponsor": "Eric Dinowitz"
+    }
+  ],
+  "media": {
+    "audio_opus": {
+      "path": "media/hearing-audio-16k.opus",
+      "format": "Opus audio, 16 kbps mono"
+    },
+    "audio_mp3": {
+      "release_tag": "2026-06-24-technology-artificial-intelligence-student-data",
+      "release_url": "",
+      "asset_name": "hearing-audio-64k.mp3",
+      "bytes": 148539789,
+      "format": "MP3 audio, 64 kbps mono, 16 kHz",
+      "release_published": false
+    }
+  },
+  "transcription": {
+    "engine": "Deepgram",
+    "model": "nova-3",
+    "diarized": true,
+    "generated": "2026-12-03",
+    "keyterms": "hearings/2026-06-24-technology-artificial-intelligence-student-data/lexicon.txt (50 terms, sources in the file); BetaNYC's organization list not used.",
+    "turn_merge_rule": "Consecutive Deepgram segments merged into one turn when they share a speaker cluster and the gap between them is under 5 seconds.",
+    "runs": "One run (2026-12-03), with the hearing's own keyterm list."
+  },
+  "disclosure": "",
+  "context": {
+    "text": "The committee report states that the Committee on Education, chaired by Council Member Eric Dinowitz, and the Committee on Technology, chaired by Council Member Carmen De La Rosa, would hold an oversight hearing on artificial intelligence, student data and privacy in NYC Public Schools, and hear five bills: Int. No. 412 (Riley), Int. No. 684 and Int. No. 853 (Zhuang), and two preconsidered bills by Dinowitz on algorithmic tools in schools (now Int 0959-2026 and Int 0960-2026). It states that those invited to testify included representatives from the Department of Education and the Office of Technology and Innovation, industry representatives and experts, advocacy and legal organizations, students, parents, educators, unions and other members of the public.",
+    "source": "Committee Report, T2026-2085, Committee on Education jointly with the Committee on Technology, June 24, 2026, Introduction (Legistar attachment), legistar/t2026-2085-committee-report.docx"
+  },
+  "chair": "Eric Dinowitz",
+  "council_members_present": [
+    {
+      "name": "Eric Dinowitz",
+      "role": "Council Member"
+    },
+    {
+      "name": "Carmen De La Rosa",
+      "role": "Council Member"
+    },
+    {
+      "name": "Susan Zhuang",
+      "role": "Council Member"
+    },
+    {
+      "name": "Alexa Avilés",
+      "role": "Council Member"
+    },
+    {
+      "name": "Phil Wong",
+      "role": "Council Member"
+    },
+    {
+      "name": "Shahana Hanif",
+      "role": "Council Member"
+    },
+    {
+      "name": "Jennifer Gutiérrez",
+      "role": "Council Member"
+    },
+    {
+      "name": "Rita Joseph",
+      "role": "Council Member"
+    },
+    {
+      "name": "Virginia Maloney",
+      "role": "Council Member"
+    }
+  ],
+  "council_members_present_source": "From the speaker labels (who is heard on the recording), not the committee roster. Eric Dinowitz chairs the Committee on Education and Carmen De La Rosa the Committee on Technology (Legistar). The Council's video is filed under the Committee on Education's meeting; the Legistar documents here are from the Committee on Technology's meeting (event 22555).",
+  "mixed_turns": 90,
+  "naming_sources": "self-introductions, the chair calling on people, the Council's own captions, the Council's official transcript and its list of appearances, and voice clusters",
+  "witness_spelling": "Witness names follow the list of appearances in the Council's official transcript (Legistar attachment \"Hearing Transcript\"), which was also used as a second source for names and disputed words; affiliations follow what each witness said at the hearing. \"Michelle Blomingville\" follows that list for this hearing. Corrections are welcome as GitHub issues.",
+  "known_gaps": [
+    "Speaker names, panels and the clean verbatim edit are AI drafts that passed the automatic checks (scripts/hearing_drafts.py, on the open pull request #26). A person has not yet reviewed every name and every meaning-changing edit against the video (docs/PIPELINE.md stage 8).",
+    "Turns 197, 315, 317 and 319 (02:02:10, 02:50:01, 02:51:28, 02:52:25) are labeled Tara Carrozza (NYC Public Schools). BetaNYC staff checked them against the video on 2026-12-09, and the label is right. The official transcript gives these words to other NYC Public Schools witnesses (Suzanne Sanchez, Miatheresa Pate, Veronica Chellar).",
+    "Turn 397 (03:44:54) is labeled Travis Proof (Fordham University). BetaNYC staff checked it against the video on 2026-12-09, and the label is right. The official transcript gives these words to Edgar Troudt.",
+    "Lisbeth Lucero said at the hearing that she spoke for the Urban Assembly; the official transcript's list of appearances lists her under MOUSE. Her label follows what she said.",
+    "The witness from the Alliance for Quality Education gave one name, Kaiser, at the hearing and in the list of appearances, so the label is \"Kaiser\".",
+    "The word lists for this hearing's word clouds were not reviewed by hand. They reuse the stopwords made for the 2026-10-05 hearing."
+  ]
+}

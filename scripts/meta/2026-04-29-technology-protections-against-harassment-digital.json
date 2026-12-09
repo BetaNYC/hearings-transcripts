@@ -1,0 +1,122 @@
+{
+  "slug": "2026-04-29-technology-protections-against-harassment-digital",
+  "title": "Oversight - Protections against harassment in digital and physical spaces for women and gender expansive people",
+  "body": "NYC Council Committee on Women and Gender Equity, jointly with the Committee on Technology",
+  "date": "2026-04-29",
+  "start_time_local": "10:00",
+  "timezone": "America/New_York",
+  "location": "Committee Room, City Hall, New York, NY",
+  "legistar": {
+    "event_id": 22393,
+    "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22393&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+    "agenda_url": "https://nyc.legistar1.com/nyc/meetings/2026/4/22393_A_Committee_on_Technology_26-04-29_Committee_Agenda.pdf"
+  },
+  "video": {
+    "duration_hms": "01:09:10",
+    "council_source_url": "https://councilnyc.viebit.com/vod/?s=true&v=NYCC-PV-CH-COM_260429-101752.mp4",
+    "internet_archive_url": "",
+    "archive_playable": false
+  },
+  "oversight_topic": {
+    "file": "T2026-1644",
+    "name": "Oversight - Protections against harassment in digital and physical spaces for women and gender expansive people"
+  },
+  "bills": [
+    {
+      "file": "Int 0884-2026",
+      "name": "Reporting on efforts to combat sexual harassment and equal employment opportunity violations at city agencies, and to repeal local law number 101 for the year 2018",
+      "lead_sponsor": "Nantasha Williams"
+    },
+    {
+      "file": "Res 0099-2026",
+      "name": "Declaring May 28 as Menstrual Hygiene Day",
+      "lead_sponsor": "Farah Louis"
+    },
+    {
+      "file": "Res 0250-2026",
+      "name": "Calling on the State to protect LGBTQ+ young people in K-12 schools, as called for in GLSEN’s 2023-2024 “Rise Up for Youth” campaign",
+      "lead_sponsor": "Crystal Hudson"
+    },
+    {
+      "file": "Res 0251-2026",
+      "name": "Calling on Congress to pass the LGBTQIA+ package of legislation currently before Congress",
+      "lead_sponsor": "Crystal Hudson"
+    },
+    {
+      "file": "Res 0252-2026",
+      "name": "Celebrating the contributions of Marsha P. Johnson and Sylvia Rivera to the LGBTQ+ rights movement in the United States",
+      "lead_sponsor": "Crystal Hudson"
+    },
+    {
+      "file": "Res 0352-2026",
+      "name": "Calling on Congress to pass the DEFIANCE Act of 2025 (H.R. 3562)",
+      "lead_sponsor": "Amanda Farías"
+    },
+    {
+      "file": "Res 0393-2026",
+      "name": "Calling on Congress to pass Virginia’s Law (H.R.7467/S.3815)",
+      "lead_sponsor": "Amanda Farías"
+    },
+    {
+      "file": "Res 0449-2026",
+      "name": "Calling on the State to pass the CREEP (ceasing repeated and extremely egregious predatory) Behavior Act (S.3394-A/A.3226-A)",
+      "lead_sponsor": "Sandra Ung"
+    }
+  ],
+  "media": {
+    "audio_opus": {
+      "path": "media/hearing-audio-16k.opus",
+      "format": "Opus audio, 16 kbps mono"
+    },
+    "audio_mp3": {
+      "release_tag": "2026-04-29-technology-protections-against-harassment-digital",
+      "release_url": "",
+      "asset_name": "hearing-audio-64k.mp3",
+      "bytes": 33202989,
+      "format": "MP3 audio, 64 kbps mono, 16 kHz",
+      "release_published": false
+    }
+  },
+  "transcription": {
+    "engine": "Deepgram",
+    "model": "nova-3",
+    "diarized": true,
+    "generated": "2026-12-03",
+    "keyterms": "hearings/2026-04-29-technology-protections-against-harassment-digital/lexicon.txt (35 terms, sources in the file); BetaNYC's organization list not used.",
+    "turn_merge_rule": "Consecutive Deepgram segments merged into one turn when they share a speaker cluster and the gap between them is under 5 seconds.",
+    "runs": "One run (2026-12-03), with the hearing's own keyterm list."
+  },
+  "disclosure": "",
+  "context": {
+    "text": "The committee report states that the Committee on Women and Gender Equity, chaired by Council Member Amanda Farías, and the Committee on Technology, chaired by Council Member Carmen De La Rosa, would hold a joint oversight hearing on protections against harassment in digital and physical spaces for women and gender expansive people, and hear one bill (then Preconsidered T2026-1761, Deputy Speaker Nantasha Williams; now Int 0884-2026) and seven resolutions. It states that those invited to testify included representatives from the Mayor's Office to End Domestic and Gender-Based Violence (ENDGBV), as well as advocates, researchers and other interested stakeholders.",
+    "source": "Committee Report, T2026-1644, Committee on Women and Gender Equity jointly with the Committee on Technology, April 29, 2026, Introduction (Legistar attachment, last modified 2026-04-28), legistar/t2026-1644-committee-report.docx"
+  },
+  "chair": "Amanda Farías",
+  "council_members_present": [
+    {
+      "name": "Amanda Farías",
+      "role": "Council Member"
+    },
+    {
+      "name": "Carmen De La Rosa",
+      "role": "Council Member"
+    },
+    {
+      "name": "Kevin Riley",
+      "role": "Council Member"
+    },
+    {
+      "name": "Shirley Aldebol",
+      "role": "Council Member"
+    }
+  ],
+  "council_members_present_source": "From the speaker labels (who is heard on the recording), not the committee roster. Amanda Farías chairs the Committee on Women and Gender Equity and Carmen De La Rosa the Committee on Technology (Legistar). The Council's video is filed under the Committee on Women and Gender Equity's meeting; the Legistar documents here are from the Committee on Technology's meeting (event 22393).",
+  "mixed_turns": 14,
+  "naming_sources": "self-introductions, the chair calling on people, the Council's own captions, the Council's official transcript and its list of appearances, and voice clusters",
+  "witness_spelling": "Witness names and affiliations follow the list of appearances in the Council's official transcript (Legistar attachment \"Hearing Transcript\"), which was also used as a second source for names and disputed words. Corrections are welcome as GitHub issues.",
+  "known_gaps": [
+    "Speaker names, panels and the clean verbatim edit are AI drafts that passed the automatic checks (scripts/hearing_drafts.py, on the open pull request #26). A person has not yet reviewed every name and every meaning-changing edit against the video (docs/PIPELINE.md stage 8).",
+    "The witness from the Ali Forney Center gave one name, Galloway, at the hearing and in the official transcript's list of appearances, so the label is \"Galloway\".",
+    "The word lists for this hearing's word clouds were not reviewed by hand. They reuse the stopwords made for the 2026-10-05 hearing."
+  ]
+}
