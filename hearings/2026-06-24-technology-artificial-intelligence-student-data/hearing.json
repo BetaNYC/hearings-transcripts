@@ -129,8 +129,8 @@
   "witness_spelling": "Witness names follow the list of appearances in the Council's official transcript (Legistar attachment \"Hearing Transcript\"), which was also used as a second source for names and disputed words; affiliations follow what each witness said at the hearing. \"Michelle Blomingville\" follows that list for this hearing. Corrections are welcome as GitHub issues.",
   "known_gaps": [
     "Speaker names, panels and the clean verbatim edit are AI drafts that passed the automatic checks (scripts/hearing_drafts.py, on the open pull request #26). A person has not yet reviewed every name and every meaning-changing edit against the video (docs/PIPELINE.md stage 8).",
-    "Turns 197, 315, 317 and 319 (02:02:10, 02:50:01, 02:51:28, 02:52:25) are labeled Tara Carrozza (NYC Public Schools), low confidence: Deepgram's voice cluster and the replies (\"Thanks, Tara\") point to her, but the official transcript gives these words to other NYC Public Schools witnesses (Suzanne Sanchez, Miatheresa Pate, Veronica Chellar). Each shows [?].",
-    "Turn 397 (03:44:54) is labeled Travis Proof (Fordham University), low confidence: the voice cluster and \"for our university\" point to him, but the official transcript gives these words to Edgar Troudt. It shows [?].",
+    "Turns 197, 315, 317 and 319 (02:02:10, 02:50:01, 02:51:28, 02:52:25) are labeled Tara Carrozza (NYC Public Schools). BetaNYC staff checked them against the video on 2026-12-09, and the label is right. The official transcript gives these words to other NYC Public Schools witnesses (Suzanne Sanchez, Miatheresa Pate, Veronica Chellar).",
+    "Turn 397 (03:44:54) is labeled Travis Proof (Fordham University). BetaNYC staff checked it against the video on 2026-12-09, and the label is right. The official transcript gives these words to Edgar Troudt.",
     "Lisbeth Lucero said at the hearing that she spoke for the Urban Assembly; the official transcript's list of appearances lists her under MOUSE. Her label follows what she said.",
     "The witness from the Alliance for Quality Education gave one name, Kaiser, at the hearing and in the list of appearances, so the label is \"Kaiser\".",
     "The word lists for this hearing's word clouds were not reviewed by hand. They reuse the stopwords made for the 2026-10-05 hearing."
@@ -141,9 +141,9 @@
     "words": 48116,
     "duration_sec": 18567.432,
     "confidence_counts": {
-      "high": 404,
+      "high": 409,
       "medium": 70,
-      "low": 14
+      "low": 9
     },
     "unidentified_turns": 3,
     "legistar_documents": 52

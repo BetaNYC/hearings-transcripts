@@ -249,73 +249,73 @@ Speaker names: AI drafts from self-introductions, chair call-outs, the Council's
 
 [01:09:59] Lisa Gelobter (OTI): And you can correct me if I'm wrong, but my understanding is actually that, the two, vendors that we partner with are actually responsible for also going out and engaging folks at NYCHA to try to understand this. So it's not. It's it's part of their responsibility as well. Got it. Thank you. Can can I make one correction that I said earlier? I'm so sorry. I, when we were referring to three one one, I inadvertently used the word citizen. I meant resident. Sorry. New York. White House was a different com... Words. I'm still getting used to the words. No worries. No worries.
 
-[01:10:30] CM Carmen De La Rosa [?]: Okay. I have some follow-up questions. Let me start with, thank you. Second coffee of the day. Big Apple Connect. So I did have a question. In your testimony, it says that Charter and Altice, I guess it says both companies put in $1,200,000 in private investment for supporting digital literacy?
+[01:10:30] CM Carmen De La Rosa: Okay. I have some follow-up questions. Let me start with, thank you. Second coffee of the day. Big Apple Connect. So I did have a question. In your testimony, it says that Charter and Altice, I guess it says both companies put in $1,200,000 in private investment for supporting digital literacy?
 
 [01:10:53] Lisa Gelobter (OTI): Yes. Can you go into that a little bit? Yeah. Yes. And I just want to be specific because I asked that very same question. It is 1,200,000 combined, so it's not 1,200,000 each. And so... Yes. I was pushing for it. So in terms of specific specific initiatives, is that what you're asking about? Like, are they actually gonna Yeah. Spend that money? Yeah. I'm gonna hand it back over to DC. Sorry. I know their first names. I swear.
 
 [01:11:25] Chantal Senatus (OTI): Thank you, CTO. Okay. Thank you, CTO. So under the contract, there are two programs that the providers are contributing to. One is Neighborhood Tech Help. And Neighborhood Tech Help is a digital advocacy program that offers free, easy to access, one on one technology support for Big Apple Connect end users and other New Yorkers to help them become more comfortable using technology devices, connecting to the Internet, and setting up Internet accounts and improving their technological skills. Mhmm. That program is managed by AC Wright who you just heard from before. Okay. Additionally, there is a program that the providers are standing up on their own, which started in, I think it launched in December, the Big Apple Connect virtual digital literacy program. So that is where, essentially, they partner with vendors to essentially create content, online content. Okay. So it's online and live, a minimum of two months, two monthly virtual events. And, essentially, it covers topics like, employment searches and advancement, digital skills, educational resources, digital safety, cybersecurity and privacy, and any other, like, programs that we think are important, we collaborate with them to create those on that platform. Great. Thank you for clarifying that. No problem. And now going into... Back to My City,
 
-[01:12:53] CM Carmen De La Rosa [?]: contracts. I wanna ask a little bit about... And I know my colleagues asked about, like, how many contracts are currently registered for work related to my city, and we heard one seventeen was the number we heard. What is the total dollar value of these contracts?
+[01:12:53] CM Carmen De La Rosa: contracts. I wanna ask a little bit about... And I know my colleagues asked about, like, how many contracts are currently registered for work related to my city, and we heard one seventeen was the number we heard. What is the total dollar value of these contracts?
 
 [01:13:10] Lisa Gelobter (OTI): I will defer to DC Choi.
 
 [01:13:13] Ruby Choi (OTI): So total dollar value of those contracts is 1 thirties... 135,000,000.
 
-[01:13:20] CM Carmen De La Rosa [?]: Under 35,000,000. And do you know the typical duration of a contract from my city?
+[01:13:20] CM Carmen De La Rosa: Under 35,000,000. And do you know the typical duration of a contract from my city?
 
 [01:13:26] Ruby Choi (OTI): So every contract, may have a different duration because of the scope of work. They can range from a few months to a year depending on what they're building.
 
-[01:13:36] CM Carmen De La Rosa [?]: Okay. Can you break down a little bit for us? Give us some clarity on this side on the procurement meth... Method for the contracts. For example, how many were delivery order as part of a master service agreement? And were any non bid emergency contracts? No bid emergency contracts. Right.
+[01:13:36] CM Carmen De La Rosa: Okay. Can you break down a little bit for us? Give us some clarity on this side on the procurement meth... Method for the contracts. For example, how many were delivery order as part of a master service agreement? And were any non bid emergency contracts? No bid emergency contracts. Right.
 
 [01:13:53] Ruby Choi (OTI): So we always use the best procurement method, for the scope of work that we need. I mentioned there's a 117 contracts. Mhmm. 26 of them are direct orders, which is what I I I think you mean, leveraging, these reseller contracts.
 
-[01:14:11] CM Carmen De La Rosa [?]: 26. 26.
+[01:14:11] CM Carmen De La Rosa: 26. 26.
 
 [01:14:12] Ruby Choi (OTI): Yeah. All the other ones are MWBE, solicitation. So they were all competitive... Competitively bid solicitations.
 
-[01:14:23] CM Carmen De La Rosa [?]: There are several capital projects related to My City portal ex... Port... Portal explicitly centered around the subject matter experts, meaning consultants. How many capital projects related to My City currently fund third party vendors?
+[01:14:23] CM Carmen De La Rosa: There are several capital projects related to My City portal ex... Port... Portal explicitly centered around the subject matter experts, meaning consultants. How many capital projects related to My City currently fund third party vendors?
 
 [01:14:36] Ruby Choi (OTI): So, I our understanding, my understanding of that question is any, subject matter experts that were attached to the contracts that I mentioned. Mhmm. There are only two, capital projects, and there are consultants, supporting multiple programs under my city. So child care application, the business services. So I can definitely give you more information if you
 
-[01:15:05] CM Carmen De La Rosa [?]: Okay.
+[01:15:05] CM Carmen De La Rosa: Okay.
 
 [01:15:06] Ruby Choi (OTI): Have further questions.
 
-[01:15:10] CM Carmen De La Rosa [?]: Okay. I wanna, move on to the Office of Algorithmic Accountability. In November 2025, right here in her unlimited wisdom, Former chair Gutirez passed a law that would create the office, the GUARD Act, which among other things created the independent office of algorithmic data, accountability within OTI. This office is charged with auditing, monitoring, and regulating agency AI tools as well as investigating public complaints. To date, how much money has OTI allocated for the creation of the office?
+[01:15:10] CM Carmen De La Rosa: Okay. I wanna, move on to the Office of Algorithmic Accountability. In November 2025, right here in her unlimited wisdom, Former chair Gutirez passed a law that would create the office, the GUARD Act, which among other things created the independent office of algorithmic data, accountability within OTI. This office is charged with auditing, monitoring, and regulating agency AI tools as well as investigating public complaints. To date, how much money has OTI allocated for the creation of the office?
 
 [01:15:47] Lisa Gelobter (OTI): Yeah. Thanks for the question. Yes. We have done work and planning, and we are standing up what needs to be stood up, I think, by June. So that is all a work in progress. In terms of the actual monies, executed against it, I will once again defer to DC Choi. Yeah.
 
 [01:16:05] Ruby Choi (OTI): So we are, reviewing the scope needed to accomplish the local law. We're working with OMB. We're trying to evaluate our existing resources to see if we can fulfill that. We have had conversations with city hall leadership about appointing the director of the office. Mhmm. So we hope to accomplish that by by June.
 
-[01:16:24] CM Carmen De La Rosa [?]: Do we have an estimate for how much it will cost for creating the office?
+[01:16:24] CM Carmen De La Rosa: Do we have an estimate for how much it will cost for creating the office?
 
 [01:16:31] Ruby Choi (OTI): We are we are continuing to assess what our internal, priorities are and,
 
 [01:16:37] Lisa Gelobter (OTI): the needs to accomplish the goals of the local law. So we are in discussions. Okay. And I'm assuming that the staffing level when all of that is also up for discussion. Correct. Okay. And, again, just to build on that, I think the idea is for us to actually really think about what's required and what the outcomes we are shooting for, and that will define how we need to staff it. Great.
 
-[01:16:56] CM Carmen De La Rosa [?]: Okay. I did that. Okay. I wanna ask about citywide contracts. OTI holds a number of citywide contracts for technology related services provided to all city agencies, for example, the Microsoft Software Suite and telecommunication services. How many citywide contracts does OTI hold and for what services exactly?
+[01:16:56] CM Carmen De La Rosa: Okay. I did that. Okay. I wanna ask about citywide contracts. OTI holds a number of citywide contracts for technology related services provided to all city agencies, for example, the Microsoft Software Suite and telecommunication services. How many citywide contracts does OTI hold and for what services exactly?
 
 [01:17:21] Lisa Gelobter (OTI): Thank you for that question. Yeah. I... It's... That's one of the things that I have learned, is just how much we are supporting the other agencies by providing these master contracts that they can, pull from. So it's really great that we have created these unified vehicles. In terms of which ones exist and how much they are spending on, I will defer to DC Pemberton.
 
 [01:17:43] Edwin Pemberton (OTI): Thank you, CTO. So total... Far as, OTI total contracts, we have approximately 224
 
-[01:17:52] CM Carmen De La Rosa [?]: Can you say it again? 224 contracts. And
+[01:17:52] CM Carmen De La Rosa: Can you say it again? 224 contracts. And
 
 [01:17:56] Edwin Pemberton (OTI): some of these contracts, we go go to work with agencies to create, like, enterprise license agreements. So it it evolves into something where agencies had contracts by themselves. We we work with Microsoft as a vendor. We bring in their licenses together. Mhmm. We save money far as, you know, increase volume and leveraging. And we create these multiyear contracts so the current agencies can use it and new agencies who have that need could actually piggyback as well. Okay.
 
-[01:18:27] CM Carmen De La Rosa [?]: Do you have, how does OTI negotiate these contracts?
+[01:18:27] CM Carmen De La Rosa: Do you have, how does OTI negotiate these contracts?
 
 [01:18:34] Edwin Pemberton (OTI): Well, the first starts from, most of the time, a lot of vendors understand that the cities have have savings, needs. They come to us. They actually put together, some proof of concept. Mhmm. From that concept, we validate with each agency's CIO, CFOs, and then we come back to that that agency, that vendor to actually negotiate. In in addition to negotiating, we'd set out for, private benchmarking Mhmm. To validate national pricing. And after we finish our proposal, submit it to OMB, and they also do QC on exactly the benefits of... And entering those agreements. Okay.
 
-[01:19:16] CM Carmen De La Rosa [?]: Does... Do contracts under OTI have subcontracting limits? What transparency... What is the transparency for examining subcontractors within the contracts?
+[01:19:16] CM Carmen De La Rosa: Does... Do contracts under OTI have subcontracting limits? What transparency... What is the transparency for examining subcontractors within the contracts?
 
 [01:19:27] Edwin Pemberton (OTI): At OTI, we validate that all our contracts have to be going through MWBE programs first. Mhmm. When they don't go through MWBE programs, we make sure that's... There's there's still that 30% subcontracting from that that prime should be... That 30... That's the limit. Right. Okay.
 
-[01:19:46] CM Carmen De La Rosa [?]: Okay. That that tracks. Okay. And then does OTI hold any no bid emergency contracts?
+[01:19:46] CM Carmen De La Rosa: Okay. That that tracks. Okay. And then does OTI hold any no bid emergency contracts?
 
 [01:19:56] Edwin Pemberton (OTI): No. We do not hold any no bid emergency contracts.
 
-[01:20:04] CM Carmen De La Rosa [?]: Do you believe that chain... That any changes need to be made to the process for securing citywide contracts?
+[01:20:04] CM Carmen De La Rosa: Do you believe that chain... That any changes need to be made to the process for securing citywide contracts?
 
 [01:20:13] Lisa Gelobter (OTI): I'll let you go first.
 
@@ -325,29 +325,29 @@ Speaker names: AI drafts from self-introductions, chair call-outs, the Council's
 
 [01:20:43] Lisa Gelobter (OTI): Yeah. And I would just... Similarly, I do think we have to explore, how the interaction between OTI and agencies work now. Are there more opportunities we could do it? I think, you know, some of the ones that are obvious are forward facing, right, like Microsoft, but there's also a lot of, back... Like, behind the scenes, contracts. And so I think the right approach is understanding what other agencies need, what they're using, and are there economies of scale that we could get if we brought it into one. But, also, we wanna allow the agencies to be as nimble as they need to be. Right? We don't want to put blockers into place for them to get the work done. So that's that balance that we have to do. Great. Thank you for answering those questions. I'm gonna ask about Lincoln NYC, and then I'm a pass it to customer Ruby Gutirez.
 
-[01:21:30] CM Carmen De La Rosa [?]: Launched in 2015, Link NYC aims to replace public pay phones with kiosks that offer free colleague mobile device charging access to 911 and 311. Link NYC also began installing five g towers across the city. The program operates on a franchise agreement. The contract company pays the city for the use of sidewalk space and operates the kiosk generating the... Their profit from advertising revenue. In fiscal two thousand nineteen, City Bridge, the company that to this day operates Lincoln YC Kiosk, only paid 2,600,000 of the 32,300,000 owed to the city under the terms of the agreement. Under the terms of the franchise agreement, how much did City Bridge owe the city in fiscal twenty five, and how much did they pay? Sorry. I didn't hear that. Under... Yeah. I didn't hear that last part of this.... Much did City Bridge... Does City Bridge owe the city in fiscal twenty five, and how much did they pay? Got it. I am going to defer to,
+[01:21:30] CM Carmen De La Rosa: Launched in 2015, Link NYC aims to replace public pay phones with kiosks that offer free colleague mobile device charging access to 911 and 311. Link NYC also began installing five g towers across the city. The program operates on a franchise agreement. The contract company pays the city for the use of sidewalk space and operates the kiosk generating the... Their profit from advertising revenue. In fiscal two thousand nineteen, City Bridge, the company that to this day operates Lincoln YC Kiosk, only paid 2,600,000 of the 32,300,000 owed to the city under the terms of the agreement. Under the terms of the franchise agreement, how much did City Bridge owe the city in fiscal twenty five, and how much did they pay? Sorry. I didn't hear that. Under... Yeah. I didn't hear that last part of this.... Much did City Bridge... Does City Bridge owe the city in fiscal twenty five, and how much did they pay? Got it. I am going to defer to,
 
 [01:22:26] Lisa Gelobter (OTI): DC Pemberton for that answer.
 
 [01:22:34] Edwin Pemberton (OTI): Currently, City Bridge is is up to date Mhmm. With with their payments. Mhmm. And I'll get you that number in a second.
 
-[01:22:45] CM Carmen De La Rosa [?]: For fiscal twenty five and twenty six so far?
+[01:22:45] CM Carmen De La Rosa: For fiscal twenty five and twenty six so far?
 
 [01:22:51] Edwin Pemberton (OTI): Yeah. Yes. Okay. One second.
 
 [01:22:54] Edwin Pemberton (OTI): Sorry. So City Bridge, has paid the city out of the 87,500,000 that's owed, in in the overall proposal. They have, paid 48,400,000 to the city.
 
-[01:23:12] CM Carmen De La Rosa [?]: Okay. What is OTI's projection that they will owe in the out years?
+[01:23:12] CM Carmen De La Rosa: Okay. What is OTI's projection that they will owe in the out years?
 
 [01:23:26] Edwin Pemberton (OTI): Roughly, right now, they they
 
 [01:23:29] Lisa Gelobter (OTI) [?]: the less than 50% there. So the difference is already in the grid. Mhmm. We could send you the... Those contracts. That would be great. I'm sorry. Mhmm. Can I ask, is there a cons? I don't know if I'm supposed to do this, but is there a concern about their payments? We just wanna make sure that we are tracking and that we know
 
-[01:23:47] CM Carmen De La Rosa [?]: how much of the payment has been made just for... Okay. Thanks. And then do we know how often City Bridge makes the payment to the city, has made payments to the city on time since fiscal two thousand nineteen? So just to track how much they've paid and if they're paying on time.
+[01:23:47] CM Carmen De La Rosa: how much of the payment has been made just for... Okay. Thanks. And then do we know how often City Bridge makes the payment to the city, has made payments to the city on time since fiscal two thousand nineteen? So just to track how much they've paid and if they're paying on time.
 
 [01:24:10] Edwin Pemberton (OTI): We meet quarterly with with with City Bridge, and we have no problems with it... With them paying on time. Okay. Otherwise, we would have, excluded penalties.
 
-[01:24:21] CM Carmen De La Rosa [?]: Okay. Great. Thank you for clarifying. I'll pass it to council member Gutirez.
+[01:24:21] CM Carmen De La Rosa: Okay. Great. Thank you for clarifying. I'll pass it to council member Gutirez.
 
 [01:24:26] CM Jennifer Gutiérrez: Thank you, chair. I just had one more question about the MyCity app. My apologies. Oh, no. About Big Apple Connect. It's a lot. It's lot. So about the Big Apple Connect, I think, you know, I think I think the the questions were great, and I I do believe that there... There's, like, an immense service there. And, at least for the folks in my community that are registered that do have the service, I think for the most part, they're very happy with it, and and it's great to be able to connect. I was very happy, later in in the last term to hear that OTI had put together this digital equity roadmap because those were a lot of my questions in the beginning about connecting public housing residents, to NYCHA and really, like, missing an opportunity to connect them with, you know, the tools to use that. So I'm encouraged by that. I just wanted to ask for the future of Big Apple. Can I think? Because I know... I believe it's it's funded, and I'm sorry if I missed that. That's okay. We...
 

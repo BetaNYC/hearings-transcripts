@@ -82,7 +82,7 @@
   "witness_spelling": "OTI witnesses' names follow the list of appearances in the Council's official transcript (Legistar attachment \"Hearing Transcript\"), except \"Lisa Gelobter\": that list prints \"Geloter\", while the same transcript's text and the September 9 hearing's list spell it Gelobter. The official transcript was used as a second source for names and disputed words; corrections are welcome as GitHub issues.",
   "known_gaps": [
     "Speaker names, panels and the clean verbatim edit are AI drafts that passed the automatic checks (scripts/hearing_drafts.py, on the open pull request #26). A person has not yet reviewed every name and every meaning-changing edit against the video (docs/PIPELINE.md stage 8).",
-    "Turns 122 to 171 (01:10:30 to 01:24:21) disagree with the official transcript. These turns are labeled as Council Member Carmen De La Rosa, low confidence, because of the voice cluster and her \"I'll pass it to Council Member Gutiérrez\" at turn 171; the official transcript heads the same questions COUNCIL MEMBER HANIF. Every such turn shows [?].",
+    "Turns 122 to 171 (01:10:30 to 01:24:21): the questions in these turns are labeled Council Member Carmen De La Rosa. BetaNYC staff checked them against the video on 2026-12-09, and the label is right. The official transcript heads the same questions COUNCIL MEMBER HANIF.",
     "The word lists for this hearing's word clouds were not reviewed by hand. They reuse the stopwords made for the 2026-10-05 hearing."
   ],
   "stats": {
@@ -91,9 +91,9 @@
     "words": 18246,
     "duration_sec": 6856.956,
     "confidence_counts": {
-      "high": 187,
+      "high": 207,
       "medium": 27,
-      "low": 24
+      "low": 4
     },
     "unidentified_turns": 1,
     "legistar_documents": 4

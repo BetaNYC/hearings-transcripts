@@ -46,7 +46,7 @@ Council Members heard on the recording: Carmen De La Rosa (Council Member); Joan
 ## Counts
 
 - Turns: 383; speakers (name and role pairs): 25; words (unedited Deepgram transcript): 28695
-- Speaker-name confidence by turn: high 345, medium 32, low 6
+- Speaker-name confidence by turn: high 347, medium 32, low 4
 - Turns with no identified speaker (category `unidentified`): 4
 
 Speaker categories (derived from the role, see the repository README for the rule):
@@ -95,7 +95,7 @@ others_count, z`. Built by `scripts/build_wordclouds.py`; groups and word lists 
 - Talk time is approximate: 82 turns contain two voices. It runs from each turn's start to its end, so it
   includes short pauses (under 5 seconds) inside a turn. They are marked `mixed` in `turns.csv`; check the video before quoting one of them.
 - Speaker names, panels and the clean verbatim edit are AI drafts that passed the automatic checks (scripts/hearing_drafts.py, on the open pull request #26). A person has not yet reviewed every name and every meaning-changing edit against the video (docs/PIPELINE.md stage 8).
-- Turns 264 and 266 (02:18:12, 02:19:11) are labeled Council Member Lincoln Restler, low confidence: Deepgram's voice cluster is his, but the official transcript heads them COUNCIL MEMBER RILEY. Both show [?].
+- Turns 264 and 266 (02:18:12, 02:19:11) are labeled Council Member Lincoln Restler. BetaNYC staff checked them against the video on 2026-12-09, and the label is right. The official transcript heads them COUNCIL MEMBER RILEY.
 - The Majority Leader is called only "Abreu" at the hearing; his first name, Shaun, comes from the Legistar roster.
 - Lincoln Restler and Shaun Abreu are not in the official transcript's list of Council Members present; the meeting minutes list both.
 - The word lists for this hearing's word clouds were not reviewed by hand. They reuse the stopwords made for the 2026-10-05 hearing.

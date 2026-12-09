@@ -114,7 +114,7 @@
   "witness_spelling": "Witness names and titles follow the list of appearances in the Council's official transcript (Legistar attachment \"Hearing Transcript\"), which was also used as a second source for names and disputed words. \"Michele Blondmonville\" follows that list for this hearing (she says \"Michele Ann\" when she introduces herself). Corrections are welcome as GitHub issues.",
   "known_gaps": [
     "Speaker names, panels and the clean verbatim edit are AI drafts that passed the automatic checks (scripts/hearing_drafts.py, on the open pull request #26). A person has not yet reviewed every name and every meaning-changing edit against the video (docs/PIPELINE.md stage 8).",
-    "Turns 264 and 266 (02:18:12, 02:19:11) are labeled Council Member Lincoln Restler, low confidence: Deepgram's voice cluster is his, but the official transcript heads them COUNCIL MEMBER RILEY. Both show [?].",
+    "Turns 264 and 266 (02:18:12, 02:19:11) are labeled Council Member Lincoln Restler. BetaNYC staff checked them against the video on 2026-12-09, and the label is right. The official transcript heads them COUNCIL MEMBER RILEY.",
     "The Majority Leader is called only \"Abreu\" at the hearing; his first name, Shaun, comes from the Legistar roster.",
     "Lincoln Restler and Shaun Abreu are not in the official transcript's list of Council Members present; the meeting minutes list both.",
     "The word lists for this hearing's word clouds were not reviewed by hand. They reuse the stopwords made for the 2026-10-05 hearing."
@@ -125,9 +125,9 @@
     "words": 28695,
     "duration_sec": 11486.16,
     "confidence_counts": {
-      "high": 345,
+      "high": 347,
       "medium": 32,
-      "low": 6
+      "low": 4
     },
     "unidentified_turns": 4,
     "legistar_documents": 4

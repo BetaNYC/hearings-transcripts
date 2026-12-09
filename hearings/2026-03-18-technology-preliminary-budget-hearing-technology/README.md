@@ -44,7 +44,7 @@ Council Members heard on the recording: Carmen De La Rosa (Council Member); Lind
 ## Counts
 
 - Turns: 238; speakers (name and role pairs): 16; words (unedited Deepgram transcript): 18246
-- Speaker-name confidence by turn: high 187, medium 27, low 24
+- Speaker-name confidence by turn: high 207, medium 27, low 4
 - Turns with no identified speaker (category `unidentified`): 1
 
 Speaker categories (derived from the role, see the repository README for the rule):
@@ -93,7 +93,7 @@ others_count, z`. Built by `scripts/build_wordclouds.py`; groups and word lists 
 - Talk time is approximate: 27 turns contain two voices. It runs from each turn's start to its end, so it
   includes short pauses (under 5 seconds) inside a turn. They are marked `mixed` in `turns.csv`; check the video before quoting one of them.
 - Speaker names, panels and the clean verbatim edit are AI drafts that passed the automatic checks (scripts/hearing_drafts.py, on the open pull request #26). A person has not yet reviewed every name and every meaning-changing edit against the video (docs/PIPELINE.md stage 8).
-- Turns 122 to 171 (01:10:30 to 01:24:21) disagree with the official transcript. These turns are labeled as Council Member Carmen De La Rosa, low confidence, because of the voice cluster and her "I'll pass it to Council Member Gutiérrez" at turn 171; the official transcript heads the same questions COUNCIL MEMBER HANIF. Every such turn shows [?].
+- Turns 122 to 171 (01:10:30 to 01:24:21): the questions in these turns are labeled Council Member Carmen De La Rosa. BetaNYC staff checked them against the video on 2026-12-09, and the label is right. The official transcript heads the same questions COUNCIL MEMBER HANIF.
 - The word lists for this hearing's word clouds were not reviewed by hand. They reuse the stopwords made for the 2026-10-05 hearing.
 - The video has not been uploaded to the Internet Archive yet.
 - The full-quality MP3 has not been published as a GitHub Release yet.
