@@ -21,7 +21,12 @@ inside this repository) and a state file `pipeline.json` in it. Stages, in order
 | lexicon-drafted | `hearing_lexicon.py` wrote `lexicon-draft.txt`; the run stops here | **a person**: edit, then `approve` |
 | approved | `lexicon.txt` and its sha256 recorded: the yes to pay for transcription | the next run, if it has `--transcriber` |
 | transcribing | the paid call has been started; never started twice | the transcriber |
-| transcribed | `deepgram-intermediate.json`, the raw transcript, and their checks | phase 2 (AI drafts) or a person |
+| transcribed | `deepgram-intermediate.json`, the raw transcript, and their checks | the next run with `--ai-cmd`, or a person |
+| drafts-ready | AI drafts in `drafts/` passed their checks (`hearing_drafts.py`); `drafts/REVIEW.md` | **a person** reviews (PIPELINE.md stage 8) |
+
+When the official transcript is in and the hearing is published on origin/main, the run compares
+every published speaker name with it (`hearing_names.py`) and, for a misspelling, opens a
+correction pull request on its own branch (never merged by the pipeline).
 
 After the post-hearing re-fetch, the run looks for the Council's official transcript once a week
 (`fetch_legistar.py --transcript-only`, this hearing's own event and matters only) until it appears
@@ -414,7 +419,71 @@ def stage_transcribe(run: Run, hdir: Path, st: dict, transcriber: Path, py: str)
     run.notice("done", f"Technology hearing {st['date']} transcribed ({d}); ready for speaker naming.")
 
 
-def advance(run: Run, hdir: Path, db: Path, today: Date, transcriber: Path | None, transcriber_py: str) -> None:
+def stage_drafts(run: Run, hdir: Path, st: dict, db: Path, ai: dict) -> None:
+    """Phase 2: AI drafts of names, panels and the clean edit. Tried once; never re-run alone."""
+    import hearing_drafts as hd
+    if st.get("drafts_attempted_at"):
+        return
+    st["drafts_attempted_at"] = now_utc()
+    save(hdir, st)
+    try:
+        checks = hd.draft(hdir, st, db, ai["cmd"], ai.get("operator", "unknown"), ai.get("machine", "unknown"))
+    except (OSError, ValueError, KeyError, json.JSONDecodeError) as e:
+        set_stage(st, "needs-person", f"AI drafts stopped: {type(e).__name__}: {e}")
+        run.notice("failure", f"{st['slug']}: AI drafts stopped: {e}")
+        return
+    hd.write_review(hdir, st, checks)
+    st["checks"]["drafts"] = {k: {"ok": v["ok"], "errors": len(v["errors"]), "warnings": len(v["warnings"])}
+                              for k, v in checks.items()}
+    review = hdir / "drafts" / "REVIEW.md"
+    if hd.all_ok(checks):
+        n = len((checks.get("names") or {}).get("errors", []))
+        set_stage(st, "drafts-ready", f"AI drafts passed their structural checks; {n} names need a source")
+        run.notice("done", f"Technology hearing {st['date']}: AI drafts of names, panels and the clean edit are "
+                           f"ready for review ({n} names need a source). Start with {review}")
+    else:
+        bad = [k for k in hd.STRUCTURAL if not (checks.get(k) or {}).get("ok")]
+        set_stage(st, "needs-person", f"AI drafts failed checks: {', '.join(bad)}")
+        run.notice("failure", f"{st['slug']}: AI drafts failed checks ({', '.join(bad)}); see {review}")
+
+
+NAMES_FINAL = ("agree", "pr-opened", "branch-exists", "committed", "failed")
+
+
+def stage_names_recheck(run: Run, hdir: Path, st: dict, today: Date, names: dict) -> None:
+    """Once the official transcript is in and the hearing is published, compare every published
+    speaker name with it and open a correction pull request for any misspelling (hearing_names.py).
+    Done once; a hearing not yet published is tried again on later runs."""
+    if (st.get("official_transcript") or {}).get("status") != "found":
+        return
+    if (st.get("names_recheck") or {}).get("status") in NAMES_FINAL:
+        return
+    import hearing_names as hn
+    try:
+        res = hn.correct(hdir, st, today.isoformat(), names["repo"], names.get("gh", "gh"),
+                         fetch=not names.get("fetched"))
+        names["fetched"] = True  # one `git fetch` per run
+    except (RuntimeError, OSError, ValueError, KeyError) as e:
+        res = {"status": "failed", "errors": [f"{type(e).__name__}: {e}"]}
+    if res["status"] in ("not-published", "no-official-transcript"):
+        return
+    st["names_recheck"] = res | {"at": now_utc()}
+    fixes = ", ".join(f"{a} -> {b}" for a, b in res.get("fix", []))
+    if res["status"] == "agree":
+        run.notice("done", f"Technology hearing {st['date']}: every published speaker name agrees with the "
+                           f"Council's official transcript" + (f"; not in it: {', '.join(res['not_found'])}"
+                                                               if res.get("not_found") else ""))
+    elif res["status"] == "pr-opened":
+        run.notice("done", f"Technology hearing {st['date']}: name correction PR opened ({fixes}): {res.get('pr', '')}")
+    elif res["status"] == "failed":
+        run.notice("failure", f"{st['slug']}: name recheck stopped ({'; '.join(res.get('errors', []))[:300]}); "
+                              f"fixes found: {fixes or 'none'}")
+    else:
+        run.notice("done", f"{st['slug']}: name recheck {res['status']} ({fixes}) on {res.get('branch', '')}")
+
+
+def advance(run: Run, hdir: Path, db: Path, today: Date, transcriber: Path | None, transcriber_py: str,
+            ai: dict | None = None, names: dict | None = None) -> None:
     st = load(hdir)
     try:
         if st["stage"] == "queued" and stage_fetch(run, hdir, st):
@@ -423,12 +492,16 @@ def advance(run: Run, hdir: Path, db: Path, today: Date, transcriber: Path | Non
             stage_lexicon(run, hdir, st, db)
         if st["stage"] == "approved" and transcriber:
             stage_transcribe(run, hdir, st, transcriber, transcriber_py)
+        if st["stage"] == "transcribed" and ai and ai.get("cmd"):
+            stage_drafts(run, hdir, st, db, ai)
         elif st["stage"] == "transcribing":
             set_stage(st, "needs-person", "found mid-transcription from an earlier run; not retried")
             run.notice("failure", f"{st['slug']}: an earlier transcription did not finish; not retried")
         if st["stage"] not in ("queued",):
             stage_refetch(run, hdir, st, today)
             stage_transcript_watch(run, hdir, st, today)
+            if names:
+                stage_names_recheck(run, hdir, st, today, names)
     finally:
         save(hdir, st)
 
@@ -452,8 +525,10 @@ def cmd_run(a) -> int:
             hdir = queue(root, h)
             if hdir:
                 new.append(h.slug)
+    names = None if a.no_names_pr or a.no_network else {"repo": a.repo, "gh": a.gh}
     for slug, hdir in sorted(known(root).items(), key=lambda kv: kv[0], reverse=True):
-        advance(run, hdir, a.db, today, a.transcriber, a.transcriber_python)
+        advance(run, hdir, a.db, today, a.transcriber, a.transcriber_python,
+                {"cmd": a.ai_cmd, "operator": a.operator, "machine": a.machine} if a.ai_cmd else None, names)
     summary = {"at": now_utc(), "queued": new, "notices": run.notices,
                "stages": {s: load(d)["stage"] for s, d in known(root).items()},
                "blocked": run.blocked}
@@ -582,6 +657,17 @@ def main(argv: list[str] | None = None) -> int:
                    help="path to BetaNYC's workspace deepgram_transcribe.py; without it, approved hearings wait")
     r.add_argument("--transcriber-python", default=sys.executable,
                    help="Python that runs the transcriber (it needs the Deepgram SDK)")
+    r.add_argument("--ai-cmd", help="AI command for the phase 2 drafts (prompt on stdin), e.g. 'claude -p ...'; "
+                                    "without it, transcribed hearings wait for a person")
+    r.add_argument("--operator", default=os.environ.get("HEARINGS_OPERATOR", "unknown"),
+                   help="who runs this, written into the AI prompts")
+    r.add_argument("--machine", default=os.environ.get("HEARINGS_MACHINE", "unknown"))
+    r.add_argument("--repo", type=Path, default=HERE.parent,
+                   help="hearings-transcripts checkout whose origin/main is published (default: this one); "
+                        "name corrections branch from it in their own worktree")
+    r.add_argument("--gh", default="gh", help="GitHub CLI used to open a name-correction pull request")
+    r.add_argument("--no-names-pr", action="store_true",
+                   help="do not compare published names with the official transcript or open a PR")
     f = sub.add_parser("fetch", help="download and check one queued hearing now")
     f.add_argument("hearing", help="slug or Legistar event id")
     p = sub.add_parser("approve", help="approve a hearing's keyterm list, and so its paid transcription")
