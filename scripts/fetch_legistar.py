@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Download a NYC Council hearing's Legistar record and every attachment.
 
-Python 3.11 to 3.14, standard library only.
+Python 3.11 to 3.15, standard library only.
 
     LEGISTAR_TOKEN=... python3 scripts/fetch_legistar.py 22795 --out <dir> [--out <copy-dir>]
 
@@ -28,6 +28,9 @@ Writes to the first --out folder, then copies to every other --out:
 - the attachments, named `<matter-file>-<attachment-name>.<ext>`, lowercased with runs of other
   characters turned into `-` (the rule used for the 2026-10-05 post-hearing download).
 
+Every request goes through `council_http.py`: one at a time, at least 2 seconds apart, and a
+403 or 429 stops the run (exit 4) with no retry.
+
 Only files on Legistar's own hosts are downloaded. An attachment that is a hyperlink to some
 other site is listed in the README, not fetched. Re-running is safe: every file is rewritten.
 """
@@ -47,6 +50,11 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from council_http import EXIT_BLOCKED, CouncilBlocked, paced_urlopen  # noqa: E402
+
+GONE_CODES = (404, 410)  # an attachment Legistar lists but does not serve
 
 SCRIPT = "fetch_legistar"
 API = "https://webapi.legistar.com/v1/nyc"
@@ -172,8 +180,9 @@ def readme_text(event: dict, matters: dict[int, dict], rows: list[dict], skipped
         lines.append(f"| {r['matter_file']} | [{name}]({r['legistar_url']}) | {r['last_modified_utc']} | "
                      f"`{r['filename']}` | {r['bytes']} |")
     if skipped:
-        lines += ["", "Not downloaded (not a file on Legistar):", ""]
-        lines += [f"- {s['matter_file']}: {s['attachment_name']} {s['legistar_url']}" for s in skipped]
+        lines += ["", "Not downloaded (not a file on Legistar, or Legistar did not serve it):", ""]
+        lines += [f"- {s['matter_file']}: {s['attachment_name']} {s['legistar_url']}"
+                  + (f" ({s['reason']})" if s.get("reason") else "") for s in skipped]
     lines += ["", "`manifest.csv` lists the same files with their source URLs. `event.json` holds the API responses.", ""]
     return "\n".join(lines)
 
@@ -185,10 +194,10 @@ def api_get(path: str, token: str, params: dict | None = None):
     log("api_get", path=path, params=",".join(f"{k}={v}" for k, v in (params or {}).items()) or "-")
     for attempt in range(1, 4):
         try:
-            with urllib.request.urlopen(req, timeout=60) as r:
+            with paced_urlopen(req, timeout=60) as r:
                 return json.load(r)
-        except urllib.error.HTTPError as e:
-            if e.code in (401, 403):
+        except urllib.error.HTTPError as e:  # 403 and 429 raise CouncilBlocked instead: no retry
+            if e.code == 401:
                 sys.exit(f"ERROR: Legistar answered {e.code} for {path}; check LEGISTAR_TOKEN")
             if e.code < 500 or attempt == 3:
                 sys.exit(f"ERROR: Legistar answered {e.code} for {path}")
@@ -202,7 +211,7 @@ def download(url: str, dest: Path) -> int:
     if not is_legistar_file(url):
         raise ValueError(f"refusing non-Legistar URL {url}")
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=120) as r:
+    with paced_urlopen(req, timeout=120) as r:
         final = r.geturl()
         if not is_legistar_file(final):  # urllib follows redirects; re-check where we ended up
             raise ValueError(f"{url} redirected to non-Legistar URL {final}")
@@ -227,6 +236,10 @@ def main(argv: list[str] | None = None) -> int:
         matters = {m["MatterId"]: m for m in raw["matters"]}
         attachments = {int(k): v for k, v in raw["matter_attachments"].items()}
         rows, skipped = plan_files(raw["event"], matters, attachments)
+        missing = [r for r in rows if not (out / r["filename"]).is_file()]
+        skipped += [{k: v for k, v in r.items() if k not in ("filename", "bytes")} | {"reason": "not downloaded"}
+                    for r in missing]
+        rows = [r for r in rows if r not in missing]
         for r in rows:
             r["bytes"] = (out / r["filename"]).stat().st_size
         (out / "manifest.csv").write_text(manifest_csv(rows), encoding="utf-8")
@@ -256,9 +269,23 @@ def main(argv: list[str] | None = None) -> int:
     rows, skipped = plan_files(event, matters, attachments)
     out = a.out[0]
     out.mkdir(parents=True, exist_ok=True)
+    kept = []
     for r in rows:
-        r["bytes"] = download(r["legistar_url"], out / r["filename"])
+        try:
+            r["bytes"] = download(r["legistar_url"], out / r["filename"])
+        except urllib.error.HTTPError as e:
+            # A file Legistar lists but no longer serves. Permanent, so no retry; record it and go on
+            # (2026-04-29 test run: one 404 used to crash the run and lose every other file).
+            # 403 and 429 never get here: paced_urlopen raises CouncilBlocked for them.
+            if e.code not in GONE_CODES:
+                raise
+            log("missing", code=e.code, file=r["filename"], url=r["legistar_url"])
+            skipped.append({k: v for k, v in r.items() if k not in ("filename", "bytes")}
+                           | {"reason": f"Legistar answered {e.code}"})
+            continue
+        kept.append(r)
         log("downloaded", file=r["filename"], bytes=r["bytes"])
+    rows = kept
 
     raw = {"fetched_utc": fetched, "api": API, "event": event,
            "matters": [matters[m] for m in matter_ids],
@@ -278,5 +305,15 @@ def main(argv: list[str] | None = None) -> int:
     return 0
 
 
+def run(argv: list[str] | None = None) -> int:
+    """main(), but a 403 or 429 from the Council ends the run with EXIT_BLOCKED and one line."""
+    try:
+        return main(argv)
+    except CouncilBlocked as e:
+        log("blocked", code=e.code, url=e.url)
+        print(f"STOP: {e}", file=sys.stderr)
+        return EXIT_BLOCKED
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(run())

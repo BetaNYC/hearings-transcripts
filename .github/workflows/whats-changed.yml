@@ -47,3 +47,6 @@ jobs:
 
       - name: Civic dictionary tests (terms.csv matches its sources; no Green Book staff columns)
         run: python3 -m unittest scripts/test_civic_dictionary.py -v
+
+      - name: Council pacing tests (2-second gap, no retry on 403 or 429)
+        run: python3 -m unittest scripts/test_council_http.py -v
