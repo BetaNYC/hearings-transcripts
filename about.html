@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · NYC Council hearing transcripts · BetaNYC</title>
+<meta name="description" content="How BetaNYC makes its NYC Council hearing transcripts, their known limits, the civic dictionary behind them, and related tools.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/template/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/template/site.css">
+<script src="assets/template/nav.js" defer></script>
+<style>
+:root { --blue:#2359a8; --text:#414141; --border:#949494; --bg-blue:#EEF4FF; --bg-light:#F9FAFF; }
+body { margin:0; font-family:Poppins, sans-serif; font-size:17px; line-height:30px; color:var(--text); background:#fff; }
+.wrap { max-width:1230px; margin:0 auto; padding:0 max(1.25rem, 5vw); }
+h1 { font-family:Poppins, sans-serif; font-weight:700; font-size:clamp(32px, 5vw, 51px); line-height:1.4; color:#000; margin:36px 0 16px; }
+h2, h3, h4 { font-family:Roboto, sans-serif; font-weight:700; color:#000; }
+h2 { font-size:32px; line-height:46px; margin:54px 0 16px; }
+h3 { font-size:22px; line-height:30px; margin:0 0 11px; }
+h4 { font-size:20px; line-height:30px; margin:24px 0 8px; }
+.lede { max-width:750px; }
+.card { border:1px solid var(--border); border-radius:0; padding:24px; margin:24px 0; background:#fff; }
+.button { display:inline-block; background:var(--blue); color:#fff; text-decoration:none; padding:8px 30px; line-height:29px; margin-right:11px; }
+.button:hover { background:#1b467f; }
+.button:focus-visible { outline:3px solid #000; }
+.meta { color:#595959; font-size:15px; }
+ul.files { list-style:none; padding:0; margin:0; columns:2 340px; }
+ul.files li { break-inside:avoid; padding:2px 0; }
+details { margin:11px 0; }
+summary { cursor:pointer; color:var(--blue); }
+.legend { list-style:none; padding:0; display:flex; flex-wrap:wrap; gap:4px 24px; }
+.legend .sw { display:inline-block; width:14px; height:14px; margin-right:7px; vertical-align:-1px; border:1px solid #414141; }
+svg.chart { max-width:860px; height:auto; display:block; margin:11px 0; }
+svg.chart text { font-family:Roboto, sans-serif; font-size:13px; fill:#414141; }
+svg.chart .role { fill:#595959; font-size:12px; }
+table { border-collapse:collapse; font-size:15px; line-height:22px; }
+th, td { border:1px solid var(--border); padding:4px 8px; text-align:left; }
+.note { background:var(--bg-blue); padding:16px 24px; max-width:750px; }
+nav.toc h2 { margin-top:32px; }
+.tablewrap { overflow-x:auto; }
+table.toc { width:100%; }
+table.toc th[scope=row] { font-weight:700; }
+table.toc thead th { background:var(--bg-blue); }
+table.toc td.pages a { white-space:nowrap; }
+.nowrap { white-space:nowrap; }
+.vh { position:absolute; left:-9999px; }
+/* The workflow: one ordered list drawn as a flow. Each step is a box with its number and title,
+   its explanation beside it (under it on a phone), and a decorative arrow down to the next box. */
+ol.flow { list-style:none; padding:0; margin:24px 0 16px; max-width:960px; counter-reset:step; }
+ol.flow li { counter-increment:step; display:grid; grid-template-columns:240px 1fr; gap:6px 24px; align-items:start; position:relative; padding-bottom:40px; }
+ol.flow li:last-child { padding-bottom:0; }
+ol.flow .stage { margin:0; border:2px solid var(--blue); background:var(--bg-blue); padding:10px 14px; font-family:Roboto, sans-serif; font-weight:700; line-height:24px; color:#000; }
+ol.flow .stage::before { content:counter(step) ". "; color:var(--blue); }
+ol.flow .what { margin:0; padding-top:8px; }
+ol.flow li:not(:last-child)::after { content:"\2193" / ""; position:absolute; left:120px; bottom:4px; transform:translateX(-50%); font-size:24px; line-height:32px; color:var(--text); }
+@media (max-width: 620px) {
+  ol.flow li { grid-template-columns:1fr; }
+  ol.flow .what { padding-top:0; }
+  ol.flow li:not(:last-child)::after { left:24px; transform:none; }
+}
+ul.links li { margin:4px 0; }
+/* Keep this page's look where the template's site.css styles the same elements. */
+table { width:auto; margin:0; }
+th { background:none; color:inherit; }
+
+.to-top-wrap { text-align:right; font-size:14px; line-height:20px; margin:12px 0 0; }
+#top:focus { outline:none; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-bar" id="top" tabindex="-1">
+  <div class="wrap">
+    <a class="home" href="index.html"><img src="assets/template/betanyc-wordmark-white.svg" alt="BetaNYC" width="78" height="26"><span>NYC Council hearing transcripts</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" hidden><svg aria-hidden="true" focusable="false" viewBox="0 0 20 20"><path d="M2 4h16M2 10h16M2 16h16" stroke="currentColor" stroke-width="2" fill="none"/></svg>Menu</button>
+    <nav id="site-menu" aria-label="Site">
+      <ul><li><a href="index.html">Hearings</a></li><li><a href="about.html" aria-current="page">About</a></li><li><a href="about.html#dictionary">Dictionary</a></li><li><a href="whats-changed.html">What&rsquo;s changed</a></li><li><a href="about.html#corrections">Report a correction</a></li></ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+<h1>About these transcripts</h1>
+<p class="lede">BetaNYC turns the New York City Council's hearing videos into open, speaker-labeled transcripts and data. This page explains how, what the transcripts can and cannot be trusted for, and the other public tools BetaNYC makes.</p>
+
+<h2 id="workflow">From a hearing to this website</h2>
+<ol id="flow-steps" class="flow"><li><p class="stage">Council video and records</p><p class="what">The Council's video and captions, and the Legistar documents that were before the Council (<code>fetch_media.py</code>, <code>fetch_legistar.py</code>).</p></li><li><p class="stage">Audio</p><p class="what">The video is converted to audio with ffmpeg.</p></li><li><p class="stage">Names to listen for</p><p class="what">A short list of this hearing's people, organizations and terms for the transcription tool to listen for, taken from the hearing's own documents and captions. The NYC civic dictionary supplies the City's spellings (see below).</p></li><li><p class="stage">Transcription</p><p class="what">Deepgram's Nova-3 model turns speech into text, with speaker diarization: it groups speech by voice but does not know names.</p></li><li><p class="stage">Speaker names</p><p class="what">AI tools, working at BetaNYC's direction, name each speaker from introductions, the chair calling on people, on-screen labels and the Council's captions, checked against Legistar and NYS Open Legislation.</p></li><li><p class="stage">Clean verbatim copy</p><p class="what">An AI-assisted copy edit removes fillers and false starts and fixes misheard words. The build checks that every timestamp and speaker label still matches the unedited copy.</p></li><li><p class="stage">Exports and pages</p><p class="what">The build scripts write the transcripts, CSV and JSON exports, captions, the panel-by-panel pages, the word clouds and the &ldquo;What the City said&rdquo; Q&amp;A pages.</p></li><li><p class="stage">This website</p><p class="what">Everything is published here and on GitHub, free to read, download and reuse.</p></li></ol>
+<p class="lede">Step by step, with every command: <a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/docs/PIPELINE.md">docs/PIPELINE.md</a>.</p>
+<p class="to-top-wrap"><a href="#top" class="to-top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
+
+<h2 id="how">How this was made</h2>
+<ol class="lede">
+<li>The Council's published video was converted to audio with ffmpeg.</li>
+<li>The audio was transcribed by Deepgram's Nova-3 model with speaker diarization, which groups speech by voice but does not know names.</li>
+<li>Names were assigned from self-introductions, the chair calling on people, on-screen labels (the Speaker&#x27;s name banner on 2026-10-05; Zoom name labels on 2026-10-16 and 2026-09-30, read from video frames), the Council&#x27;s captions (and, for 2026-09-30, the Council&#x27;s official transcript), and voice clusters, and cross-checked against the Legistar roster, titles and bill sponsors and NYS Open Legislation member and sponsor records. Names were assigned by AI agents working from these sources, at BetaNYC&#x27;s direction. Elected officials were checked against Legistar and NYS Open Legislation. Other names were not individually verified by a person.</li>
+<li>A clean verbatim copy was produced with AI assistance: fillers, stutters and false starts removed; punctuation, spelling and number formatting fixed; and words the transcription clearly misheard, including names, corrected. Speaker labels and timestamps are unchanged. The build script checks that every turn's timestamp and speaker label match the unedited copy.</li>
+<li><code>scripts/build_hearing.py</code> wrote the transcripts, CSV and JSON exports, captions and this page; <code>build_panels.py</code>, <code>build_wordclouds.py</code> and <code>build_qa.py</code> wrote the panel, word-cloud and Q&amp;A pages. See <a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/scripts/README.md">scripts/README.md</a>.</li>
+</ol>
+<p class="to-top-wrap"><a href="#top" class="to-top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
+
+<h2 id="limits">Known limits</h2>
+<div class="note">
+<p><strong>This is a machine transcript, not an official record of the Council.</strong> Words can be wrong, and a speaker name can be wrong.</p>
+<ul>
+<li><code>[?]</code> after a name marks a low-confidence speaker label. Some hearings have short turns labeled Unidentified; each hearing&#x27;s README gives the count.</li>
+<li>Unless a hearing&#x27;s README says otherwise, witness names are spelled as the transcription heard them and have not been checked against a witness list or written testimony. Some are likely misspelled; corrections are welcome as GitHub issues.</li>
+<li>Talk time is approximate: some turns contain two voices, credited to the person named on the turn. Where a hearing records them, <code>turns.csv</code> marks them in a <code>mixed</code> column. Talk time runs from a turn&#x27;s start to its end, so it includes short pauses inside a turn.</li>
+<li>Check the video at the timestamp before quoting anyone.</li>
+<li>Timestamps count from the start of the Council's recording, not the clock time of the hearing.</li>
+</ul>
+</div>
+<p class="to-top-wrap"><a href="#top" class="to-top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
+
+<h2 id="corrections">Report a correction</h2>
+<p class="lede">See a wrong word, a wrong name or a missing document? Tell us in either of two ways. Say which hearing, the time in the video, and what is wrong.</p>
+<ul class="lede links">
+<li><strong>Email, no account needed.</strong> <a href="mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20transcripts&amp;body=Page%3A%20https%3A%2F%2Fbetanyc.github.io%2Fhearings-transcripts%2Fabout.html%0AHearing%3A%20%0ATime%20in%20the%20video%20%28for%20example%2001%3A23%3A45%29%3A%20%0AWhat%20is%20wrong%2C%20and%20what%20it%20should%20say%3A%20%0A">Email lab@beta.nyc</a>. You don&#x27;t need an account.</li>
+<li><strong>GitHub, if you have an account.</strong> <a href="https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml">Open a correction issue on GitHub</a>. This needs a GitHub account.</li>
+</ul>
+<p class="lede">Every page also has both links at the bottom, with the page and hearing filled in. BetaNYC staff check each report against the recording and the Council&#x27;s records. Fixes are listed on <a href="whats-changed.html">What&rsquo;s changed</a>.</p>
+<p class="to-top-wrap"><a href="#top" class="to-top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
+
+<h2 id="dictionary">The transcription dictionary</h2>
+<p class="lede">The NYC civic dictionary is a list of 4,093 New York City civic names spelled the way the City spells them: agencies and their acronyms, job titles, Council Members, committees, State legislators, community boards and neighborhoods. Every term comes from a named public source: NYC Open Data, the Comptroller&#x27;s Checkbook NYC, the Council&#x27;s Legistar records and NYS Open Legislation.</p>
+<p class="lede">We use it to pick the names a transcription tool should listen for at each hearing, and to check spellings. It is a list to pick from, never a list to send whole: a tool given a name that is not in the room can put it in someone&#x27;s mouth. So only the names of the people and organizations at a hearing go into that hearing&#x27;s list.</p>
+<ul class="lede links">
+<li><a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/lexicon/civic-dictionary/README.md">README</a>: what each file holds, the sources, and how to refresh it.</li>
+<li><a href="lexicon/civic-dictionary/terms.csv"><code>terms.csv</code></a>: one row per term, with its kind, what an acronym stands for, and its sources.</li>
+<li><a href="lexicon/civic-dictionary/hotwords.txt"><code>hotwords.txt</code></a>: names a speech-to-text tool is likely to get wrong.</li>
+<li><a href="lexicon/civic-dictionary/misheard.csv"><code>misheard.csv</code></a>: what a tool heard, and the right spelling. A person adds a row only after checking the recording.</li>
+<li><a href="lexicon/civic-dictionary/words.txt"><code>words.txt</code></a>: every word in the terms plus the words of the City&#x27;s laws, for spell-checking.</li>
+<li><a href="lexicon/civic-dictionary/SOURCES.json"><code>SOURCES.json</code></a>: each source, who publishes it, its link and the date it was pulled.</li>
+</ul>
+<p class="to-top-wrap"><a href="#top" class="to-top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
+
+<h2 id="tools">Related tools from BetaNYC</h2>
+<p class="lede">These let AI assistants look up New York City and State public records. The source code for each is on GitHub.</p>
+<ul class="lede links"><li><a href="https://civicaitools.org">CivicAITools.org</a>: Ask questions about New York open data with AI assistants, and compare answers with and without live data.</li><li><a href="https://github.com/BetaNYC/nyc-council-mcp">nyc-council-mcp</a>: NYC Council legislation, hearings, votes and members, from Legistar.</li><li><a href="https://github.com/BetaNYC/nys-openlegislation-mcp">nys-openlegislation-mcp</a>: New York State bills, laws, votes and transcripts, from NYS Open Legislation.</li><li><a href="https://github.com/BetaNYC/nyc-charter-laws-rules">nyc-charter-laws-rules</a>: The NYC Charter, Administrative Code and Rules of the City of New York.</li><li><a href="https://github.com/BetaNYC/New-York-City-Budget">New-York-City-Budget</a>: Checked NYC Council budget data, with an explorer and a tool for AI assistants.</li><li><a href="https://github.com/BetaNYC/nyc-checkbook-mcp">nyc-checkbook-mcp</a>: City spending, contracts, budget, payroll and revenue, from Checkbook NYC.</li><li><a href="https://github.com/BetaNYC/nyc-record-mcp">nyc-record-mcp</a>: City Record notices: public hearings, procurement and more.</li><li><a href="https://github.com/BetaNYC/nyc-311-mcp">nyc-311-mcp</a>: The 311 city-services calendar, status alerts and service requests.</li><li><a href="https://github.com/BetaNYC/ny-data-registry-mcp">ny-data-registry-mcp</a>: Finds open data across New York&#x27;s portals: which one covers a place, and how to query it.</li></ul>
+<p class="lede">This site&#x27;s code and data: <a href="https://github.com/BetaNYC/hearings-transcripts">github.com/BetaNYC/hearings-transcripts</a>.</p>
+<p class="to-top-wrap"><a href="#top" class="to-top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
+
+<h2 id="license">License and citation</h2>
+<p class="lede">BetaNYC's work here (transcripts, speaker labels, exports, and this page's text) is licensed <a href="LICENSE-DATA">CC BY 4.0</a>. The code is <a href="LICENSE">MIT</a>. The video, audio and Legistar documents are public records produced by the New York City Council; our license does not cover them. To cite, see <a href="CITATION.cff">CITATION.cff</a>, or: BetaNYC (2026). <em>NYC Council hearing transcripts</em>. https://github.com/BetaNYC/hearings-transcripts</p>
+<p class="to-top-wrap"><a href="#top" class="to-top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
+</main>
+<footer><div class="wrap"><img class="wordmark" src="assets/template/betanyc-wordmark-blue.svg" alt="BetaNYC" width="90" height="30"><p class="feedback">See a mistake, a wrong name or a missing document? <a href="mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20transcripts&amp;body=Page%3A%20https%3A%2F%2Fbetanyc.github.io%2Fhearings-transcripts%2Fabout.html%0AHearing%3A%20%0ATime%20in%20the%20video%20%28for%20example%2001%3A23%3A45%29%3A%20%0AWhat%20is%20wrong%2C%20and%20what%20it%20should%20say%3A%20%0A">Email lab@beta.nyc</a> (no account needed), or <a href="https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml&amp;title=Correction%3A%20the%20site%2C%20about.html&amp;page=https%3A%2F%2Fbetanyc.github.io%2Fhearings-transcripts%2Fabout.html">open an issue on GitHub</a> (needs a GitHub account).</p><p><strong>NYC Council hearing transcripts</strong> is built by <a href="https://beta.nyc/">BetaNYC</a>, a project of the Fund for the City of New York. <a href="https://github.com/BetaNYC/hearings-transcripts">Source code on GitHub</a>.</p><p><a href="index.html">All hearing transcripts</a> · <a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/README.md">About this repository</a> · <a href="about.html#corrections">How to report a correction</a> · <a href="whats-changed.html">What&rsquo;s changed</a></p><p class="small">BetaNYC&rsquo;s transcripts, speaker labels and exports are licensed <a href="LICENSE-DATA">CC BY 4.0</a>; the code is <a href="LICENSE">MIT</a>. The video, audio and Legistar documents are public records produced by the New York City Council; our license does not cover them.</p></div></footer>
+</body>
+</html>

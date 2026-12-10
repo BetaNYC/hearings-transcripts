@@ -25,7 +25,9 @@ Inputs (all local files):
                     to the Council's copy. Used when a document shows a member of the public's
                     personal contact details.
 
-  python3 scripts/build_hearing.py --index-only     rebuilds index.html only.
+  python3 scripts/build_hearing.py --index-only     rebuilds the site's root pages only: index.html,
+                                                   about.html, and the menu and footer around
+                                                   whats-changed.html's generated list.
 
 A "turn" is a run of consecutive Deepgram segments with the same speaker cluster
 and a gap under 5 seconds between them. Turn ids are 0-based and match the
@@ -49,11 +51,20 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from feedback import (  # noqa: E402
-    ABOUT_URL,
-    CORRECTIONS_URL,
-    feedback_html,
+    CORRECTIONS_EMAIL,
+    ISSUES_NEW,
+    TEMPLATE,
+    WHATS_CHANGED_PAGE,
+    email_url,
     repo_blob,
-    whats_changed_link,
+)
+from site_menu import (  # noqa: E402
+    ABOUT_PAGE,
+    TO_TOP_CSS,
+    site_footer,
+    site_head,
+    site_header,
+    to_top,
 )
 
 REPO = Path(__file__).resolve().parent.parent
@@ -981,6 +992,7 @@ def hearing_card(slug: str) -> str:
       <thead><tr><th scope="col">Speaker</th><th scope="col">Role</th><th scope="col">Category</th><th scope="col">Turns</th><th scope="col">Talk time</th></tr></thead>
       <tbody>{table}</tbody></table>
   </details>
+  {to_top()}
 </article>"""
 
 
@@ -1011,92 +1023,110 @@ def hearings_toc(slugs: list[str]) -> str:
     return (f'<nav aria-labelledby="toc-h" class="toc">\n<h2 id="toc-h">All hearings ({len(slugs)})</h2>\n'
             '<div class="tablewrap"><table class="toc"><caption class="vh">Every hearing, newest first</caption>\n'
             '<thead><tr><th scope="col">Date</th><th scope="col">Committee</th><th scope="col">Hearing</th>'
-            '<th scope="col">Pages</th></tr></thead>\n<tbody>' + "\n".join(rows) + "</tbody></table></div>\n</nav>")
+            '<th scope="col">Pages</th></tr></thead>\n<tbody>' + "\n".join(rows) + "</tbody></table></div>\n" + to_top() + "\n</nav>")
 
 
-def build_index() -> None:
-    slugs = hearing_slugs()
-    for s in slugs:
-        sync_readme_section(s, PN_START, PN_END, panels_readme_section(s))
-        sync_readme_wordclouds(s)
-    cards = "\n".join(hearing_card(s) for s in slugs)
-    page = f"""<!doctype html>
+PAGE_STYLE = """
+:root { --blue:#2359a8; --text:#414141; --border:#949494; --bg-blue:#EEF4FF; --bg-light:#F9FAFF; }
+body { margin:0; font-family:Poppins, sans-serif; font-size:17px; line-height:30px; color:var(--text); background:#fff; }
+.wrap { max-width:1230px; margin:0 auto; padding:0 max(1.25rem, 5vw); }
+h1 { font-family:Poppins, sans-serif; font-weight:700; font-size:clamp(32px, 5vw, 51px); line-height:1.4; color:#000; margin:36px 0 16px; }
+h2, h3, h4 { font-family:Roboto, sans-serif; font-weight:700; color:#000; }
+h2 { font-size:32px; line-height:46px; margin:54px 0 16px; }
+h3 { font-size:22px; line-height:30px; margin:0 0 11px; }
+h4 { font-size:20px; line-height:30px; margin:24px 0 8px; }
+.lede { max-width:750px; }
+.card { border:1px solid var(--border); border-radius:0; padding:24px; margin:24px 0; background:#fff; }
+.button { display:inline-block; background:var(--blue); color:#fff; text-decoration:none; padding:8px 30px; line-height:29px; margin-right:11px; }
+.button:hover { background:#1b467f; }
+.button:focus-visible { outline:3px solid #000; }
+.meta { color:#595959; font-size:15px; }
+ul.files { list-style:none; padding:0; margin:0; columns:2 340px; }
+ul.files li { break-inside:avoid; padding:2px 0; }
+details { margin:11px 0; }
+summary { cursor:pointer; color:var(--blue); }
+.legend { list-style:none; padding:0; display:flex; flex-wrap:wrap; gap:4px 24px; }
+.legend .sw { display:inline-block; width:14px; height:14px; margin-right:7px; vertical-align:-1px; border:1px solid #414141; }
+svg.chart { max-width:860px; height:auto; display:block; margin:11px 0; }
+svg.chart text { font-family:Roboto, sans-serif; font-size:13px; fill:#414141; }
+svg.chart .role { fill:#595959; font-size:12px; }
+table { border-collapse:collapse; font-size:15px; line-height:22px; }
+th, td { border:1px solid var(--border); padding:4px 8px; text-align:left; }
+.note { background:var(--bg-blue); padding:16px 24px; max-width:750px; }
+nav.toc h2 { margin-top:32px; }
+.tablewrap { overflow-x:auto; }
+table.toc { width:100%; }
+table.toc th[scope=row] { font-weight:700; }
+table.toc thead th { background:var(--bg-blue); }
+table.toc td.pages a { white-space:nowrap; }
+.nowrap { white-space:nowrap; }
+.vh { position:absolute; left:-9999px; }
+/* The workflow: one ordered list drawn as a flow. Each step is a box with its number and title,
+   its explanation beside it (under it on a phone), and a decorative arrow down to the next box. */
+ol.flow { list-style:none; padding:0; margin:24px 0 16px; max-width:960px; counter-reset:step; }
+ol.flow li { counter-increment:step; display:grid; grid-template-columns:240px 1fr; gap:6px 24px; align-items:start; position:relative; padding-bottom:40px; }
+ol.flow li:last-child { padding-bottom:0; }
+ol.flow .stage { margin:0; border:2px solid var(--blue); background:var(--bg-blue); padding:10px 14px; font-family:Roboto, sans-serif; font-weight:700; line-height:24px; color:#000; }
+ol.flow .stage::before { content:counter(step) ". "; color:var(--blue); }
+ol.flow .what { margin:0; padding-top:8px; }
+ol.flow li:not(:last-child)::after { content:"\\2193" / ""; position:absolute; left:120px; bottom:4px; transform:translateX(-50%); font-size:24px; line-height:32px; color:var(--text); }
+@media (max-width: 620px) {
+  ol.flow li { grid-template-columns:1fr; }
+  ol.flow .what { padding-top:0; }
+  ol.flow li:not(:last-child)::after { left:24px; transform:none; }
+}
+ul.links li { margin:4px 0; }
+/* Keep this page's look where the template's site.css styles the same elements. */
+table { width:auto; margin:0; }
+th { background:none; color:inherit; }
+"""
+
+FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
+         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+         '<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Roboto:wght@400;700'
+         '&display=swap" rel="stylesheet">')
+
+
+def root_page(*, file: str, title: str, description: str, body: str, extra_style: str = "",
+              head_note: str = "") -> str:
+    """A page at the site root (index.html, about.html, whats-changed.html): one head, menu and
+    footer for all three."""
+    current = "index.html" if file == "index.html" else (ABOUT_PAGE if file == ABOUT_PAGE else WHATS_CHANGED_PAGE)
+    return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NYC Council hearing transcripts · BetaNYC</title>
-<meta name="description" content="Open transcripts, speaker data and documents for NYC Council hearings, from BetaNYC.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-<style>
-:root {{ --blue:#2359a8; --text:#414141; --border:#949494; --bg-blue:#EEF4FF; --bg-light:#F9FAFF; }}
-* {{ box-sizing:border-box; }}
-body {{ margin:0; font-family:Poppins, sans-serif; font-size:17px; line-height:30px; color:var(--text); background:#fff; }}
-.wrap {{ max-width:1230px; margin:0 auto; padding:0 max(1.25rem, 5vw); }}
-header.site {{ border-bottom:1px solid var(--border); padding:16px 0; }}
-header.site img {{ height:48px; width:auto; display:block; }}
-h1 {{ font-family:Poppins, sans-serif; font-weight:700; font-size:clamp(32px, 5vw, 51px); line-height:1.4; color:#000; margin:36px 0 16px; }}
-h2, h3, h4 {{ font-family:Roboto, sans-serif; font-weight:700; color:#000; }}
-h2 {{ font-size:32px; line-height:46px; margin:54px 0 16px; }}
-h3 {{ font-size:22px; line-height:30px; margin:0 0 11px; }}
-h4 {{ font-size:20px; line-height:30px; margin:24px 0 8px; }}
-.lede {{ max-width:750px; }}
-a {{ color:var(--blue); text-decoration:underline; }}
-a:focus-visible, summary:focus-visible {{ outline:3px solid var(--blue); outline-offset:2px; }}
-.card {{ border:1px solid var(--border); border-radius:0; padding:24px; margin:24px 0; background:#fff; }}
-.button {{ display:inline-block; background:var(--blue); color:#fff; text-decoration:none; padding:8px 30px; line-height:29px; margin-right:11px; }}
-.button:hover {{ background:#1b467f; }}
-.button:focus-visible {{ outline:3px solid #000; }}
-.meta {{ color:#595959; font-size:15px; }}
-ul.files {{ list-style:none; padding:0; margin:0; columns:2 340px; }}
-ul.files li {{ break-inside:avoid; padding:2px 0; }}
-details {{ margin:11px 0; }}
-summary {{ cursor:pointer; color:var(--blue); }}
-.legend {{ list-style:none; padding:0; display:flex; flex-wrap:wrap; gap:4px 24px; }}
-.legend .sw {{ display:inline-block; width:14px; height:14px; margin-right:7px; vertical-align:-1px; border:1px solid #414141; }}
-svg.chart {{ max-width:860px; height:auto; display:block; margin:11px 0; }}
-svg.chart text {{ font-family:Roboto, sans-serif; font-size:13px; fill:#414141; }}
-svg.chart .role {{ fill:#595959; font-size:12px; }}
-table {{ border-collapse:collapse; font-size:15px; line-height:22px; }}
-th, td {{ border:1px solid var(--border); padding:4px 8px; text-align:left; }}
-.note {{ background:var(--bg-blue); padding:16px 24px; max-width:750px; }}
-footer {{ border-top:1px solid var(--border); margin-top:54px; padding:24px 0; font-size:15px; }}
-nav.toc h2 {{ margin-top:32px; }}
-.tablewrap {{ overflow-x:auto; }}
-table.toc {{ width:100%; }}
-table.toc th[scope=row] {{ font-weight:700; }}
-table.toc thead th {{ background:var(--bg-blue); }}
-table.toc td.pages a {{ white-space:nowrap; }}
-.nowrap {{ white-space:nowrap; }}
-.vh {{ position:absolute; left:-9999px; }}
-a:focus-visible {{ outline:3px solid var(--blue); outline-offset:2px; }}
-</style>
+<title>{title}</title>
+<meta name="description" content="{description}">
+{FONTS}
+{site_head('')}
+{head_note}<style>{PAGE_STYLE}{TO_TOP_CSS}{extra_style}</style>
 </head>
 <body>
-<a href="#main" class="meta" style="position:absolute;left:-999px" onfocus="this.style.left='8px'" onblur="this.style.left='-999px'">Skip to content</a>
-<header class="site"><div class="wrap"><a href="https://beta.nyc/"><img src="assets/betanyc-logo.svg" alt="BetaNYC home" width="142" height="48"></a></div></header>
+{site_header("", current)}
 <main id="main" class="wrap">
-<h1>NYC Council hearing transcripts</h1>
-<p class="lede">Searchable transcripts, speaker data, captions and the Council's own documents for New York City Council hearings, free to download and reuse. Each hearing has a plain-text transcript, a table of every speaker turn with timestamps, word-level timings, captions, a speaker list, and the Legistar documents that were before the Council. Use them to read, quote (after checking the video), search, or chart who said what.</p>
-<p class="lede">Published by <a href="https://beta.nyc/">BetaNYC</a>. Source code and full history: <a href="https://github.com/BetaNYC/hearings-transcripts">github.com/BetaNYC/hearings-transcripts</a>.</p>
+{body}
+</main>
+{site_footer("", file)}
+</body>
+</html>
+"""
 
-{hearings_toc(slugs)}
 
-<h2>Each hearing</h2>
-{cards}
-
-<h2>How this was made</h2>
+# Moved from index.html to about.html on 2026-12-09 (issue #30), wording unchanged.
+def how_made_html() -> str:
+    return f"""<h2 id="how">How this was made</h2>
 <ol class="lede">
 <li>The Council's published video was converted to audio with ffmpeg.</li>
 <li>The audio was transcribed by Deepgram's Nova-3 model with speaker diarization, which groups speech by voice but does not know names.</li>
 <li>Names were assigned from self-introductions, the chair calling on people, on-screen labels (the Speaker&#x27;s name banner on 2026-10-05; Zoom name labels on 2026-10-16 and 2026-09-30, read from video frames), the Council&#x27;s captions (and, for 2026-09-30, the Council&#x27;s official transcript), and voice clusters, and cross-checked against the Legistar roster, titles and bill sponsors and NYS Open Legislation member and sponsor records. Names were assigned by AI agents working from these sources, at BetaNYC&#x27;s direction. Elected officials were checked against Legistar and NYS Open Legislation. Other names were not individually verified by a person.</li>
 <li>A clean verbatim copy was produced with AI assistance: fillers, stutters and false starts removed; punctuation, spelling and number formatting fixed; and words the transcription clearly misheard, including names, corrected. Speaker labels and timestamps are unchanged. The build script checks that every turn's timestamp and speaker label match the unedited copy.</li>
 <li><code>scripts/build_hearing.py</code> wrote the transcripts, CSV and JSON exports, captions and this page; <code>build_panels.py</code>, <code>build_wordclouds.py</code> and <code>build_qa.py</code> wrote the panel, word-cloud and Q&amp;A pages. See <a href="{esc(repo_blob('scripts/README.md'))}">scripts/README.md</a>.</li>
-</ol>
+</ol>"""
 
-<h2>Known limits</h2>
+
+KNOWN_LIMITS_HTML = """<h2 id="limits">Known limits</h2>
 <div class="note">
 <p><strong>This is a machine transcript, not an official record of the Council.</strong> Words can be wrong, and a speaker name can be wrong.</p>
 <ul>
@@ -1106,17 +1136,194 @@ a:focus-visible {{ outline:3px solid var(--blue); outline-offset:2px; }}
 <li>Check the video at the timestamp before quoting anyone.</li>
 <li>Timestamps count from the start of the Council's recording, not the clock time of the hearing.</li>
 </ul>
-</div>
+</div>"""
 
-<h2>License and citation</h2>
-<p class="lede">BetaNYC's work here (transcripts, speaker labels, exports, and this page's text) is licensed <a href="LICENSE-DATA">CC BY 4.0</a>. The code is <a href="LICENSE">MIT</a>. The video, audio and Legistar documents are public records produced by the New York City Council; our license does not cover them. To cite, see <a href="CITATION.cff">CITATION.cff</a>, or: BetaNYC (2026). <em>NYC Council hearing transcripts</em>. https://github.com/BetaNYC/hearings-transcripts</p>
-</main>
-<footer><div class="wrap">{feedback_html("index.html", None)}BetaNYC · <a href="https://beta.nyc/">beta.nyc</a> · <a href="{ABOUT_URL}">About this repository</a> · <a href="{CORRECTIONS_URL}">How to report a correction</a> · {whats_changed_link("")}</div></footer>
-</body>
-</html>
+LICENSE_HTML = """<h2 id="license">License and citation</h2>
+<p class="lede">BetaNYC's work here (transcripts, speaker labels, exports, and this page's text) is licensed <a href="LICENSE-DATA">CC BY 4.0</a>. The code is <a href="LICENSE">MIT</a>. The video, audio and Legistar documents are public records produced by the New York City Council; our license does not cover them. To cite, see <a href="CITATION.cff">CITATION.cff</a>, or: BetaNYC (2026). <em>NYC Council hearing transcripts</em>. https://github.com/BetaNYC/hearings-transcripts</p>"""
+
+# BetaNYC's public tools (each checked PUBLIC with `gh repo view` on 2026-12-09).
+TOOLS = [
+    ("https://civicaitools.org", "CivicAITools.org",
+     "Ask questions about New York open data with AI assistants, and compare answers with and without live data."),
+    ("https://github.com/BetaNYC/nyc-council-mcp", "nyc-council-mcp",
+     "NYC Council legislation, hearings, votes and members, from Legistar."),
+    ("https://github.com/BetaNYC/nys-openlegislation-mcp", "nys-openlegislation-mcp",
+     "New York State bills, laws, votes and transcripts, from NYS Open Legislation."),
+    ("https://github.com/BetaNYC/nyc-charter-laws-rules", "nyc-charter-laws-rules",
+     "The NYC Charter, Administrative Code and Rules of the City of New York."),
+    ("https://github.com/BetaNYC/New-York-City-Budget", "New-York-City-Budget",
+     "Checked NYC Council budget data, with an explorer and a tool for AI assistants."),
+    ("https://github.com/BetaNYC/nyc-checkbook-mcp", "nyc-checkbook-mcp",
+     "City spending, contracts, budget, payroll and revenue, from Checkbook NYC."),
+    ("https://github.com/BetaNYC/nyc-record-mcp", "nyc-record-mcp",
+     "City Record notices: public hearings, procurement and more."),
+    ("https://github.com/BetaNYC/nyc-311-mcp", "nyc-311-mcp",
+     "The 311 city-services calendar, status alerts and service requests."),
+    ("https://github.com/BetaNYC/ny-data-registry-mcp", "ny-data-registry-mcp",
+     "Finds open data across New York's portals: which one covers a place, and how to query it."),
+]
+
+DICT = "lexicon/civic-dictionary/"
+
+
+def dictionary_count() -> int:
+    with open(REPO / DICT / "terms.csv", encoding="utf-8", newline="") as f:
+        return sum(1 for _ in csv.DictReader(f))
+
+
+def build_about() -> None:
+    steps = "".join(f'<li><p class="stage">{esc(t)}</p><p class="what">{d}</p></li>' for t, d in (
+        ("Council video and records", "The Council's video and captions, and the Legistar documents that were before the Council (<code>fetch_media.py</code>, <code>fetch_legistar.py</code>)."),
+        ("Audio", "The video is converted to audio with ffmpeg."),
+        ("Names to listen for", "A short list of this hearing's people, organizations and terms for the transcription tool to listen for, taken from the hearing's own documents and captions. The NYC civic dictionary supplies the City's spellings (see below)."),
+        ("Transcription", "Deepgram's Nova-3 model turns speech into text, with speaker diarization: it groups speech by voice but does not know names."),
+        ("Speaker names", "AI tools, working at BetaNYC's direction, name each speaker from introductions, the chair calling on people, on-screen labels and the Council's captions, checked against Legistar and NYS Open Legislation."),
+        ("Clean verbatim copy", "An AI-assisted copy edit removes fillers and false starts and fixes misheard words. The build checks that every timestamp and speaker label still matches the unedited copy."),
+        ("Exports and pages", "The build scripts write the transcripts, CSV and JSON exports, captions, the panel-by-panel pages, the word clouds and the &ldquo;What the City said&rdquo; Q&amp;A pages."),
+        ("This website", "Everything is published here and on GitHub, free to read, download and reuse."),
+    ))
+    tools = "".join(f'<li><a href="{esc(u)}">{esc(n)}</a>: {esc(d)}</li>' for u, n, d in TOOLS)
+
+    def dfile(name: str) -> str:
+        return f'<a href="{DICT}{name}"><code>{name}</code></a>'
+
+    body = f"""<h1>About these transcripts</h1>
+<p class="lede">BetaNYC turns the New York City Council's hearing videos into open, speaker-labeled transcripts and data. This page explains how, what the transcripts can and cannot be trusted for, and the other public tools BetaNYC makes.</p>
+
+<h2 id="workflow">From a hearing to this website</h2>
+<ol id="flow-steps" class="flow">{steps}</ol>
+<p class="lede">Step by step, with every command: <a href="{esc(repo_blob('docs/PIPELINE.md'))}">docs/PIPELINE.md</a>.</p>
+{to_top()}
+
+{how_made_html()}
+{to_top()}
+
+{KNOWN_LIMITS_HTML}
+{to_top()}
+
+<h2 id="corrections">Report a correction</h2>
+<p class="lede">See a wrong word, a wrong name or a missing document? Tell us in either of two ways. Say which hearing, the time in the video, and what is wrong.</p>
+<ul class="lede links">
+<li><strong>Email, no account needed.</strong> <a href="{esc(email_url(ABOUT_PAGE, None))}">Email {CORRECTIONS_EMAIL}</a>. You don&#x27;t need an account.</li>
+<li><strong>GitHub, if you have an account.</strong> <a href="{esc(ISSUES_NEW + '?template=' + TEMPLATE)}">Open a correction issue on GitHub</a>. This needs a GitHub account.</li>
+</ul>
+<p class="lede">Every page also has both links at the bottom, with the page and hearing filled in. BetaNYC staff check each report against the recording and the Council&#x27;s records. Fixes are listed on <a href="{WHATS_CHANGED_PAGE}">What&rsquo;s changed</a>.</p>
+{to_top()}
+
+<h2 id="dictionary">The transcription dictionary</h2>
+<p class="lede">The NYC civic dictionary is a list of {dictionary_count():,} New York City civic names spelled the way the City spells them: agencies and their acronyms, job titles, Council Members, committees, State legislators, community boards and neighborhoods. Every term comes from a named public source: NYC Open Data, the Comptroller&#x27;s Checkbook NYC, the Council&#x27;s Legistar records and NYS Open Legislation.</p>
+<p class="lede">We use it to pick the names a transcription tool should listen for at each hearing, and to check spellings. It is a list to pick from, never a list to send whole: a tool given a name that is not in the room can put it in someone&#x27;s mouth. So only the names of the people and organizations at a hearing go into that hearing&#x27;s list.</p>
+<ul class="lede links">
+<li><a href="{esc(repo_blob(DICT + 'README.md'))}">README</a>: what each file holds, the sources, and how to refresh it.</li>
+<li>{dfile('terms.csv')}: one row per term, with its kind, what an acronym stands for, and its sources.</li>
+<li>{dfile('hotwords.txt')}: names a speech-to-text tool is likely to get wrong.</li>
+<li>{dfile('misheard.csv')}: what a tool heard, and the right spelling. A person adds a row only after checking the recording.</li>
+<li>{dfile('words.txt')}: every word in the terms plus the words of the City&#x27;s laws, for spell-checking.</li>
+<li>{dfile('SOURCES.json')}: each source, who publishes it, its link and the date it was pulled.</li>
+</ul>
+{to_top()}
+
+<h2 id="tools">Related tools from BetaNYC</h2>
+<p class="lede">These let AI assistants look up New York City and State public records. The source code for each is on GitHub.</p>
+<ul class="lede links">{tools}</ul>
+<p class="lede">This site&#x27;s code and data: <a href="https://github.com/BetaNYC/hearings-transcripts">github.com/BetaNYC/hearings-transcripts</a>.</p>
+{to_top()}
+
+{LICENSE_HTML}
+{to_top()}"""
+    page = root_page(file=ABOUT_PAGE, title="About · NYC Council hearing transcripts · BetaNYC",
+                     description="How BetaNYC makes its NYC Council hearing transcripts, their known limits, "
+                                 "the civic dictionary behind them, and related tools.",
+                     body=body)
+    write_text(REPO / ABOUT_PAGE, page)
+    log("about_written")
+
+
+CHANGES_START, CHANGES_END = "<!-- whats-changed:start -->", "<!-- whats-changed:end -->"
+WC_NOTE = """<!-- The list between the whats-changed markers is generated from WHATS-CHANGED.md; do not
+     edit it by hand. Rebuild it with:
+       python3 scripts/whats_changed.py render WHATS-CHANGED.md --format fragment \\
+         --into whats-changed.html --repo-url https://github.com/BetaNYC/hearings-transcripts
+     scripts/test_whats_changed.py fails when it is stale. Everything outside the markers (head,
+     menu, footer) is written by scripts/build_hearing.py. -->
 """
+
+
+def build_whats_changed_shell() -> None:
+    """Rewrite whats-changed.html around its generated list, so it carries the same menu and
+    footer as every other page. The list itself is whats_changed.py's and is kept as is."""
+    path = REPO / WHATS_CHANGED_PAGE
+    text = path.read_text(encoding="utf-8")
+    if CHANGES_START not in text or CHANGES_END not in text:
+        die(f"{path.name} has no whats-changed markers")
+    fragment = text[text.index(CHANGES_START):text.index(CHANGES_END) + len(CHANGES_END)]
+    page = root_page(file=WHATS_CHANGED_PAGE, title="What's changed · NYC Council hearing transcripts · BetaNYC",
+                     description="Every change to BetaNYC's NYC Council hearing transcripts a reader would notice, newest first.",
+                     body=fragment + "\n" + to_top(), head_note=WC_NOTE)
+    write_text(path, page)
+
+
+# The search box above the hearings list. It filters the list and the hearing cards as you type,
+# and index.html?q=... applies a search on load. Without JavaScript the box submits ?q= and every
+# hearing shows.
+# ponytail: plain substring match on each hearing's row + card text, no ranking. Enough for a few
+# dozen hearings.
+SEARCH_HTML = """<form class="search" role="search" action="index.html" method="get">
+<label for="site-q">Search the hearings</label>
+<input type="search" id="site-q" name="q" autocomplete="off" aria-describedby="site-q-hint">
+<button type="submit" class="button">Search</button>
+<p id="site-q-hint" class="meta">By title, committee, date or speaker.</p>
+<p id="site-q-status" role="status" aria-live="polite"></p>
+</form>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{const q=document.getElementById('site-q'),st=document.getElementById('site-q-status');
+const items=[...document.querySelectorAll('table.toc tbody tr')].map(r=>{const a=r.querySelector('a[href^="#h-"]'),h=a&&document.getElementById(a.getAttribute('href').slice(1)),c=h&&h.closest('article');
+ return{r,c,text:(r.textContent+' '+(c?c.textContent:'')).toLowerCase()}});
+function apply(){const terms=q.value.toLowerCase().split(/\\s+/).filter(Boolean);let n=0;
+ items.forEach(it=>{const ok=terms.every(t=>it.text.includes(t));it.r.hidden=!ok;if(it.c)it.c.hidden=!ok;if(ok)n++});
+ st.textContent=terms.length?`Showing ${n} of ${items.length} hearings.`:''}
+q.addEventListener('input',apply);
+q.form.addEventListener('submit',e=>{e.preventDefault();apply()});
+const v=new URLSearchParams(location.search).get('q');if(v){q.value=v;apply()}});
+</script>"""
+
+SEARCH_CSS = """
+form.search { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin:32px 0 0; max-width:750px; }
+form.search label { flex-basis:100%; font-family:Roboto, sans-serif; font-weight:700; color:#000; }
+form.search input { font:inherit; min-height:44px; padding:0 10px; border:1px solid var(--border); flex:1 1 14em; min-width:0; }
+form.search .button { margin:0; min-height:44px; }
+form.search .meta { flex-basis:100%; margin:0; }
+form.search [role=status] { flex-basis:100%; margin:0; font-weight:700; }
+form.search [role=status]:empty { display:none; }
+"""
+
+
+def build_index() -> None:
+    slugs = hearing_slugs()
+    for s in slugs:
+        sync_readme_section(s, PN_START, PN_END, panels_readme_section(s))
+        sync_readme_wordclouds(s)
+    cards = "\n".join(hearing_card(s) for s in slugs)
+    body = f"""<h1>NYC Council hearing transcripts</h1>
+<p class="lede">Searchable transcripts, speaker data, captions and the Council's own documents for New York City Council hearings, free to download and reuse. Each hearing has a plain-text transcript, a table of every speaker turn with timestamps, word-level timings, captions, a speaker list, and the Legistar documents that were before the Council. Use them to read, quote (after checking the video), search, or chart who said what.</p>
+<p class="lede">Published by <a href="https://beta.nyc/">BetaNYC</a>. Source code and full history: <a href="https://github.com/BetaNYC/hearings-transcripts">github.com/BetaNYC/hearings-transcripts</a>.</p>
+<p class="lede">These are machine transcripts, not an official record of the Council. See <a href="about.html#how">how they were made</a> and their <a href="about.html#limits">known limits</a>.</p>
+
+{SEARCH_HTML}
+{hearings_toc(slugs)}
+
+<h2>Each hearing</h2>
+{cards}
+
+{LICENSE_HTML}
+{to_top()}"""
+    page = root_page(file="index.html", title="NYC Council hearing transcripts · BetaNYC",
+                     description="Open transcripts, speaker data and documents for NYC Council hearings, from BetaNYC.",
+                     body=body, extra_style=SEARCH_CSS)
     write_text(REPO / "index.html", page)
     log("index_written", hearings=len(slugs))
+    build_about()
+    build_whats_changed_shell()
 
 
 # ---- main -----------------------------------------------------------------------------------
@@ -1203,7 +1410,7 @@ def build_hearing(a: argparse.Namespace) -> None:
 
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--index-only", action="store_true", help="only rebuild index.html")
+    ap.add_argument("--index-only", action="store_true", help="only rebuild index.html, about.html and whats-changed.html")
     ap.add_argument("--meta")
     ap.add_argument("--deepgram")
     ap.add_argument("--labels")

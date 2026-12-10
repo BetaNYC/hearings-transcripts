@@ -336,6 +336,177 @@ class ServeTests(unittest.TestCase):
             srv.server_close()
 
 
+class MenuParser(HTMLParser):
+    """Collects the site menu (nav#site-menu), the h2 texts and every id on a page."""
+
+    def __init__(self):
+        super().__init__()
+        self.menu_links, self.ids, self.h2, self.tags = [], [], [], []
+        self._depth = 0  # nesting depth inside nav#site-nav
+        self._h2 = None
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        self.tags.append((tag, a))
+        if "id" in a:
+            self.ids.append(a["id"])
+        if tag == "nav" and a.get("id") == "site-menu":
+            self._depth = 1
+        elif self._depth and tag == "nav":
+            self._depth += 1
+        if self._depth and tag == "a":
+            self.menu_links.append(a["href"])
+        if tag == "h2":
+            self._h2 = ""
+
+    def handle_endtag(self, tag):
+        if self._depth and tag == "nav":
+            self._depth -= 1
+        if tag == "h2" and self._h2 is not None:
+            self.h2.append(self._h2.strip())
+            self._h2 = None
+
+    def handle_data(self, data):
+        if self._h2 is not None:
+            self._h2 += data
+
+    def find(self, tag, **attrs):
+        return [a for t, a in self.tags if t == tag and all(a.get(k) == v for k, v in attrs.items())]
+
+
+def parse_menu(page: Path) -> MenuParser:
+    p = MenuParser()
+    p.feed(page.read_text(encoding="utf-8"))
+    return p
+
+
+def site_pages() -> list[Path]:
+    return [REPO / "index.html", REPO / "about.html", REPO / "whats-changed.html",
+            *sorted((REPO / "hearings").rglob("*.html"))]
+
+
+class AboutAndMenuTests(unittest.TestCase):
+    """Issue #30: the About page, and the site menu on every page."""
+
+    MENU = ("index.html", "about.html", "about.html#dictionary", "whats-changed.html", "about.html#corrections")
+
+    def test_about_page_sections(self):
+        p = parse_menu(REPO / "about.html")
+        self.assertIn("dictionary", p.ids)
+        self.assertIn("corrections", p.ids)
+        for h in ("From a hearing to this website", "How this was made", "Known limits", "Report a correction",
+                  "The transcription dictionary", "Related tools from BetaNYC", "License and citation"):
+            self.assertIn(h, p.h2)
+        text = (REPO / "about.html").read_text(encoding="utf-8")
+        # The workflow is one ordered list: each step's box and its explanation in the same <li>.
+        self.assertFalse([a for a in p.find("svg") if a.get("aria-hidden") != "true"])  # only the Menu icon
+        flow = text.split('<ol id="flow-steps" class="flow">', 1)[1].split("</ol>", 1)[0]
+        steps = re.findall(r'<li><p class="stage">([^<]+)</p><p class="what">', flow)
+        self.assertEqual(len(steps), 8)
+        self.assertEqual(steps[0], "Council video and records")
+        self.assertEqual(steps[-1], "This website")
+        self.assertIn('content:"\\2193" / ""', text)  # the arrows are decorative
+        # Corrections: email with no account, and GitHub for those with one.
+        sec = text.split('<h2 id="corrections">', 1)[1].split("<h2", 1)[0]
+        self.assertIn('href="mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20transcripts', sec)
+        self.assertIn("Email lab@beta.nyc</a>. You don&#x27;t need an account.", sec)
+        self.assertIn('href="https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml"', sec)
+        self.assertIn("This needs a GitHub account.", sec)
+        self.assertNotIn("hello@", text)
+        for f in ("README.md", "terms.csv", "hotwords.txt", "misheard.csv", "words.txt", "SOURCES.json"):
+            self.assertIn(f"lexicon/civic-dictionary/{f}", text)
+        self.assertIn("CITATION.cff", text)
+
+    def test_how_made_and_limits_moved_off_the_landing_page(self):
+        index = parse_menu(REPO / "index.html")
+        self.assertNotIn("How this was made", index.h2)
+        self.assertNotIn("Known limits", index.h2)
+        self.assertIn("License and citation", index.h2)
+        about = (REPO / "about.html").read_text(encoding="utf-8")
+        landing = (REPO / "index.html").read_text(encoding="utf-8")
+        self.assertIn(bh.LICENSE_HTML, about)
+        self.assertIn(bh.LICENSE_HTML, landing)
+        self.assertIn(bh.KNOWN_LIMITS_HTML, about)
+        self.assertNotIn(bh.KNOWN_LIMITS_HTML, landing)
+
+    def test_dictionary_count_matches_terms_csv(self):
+        with open(REPO / "lexicon/civic-dictionary/terms.csv", encoding="utf-8", newline="") as f:
+            n = sum(1 for _ in csv.DictReader(f))
+        self.assertIn(f"list of {n:,} New York City civic names", (REPO / "about.html").read_text(encoding="utf-8"))
+
+    def test_about_relative_links_resolve(self):
+        for link in relative_links((REPO / "about.html").read_text(encoding="utf-8")):
+            self.assertTrue((REPO / link).is_file(), link)
+
+    def test_every_page_has_the_template_frame_and_menu(self):
+        pages = site_pages()
+        self.assertGreater(len(pages), 30)
+        for page in pages:
+            rel = page.relative_to(REPO).as_posix()
+            with self.subTest(page=rel):
+                p = parse_menu(page)
+                root = "../" * rel.count("/")
+                # The template's head links, and the files they point to.
+                for tag, attr, f in (("link", "href", "site.css"), ("link", "href", "favicon.svg"),
+                                     ("script", "src", "nav.js")):
+                    hits = [a for a in p.find(tag) if a.get(attr) == f"{root}assets/template/{f}"]
+                    self.assertEqual(len(hits), 1, f)
+                self.assertTrue(p.find("header", **{"class": "site-bar"}))
+                self.assertTrue(p.find("a", **{"class": "skip", "href": "#main"}))
+                # Menu: four site links (relative, resolving from the page's folder), then the
+                # correction form. The template's Menu button starts hidden; nav.js shows it.
+                links = p.menu_links
+                self.assertEqual(links, [root + h for h in self.MENU])
+                for href in links:
+                    self.assertTrue((page.parent / href.split("#")[0]).resolve().is_file(), href)
+                btn = p.find("button", **{"class": "menu-btn", "aria-controls": "site-menu", "aria-expanded": "false"})
+                self.assertEqual(len(btn), 1)
+                self.assertIn("hidden", btn[0])
+                for img in [a for a in p.find("img") if "assets/template/" in a.get("src", "")]:
+                    self.assertTrue((page.parent / img["src"]).resolve().is_file(), img["src"])
+                # Search lives on index.html only.
+                self.assertEqual(bool(p.find("input", id="site-q")), rel == "index.html")
+                self.assertEqual(len(p.ids), len(set(p.ids)), "duplicate id")
+
+    def test_search_on_index(self):
+        p = parse_menu(REPO / "index.html")
+        self.assertTrue(p.find("form", role="search", action="index.html", method="get"))
+        self.assertTrue(p.find("label", **{"for": "site-q"}))
+        self.assertTrue(p.find("input", id="site-q", name="q", type="search"))
+        self.assertTrue(p.find("p", id="site-q-status", role="status", **{"aria-live": "polite"}))
+        text = (REPO / "index.html").read_text(encoding="utf-8")
+        self.assertLess(text.index('id="site-q"'), text.index('id="toc-h"'), "search box is above the list")
+        self.assertIn("URLSearchParams(location.search).get('q')", text)
+
+    def test_every_section_has_back_to_top(self):
+        # Every page with two or more sections gets a "Back to top" link per section (h2), and
+        # one #top target, the top bar, focusable so the link moves keyboard focus. Index also
+        # has one per hearing card. whats-changed.html's sections are whats_changed.py's (a
+        # copy that is never edited), so it gets one link after the list instead.
+        for page in site_pages():
+            rel = page.relative_to(REPO).as_posix()
+            with self.subTest(page=rel):
+                p = parse_menu(page)
+                tops = p.find("a", href="#top", **{"class": "to-top"})
+                self.assertEqual(p.ids.count("top"), 1)
+                self.assertTrue(p.find("header", id="top", tabindex="-1"))
+                if rel == "whats-changed.html":
+                    self.assertEqual(len(tops), 1)
+                elif len(p.h2) >= 2:
+                    self.assertGreaterEqual(len(tops), len(p.h2))
+        index = parse_menu(REPO / "index.html")
+        cards = len(bh.hearing_slugs())
+        self.assertEqual(len(index.find("a", href="#top", **{"class": "to-top"})), cards + 2)  # cards, list, license
+
+    def test_template_copies_are_unchanged(self):
+        import hashlib
+        tdir = REPO / "assets" / "template"
+        table = dict(re.findall(r"\| `([^`]+)` \| `([0-9a-f]{64})` \|", (tdir / "README.md").read_text(encoding="utf-8")))
+        self.assertEqual(set(table), {"site.css", "nav.js", "betanyc-wordmark-white.svg",
+                                      "betanyc-wordmark-blue.svg", "favicon.svg"})
+        for name, digest in table.items():
+            self.assertEqual(hashlib.sha256((tdir / name).read_bytes()).hexdigest(), digest, name)
+
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass

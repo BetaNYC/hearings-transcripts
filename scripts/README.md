@@ -30,7 +30,7 @@ Clean verbatim copy edit            → transcript-clean.txt
   │  number formatting fixed; words the transcription clearly misheard, including names,
   │  corrected. Speaker labels and timestamps unchanged (build_hearing.py enforces this).
   ▼
-build_hearing.py                    → hearings/<slug>/… exports + index.html
+build_hearing.py                    → hearings/<slug>/… exports + index.html, about.html
   ▼
 build_wordclouds.py                 → hearings/<slug>/wordclouds/… (then build_hearing.py --index-only)
 ```
@@ -308,7 +308,7 @@ python3 scripts/build_hearing.py \
   --legistar-pre-readme <legistar>/README.md --legistar-pre-dir <legistar> \
   --legistar-post-json <post>.json --legistar-post-dir <legistar>/2026-10-06-post-hearing
 
-python3 scripts/build_hearing.py --index-only     # rebuild index.html from hearings/*/
+python3 scripts/build_hearing.py --index-only     # rebuild index.html, about.html and whats-changed.html's menu
 ```
 
 What it checks before writing, and refuses to continue if any fails:
@@ -426,7 +426,7 @@ produces identical files.
 
 ## whats_changed.py
 
-A copy of BetaNYC's shared What's changed checker and renderer (canonical in the BetaNYC AI workspace, `scripts/whats_changed.py`; never edit this copy). It checks `WHATS-CHANGED.md` and writes the list on `whats-changed.html` between the `whats-changed` markers; the rest of that page is hand-written, and its footer link comes from `feedback.py`. Every builder's footer links to the page through `feedback.whats_changed_link()`.
+A copy of BetaNYC's shared What's changed checker and renderer (canonical in the BetaNYC AI workspace, `scripts/whats_changed.py`; never edit this copy). It checks `WHATS-CHANGED.md` and writes the list on `whats-changed.html` between the `whats-changed` markers; `build_hearing.py --index-only` writes the rest of that page (head, menu, footer) around that list. Every builder's footer links to the page through `feedback.whats_changed_link()`.
 
 ```sh
 python3 scripts/whats_changed.py check WHATS-CHANGED.md
@@ -492,7 +492,12 @@ ids, idempotence), the `panels.json` checks in `build_hearing.py`, per-hearing w
 the built 2026-10-16 and 2026-09-30 hearings, and the fixes from the 2026-10-19 docs and numbers audits (media
 link states, the top-two talk-time note, mixed-turn notes on word-cloud pages, sub-minute times).
 
-`test_feedback.py` checks the report-a-mistake footer link on every generated page against the
+## site_menu.py
+
+The page frame on every page, from BetaNYC's Pages template ([BetaNYC/betanyc-pages-template](https://github.com/BetaNYC/betanyc-pages-template)): `site_head(root)` links the template's `site.css`, `nav.js` and favicon, `site_header(root)` writes the blue top bar with the site menu (Hearings, About, Dictionary, What's changed, Report a correction; the last goes to the corrections section of `about.html`), `site_footer(root, page_rel, hearing)` writes the footer with the correction links and license line, and `to_top()` writes the "Back to top" link that ends each section (its target is the top bar, `id="top"`). The template's files are copied unchanged into `assets/template/` (its README gives the commit and hashes; never edit them). Page-specific styles stay in each builder's own `<style>`. Below 782px the template's `nav.js` folds the links behind a Menu button. The search box is on `index.html` only, above the list of hearings: it filters the list and cards as you type, and `index.html?q=…` applies a search on load. `test_build.py` checks the frame on every page, the search box, and the template files' hashes.
+
+`test_feedback.py` checks the report-a-mistake footer links on every generated page (an email to
+lab@beta.nyc with the page and hearing filled in, and the GitHub issue) against the
 correction form, and that no page links a Markdown file on the site instead of its GitHub page.
 
 `test_qa.py` checks `build_qa.py` and the built City Q&A pages (2026-10-05 and 2026-09-30): turns

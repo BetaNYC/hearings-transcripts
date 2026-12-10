@@ -37,7 +37,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from feedback import ABOUT_URL, feedback_html, whats_changed_link  # noqa: E402
+from site_menu import TO_TOP_CSS, site_footer, site_head, site_header, to_top  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 DEFAULT_CONFIG = REPO / "scripts" / "meta" / "wordclouds.json"
@@ -251,17 +251,12 @@ def hours_phrase(hms: str) -> str:
 # ---- html -----------------------------------------------------------------------------------
 STYLE = """
 :root { --blue:#2359a8; --text:#414141; --muted:#595959; --border:#949494; --grid:#e6e6e6; --bg-blue:#EEF4FF; }
-* { box-sizing:border-box; }
 body { margin:0; font-family:Poppins, sans-serif; font-size:17px; line-height:30px; color:var(--text); background:#fff; }
 .wrap { max-width:1230px; margin:0 auto; padding:0 max(1.25rem, 5vw); }
-header.site { border-bottom:1px solid var(--border); padding:16px 0; }
-header.site img { height:48px; width:auto; display:block; }
 h1 { font-family:Poppins, sans-serif; font-weight:700; font-size:clamp(30px, 4.5vw, 44px); line-height:1.3; color:#000; margin:24px 0 8px; }
 h2, h3 { font-family:Roboto, sans-serif; font-weight:700; color:#000; }
 h2 { font-size:24px; line-height:34px; margin:0 0 8px; }
 h3 { font-size:20px; line-height:30px; margin:0 0 8px; }
-a { color:var(--blue); text-decoration:underline; }
-a:focus-visible, summary:focus-visible { outline:3px solid var(--blue); outline-offset:2px; }
 .crumbs { font-size:15px; margin:16px 0 0; }
 nav.groups ul { list-style:none; padding:0; margin:16px 0 0; display:flex; flex-wrap:wrap; gap:8px; }
 nav.groups a { display:inline-block; border:1px solid var(--border); padding:2px 14px; text-decoration:none; }
@@ -288,7 +283,10 @@ summary { cursor:pointer; color:var(--blue); }
 .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:24px; }
 .grid .card { margin:0; }
 .phrases { padding-left:20px; margin:8px 0; }
-footer { border-top:1px solid var(--border); margin-top:54px; padding:24px 0; font-size:15px; }
+/* Keep this page's look where the template's site.css styles the same elements. */
+.note { border:0; background:none; padding:0; }
+table { width:auto; margin:0; }
+th { background:none; color:inherit; }
 """
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
@@ -349,19 +347,9 @@ function bars(){const svg=document.getElementById('bars');if(!svg||!BARS.length)
 """
 
 
-def site_header(root: str) -> str:
-    return (f'<a href="#main" class="note" style="position:absolute;left:-999px" '
-            f'onfocus="this.style.left=\'8px\'" onblur="this.style.left=\'-999px\'">Skip to content</a>\n'
-            f'<header class="site"><div class="wrap"><a href="https://beta.nyc/"><img src="{root}assets/'
-            f'betanyc-logo.svg" alt="BetaNYC home" width="142" height="48"></a></div></header>')
-
-
 def footer(root: str, page_rel: str, hearing: dict | None) -> str:
-    """Site footer, with the report-a-mistake link for this page (scripts/feedback.py)."""
-    return (f'<footer><div class="wrap">{feedback_html(page_rel, hearing)}'
-            f'BetaNYC · <a href="https://beta.nyc/">beta.nyc</a> · '
-            f'<a href="{root}index.html">All hearing transcripts</a> · '
-            f'<a href="{ABOUT_URL}">About this repository</a> · {whats_changed_link(root)}</div></footer>')
+    """Site footer (scripts/site_menu.py), with the report-a-mistake link for this page."""
+    return site_footer(root, page_rel, hearing)
 
 
 def group_nav(groups: list[dict], current: str | None, prefix: str) -> str:
@@ -423,6 +411,7 @@ def how_made(subject_kind: str, min_count: int, csv_name: str, root: str, notes:
 <li>This is a machine transcript, not an official record. Check the video before quoting anyone; search <a href="{root}transcript/transcript-clean.txt">the clean transcript</a> to find where a phrase was said.</li>
 <li>Data: <a href="{esc(csv_name)}" download>{esc(csv_name)}</a> (every phrase that passed). Code: <code>scripts/build_wordclouds.py</code>.</li>
 </ul>
+{to_top()}
 </section>"""
 
 
@@ -449,6 +438,7 @@ def render_page(*, hearing: dict, groups: list[dict], current_group: str | None,
 <h2 id="cloud-h">Phrases {esc(title_who)} used far more than everyone else</h2>
 <p class="note">Bigger means more distinctive: used often here, rarely by everyone else. The {min(hl, len(ph))} most distinctive are blue and largest. Hover or tab to a phrase for its counts. The full list is in the table below.</p>
 <svg id="cloud" class="cloud" viewBox="0 0 980 520" role="group" aria-labelledby="cloud-t cloud-d" xmlns="http://www.w3.org/2000/svg"><title id="cloud-t">Word cloud of the {len(ph)} most distinctive phrases</title><desc id="cloud-d">Most distinctive first: {esc(", ".join(x["label"] for x in ph))}.</desc></svg>
+{to_top()}
 </section>
 <section class="card" aria-labelledby="bars-h">
 <h2 id="bars-h">How many times {esc(title_who)} said it</h2>
@@ -458,6 +448,7 @@ def render_page(*, hearing: dict, groups: list[dict], current_group: str | None,
 <table><caption>{len(ph)} most distinctive phrases, most distinctive first</caption>
 <thead><tr><th scope="col">Phrase</th><th scope="col" class="num">{subject_col}</th><th scope="col" class="num">Everyone else</th><th scope="col" class="num">Distinctiveness score</th></tr></thead>
 <tbody>{rows}</tbody></table></details>
+{to_top()}
 </section>"""
     else:
         charts = '<p class="brief">No phrase passed the test, so there is no word cloud.</p>'
@@ -469,7 +460,8 @@ def render_page(*, hearing: dict, groups: list[dict], current_group: str | None,
 <title>What {esc(title_who)} talked about · {esc(hearing_name)} · BetaNYC</title>
 <meta name="description" content="Phrases {esc(title_who)} used far more than anyone else at the {esc(hearing_name)} hearing. Most distinctive: {esc(top_list)}.">
 {FONTS}
-<style>{STYLE}</style>
+{site_head(root)}
+<style>{STYLE}{TO_TOP_CSS}</style>
 </head>
 <body>
 {site_header(root)}
@@ -534,7 +526,8 @@ def render_gallery(hearing: dict, group_cards: list[str], person_cards: list[str
 <title>What each group talked about · {esc(hearing_name)} · BetaNYC</title>
 <meta name="description" content="The phrases each group of speakers used far more than everyone else at the {esc(hearing_name)} hearing.">
 {FONTS}
-<style>{STYLE}</style>
+{site_head(root)}
+<style>{STYLE}{TO_TOP_CSS}</style>
 </head>
 <body>
 {site_header(root)}
@@ -545,13 +538,14 @@ def render_gallery(hearing: dict, group_cards: list[str], person_cards: list[str
 <p class="sub">{esc(hearing['title'])}. For each group of speakers, the phrases they used far more often than everyone else at the hearing. Each page has a word cloud, a bar chart of counts, and the data as a table.</p>
 {qa_link(hearing["slug"], "../")}
 <section aria-labelledby="groups-h"><h2 id="groups-h">Speaker groups</h2>
-<div class="grid">{"".join(group_cards)}</div></section>
-{('<section aria-labelledby="people-h" style="margin-top:36px"><h2 id="people-h">Individual speakers</h2><p>' + esc(cfg["people_method"].get("intro", "")) + '</p><p class="note">Each person is compared with everyone else at the hearing, including the rest of their own group. Phrases said at least ' + str(cfg["people_method"]["min_person_count"]) + ' times count, because some spoke only briefly.</p><div class="grid">' + "".join(person_cards) + '</div></section>') if person_cards else ''}
+<div class="grid">{"".join(group_cards)}</div>{to_top()}</section>
+{('<section aria-labelledby="people-h" style="margin-top:36px"><h2 id="people-h">Individual speakers</h2><p>' + esc(cfg["people_method"].get("intro", "")) + '</p><p class="note">Each person is compared with everyone else at the hearing, including the rest of their own group. Phrases said at least ' + str(cfg["people_method"]["min_person_count"]) + ' times count, because some spoke only briefly.</p><div class="grid">' + "".join(person_cards) + '</div>' + to_top() + '</section>') if person_cards else ''}
 <section class="how" aria-labelledby="how" style="margin-top:36px">
 <h2 id="how">How this was made</h2>
 <p>&ldquo;Distinctive&rdquo; means a phrase a group said much more often than all other speakers, after allowing for how much each side talked, scored with the weighted log-odds test in {PAPER}. Counts come from the clean verbatim transcript. Groups come from AI-assigned speaker labels. {esc(mixed_note(hearing, None))} This is a machine transcript; check the video before quoting anyone. Each page explains the details. Code: <code>scripts/build_wordclouds.py</code>.</p>
 <p>{method_notes(cfg)[0]}</p>
 {('<p><strong>' + esc(cfg["gallery_disclosure"]) + '</strong></p>') if cfg.get("gallery_disclosure") else ''}
+{to_top()}
 </section>
 </main>
 {footer(root, f"hearings/{hearing['slug']}/wordclouds/index.html", hearing)}

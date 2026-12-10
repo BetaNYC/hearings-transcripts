@@ -24,7 +24,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_wordclouds import FONTS, STYLE, esc, footer, long_date, site_header  # noqa: E402
+from build_wordclouds import FONTS, STYLE, esc, footer, long_date  # noqa: E402
+from site_menu import TO_TOP_CSS, site_head, site_header, to_top  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 
@@ -110,7 +111,7 @@ def build(cfg_path: Path) -> Path:
                         f'<h2 id="{s["id"]}-h">{esc(s["who"])}</h2>'
                         f'<p class="note">Questions asked (click one to jump to it):</p><ol class="qs">{qs}</ol>'
                         f'<h3>The exchange, from the transcript</h3>{body}'
-                        f'<p class="note"><a href="#top">Back to the list of Council Members</a></p></section>')
+                        f'<p class="note"><a href="#toc-h">Back to the list of Council Members</a></p>{to_top()}</section>')
 
     p = cfg["panel"]
     page = f"""<!doctype html>
@@ -121,12 +122,13 @@ def build(cfg_path: Path) -> Path:
 <title>{esc(cfg['title'])} · {esc(hearing_name)} · BetaNYC</title>
 <meta name="description" content="Every question Council Members asked the City's panel at the {esc(hearing_name)} hearing on {esc(cfg.get('topic', 'AI'))}, and the administration's answers, from BetaNYC's transcript.">
 {FONTS}
-<style>{STYLE}{QA_STYLE}</style>
+{site_head(root)}
+<style>{STYLE}{QA_STYLE}{TO_TOP_CSS}</style>
 </head>
 <body>
 {site_header(root)}
 <main id="main" class="wrap">
-<p class="crumbs" id="top"><a href="{root}index.html#h-{esc(hearing['slug'])}">{esc(hearing_name)}</a> › <a href="wordclouds/index.html">What each group talked about</a></p>
+<p class="crumbs"><a href="{root}index.html#h-{esc(hearing['slug'])}">{esc(hearing_name)}</a> › <a href="wordclouds/index.html">What each group talked about</a></p>
 <h1>{esc(cfg['title'])}</h1>
 <p class="sub">{esc(hearing['title'])}. {esc(p['summary'])} In the video it runs from {esc(p['start_hms'])} to {esc(p['end_hms'])}.</p>
 <p class="brief">Each Council Member's questions are listed first, then the full exchange from the transcript. <span class="key"></span> Shaded turns are labeled as the administration.</p>
@@ -135,12 +137,14 @@ def build(cfg_path: Path) -> Path:
 <h2 id="toc-h">Who asked questions</h2>
 <ol>{toc}</ol>
 <p class="note"><a href="#followups">What the City said it would follow up on</a> · <a href="#positions">The City's position on each bill</a> · <a href="#opening">Opening statement</a> · <a href="#how">How this page was made</a></p>
+{to_top()}
 </section>
 
 <section class="card" aria-labelledby="panel-h">
 <h2 id="panel-h">Who spoke for the City</h2>
 <table><thead><tr><th scope="col">Name</th><th scope="col">Title</th></tr></thead><tbody>{who_rows}</tbody></table>
 <p class="note">{esc(cfg['titles_note'])}</p>
+{to_top()}
 </section>
 
 {''.join(sections)}
@@ -148,17 +152,20 @@ def build(cfg_path: Path) -> Path:
 <section class="card" id="followups" aria-labelledby="fu-h">
 <h2 id="fu-h">What the City said it would follow up on</h2>
 <table><thead><tr><th scope="col">Who promised</th><th scope="col">To</th><th scope="col">What</th><th scope="col">Turn</th></tr></thead><tbody>{fu_rows}</tbody></table>
+{to_top()}
 </section>
 
 <section class="card" id="positions" aria-labelledby="pos-h">
 <h2 id="pos-h">The City's position on each bill</h2>
 <p class="note">Our short summary of the opening statement. Read the statement itself below.</p>
 <table><thead><tr><th scope="col">Bill</th><th scope="col">What it does</th><th scope="col">The City's position</th></tr></thead><tbody>{pos_rows}</tbody></table>
+{to_top()}
 </section>
 
 <section class="card" id="opening" aria-labelledby="open-h">
 <h2 id="open-h">Opening statement</h2>
 <details><summary>Read {opening_label} ({words:,} words, {esc(cfg['opening']['start_hms'])})</summary>{opening}</details>
+{to_top()}
 </section>
 
 <section class="card how" id="how" aria-labelledby="how-h">
@@ -166,6 +173,7 @@ def build(cfg_path: Path) -> Path:
 <p>The exchanges are copied from BetaNYC's machine transcript of the Council's video, in its clean edition: an AI-assisted edit that removes filler words, stutters and false starts and corrects words the transcription clearly misheard. They are not the Council's official transcript.</p>
 <p>Speaker names come from the transcript's speaker labels. Sometimes one labeled turn holds words from more than one speaker, including a Council Member's question inside an official's answer. Those turns carry a note. Check the video before quoting anyone.</p>
 <p>The question headlines, titles, bill-position summary and follow-up list were written by BetaNYC from the transcript.</p>
+{to_top()}
 </section>
 </main>
 {footer(root, f"hearings/{hearing['slug']}/{cfg['page']}", hearing)}

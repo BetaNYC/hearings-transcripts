@@ -43,7 +43,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from feedback import ABOUT_URL, feedback_html, repo_blob, whats_changed_link  # noqa: E402
+from feedback import repo_blob  # noqa: E402
+from site_menu import TO_TOP_CSS, site_footer, site_head, site_header, to_top  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 SCRIPT = "build_panels"
@@ -325,17 +326,12 @@ def turns_table(turns: list[dict], panels: list[dict]) -> str:
 
 STYLE = """
 :root { --blue:#2359a8; --text:#414141; --muted:#595959; --border:#949494; --grid:#e6e6e6; --bg-blue:#EEF4FF; }
-* { box-sizing:border-box; }
 body { margin:0; font-family:Poppins, "Helvetica Neue", Arial, sans-serif; font-size:17px; line-height:30px; color:var(--text); background:#fff; }
 .wrap { max-width:1230px; margin:0 auto; padding:0 max(1.25rem, 5vw); }
-header.site { border-bottom:1px solid var(--border); padding:16px 0; }
-header.site img { height:48px; width:auto; display:block; }
 h1 { font-family:Poppins, "Helvetica Neue", Arial, sans-serif; font-weight:700; font-size:clamp(30px, 4.5vw, 44px); line-height:1.3; color:#000; margin:24px 0 8px; }
 h2, h3 { font-family:Roboto, "Helvetica Neue", Arial, sans-serif; font-weight:700; color:#000; }
 h2 { font-size:24px; line-height:34px; margin:36px 0 8px; }
 h3 { font-size:20px; line-height:30px; margin:0 0 4px; }
-a { color:var(--blue); text-decoration:underline; }
-a:focus-visible, summary:focus-visible { outline:3px solid var(--blue); outline-offset:2px; }
 .crumbs { font-size:15px; margin:16px 0 0; }
 .sub { color:var(--muted); font-size:15px; line-height:24px; margin:0 0 8px; max-width:900px; }
 .note { font-size:15px; line-height:24px; color:var(--muted); margin:0 0 12px; }
@@ -374,7 +370,10 @@ td.barcell { width:45%; white-space:nowrap; }
 details { margin:11px 0; }
 summary { cursor:pointer; color:var(--blue); }
 .how { max-width:750px; }
-footer { border-top:1px solid var(--border); margin-top:54px; padding:24px 0; font-size:15px; }
+/* Keep this page's look where the template's site.css styles the same elements. */
+.note { border:0; background:none; padding:0; }
+table { width:auto; margin:0; }
+th { background:none; color:inherit; }
 """
 
 SCRIPT_JS = r"""
@@ -428,11 +427,11 @@ def render(hearing: dict, panels: list[dict], turns: list[dict]) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Who spoke, panel by panel · {esc(name)} · BetaNYC</title>
 <meta name="description" content="Every speaker turn at the {esc(name)} hearing on a timeline, and talk time for each panel.">
-<style>{STYLE}</style>
+{site_head(root)}
+<style>{STYLE}{TO_TOP_CSS}</style>
 </head>
 <body>
-<a href="#main" class="note" style="position:absolute;left:-999px" onfocus="this.style.left='8px'" onblur="this.style.left='-999px'">Skip to content</a>
-<header class="site"><div class="wrap"><a href="https://beta.nyc/"><img src="{root}assets/betanyc-logo.svg" alt="BetaNYC home" width="142" height="48"></a></div></header>
+{site_header(root)}
 <main id="main" class="wrap">
 <p class="crumbs"><a href="{root}index.html#h-{esc(slug)}">{esc(name)}</a> › <a href="{repo_blob(f'hearings/{slug}/README.md')}">Hearing README</a></p>
 <h1>Who spoke, panel by panel</h1>
@@ -446,6 +445,7 @@ def render(hearing: dict, panels: list[dict], turns: list[dict]) -> str:
 </div>
 <ol class="note" aria-label="Parts of the hearing">{keys}</ol>
 <section id="reader" class="reader" aria-live="polite" aria-label="Selected turn"><p class="note">Select a turn to read it here.</p></section>
+{to_top()}
 
 <h2 id="pn-h">Each part: who spoke, and for how long</h2>
 <p class="note">Talk time is the sum of each speaker's turns in that part, from the turn start and end times, in minutes and seconds. Bars compare speakers within one part. Council Members includes the Speaker and the chair; witnesses includes everyone who testified.</p>
@@ -454,6 +454,7 @@ def render(hearing: dict, panels: list[dict], turns: list[dict]) -> str:
 </div>
 
 {turns_table(turns, panels)}
+{to_top()}
 
 <h2 id="how-h">How this was made</h2>
 <div class="how">
@@ -462,8 +463,9 @@ def render(hearing: dict, panels: list[dict], turns: list[dict]) -> str:
 <p>Talk time is approximate. {esc(mixed_txt)}: a question and the start of its answer, for example, where the diarization did not split them. Those turns count toward the person named on the turn.</p>
 <p>Built by <code>scripts/build_panels.py</code> from <code>panels.json</code>, <code>transcript/turns.csv</code> and <code>speakers.csv</code>. This is a machine transcript, not an official record; check the video before quoting anyone.</p>
 </div>
+{to_top()}
 </main>
-<footer><div class="wrap">{feedback_html(f"hearings/{slug}/panels.html", hearing)}BetaNYC · <a href="https://beta.nyc/">beta.nyc</a> · <a href="{root}index.html">All hearing transcripts</a> · <a href="{ABOUT_URL}">About this repository</a> · {whats_changed_link(root)}</div></footer>
+{site_footer(root, f"hearings/{slug}/panels.html", hearing)}
 <div class="tip" id="tip" aria-hidden="true"></div>
 <script>
 const TURNS={json_for_script(js_turns)};
