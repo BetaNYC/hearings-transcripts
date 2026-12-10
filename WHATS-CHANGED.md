@@ -7,6 +7,12 @@ This page lists the changes to BetaNYC's NYC Council hearing transcripts that a 
 
 These are machine transcripts, not an official record of the Council. To report a wrong name, a wrong word or a missing document, email [lab@beta.nyc](mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20transcripts) (no account needed) or, if you have a GitHub account, [open an issue](https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml). Both ways are on the [About page](https://betanyc.github.io/hearings-transcripts/about.html#corrections).
 
+## 2026-12-10: "What the City said" pages for five more hearings, as drafts
+
+- **Tags:** Data, Site
+- **What changed:** The five 2026 Committee on Technology hearings added on December 3 now each have a "What the City said" page: every question Council Members asked the City's panel, the full exchange from the transcript, what the City said it would follow up on, and its position on each bill. These pages are drafts. AI assistants wrote the question headlines, titles, bill positions and follow-up lists, and no person has checked them against the video yet; each page says so at the top. The exchanges themselves are copied word for word from the transcript.
+- **More detail:** [The hearings](https://betanyc.github.io/hearings-transcripts/) · [Issue](https://github.com/BetaNYC/hearings-transcripts/issues/27)
+
 ## 2026-12-10: Panel pages fit on a phone, and corrections by email here too
 
 - **Tags:** Site

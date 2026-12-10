@@ -1,0 +1,871 @@
+{
+ "slug": "2026-06-24-technology-artificial-intelligence-student-data",
+ "page": "city-qa.html",
+ "topic": "AI, student data and privacy in NYC Public Schools",
+ "title": "What the City said: Council questions to the administration",
+ "draft": true,
+ "panel": {
+  "start_hms": "00:14:39",
+  "end_hms": "03:14:06",
+  "summary": "The administration's panel came first, after the two chairs' opening statements and the sponsors' remarks on the bills, and before public testimony. It ran about 3 hours. Danielle Giunta, First Deputy Chancellor of NYC Public Schools, read the opening statement, then Council Members asked questions of her and about a dozen NYC Public Schools staff."
+ },
+ "officials": [
+  {
+   "name": "Danielle Giunta",
+   "title": "First Deputy Chancellor, NYC Public Schools."
+  },
+  {
+   "name": "Dennis Doyle",
+   "title": "Chief Privacy Officer, NYC Public Schools."
+  },
+  {
+   "name": "Scott Strickland",
+   "title": "Deputy CIO, Division of Instructional and Information Technology, NYC Public Schools."
+  },
+  {
+   "name": "Miatheresa Pate",
+   "title": "NYC Public Schools, academics and instruction. Title not stated at the hearing."
+  },
+  {
+   "name": "Tara Carrozza",
+   "title": "Director of Digital Learning and Innovation, NYC Public Schools."
+  },
+  {
+   "name": "Suzanne Sanchez",
+   "title": "Chief of Special Education, NYC Public Schools."
+  },
+  {
+   "name": "Alan Cheng",
+   "title": "Supervising Superintendent for high schools in District 79, NYC Public Schools."
+  },
+  {
+   "name": "Maribel Hulla",
+   "title": "NYC Public Schools. The opening statement says she works directly with superintendents and their school communities; her title was not stated."
+  },
+  {
+   "name": "Lianna Wright",
+   "title": "Office of Student Enrollment, NYC Public Schools."
+  },
+  {
+   "name": "Veronica Chellar",
+   "title": "NYC Public Schools. Title not stated at the hearing."
+  }
+ ],
+ "titles_note": "Titles as each witness introduced themselves or was introduced at the hearing. The Council's official transcript lists each witness only as \"NYCPS\". Several more NYC Public Schools staff were sworn in but did not speak.",
+ "opening": {
+  "turns": [
+   7
+  ],
+  "speaker": "Danielle Giunta",
+  "start_hms": "00:16:17",
+  "summary": "Danielle Giunta's opening statement for NYC Public Schools"
+ },
+ "positions": [
+  [
+   "Int 959 (Dinowitz), heard as preconsidered Intro 2026-2129",
+   "Annual reporting on algorithmic tools approved for use in schools",
+   "Supports the goal. NYC Public Schools already reports algorithmic tools each year under Local Law 35, and wants to work with the Council and OTI so that any new reporting lines up with existing law and its reporting systems."
+  ],
+  [
+   "Int 960 (Dinowitz), heard as preconsidered Intro 2026-2130",
+   "Quarterly reporting on data breaches involving algorithmic tools in schools",
+   "Supports the overall goals. Says it already has public policies on privacy audits of third-party tools, reports all data breaches to the State under Education Law 2-d, and posts recent incidents on its website. Welcomes more dialogue."
+  ],
+  [
+   "Int 412 (Riley)",
+   "Disclosure of school admissions policies and procedures",
+   "Supports the underlying intent, but believes the bill asks for information that is already public (MySchools, InfoHub, admissions guides and Local Law 72 reports). Wants to work with the Council on making it clearer and easier to find."
+  ],
+  [
+   "Int 684 (Zhuang)",
+   "Study of how language access needs and geography affect access to early elementary gifted and talented programs",
+   "Not addressed in the opening statement. Asked about gifted and talented programs, First Deputy Chancellor Giunta said the team had not come prepared with that data (01:12:51). Council Member Zhuang said the administration had told her it has no purview over the program."
+  ],
+  [
+   "Int 853 (Zhuang)",
+   "Study of how social and economic factors affect access to special education programs and services",
+   "Not addressed in the opening statement, and no position was stated during questions."
+  ]
+ ],
+ "sections": [
+  {
+   "id": "dinowitz-1",
+   "who": "Chair Eric Dinowitz (student-facing AI, evidence, detection and training)",
+   "turns": [
+    8,
+    60
+   ],
+   "questions": [
+    [
+     "00:29:38",
+     "Is there an age below which students should not use large language models?"
+    ],
+    [
+     "00:31:37",
+     "What peer-reviewed or empirical evidence shows that the AI tools the DOE approved help students' cognitive development?"
+    ],
+    [
+     "00:34:01",
+     "If a fifth grader has a Chromebook, can't they use the AI tools in the school's subscriptions, such as Canva?"
+    ],
+    [
+     "00:35:04",
+     "Schools buy subscriptions with AI tools, but students can't use those parts? Does the DOE know students use VPNs?"
+    ],
+    [
+     "00:36:01",
+     "What evidence did the DOE look at before approving vendors with AI tools, including Google Gemini?"
+    ],
+    [
+     "00:37:50",
+     "Why approve a tool that writes text responses for students without evidence it helps them learn?"
+    ],
+    [
+     "00:39:29",
+     "What studies show these tools benefit students?"
+    ],
+    [
+     "00:42:05",
+     "Are teachers actually guiding AI use in schools, and for what educational benefit?"
+    ],
+    [
+     "00:44:09",
+     "What is the DOE's position on AI detection tools, which wrongly flag multilingual learners and students with disabilities more often?"
+    ],
+    [
+     "00:48:07",
+     "Are any AI or plagiarism detectors approved for discipline or academic integrity hearings?"
+    ],
+    [
+     "00:48:50",
+     "What AI training does the DOE give teachers, and how is it measured?"
+    ],
+    [
+     "00:51:05",
+     "Does HMH include required AI training? Are schools left to decide whether teachers get it?"
+    ],
+    [
+     "00:51:50",
+     "Is student-facing AI in classrooms or not, given that HMH has it?"
+    ],
+    [
+     "00:54:27",
+     "Why are tools going into classrooms before training, AI literacy lessons and evaluation are in place?"
+    ]
+   ]
+  },
+  {
+   "id": "de-la-rosa-1",
+   "who": "Chair Carmen De La Rosa (public comments, monitoring, contracts and apps)",
+   "turns": [
+    61,
+    93
+   ],
+   "questions": [
+    [
+     "00:55:05",
+     "Will the 6,491 comments on the AI guidance be made public?"
+    ],
+    [
+     "00:56:07",
+     "Does the DOE monitor students' computers with GoGuardian or other tools?"
+    ],
+    [
+     "00:56:46",
+     "Does monitoring follow take-home devices? Who can see the data?"
+    ],
+    [
+     "00:58:21",
+     "Are there other monitoring tools? Why has the DOE been reluctant to give parents full lists of AI products in use?"
+    ],
+    [
+     "01:00:17",
+     "Does the DOE register all its contracts in Checkbook?"
+    ],
+    [
+     "01:00:32",
+     "Does the DOE have nondisclosure agreements with vendors?"
+    ],
+    [
+     "01:02:15",
+     "What is the playbook planned for June 2026, and is it available?"
+    ],
+    [
+     "01:04:55",
+     "Is there a policy on YouTube?"
+    ],
+    [
+     "01:06:28",
+     "Is Play Prodigy, an app that sells extra powers, approved?"
+    ],
+    [
+     "01:07:25",
+     "Which schools use it?"
+    ]
+   ]
+  },
+  {
+   "id": "dinowitz-2",
+   "who": "Chair Eric Dinowitz (the feedback response rate)",
+   "turns": [
+    94,
+    97
+   ],
+   "questions": [
+    [
+     "01:08:12",
+     "Not a question: the chair said 6,000-some responses is less than 1% of parents."
+    ]
+   ]
+  },
+  {
+   "id": "zhuang-1",
+   "who": "Council Member Susan Zhuang (gifted and talented programs)",
+   "turns": [
+    98,
+    118
+   ],
+   "questions": [
+    [
+     "01:09:35",
+     "Why does the administration say it has no purview over gifted and talented programs?"
+    ],
+    [
+     "01:11:01",
+     "Did no one from the administration come to testify on her bills?"
+    ],
+    [
+     "01:11:29",
+     "How does elementary gifted and talented affect getting into specialized high schools?"
+    ],
+    [
+     "01:12:00",
+     "How does it affect children later in life?"
+    ],
+    [
+     "01:12:29",
+     "Is there data on gifted and talented programs in Black and Brown communities?"
+    ],
+    [
+     "01:15:56",
+     "Chair Dinowitz asked the DOE to answer her questions before the end of the hearing."
+    ]
+   ]
+  },
+  {
+   "id": "aviles",
+   "who": "Council Member Alexa Avilés (the State Comptroller's audit)",
+   "turns": [
+    119,
+    123
+   ],
+   "questions": [
+    [
+     "01:16:47",
+     "The State Comptroller's audit found no written policies on data classification, risk assessment or backup and recovery. Why hasn't the DOE written them?"
+    ],
+    [
+     "01:22:38",
+     "Are the updated security protocols coming in a few months?"
+    ]
+   ]
+  },
+  {
+   "id": "wong-1",
+   "who": "Council Member Phil Wong",
+   "turns": [
+    124,
+    131
+   ],
+   "questions": [
+    [
+     "01:24:14",
+     "Can he see the parent feedback? What is the June 2026 playbook, and where is it?"
+    ],
+    [
+     "01:27:26",
+     "Will there be a policy for teachers using AI to plan lessons or grade papers?"
+    ],
+    [
+     "01:28:27",
+     "What stops a teacher from having AI write a lesson?"
+    ]
+   ]
+  },
+  {
+   "id": "hanif-1",
+   "who": "Council Member Shahana Hanif (biometrics and evaluating tools)",
+   "turns": [
+    132,
+    154
+   ],
+   "questions": [
+    [
+     "01:29:38",
+     "Are any biometric recognition technologies used in schools, for teaching or security?"
+    ],
+    [
+     "01:31:09",
+     "How will the need for an AI tool be judged before it is introduced?"
+    ],
+    [
+     "01:31:34",
+     "How will tools be evaluated in their first and second years?"
+    ],
+    [
+     "01:32:06",
+     "What does the testing include, and how is it done?"
+    ],
+    [
+     "01:33:06",
+     "Who is represented in the testing?"
+    ],
+    [
+     "01:33:25",
+     "Will another group of teachers be included?"
+    ],
+    [
+     "01:34:23",
+     "Is a similar scorecard used with students?"
+    ]
+   ]
+  },
+  {
+   "id": "gutierrez",
+   "who": "Council Member Jennifer Gutiérrez (trust and the playbook)",
+   "turns": [
+    155,
+    161
+   ],
+   "questions": [
+    [
+     "01:36:51",
+     "What can the DOE say now to help people trust its approach since March?"
+    ],
+    [
+     "01:40:47",
+     "What will the playbook do that the guidance did not?"
+    ],
+    [
+     "01:42:05",
+     "After the playbook, will the March guidance be thrown out?"
+    ]
+   ]
+  },
+  {
+   "id": "joseph",
+   "who": "Council Member Rita Joseph (parents, teachers and bias)",
+   "turns": [
+    162,
+    181
+   ],
+   "questions": [
+    [
+     "01:43:00",
+     "Are parents told about AI in classrooms, and can they opt in or out? What about language access? Who leads this work?"
+    ],
+    [
+     "01:44:15",
+     "How are parents' voices used when AI tools are deployed?"
+    ],
+    [
+     "01:45:14",
+     "What were the top three concerns in the feedback?"
+    ],
+    [
+     "01:45:45",
+     "What professional development do teachers get?"
+    ],
+    [
+     "01:46:54",
+     "Will every educator go through at least one session?"
+    ],
+    [
+     "01:48:03",
+     "How is the DOE addressing bias in existing AI tools?"
+    ],
+    [
+     "01:49:59",
+     "How are English language learners and students with disabilities supported?"
+    ]
+   ]
+  },
+  {
+   "id": "dinowitz-3",
+   "who": "Chair Eric Dinowitz (supports versus answers, and digital literacy)",
+   "turns": [
+    182,
+    189
+   ],
+   "questions": [
+    [
+     "01:52:24",
+     "Tools like extra time on a test are different from tools that give students the answer. What policies are in place?"
+    ],
+    [
+     "01:52:24",
+     "Why isn't digital literacy a required part of the curriculum?"
+    ],
+    [
+     "01:56:03",
+     "The DOE doesn't have to wait for State guidance. Why isn't it making sure this learning happens?"
+    ]
+   ]
+  },
+  {
+   "id": "maloney",
+   "who": "Council Member Virginia Maloney",
+   "turns": [
+    190,
+    199
+   ],
+   "questions": [
+    [
+     "01:58:04",
+     "What changes to the guidance are coming, and when will the revised framework be out?"
+    ],
+    [
+     "01:59:24",
+     "How will the guidelines keep being revisited as the technology changes?"
+    ],
+    [
+     "02:00:30",
+     "How are students taught to use AI responsibly and critically?"
+    ],
+    [
+     "02:03:18",
+     "She asked to see specifics on age-appropriate AI civics and on preparing students for work."
+    ]
+   ]
+  },
+  {
+   "id": "de-la-rosa-2",
+   "who": "Chair Carmen De La Rosa (vendor disclosure, OTI and parents' rights)",
+   "turns": [
+    200,
+    220
+   ],
+   "questions": [
+    [
+     "02:04:01",
+     "Why isn't the vendor of the teacher performance calculation tool disclosed in the Local Law 35 report?"
+    ],
+    [
+     "02:05:24",
+     "Why can't that vendor be disclosed?"
+    ],
+    [
+     "02:05:46",
+     "What role does OTI's Chief Privacy Officer play? Does the DOE use master service agreements?"
+    ],
+    [
+     "02:07:11",
+     "Does OTI's citywide AI guidance bind the DOE?"
+    ],
+    [
+     "02:07:48",
+     "If they conflict, which governs?"
+    ],
+    [
+     "02:09:03",
+     "How many data privacy complaints do parents file each year, and what happens to them?"
+    ],
+    [
+     "02:10:14",
+     "How can a parent require written consent before their child's record is disclosed? Is there a form?"
+    ]
+   ]
+  },
+  {
+   "id": "dinowitz-4",
+   "who": "Chair Eric Dinowitz (privacy training and the State Comptroller's audit)",
+   "turns": [
+    221,
+    256
+   ],
+   "questions": [
+    [
+     "02:12:17",
+     "The State Comptroller found only 73% of employees completed privacy training, and the DOE didn't check who had access to student data. Is that right?"
+    ],
+    [
+     "02:13:18",
+     "Does the DOE know today whether employees who skip the training can see student data?"
+    ],
+    [
+     "02:14:12",
+     "What percent of employees have taken the training?"
+    ],
+    [
+     "02:15:52",
+     "What is being done to make sure employees with access complete it?"
+    ],
+    [
+     "02:16:50",
+     "When were the Chancellor's Regulations updated?"
+    ],
+    [
+     "02:18:06",
+     "What goals has the DOE set for completing the training?"
+    ],
+    [
+     "02:18:49",
+     "Can the DOE share more about the confidential security weaknesses in the audit and what it has fixed?"
+    ],
+    [
+     "02:19:42",
+     "Have system monitoring, unsupported systems and firewalls been improved?"
+    ],
+    [
+     "02:20:56",
+     "Has the DOE carried out the audit's recommendations?"
+    ]
+   ]
+  },
+  {
+   "id": "wong-2",
+   "who": "Council Member Phil Wong (second round)",
+   "turns": [
+    257,
+    265
+   ],
+   "questions": [
+    [
+     "02:22:21",
+     "Which AI tools do DOE staff use, and how were they chosen?"
+    ],
+    [
+     "02:24:12",
+     "Which AI chatbots do staff use, and does the DOE need commercial licenses for them?"
+    ],
+    [
+     "02:25:19",
+     "Has anyone compared the quality of these AI engines?"
+    ]
+   ]
+  },
+  {
+   "id": "hanif-2",
+   "who": "Council Member Shahana Hanif (the Amira reading tool)",
+   "turns": [
+    266,
+    276
+   ],
+   "questions": [
+    [
+     "02:26:34",
+     "Amira, a reading tool, collects students' voices. What did the DOE agree with Amira about storing that data?"
+    ],
+    [
+     "02:29:13",
+     "Does the public part of the agreement cover deleting data after a year? Is reading comprehension improving?"
+    ],
+    [
+     "02:30:44",
+     "By when in the school year do students using it reach the reading goal?"
+    ],
+    [
+     "02:32:09",
+     "Can the Council get other data on how tools affect learning?"
+    ]
+   ]
+  },
+  {
+   "id": "dinowitz-5",
+   "who": "Chair Eric Dinowitz (data processing agreements)",
+   "turns": [
+    277,
+    283
+   ],
+   "questions": [
+    [
+     "02:32:26",
+     "Why doesn't the DOE share its data processing agreements?"
+    ],
+    [
+     "02:32:45",
+     "Doesn't it, can't it, or won't it?"
+    ],
+    [
+     "02:33:00",
+     "So the DOE could choose to share them with the Council?"
+    ]
+   ]
+  },
+  {
+   "id": "zhuang-2",
+   "who": "Council Member Susan Zhuang (students with disabilities)",
+   "turns": [
+    284,
+    300
+   ],
+   "questions": [
+    [
+     "02:34:01",
+     "How many students with disabilities are there by ZIP code, borough, race and language?"
+    ],
+    [
+     "02:34:48",
+     "Is it right that most private school tuition reimbursement goes to white families?"
+    ],
+    [
+     "02:36:22",
+     "What is the City doing to make sure students with disabilities get services?"
+    ],
+    [
+     "02:40:11",
+     "How many children travel long distances to special education schools?"
+    ],
+    [
+     "02:41:16",
+     "Do families who don't speak English miss out on services?"
+    ],
+    [
+     "02:43:32",
+     "Can the long bus routes for students with disabilities be fixed?"
+    ]
+   ]
+  },
+  {
+   "id": "dinowitz-6",
+   "who": "Chair Eric Dinowitz (bias review and data breaches)",
+   "turns": [
+    301,
+    351
+   ],
+   "questions": [
+    [
+     "02:44:58",
+     "The DOE's review process does not check for algorithmic bias, equity impact or instructional effectiveness. Correct?"
+    ],
+    [
+     "02:46:16",
+     "Does the legal team review for bias, as the website says?"
+    ],
+    [
+     "02:47:10",
+     "Is the DOE building the capacity to review for algorithmic bias?"
+    ],
+    [
+     "02:48:41",
+     "Must all tools use only data the DOE allows?"
+    ],
+    [
+     "02:49:02",
+     "Is the DOE building the capacity to check all approved tools for bias?"
+    ],
+    [
+     "02:52:10",
+     "Who decides to approve tools without knowing their bias or equity impact?"
+    ],
+    [
+     "02:53:58",
+     "Will the DOE commit to making bias and equity impact part of how it evaluates tools?"
+    ],
+    [
+     "02:55:49",
+     "Why did the DOE report almost half of 141 breaches to the State late?"
+    ],
+    [
+     "02:59:37",
+     "What about vendors reporting breaches?"
+    ],
+    [
+     "03:00:49",
+     "Does the DOE drop vendors that don't comply?"
+    ],
+    [
+     "03:01:22",
+     "How long did the DOE take to report the Illuminate breach to the State, and how long did Illuminate take to report it?"
+    ],
+    [
+     "03:02:16",
+     "What explains the delays in telling families?"
+    ],
+    [
+     "03:04:02",
+     "What has the DOE done to fix late notices to families?"
+    ],
+    [
+     "03:06:02",
+     "Besides training, what else is the DOE doing?"
+    ],
+    [
+     "03:07:37",
+     "Will contracts include penalties for data breaches?"
+    ]
+   ]
+  },
+  {
+   "id": "de-la-rosa-3",
+   "who": "Chair Carmen De La Rosa (security standards and behavioral monitoring)",
+   "turns": [
+    352,
+    364
+   ],
+   "questions": [
+    [
+     "03:09:15",
+     "Which compliance standards does the vendor security questionnaire use, and who issues them?"
+    ],
+    [
+     "03:10:43",
+     "Is behavioral monitoring banned, or is the DOE considering biometrics for it?"
+    ],
+    [
+     "03:12:18",
+     "Does the ban cover device monitoring, emotion and facial recognition, profiling and other surveillance?"
+    ]
+   ]
+  }
+ ],
+ "followups": [
+  [
+   "Danielle Giunta",
+   "Chair Carmen De La Rosa",
+   "Make the 6,491 public comments on the AI guidance publicly available.",
+   "00:56:04"
+  ],
+  [
+   "Danielle Giunta",
+   "Council Member Susan Zhuang",
+   "Take her gifted and talented questions back and follow up where the team was not ready to answer.",
+   "01:12:51"
+  ],
+  [
+   "Lianna Wright",
+   "Council Member Susan Zhuang",
+   "Share links to the gifted and talented data posted on the website.",
+   "01:13:57"
+  ],
+  [
+   "NYC Public Schools (in a turn the transcript credits to Susan Zhuang)",
+   "Council Member Susan Zhuang",
+   "Follow up with data that is not already public. The transcript reads: \"we will follow up and get that.\"",
+   "01:15:19"
+  ],
+  [
+   "Dennis Doyle",
+   "Council Member Alexa Avilés",
+   "Issue improvements to data privacy and compliance policies in the coming months, after accepting the State Comptroller's recommendations.",
+   "01:18:01"
+  ],
+  [
+   "Scott Strickland",
+   "Chair Carmen De La Rosa",
+   "Say whether the teacher performance calculation tool had an outside vendor or was built in-house.",
+   "02:05:33"
+  ],
+  [
+   "Danielle Giunta",
+   "Chair Carmen De La Rosa",
+   "Answer whether the DOE uses master service agreements for procurement.",
+   "02:07:04"
+  ],
+  [
+   "Dennis Doyle",
+   "Chair Eric Dinowitz",
+   "Send the exact percent of employees who completed privacy training.",
+   "02:14:27"
+  ],
+  [
+   "Tara Carrozza",
+   "Council Member Shahana Hanif",
+   "Share the exact data on Amira's effect on reading in grades K to 2.",
+   "02:31:08"
+  ],
+  [
+   "NYC Public Schools (in a turn the transcript credits to Eric Dinowitz)",
+   "Council Member Shahana Hanif",
+   "Follow up with other data on how tools affect learning. The transcript reads: \"We will follow up with what we have.\"",
+   "02:32:26"
+  ],
+  [
+   "Suzanne Sanchez",
+   "Council Member Susan Zhuang",
+   "Share District 75 data.",
+   "02:44:08"
+  ]
+ ],
+ "speaker_notes": {
+  "14": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "19": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "23": "The speaker's name in this turn is uncertain. Check the video.",
+  "30": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "34": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "38": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "39": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "54": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "58": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "62": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "64": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "66": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "68": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "69": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "70": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "71": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "75": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "79": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "87": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "89": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "90": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "93": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "97": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "98": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "111": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "113": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "115": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "131": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "133": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "134": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "145": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "159": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "160": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "163": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "164": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "169": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "172": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "174": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "180": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "183": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "189": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "193": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "194": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "197": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "201": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "207": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "209": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "221": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "222": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "223": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "225": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "232": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "235": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "239": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "241": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "245": "The speaker's name in this turn is uncertain. Check the video.",
+  "248": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "250": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "253": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "255": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "257": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "259": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "261": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "262": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "265": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "271": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "272": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "277": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "289": "The speaker's name in this turn is uncertain. Check the video.",
+  "301": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "304": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "306": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "314": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "323": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "330": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "344": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "346": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "348": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "349": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video."
+ }
+}

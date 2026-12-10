@@ -178,6 +178,9 @@ operator's private workspace.
       on each bill, every follow-up the City promised, with its time), then
       `python3 scripts/build_qa.py --config scripts/meta/$SLUG-city-qa.json` and
       `python3 scripts/build_hearing.py --index-only`.
+      Until a person has checked the page against the video, set `"draft": true` in the config:
+      the page then says at the top that it is a draft. Remove the key once it is checked. A hearing
+      with no bills uses `"positions": []` and a `positions_note`.
 
 ## 8. Validate the hearing record (manual)
 
