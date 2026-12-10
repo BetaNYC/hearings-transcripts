@@ -7,6 +7,12 @@ This page lists the changes to BetaNYC's NYC Council hearing transcripts that a 
 
 These are machine transcripts, not an official record of the Council. To report a wrong name, a wrong word or a missing document, use the "Open an issue on GitHub" link at the bottom of any page, or [open an issue](https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml).
 
+## 2026-12-09: Speaker names checked against the video at three hearings
+
+- **Tags:** Data
+- **What changed:** At three hearings, the Council's official transcript named a different speaker than ours for 27 speaker turns. BetaNYC staff checked each one against the video, and our names were right: the preliminary budget hearing on March 18 (20 turns), the hearing on AI and student data on June 24 (5 turns) and the 911 outage hearing on September 9 (2 turns). No names changed. Those turns no longer carry the [?] mark, and each hearing's README now says they were checked.
+- **More detail:** [The hearings](https://betanyc.github.io/hearings-transcripts/)
+
 ## 2026-12-03: Five more Committee on Technology hearings from 2026
 
 - **Tags:** Data, Site
