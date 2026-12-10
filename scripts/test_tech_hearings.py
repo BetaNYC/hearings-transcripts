@@ -59,6 +59,11 @@ class Fixture(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.dir = Path(self.tmp.name)
         self.db = build_db(self.dir / "legistar.db")
+        # Freeze "already in the repo" to the two hearings published when the fixture was made,
+        # so publishing a fixture hearing later does not make it stop counting as new.
+        p = mock.patch.object(wh, "repo_event_ids", lambda repo=None: {22733, 22795})
+        p.start()
+        self.addCleanup(p.stop)
 
 
 # ---- finder --------------------------------------------------------------------------------
