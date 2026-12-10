@@ -3,7 +3,7 @@
 **2026-03-18, 11:30, 250 Broadway, 8th Floor, Hearing Room 2, New York, NY.** Legistar event
 [22268](https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22268&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3). Video length 01:54:16.
 
-- Watch: the Internet Archive copy has not been uploaded yet.
+- Internet Archive copy: [archive.org](https://archive.org/details/nyc-council-technology-preliminary-budget-2026-03-18) (The Internet Archive copy is still being processed and may not play yet; until it does, watch the Council's video.)
 - Council's own video: [councilnyc.viebit.com](https://councilnyc.viebit.com/vod/?s=true&v=NYCC-250-8-2_260318-114223.mp4)
 
 This is a machine transcript with speaker names added by BetaNYC. **It is not an official
@@ -23,7 +23,7 @@ BetaNYC, which built these pages, submitted written testimony for this hearing (
 | `transcript/captions.vtt` | WebVTT captions, speaker in a `<v>` tag, cues of 7 seconds or less |
 | `speakers.csv` | One row per speaker: `speaker_name, speaker_role, category, turns, talk_seconds, first_heard_hms` |
 | `legistar/` | 4 documents from Legistar plus `manifest.csv` with each document's Legistar URL and last-modified time. 1 more are listed in `manifest.csv` and link to the Council's site instead of being copied here, for the reason in its `note` column |
-| `media/` | Pointers to the video and the full-quality MP3 (the 16 kbps Opus audio is not published yet) |
+| `media/` | 16 kbps Opus audio, and pointers to the video and the full-quality MP3 |
 | `panels.json` | The hearing's parts in order: `[{panel_id, title, start_hms, end_hms, turn_ids, members:[{name, role, org}]}]`. `turn_ids` are `turn_id`s in `turns.csv`; each turn is in at most one panel |
 | `panels.html` | Who spoke, panel by panel: a timeline of every turn and talk time per panel (built by `scripts/build_panels.py`) |
 | `lexicon.txt` | The keyterms sent to Deepgram for this hearing, with their sources |
@@ -100,6 +100,4 @@ with the administration's answers from the transcript. Built by
 - Speaker names, panels and the clean verbatim edit are AI drafts that passed the automatic checks (scripts/hearing_drafts.py, on the open pull request #26). A person has not yet reviewed every name and every meaning-changing edit against the video (docs/PIPELINE.md stage 8).
 - Turns 122 to 171 (01:10:30 to 01:24:21): the questions in these turns are labeled Council Member Carmen De La Rosa. BetaNYC staff checked them against the video on 2026-12-09, and the label is right. The official transcript heads the same questions COUNCIL MEMBER HANIF.
 - The word lists for this hearing's word clouds were not reviewed by hand. They reuse the stopwords made for the 2026-10-05 hearing.
-- The video has not been uploaded to the Internet Archive yet.
-- The full-quality MP3 has not been published as a GitHub Release yet.
-- The small Opus audio file has not been published yet.
+- The Internet Archive copy is still being processed and may not play yet; until it does, watch the Council's video.

@@ -17,6 +17,11 @@ What's changed: every change a reader would notice, newest first, is in [`WHATS-
 | 2026-10-16 | Committee on Technology | Oversight - Continuing Discussion about the Risks Posed by Artificial Intelligence | [`hearings/2026-10-16-technology-ai/`](hearings/2026-10-16-technology-ai/) |
 | 2026-10-05 | Committee of the Whole | Oversight - Examining the Risks Posed by Artificial Intelligence | [`hearings/2026-10-05-committee-of-the-whole-ai/`](hearings/2026-10-05-committee-of-the-whole-ai/) |
 | 2026-09-30 | Committee on Technology | Oversight - New York City’s 311 System | [`hearings/2026-09-30-technology-311/`](hearings/2026-09-30-technology-311/) |
+| 2026-09-09 | Committee on Technology, jointly with the Committees on Public Safety, Fire and Emergency Management, and Governmental Operations, State & Federal Legislation | Oversight - Examining New York City’s 911 Emergency System Outage | [`hearings/2026-09-09-technology-911-emergency-system-outage/`](hearings/2026-09-09-technology-911-emergency-system-outage/) |
+| 2026-06-24 | Committee on Education, jointly with the Committee on Technology | Oversight - Artificial Intelligence, Student Data, and Privacy in NYC Public Schools | [`hearings/2026-06-24-technology-artificial-intelligence-student-data/`](hearings/2026-06-24-technology-artificial-intelligence-student-data/) |
+| 2026-04-29 | Committee on Women and Gender Equity, jointly with the Committee on Technology | Oversight - Protections against harassment in digital and physical spaces for women and gender expansive people | [`hearings/2026-04-29-technology-protections-against-harassment-digital/`](hearings/2026-04-29-technology-protections-against-harassment-digital/) |
+| 2026-03-18 | Committee on Technology | Preliminary Budget Hearing - Technology | [`hearings/2026-03-18-technology-preliminary-budget-hearing-technology/`](hearings/2026-03-18-technology-preliminary-budget-hearing-technology/) |
+| 2026-03-02 | Committee on Technology | Oversight - Facial Recognition Technology and the Collection of Biometric Data | [`hearings/2026-03-02-technology-facial-recognition-technology-collection/`](hearings/2026-03-02-technology-facial-recognition-technology-collection/) |
 
 BetaNYC's executive director, Noel Hidalgo, testified at the 2026-10-05 hearing; his testimony is transcribed and labeled the same way as everyone else's.
 

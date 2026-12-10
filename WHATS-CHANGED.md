@@ -7,6 +7,12 @@ This page lists the changes to BetaNYC's NYC Council hearing transcripts that a 
 
 These are machine transcripts, not an official record of the Council. To report a wrong name, a wrong word or a missing document, email [lab@beta.nyc](mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20transcripts) (no account needed) or, if you have a GitHub account, [open an issue](https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml). Both ways are on the [About page](https://betanyc.github.io/hearings-transcripts/about.html#corrections).
 
+## 2026-12-10: Audio and video for five more hearings
+
+- **Tags:** Data, Site
+- **What changed:** The five 2026 Committee on Technology hearings added on December 3 now have their audio: a small Opus file in each hearing's folder, and full-quality MP3s as GitHub Releases. Their videos are uploaded to the Internet Archive, and the pages link to them. The Internet Archive needs time, sometimes days, to process each video; until a copy plays there, the Watch button still opens the Council's own video.
+- **More detail:** [Releases](https://github.com/BetaNYC/hearings-transcripts/releases) · [Issue](https://github.com/BetaNYC/hearings-transcripts/issues/27)
+
 ## 2026-12-10: "What the City said" pages for five more hearings, as drafts
 
 - **Tags:** Data, Site

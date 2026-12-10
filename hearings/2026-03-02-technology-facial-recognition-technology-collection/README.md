@@ -3,7 +3,7 @@
 **2026-03-02, 10:00, 250 Broadway, 8th Floor, Hearing Room 2, New York, NY.** Legistar event
 [22228](https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22228&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3). Video length 03:02:26.
 
-- Watch: the Internet Archive copy has not been uploaded yet.
+- Internet Archive copy: [archive.org](https://archive.org/details/nyc-council-technology-facial-recognition-2026-03-02) (The Internet Archive copy is still being processed and may not play yet; until it does, watch the Council's video.)
 - Council's own video: [councilnyc.viebit.com](https://councilnyc.viebit.com/vod/?s=true&v=NYCC-250-8-2_260302-101149.mp4)
 
 This is a machine transcript with speaker names added by BetaNYC. **It is not an official
@@ -21,7 +21,7 @@ record.** Check the video before quoting anyone.
 | `transcript/captions.vtt` | WebVTT captions, speaker in a `<v>` tag, cues of 7 seconds or less |
 | `speakers.csv` | One row per speaker: `speaker_name, speaker_role, category, turns, talk_seconds, first_heard_hms` |
 | `legistar/` | 26 documents from Legistar plus `manifest.csv` with each document's Legistar URL and last-modified time |
-| `media/` | Pointers to the video and the full-quality MP3 (the 16 kbps Opus audio is not published yet) |
+| `media/` | 16 kbps Opus audio, and pointers to the video and the full-quality MP3 |
 | `panels.json` | The hearing's parts in order: `[{panel_id, title, start_hms, end_hms, turn_ids, members:[{name, role, org}]}]`. `turn_ids` are `turn_id`s in `turns.csv`; each turn is in at most one panel |
 | `panels.html` | Who spoke, panel by panel: a timeline of every turn and talk time per panel (built by `scripts/build_panels.py`) |
 | `lexicon.txt` | The keyterms sent to Deepgram for this hearing, with their sources |
@@ -104,6 +104,4 @@ with the administration's answers from the transcript. Built by
 - Turn 270 (02:55:09) is labeled "Unidentified Witness": the official transcript gives these words ("Thank you") to a member of the public, but Deepgram puts them in the chair's voice cluster, so the name is not published for this turn.
 - Turn 140 (Nina Lashkajian, "Okay") is low confidence: the official transcript gives her these words, but Deepgram groups the turn with the previous witness's voice.
 - The word lists for this hearing's word clouds were not reviewed by hand. They reuse the stopwords made for the 2026-10-05 hearing.
-- The video has not been uploaded to the Internet Archive yet.
-- The full-quality MP3 has not been published as a GitHub Release yet.
-- The small Opus audio file has not been published yet.
+- The Internet Archive copy is still being processed and may not play yet; until it does, watch the Council's video.
