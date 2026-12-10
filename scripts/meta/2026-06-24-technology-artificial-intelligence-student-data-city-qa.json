@@ -40,7 +40,7 @@
   },
   {
    "name": "Maribel Hulla",
-   "title": "NYC Public Schools. The opening statement says she works directly with superintendents and their school communities; her title was not stated."
+   "title": "Supervising Superintendent, NYC Public Schools."
   },
   {
    "name": "Lianna Wright",
@@ -79,12 +79,12 @@
   [
    "Int 684 (Zhuang)",
    "Study of how language access needs and geography affect access to early elementary gifted and talented programs",
-   "Not addressed in the opening statement. Asked about gifted and talented programs, First Deputy Chancellor Giunta said the team had not come prepared with that data (01:12:51). Council Member Zhuang said the administration had told her it has no purview over the program."
+   "Not addressed in the opening statement. Council Member Zhuang said a written response from the Mayor's Office said it had no purview over gifted and talented programs; Veronica Chellar said that letter came from the Mayor's Office of Early Childhood Education. Lianna Wright said NYC Public Schools' Division of Early Childhood runs gifted and talented screening and admissions (01:15:09). First Deputy Chancellor Giunta said the team had not come prepared with gifted and talented data (01:12:51)."
   ],
   [
    "Int 853 (Zhuang)",
    "Study of how social and economic factors affect access to special education programs and services",
-   "Not addressed in the opening statement, and no position was stated during questions."
+   "Not addressed in the opening statement, and no position was stated during questions. Lianna Wright said the Mayor's Office sent written testimony on Council Member Zhuang's bills; Council Member Zhuang said the response on students with disabilities said \"we agree on your purpose\" without saying whether the City supports the bill (01:15:19). That written testimony is not among the hearing documents BetaNYC has."
   ]
  ],
  "sections": [
@@ -130,7 +130,7 @@
     ],
     [
      "00:44:09",
-     "What is the DOE's position on AI detection tools, which wrongly flag multilingual learners and students with disabilities more often?"
+     "What is the DOE's position on AI detection tools, given what he called documented false positives that disproportionately flag multilingual learners and students with disabilities?"
     ],
     [
      "00:48:07",
@@ -228,7 +228,7 @@
    "questions": [
     [
      "01:09:35",
-     "Why does the administration say it has no purview over gifted and talented programs?"
+     "A letter from the Mayor's Office said it has no purview over gifted and talented programs. Why, when the administration speaks for pre-K and 3-K?"
     ],
     [
      "01:11:01",
@@ -636,7 +636,7 @@
    "questions": [
     [
      "02:44:58",
-     "The DOE's review process does not check for algorithmic bias, equity impact or instructional effectiveness. Correct?"
+     "The DOE's own guidance says its review process (ERMA) does not evaluate algorithmic bias, equity impact or instructional effectiveness. Correct?"
     ],
     [
      "02:46:16",
@@ -739,7 +739,7 @@
    "01:13:57"
   ],
   [
-   "NYC Public Schools (in a turn the transcript credits to Susan Zhuang)",
+   "Lianna Wright (per the Council's official transcript)",
    "Council Member Susan Zhuang",
    "Follow up with data that is not already public. The transcript reads: \"we will follow up and get that.\"",
    "01:15:19"
@@ -749,6 +749,12 @@
    "Council Member Alexa Avilés",
    "Issue improvements to data privacy and compliance policies in the coming months, after accepting the State Comptroller's recommendations.",
    "01:18:01"
+  ],
+  [
+   "Danielle Giunta (in a turn the transcript credits to Phil Wong)",
+   "Council Member Phil Wong",
+   "Make the parent feedback on the AI guidance public.",
+   "01:24:14"
   ],
   [
    "Scott Strickland",
@@ -775,7 +781,7 @@
    "02:31:08"
   ],
   [
-   "NYC Public Schools (in a turn the transcript credits to Eric Dinowitz)",
+   "Tara Carrozza (per the Council's official transcript)",
    "Council Member Shahana Hanif",
    "Follow up with other data on how tools affect learning. The transcript reads: \"We will follow up with what we have.\"",
    "02:32:26"
@@ -866,6 +872,7 @@
   "344": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
   "346": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
   "348": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
-  "349": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video."
+  "349": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "125": "Part of this turn (\"It is not currently public, but we are going to make it public.\") is Danielle Giunta's, per the Council's official transcript; the transcript did not split the speakers. Check the video."
  }
 }
