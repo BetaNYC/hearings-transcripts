@@ -8,21 +8,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/template/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/template/site.css">
+<script src="assets/template/nav.js" defer></script>
 <style>
 :root { --blue:#2359a8; --text:#414141; --border:#949494; --bg-blue:#EEF4FF; --bg-light:#F9FAFF; }
-* { box-sizing:border-box; }
 body { margin:0; font-family:Poppins, sans-serif; font-size:17px; line-height:30px; color:var(--text); background:#fff; }
 .wrap { max-width:1230px; margin:0 auto; padding:0 max(1.25rem, 5vw); }
-header.site { border-bottom:1px solid var(--border); padding:16px 0; }
-header.site img { height:48px; width:auto; display:block; }
 h1 { font-family:Poppins, sans-serif; font-weight:700; font-size:clamp(32px, 5vw, 51px); line-height:1.4; color:#000; margin:36px 0 16px; }
 h2, h3, h4 { font-family:Roboto, sans-serif; font-weight:700; color:#000; }
 h2 { font-size:32px; line-height:46px; margin:54px 0 16px; }
 h3 { font-size:22px; line-height:30px; margin:0 0 11px; }
 h4 { font-size:20px; line-height:30px; margin:24px 0 8px; }
 .lede { max-width:750px; }
-a { color:var(--blue); text-decoration:underline; }
-a:focus-visible, summary:focus-visible { outline:3px solid var(--blue); outline-offset:2px; }
 .card { border:1px solid var(--border); border-radius:0; padding:24px; margin:24px 0; background:#fff; }
 .button { display:inline-block; background:var(--blue); color:#fff; text-decoration:none; padding:8px 30px; line-height:29px; margin-right:11px; }
 .button:hover { background:#1b467f; }
@@ -40,7 +38,6 @@ svg.chart .role { fill:#595959; font-size:12px; }
 table { border-collapse:collapse; font-size:15px; line-height:22px; }
 th, td { border:1px solid var(--border); padding:4px 8px; text-align:left; }
 .note { background:var(--bg-blue); padding:16px 24px; max-width:750px; }
-footer { border-top:1px solid var(--border); margin-top:54px; padding:24px 0; font-size:15px; }
 nav.toc h2 { margin-top:32px; }
 .tablewrap { overflow-x:auto; }
 table.toc { width:100%; }
@@ -49,17 +46,72 @@ table.toc thead th { background:var(--bg-blue); }
 table.toc td.pages a { white-space:nowrap; }
 .nowrap { white-space:nowrap; }
 .vh { position:absolute; left:-9999px; }
-a:focus-visible { outline:3px solid var(--blue); outline-offset:2px; }
+/* The workflow: one ordered list drawn as a flow. Each step is a box with its number and title,
+   its explanation beside it (under it on a phone), and a decorative arrow down to the next box. */
+ol.flow { list-style:none; padding:0; margin:24px 0 16px; max-width:960px; counter-reset:step; }
+ol.flow li { counter-increment:step; display:grid; grid-template-columns:240px 1fr; gap:6px 24px; align-items:start; position:relative; padding-bottom:40px; }
+ol.flow li:last-child { padding-bottom:0; }
+ol.flow .stage { margin:0; border:2px solid var(--blue); background:var(--bg-blue); padding:10px 14px; font-family:Roboto, sans-serif; font-weight:700; line-height:24px; color:#000; }
+ol.flow .stage::before { content:counter(step) ". "; color:var(--blue); }
+ol.flow .what { margin:0; padding-top:8px; }
+ol.flow li:not(:last-child)::after { content:"\2193" / ""; position:absolute; left:120px; bottom:4px; transform:translateX(-50%); font-size:24px; line-height:32px; color:var(--text); }
+@media (max-width: 620px) {
+  ol.flow li { grid-template-columns:1fr; }
+  ol.flow .what { padding-top:0; }
+  ol.flow li:not(:last-child)::after { left:24px; transform:none; }
+}
+ul.links li { margin:4px 0; }
+/* Keep this page's look where the template's site.css styles the same elements. */
+table { width:auto; margin:0; }
+th { background:none; color:inherit; }
+
+.to-top-wrap { text-align:right; font-size:14px; line-height:20px; margin:12px 0 0; }
+#top:focus { outline:none; }
+
+form.search { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin:32px 0 0; max-width:750px; }
+form.search label { flex-basis:100%; font-family:Roboto, sans-serif; font-weight:700; color:#000; }
+form.search input { font:inherit; min-height:44px; padding:0 10px; border:1px solid var(--border); flex:1 1 14em; min-width:0; }
+form.search .button { margin:0; min-height:44px; }
+form.search .meta { flex-basis:100%; margin:0; }
+form.search [role=status] { flex-basis:100%; margin:0; font-weight:700; }
+form.search [role=status]:empty { display:none; }
 </style>
 </head>
 <body>
-<a href="#main" class="meta" style="position:absolute;left:-999px" onfocus="this.style.left='8px'" onblur="this.style.left='-999px'">Skip to content</a>
-<header class="site"><div class="wrap"><a href="https://beta.nyc/"><img src="assets/betanyc-logo.svg" alt="BetaNYC home" width="142" height="48"></a></div></header>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-bar" id="top" tabindex="-1">
+  <div class="wrap">
+    <a class="home" href="index.html"><img src="assets/template/betanyc-wordmark-white.svg" alt="BetaNYC" width="78" height="26"><span>NYC Council hearing transcripts</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" hidden><svg aria-hidden="true" focusable="false" viewBox="0 0 20 20"><path d="M2 4h16M2 10h16M2 16h16" stroke="currentColor" stroke-width="2" fill="none"/></svg>Menu</button>
+    <nav id="site-menu" aria-label="Site">
+      <ul><li><a href="index.html" aria-current="page">Hearings</a></li><li><a href="about.html">About</a></li><li><a href="about.html#dictionary">Dictionary</a></li><li><a href="whats-changed.html">What&rsquo;s changed</a></li><li><a href="about.html#corrections">Report a correction</a></li></ul>
+    </nav>
+  </div>
+</header>
 <main id="main" class="wrap">
 <h1>NYC Council hearing transcripts</h1>
 <p class="lede">Searchable transcripts, speaker data, captions and the Council's own documents for New York City Council hearings, free to download and reuse. Each hearing has a plain-text transcript, a table of every speaker turn with timestamps, word-level timings, captions, a speaker list, and the Legistar documents that were before the Council. Use them to read, quote (after checking the video), search, or chart who said what.</p>
 <p class="lede">Published by <a href="https://beta.nyc/">BetaNYC</a>. Source code and full history: <a href="https://github.com/BetaNYC/hearings-transcripts">github.com/BetaNYC/hearings-transcripts</a>.</p>
+<p class="lede">These are machine transcripts, not an official record of the Council. See <a href="about.html#how">how they were made</a> and their <a href="about.html#limits">known limits</a>.</p>
 
+<form class="search" role="search" action="index.html" method="get">
+<label for="site-q">Search the hearings</label>
+<input type="search" id="site-q" name="q" autocomplete="off" aria-describedby="site-q-hint">
+<button type="submit" class="button">Search</button>
+<p id="site-q-hint" class="meta">By title, committee, date or speaker.</p>
+<p id="site-q-status" role="status" aria-live="polite"></p>
+</form>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{const q=document.getElementById('site-q'),st=document.getElementById('site-q-status');
+const items=[...document.querySelectorAll('table.toc tbody tr')].map(r=>{const a=r.querySelector('a[href^="#h-"]'),h=a&&document.getElementById(a.getAttribute('href').slice(1)),c=h&&h.closest('article');
+ return{r,c,text:(r.textContent+' '+(c?c.textContent:'')).toLowerCase()}});
+function apply(){const terms=q.value.toLowerCase().split(/\s+/).filter(Boolean);let n=0;
+ items.forEach(it=>{const ok=terms.every(t=>it.text.includes(t));it.r.hidden=!ok;if(it.c)it.c.hidden=!ok;if(ok)n++});
+ st.textContent=terms.length?`Showing ${n} of ${items.length} hearings.`:''}
+q.addEventListener('input',apply);
+q.form.addEventListener('submit',e=>{e.preventDefault();apply()});
+const v=new URLSearchParams(location.search).get('q');if(v){q.value=v;apply()}});
+</script>
 <nav aria-labelledby="toc-h" class="toc">
 <h2 id="toc-h">All hearings (8)</h2>
 <div class="tablewrap"><table class="toc"><caption class="vh">Every hearing, newest first</caption>
@@ -72,6 +124,7 @@ a:focus-visible { outline:3px solid var(--blue); outline-offset:2px; }
 <tr><td class="nowrap">2026-04-29</td><td>Committee on Women and Gender Equity, jointly with the Committee on Technology</td><th scope="row"><a href="#h-2026-04-29-technology-protections-against-harassment-digital">Oversight - Protections against harassment in digital and physical spaces for women and gender expansive people</a></th><td class="pages"><a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2026-04-29-technology-protections-against-harassment-digital/README.md">README</a> · <a href="hearings/2026-04-29-technology-protections-against-harassment-digital/transcript/transcript-clean.txt">Transcript</a> · <a href="hearings/2026-04-29-technology-protections-against-harassment-digital/panels.html">Who spoke, panel by panel</a> · <a href="hearings/2026-04-29-technology-protections-against-harassment-digital/wordclouds/index.html">What each group talked about</a></td></tr>
 <tr><td class="nowrap">2026-03-18</td><td>Committee on Technology</td><th scope="row"><a href="#h-2026-03-18-technology-preliminary-budget-hearing-technology">Preliminary Budget Hearing - Technology</a></th><td class="pages"><a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2026-03-18-technology-preliminary-budget-hearing-technology/README.md">README</a> · <a href="hearings/2026-03-18-technology-preliminary-budget-hearing-technology/transcript/transcript-clean.txt">Transcript</a> · <a href="hearings/2026-03-18-technology-preliminary-budget-hearing-technology/panels.html">Who spoke, panel by panel</a> · <a href="hearings/2026-03-18-technology-preliminary-budget-hearing-technology/wordclouds/index.html">What each group talked about</a></td></tr>
 <tr><td class="nowrap">2026-03-02</td><td>Committee on Technology</td><th scope="row"><a href="#h-2026-03-02-technology-facial-recognition-technology-collection">Oversight - Facial Recognition Technology and the Collection of Biometric Data</a></th><td class="pages"><a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2026-03-02-technology-facial-recognition-technology-collection/README.md">README</a> · <a href="hearings/2026-03-02-technology-facial-recognition-technology-collection/transcript/transcript-clean.txt">Transcript</a> · <a href="hearings/2026-03-02-technology-facial-recognition-technology-collection/panels.html">Who spoke, panel by panel</a> · <a href="hearings/2026-03-02-technology-facial-recognition-technology-collection/wordclouds/index.html">What each group talked about</a></td></tr></tbody></table></div>
+<p class="to-top-wrap"><a href="#top" class="to-top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
 </nav>
 
 <h2>Each hearing</h2>
@@ -129,6 +182,7 @@ a:focus-visible { outline:3px solid var(--blue); outline-offset:2px; }
       <thead><tr><th scope="col">Speaker</th><th scope="col">Role</th><th scope="col">Category</th><th scope="col">Turns</th><th scope="col">Talk time</th></tr></thead>
       <tbody><tr><td>Julie Menin</td><td>Speaker</td><td>Council Member or Speaker</td><td>62</td><td>27m</td></tr><tr><td>Gabriela Castillo Madrid</td><td>Witness — SpaceXAI</td><td>AI company</td><td>85</td><td>27m</td></tr><tr><td>Carmen De La Rosa</td><td>Council Member</td><td>Council Member or Speaker</td><td>50</td><td>17m</td></tr><tr><td>Devin Kim</td><td>Witness — former xAI employee</td><td>Other witness</td><td>18</td><td>10m</td></tr><tr><td>Qiaojing Ella Zheng</td><td>Witness — counsel to Devin Kim</td><td>Other witness</td><td>3</td><td>7m</td></tr><tr><td>Mercedes Narcisse</td><td>Council Member</td><td>Council Member or Speaker</td><td>3</td><td>3m</td></tr><tr><td>Bryce Rogers</td><td>Witness — RAD Collective</td><td>Other witness</td><td>1</td><td>3m</td></tr><tr><td>Jennifer Gutiérrez</td><td>Council Member</td><td>Council Member or Speaker</td><td>7</td><td>3m</td></tr><tr><td>Virginia Maloney</td><td>Council Member</td><td>Council Member or Speaker</td><td>8</td><td>3m</td></tr><tr><td>Megan Lagerquist</td><td>Witness — RAD Collective</td><td>Other witness</td><td>1</td><td>2m</td></tr><tr><td>Ajeet Singh</td><td>Witness — public</td><td>Other witness</td><td>2</td><td>2m</td></tr><tr><td>Kalima [surname unknown]</td><td>Witness — Demilitarize Brooklyn Navy Yard</td><td>Other witness</td><td>1</td><td>2m</td></tr><tr><td>Steve Kramer</td><td>Witness — Get Out the Vote</td><td>Other witness</td><td>1</td><td>2m</td></tr><tr><td>Chowdhury Hasan Mahmud</td><td>Witness — public</td><td>Other witness</td><td>1</td><td>2m</td></tr><tr><td>Sophie Cote</td><td>Witness — public</td><td>Other witness</td><td>1</td><td>1m</td></tr><tr><td>Sergeant-at-Arms</td><td>Sergeant-at-Arms</td><td>Council staff</td><td>2</td><td>16s</td></tr><tr><td>Committee Counsel</td><td>Committee Counsel</td><td>Council staff</td><td>2</td><td>10s</td></tr></tbody></table>
   </details>
+  <p class="to-top-wrap"><a href="#top" class="to-top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
 </article>
 
 <article class="card" aria-labelledby="h-2026-10-05-committee-of-the-whole-ai">
@@ -183,6 +237,7 @@ a:focus-visible { outline:3px solid var(--blue); outline-offset:2px; }
       <thead><tr><th scope="col">Speaker</th><th scope="col">Role</th><th scope="col">Category</th><th scope="col">Turns</th><th scope="col">Talk time</th></tr></thead>
       <tbody><tr><td>Morgan Dwyer</td><td>Witness — OpenAI</td><td>AI company</td><td>62</td><td>46m</td></tr><tr><td>Alice Friend</td><td>Witness — Google</td><td>AI company</td><td>50</td><td>44m</td></tr><tr><td>Carmen De La Rosa</td><td>Council Member</td><td>Council Member or Speaker</td><td>166</td><td>43m</td></tr><tr><td>Logan Graham</td><td>Witness — Anthropic</td><td>AI company</td><td>55</td><td>42m</td></tr><tr><td>Julie Menin</td><td>Speaker</td><td>Council Member or Speaker</td><td>95</td><td>35m</td></tr><tr><td>Shane Cahill</td><td>Witness — Meta</td><td>AI company</td><td>54</td><td>34m</td></tr><tr><td>Sarah Milstein</td><td>Witness — OTI</td><td>City official</td><td>31</td><td>29m</td></tr><tr><td>Daniel Kokotajlo</td><td>Witness — whistleblower panel</td><td>Other witness</td><td>9</td><td>13m</td></tr><tr><td>Alex Turner</td><td>Witness — whistleblower panel</td><td>Other witness</td><td>7</td><td>12m</td></tr><tr><td>Jess Asato</td><td>UK Member of Parliament, Lowestoft</td><td>State or other elected</td><td>5</td><td>9m</td></tr><tr><td>CJ Dixon</td><td>Witness — NYC Cyber Command / OTI</td><td>City official</td><td>12</td><td>9m</td></tr><tr><td>Kristen Gonzalez</td><td>NY State Senator, SD 59</td><td>State or other elected</td><td>3</td><td>8m</td></tr><tr><td>Jukay Hsu</td><td>Witness — Bright Futures</td><td>Other witness</td><td>3</td><td>8m</td></tr><tr><td>Jacob Coxon</td><td>Witness — whistleblower panel</td><td>Other witness</td><td>8</td><td>7m</td></tr><tr><td>Nathan Sheard</td><td>Witness — Electronic Frontier Foundation</td><td>Other witness</td><td>4</td><td>7m</td></tr><tr><td>Julia Stoyanovich</td><td>Witness — NYU Center for Responsible AI</td><td>Other witness</td><td>5</td><td>7m</td></tr><tr><td>Alex Bores</td><td>NY State Assembly Member, AD 73</td><td>State or other elected</td><td>5</td><td>7m</td></tr><tr><td>Chi Ossé</td><td>Council Member</td><td>Council Member or Speaker</td><td>12</td><td>6m</td></tr><tr><td>Wes Rizen</td><td>Witness — Project Flourishing</td><td>Other witness</td><td>4</td><td>6m</td></tr><tr><td>Samuel Levine</td><td>Witness — DCWP</td><td>City official</td><td>4</td><td>6m</td></tr><tr><td>Noel Hidalgo</td><td>Witness — BetaNYC</td><td>Other witness</td><td>3</td><td>5m</td></tr><tr><td>Virginia Maloney</td><td>Council Member</td><td>Council Member or Speaker</td><td>6</td><td>5m</td></tr><tr><td>Shahana Hanif</td><td>Council Member</td><td>Council Member or Speaker</td><td>11</td><td>5m</td></tr><tr><td>Andrew Gounardes</td><td>NY State Senator, SD 26</td><td>State or other elected</td><td>2</td><td>5m</td></tr><tr><td>Imran Ahmed</td><td>Witness — CCDH</td><td>Other witness</td><td>3</td><td>4m</td></tr></tbody></table>
   </details>
+  <p class="to-top-wrap"><a href="#top" class="to-top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
 </article>
 
 <article class="card" aria-labelledby="h-2026-09-30-technology-311">
@@ -238,6 +293,7 @@ a:focus-visible { outline:3px solid var(--blue); outline-offset:2px; }
       <thead><tr><th scope="col">Speaker</th><th scope="col">Role</th><th scope="col">Category</th><th scope="col">Turns</th><th scope="col">Talk time</th></tr></thead>
       <tbody><tr><td>Joe Morrisroe</td><td>Witness — OTI</td><td>City official</td><td>63</td><td>45m</td></tr><tr><td>Carmen De La Rosa</td><td>Council Member</td><td>Council Member or Speaker</td><td>59</td><td>23m</td></tr><tr><td>Eric Dinowitz</td><td>Council Member</td><td>Council Member or Speaker</td><td>6</td><td>7m</td></tr><tr><td>Jennifer Gutiérrez</td><td>Council Member</td><td>Council Member or Speaker</td><td>6</td><td>3m</td></tr><tr><td>Lynn Schulman</td><td>Council Member</td><td>Council Member or Speaker</td><td>6</td><td>3m</td></tr><tr><td>Jennings [first name unknown]</td><td>Witness — public</td><td>Other witness</td><td>3</td><td>3m</td></tr><tr><td>Chowdhury Hasan Mahmud</td><td>Witness — public</td><td>Other witness</td><td>2</td><td>2m</td></tr><tr><td>Kevin Riley</td><td>Council Member</td><td>Council Member or Speaker</td><td>3</td><td>1m</td></tr><tr><td>Sergeant-at-Arms</td><td>Sergeant-at-Arms</td><td>Council staff</td><td>2</td><td>18s</td></tr><tr><td>Committee Counsel</td><td>Committee Counsel</td><td>Council staff</td><td>1</td><td>17s</td></tr></tbody></table>
   </details>
+  <p class="to-top-wrap"><a href="#top" class="to-top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
 </article>
 
 <article class="card" aria-labelledby="h-2026-09-09-technology-911-emergency-system-outage">
@@ -292,6 +348,7 @@ a:focus-visible { outline:3px solid var(--blue); outline-offset:2px; }
       <thead><tr><th scope="col">Speaker</th><th scope="col">Role</th><th scope="col">Category</th><th scope="col">Turns</th><th scope="col">Talk time</th></tr></thead>
       <tbody><tr><td>Lisa Gelobter</td><td>Witness — OTI</td><td>City official</td><td>123</td><td>1h 10m</td></tr><tr><td>Carmen De La Rosa</td><td>Council Member</td><td>Council Member or Speaker</td><td>58</td><td>23m</td></tr><tr><td>Oswald Feliz</td><td>Council Member</td><td>Council Member or Speaker</td><td>41</td><td>16m</td></tr><tr><td>Joann Ariola</td><td>Council Member</td><td>Council Member or Speaker</td><td>27</td><td>12m</td></tr><tr><td>Robert Barbera</td><td>Witness — OTI</td><td>City official</td><td>24</td><td>8m</td></tr><tr><td>Frank Morano</td><td>Council Member</td><td>Council Member or Speaker</td><td>10</td><td>6m</td></tr><tr><td>Gale Brewer</td><td>Council Member</td><td>Council Member or Speaker</td><td>10</td><td>5m</td></tr><tr><td>Richard Napolitano</td><td>Witness — NYPD</td><td>City official</td><td>8</td><td>4m</td></tr><tr><td>Phil Wong</td><td>Council Member</td><td>Council Member or Speaker</td><td>13</td><td>4m</td></tr><tr><td>Jordyn Rosenthal</td><td>Witness — Community Access</td><td>Other witness</td><td>2</td><td>4m</td></tr><tr><td>Althea Stevens</td><td>Council Member</td><td>Council Member or Speaker</td><td>4</td><td>4m</td></tr><tr><td>Lincoln Restler</td><td>Council Member</td><td>Council Member or Speaker</td><td>4</td><td>4m</td></tr><tr><td>Shahana Hanif</td><td>Council Member</td><td>Council Member or Speaker</td><td>7</td><td>4m</td></tr><tr><td>Charles Jackson</td><td>Witness — FDNY</td><td>City official</td><td>6</td><td>4m</td></tr><tr><td>Michele Blondmonville</td><td>Witness — public</td><td>Other witness</td><td>1</td><td>3m</td></tr><tr><td>Elizabeth Matamoros</td><td>Witness — NYPD</td><td>City official</td><td>10</td><td>3m</td></tr><tr><td>Virginia Maloney</td><td>Council Member</td><td>Council Member or Speaker</td><td>7</td><td>2m</td></tr><tr><td>Ryan Merola</td><td>Witness — NYPD</td><td>City official</td><td>8</td><td>2m</td></tr><tr><td>Kevin Riley</td><td>Council Member</td><td>Council Member or Speaker</td><td>6</td><td>2m</td></tr><tr><td>Beverly Blondmonville</td><td>Witness — public</td><td>Other witness</td><td>1</td><td>1m</td></tr><tr><td>Shaun Abreu</td><td>Council Member</td><td>Council Member or Speaker</td><td>4</td><td>54s</td></tr><tr><td>Committee Counsel</td><td>Committee Counsel</td><td>Council staff</td><td>1</td><td>50s</td></tr><tr><td>Susan Zhuang</td><td>Council Member</td><td>Council Member or Speaker</td><td>3</td><td>43s</td></tr><tr><td>Sergeant-at-Arms</td><td>Sergeant-at-Arms</td><td>Council staff</td><td>1</td><td>22s</td></tr><tr><td>Unidentified Witness</td><td>Unidentified</td><td>Unidentified</td><td>4</td><td>6s</td></tr></tbody></table>
   </details>
+  <p class="to-top-wrap"><a href="#top" class="to-top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
 </article>
 
 <article class="card" aria-labelledby="h-2026-06-24-technology-artificial-intelligence-student-data">
@@ -346,6 +403,7 @@ a:focus-visible { outline:3px solid var(--blue); outline-offset:2px; }
       <thead><tr><th scope="col">Speaker</th><th scope="col">Role</th><th scope="col">Category</th><th scope="col">Turns</th><th scope="col">Talk time</th></tr></thead>
       <tbody><tr><td>Eric Dinowitz</td><td>Council Member</td><td>Council Member or Speaker</td><td>155</td><td>57m</td></tr><tr><td>Danielle Giunta</td><td>Witness — NYC Public Schools</td><td>City official</td><td>46</td><td>33m</td></tr><tr><td>Dennis Doyle</td><td>Witness — NYC Public Schools</td><td>City official</td><td>47</td><td>23m</td></tr><tr><td>Carmen De La Rosa</td><td>Council Member</td><td>Council Member or Speaker</td><td>35</td><td>13m</td></tr><tr><td>Susan Zhuang</td><td>Council Member</td><td>Council Member or Speaker</td><td>18</td><td>10m</td></tr><tr><td>Miatheresa Pate</td><td>Witness — NYC Public Schools</td><td>City official</td><td>16</td><td>10m</td></tr><tr><td>Suzanne Sanchez</td><td>Witness — NYC Public Schools</td><td>City official</td><td>12</td><td>10m</td></tr><tr><td>Scott Strickland</td><td>Witness — NYC Public Schools</td><td>City official</td><td>28</td><td>9m</td></tr><tr><td>Alan Cheng</td><td>Witness — NYC Public Schools</td><td>City official</td><td>11</td><td>8m</td></tr><tr><td>Tara Carrozza</td><td>Witness — NYC Public Schools</td><td>City official</td><td>9</td><td>8m</td></tr><tr><td>Phil Wong</td><td>Council Member</td><td>Council Member or Speaker</td><td>8</td><td>5m</td></tr><tr><td>Shahana Hanif</td><td>Council Member</td><td>Council Member or Speaker</td><td>16</td><td>5m</td></tr><tr><td>Selina Wu</td><td>Witness — Teen Activist Project</td><td>Other witness</td><td>2</td><td>4m</td></tr><tr><td>Odin Adler</td><td>Witness — Teen Activist Project</td><td>Other witness</td><td>3</td><td>3m</td></tr><tr><td>Tanaya Nasser Frederick</td><td>Witness — Collaborative Research Center for Resilience</td><td>Other witness</td><td>2</td><td>3m</td></tr><tr><td>Jennifer Gutiérrez</td><td>Council Member</td><td>Council Member or Speaker</td><td>3</td><td>3m</td></tr><tr><td>Lisbeth Lucero</td><td>Witness — Urban Assembly</td><td>Other witness</td><td>2</td><td>3m</td></tr><tr><td>Rita Joseph</td><td>Council Member</td><td>Council Member or Speaker</td><td>9</td><td>3m</td></tr><tr><td>Travis Proof</td><td>Witness — Fordham University</td><td>Other witness</td><td>2</td><td>3m</td></tr><tr><td>Virginia Maloney</td><td>Council Member</td><td>Council Member or Speaker</td><td>4</td><td>3m</td></tr><tr><td>Anita Rao</td><td>Witness — Citywide Council on Special Education</td><td>Other witness</td><td>1</td><td>3m</td></tr><tr><td>Edgar Troudt</td><td>Witness — public</td><td>Other witness</td><td>2</td><td>3m</td></tr><tr><td>Jane Hatterer</td><td>Witness — public</td><td>Other witness</td><td>1</td><td>2m</td></tr><tr><td>Vinny Dons</td><td>Witness — public</td><td>Other witness</td><td>2</td><td>2m</td></tr><tr><td>Olympia Kasi</td><td>Witness — AI Moratorium</td><td>Other witness</td><td>2</td><td>2m</td></tr></tbody></table>
   </details>
+  <p class="to-top-wrap"><a href="#top" class="to-top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
 </article>
 
 <article class="card" aria-labelledby="h-2026-04-29-technology-protections-against-harassment-digital">
@@ -400,6 +458,7 @@ a:focus-visible { outline:3px solid var(--blue); outline-offset:2px; }
       <thead><tr><th scope="col">Speaker</th><th scope="col">Role</th><th scope="col">Category</th><th scope="col">Turns</th><th scope="col">Talk time</th></tr></thead>
       <tbody><tr><td>Jennifer Decarli</td><td>Witness — Mayor&#x27;s Office to End Domestic and Gender-Based Violence (ENDGBV)</td><td>City official</td><td>26</td><td>21m</td></tr><tr><td>Amanda Farías</td><td>Council Member</td><td>Council Member or Speaker</td><td>32</td><td>19m</td></tr><tr><td>Carmen De La Rosa</td><td>Council Member</td><td>Council Member or Speaker</td><td>11</td><td>7m</td></tr><tr><td>Lindsey Song</td><td>Witness — Sanctuary for Families</td><td>Other witness</td><td>2</td><td>6m</td></tr><tr><td>Paulina Cohen</td><td>Witness — New York City Anti-Violence Project</td><td>Other witness</td><td>1</td><td>3m</td></tr><tr><td>Jeanine Marie</td><td>Witness — Commission on Gender Equity (CGE)</td><td>City official</td><td>2</td><td>3m</td></tr><tr><td>Galloway</td><td>Witness — Ali Forney Center</td><td>Other witness</td><td>1</td><td>2m</td></tr><tr><td>Christina Sparrock</td><td>Witness — public</td><td>Other witness</td><td>1</td><td>2m</td></tr><tr><td>Kevin Coenen</td><td>Witness — public</td><td>Other witness</td><td>3</td><td>1m</td></tr><tr><td>Kevin Riley</td><td>Council Member</td><td>Council Member or Speaker</td><td>2</td><td>1m</td></tr><tr><td>Committee Counsel</td><td>Committee Counsel</td><td>Council staff</td><td>1</td><td>18s</td></tr><tr><td>Sergeant-at-Arms</td><td>Sergeant-at-Arms</td><td>Council staff</td><td>1</td><td>15s</td></tr><tr><td>Shirley Aldebol</td><td>Council Member</td><td>Council Member or Speaker</td><td>2</td><td>15s</td></tr><tr><td>Unidentified</td><td>Unidentified</td><td>Unidentified</td><td>1</td><td>1s</td></tr></tbody></table>
   </details>
+  <p class="to-top-wrap"><a href="#top" class="to-top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
 </article>
 
 <article class="card" aria-labelledby="h-2026-03-18-technology-preliminary-budget-hearing-technology">
@@ -454,6 +513,7 @@ a:focus-visible { outline:3px solid var(--blue); outline-offset:2px; }
       <thead><tr><th scope="col">Speaker</th><th scope="col">Role</th><th scope="col">Category</th><th scope="col">Turns</th><th scope="col">Talk time</th></tr></thead>
       <tbody><tr><td>Lisa Gelobter</td><td>Witness — OTI</td><td>City official</td><td>63</td><td>34m</td></tr><tr><td>Carmen De La Rosa</td><td>Council Member</td><td>Council Member or Speaker</td><td>60</td><td>20m</td></tr><tr><td>Jennifer Gutiérrez</td><td>Council Member</td><td>Council Member or Speaker</td><td>17</td><td>10m</td></tr><tr><td>Ruby Choi</td><td>Witness — OTI</td><td>City official</td><td>18</td><td>8m</td></tr><tr><td>Joe Morrisroe</td><td>Witness — OTI</td><td>City official</td><td>13</td><td>7m</td></tr><tr><td>Edwin Pemberton</td><td>Witness — OTI</td><td>City official</td><td>18</td><td>5m</td></tr><tr><td>Shahana Hanif</td><td>Council Member</td><td>Council Member or Speaker</td><td>18</td><td>4m</td></tr><tr><td>Chantal Senatus</td><td>Witness — OTI</td><td>City official</td><td>8</td><td>4m</td></tr><tr><td>Linda Lee</td><td>Council Member</td><td>Council Member or Speaker</td><td>4</td><td>4m</td></tr><tr><td>Samantha Wright</td><td>Witness — OTI</td><td>City official</td><td>4</td><td>3m</td></tr><tr><td>Mauricio Deflin</td><td>Witness — Culture and Arts Policy Institute</td><td>Other witness</td><td>2</td><td>3m</td></tr><tr><td>Gale Brewer</td><td>Council Member</td><td>Council Member or Speaker</td><td>5</td><td>2m</td></tr><tr><td>Kevin Riley</td><td>Council Member</td><td>Council Member or Speaker</td><td>5</td><td>2m</td></tr><tr><td>Committee Counsel</td><td>Committee Counsel</td><td>Council staff</td><td>1</td><td>37s</td></tr><tr><td>Sergeant-at-Arms</td><td>Sergeant-at-Arms</td><td>Council staff</td><td>1</td><td>15s</td></tr><tr><td>Unidentified</td><td>Unidentified</td><td>Unidentified</td><td>1</td><td>1s</td></tr></tbody></table>
   </details>
+  <p class="to-top-wrap"><a href="#top" class="to-top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
 </article>
 
 <article class="card" aria-labelledby="h-2026-03-02-technology-facial-recognition-technology-collection">
@@ -508,32 +568,13 @@ a:focus-visible { outline:3px solid var(--blue); outline-offset:2px; }
       <thead><tr><th scope="col">Speaker</th><th scope="col">Role</th><th scope="col">Category</th><th scope="col">Turns</th><th scope="col">Talk time</th></tr></thead>
       <tbody><tr><td>Carmen De La Rosa</td><td>Council Member</td><td>Council Member or Speaker</td><td>73</td><td>36m</td></tr><tr><td>Alex Foard</td><td>Witness — OTI</td><td>City official</td><td>48</td><td>28m</td></tr><tr><td>Shahana Hanif</td><td>Council Member</td><td>Council Member or Speaker</td><td>52</td><td>18m</td></tr><tr><td>Robert Tappan</td><td>Witness — International Biometrics and Identity Association</td><td>Other witness</td><td>27</td><td>17m</td></tr><tr><td>Cynthia Conti-Cook</td><td>Witness — Collaborative Research Center for Resilience</td><td>Other witness</td><td>4</td><td>9m</td></tr><tr><td>Jake Parker</td><td>Witness — Security Industry Association</td><td>Other witness</td><td>17</td><td>9m</td></tr><tr><td>Lucy Joffe</td><td>Witness — HPD</td><td>City official</td><td>12</td><td>7m</td></tr><tr><td>Laura Moraff</td><td>Witness — Legal Aid Society</td><td>Other witness</td><td>4</td><td>7m</td></tr><tr><td>Corinne Worthington</td><td>Witness — Surveillance Technology Oversight Project</td><td>Other witness</td><td>3</td><td>6m</td></tr><tr><td>Nina Lashkajian</td><td>Witness — Center on Race, Inequality, and the Law at NYU Law</td><td>Other witness</td><td>5</td><td>6m</td></tr><tr><td>Jumaane Williams</td><td>NYC Public Advocate</td><td>State or other elected</td><td>10</td><td>5m</td></tr><tr><td>Sergio De La Peña</td><td>Witness — New York County Defender Services</td><td>Other witness</td><td>3</td><td>5m</td></tr><tr><td>Shruthi Velidi</td><td>Witness — Democratic Socialists of America Tech Action Working Group</td><td>Other witness</td><td>4</td><td>5m</td></tr><tr><td>Talia Kamran</td><td>Witness — Brooklyn Defender Services</td><td>Other witness</td><td>2</td><td>4m</td></tr><tr><td>Medha Raman</td><td>Witness — New York Civil Liberties Union</td><td>Other witness</td><td>2</td><td>3m</td></tr><tr><td>Christopher Leon Johnson</td><td>Witness — public</td><td>Other witness</td><td>1</td><td>3m</td></tr><tr><td>Pierina Sanchez</td><td>Council Member</td><td>Council Member or Speaker</td><td>4</td><td>3m</td></tr><tr><td>Michele Anne Blondmonville</td><td>Witness — public</td><td>Other witness</td><td>1</td><td>3m</td></tr><tr><td>Sergeant-at-Arms</td><td>Sergeant-at-Arms</td><td>Council staff</td><td>1</td><td>26s</td></tr><tr><td>Irene Byhovsky</td><td>Committee Counsel</td><td>Council staff</td><td>1</td><td>15s</td></tr><tr><td>Unidentified Witness</td><td>Witness — public</td><td>Unidentified</td><td>1</td><td>3s</td></tr><tr><td>Unidentified</td><td>Unidentified</td><td>Unidentified</td><td>2</td><td>1s</td></tr></tbody></table>
   </details>
+  <p class="to-top-wrap"><a href="#top" class="to-top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
 </article>
 
-<h2>How this was made</h2>
-<ol class="lede">
-<li>The Council's published video was converted to audio with ffmpeg.</li>
-<li>The audio was transcribed by Deepgram's Nova-3 model with speaker diarization, which groups speech by voice but does not know names.</li>
-<li>Names were assigned from self-introductions, the chair calling on people, on-screen labels (the Speaker&#x27;s name banner on 2026-10-05; Zoom name labels on 2026-10-16 and 2026-09-30, read from video frames), the Council&#x27;s captions (and, for 2026-09-30, the Council&#x27;s official transcript), and voice clusters, and cross-checked against the Legistar roster, titles and bill sponsors and NYS Open Legislation member and sponsor records. Names were assigned by AI agents working from these sources, at BetaNYC&#x27;s direction. Elected officials were checked against Legistar and NYS Open Legislation. Other names were not individually verified by a person.</li>
-<li>A clean verbatim copy was produced with AI assistance: fillers, stutters and false starts removed; punctuation, spelling and number formatting fixed; and words the transcription clearly misheard, including names, corrected. Speaker labels and timestamps are unchanged. The build script checks that every turn's timestamp and speaker label match the unedited copy.</li>
-<li><code>scripts/build_hearing.py</code> wrote the transcripts, CSV and JSON exports, captions and this page; <code>build_panels.py</code>, <code>build_wordclouds.py</code> and <code>build_qa.py</code> wrote the panel, word-cloud and Q&amp;A pages. See <a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/scripts/README.md">scripts/README.md</a>.</li>
-</ol>
-
-<h2>Known limits</h2>
-<div class="note">
-<p><strong>This is a machine transcript, not an official record of the Council.</strong> Words can be wrong, and a speaker name can be wrong.</p>
-<ul>
-<li><code>[?]</code> after a name marks a low-confidence speaker label. Some hearings have short turns labeled Unidentified; each hearing&#x27;s README gives the count.</li>
-<li>Unless a hearing&#x27;s README says otherwise, witness names are spelled as the transcription heard them and have not been checked against a witness list or written testimony. Some are likely misspelled; corrections are welcome as GitHub issues.</li>
-<li>Talk time is approximate: some turns contain two voices, credited to the person named on the turn. Where a hearing records them, <code>turns.csv</code> marks them in a <code>mixed</code> column. Talk time runs from a turn&#x27;s start to its end, so it includes short pauses inside a turn.</li>
-<li>Check the video at the timestamp before quoting anyone.</li>
-<li>Timestamps count from the start of the Council's recording, not the clock time of the hearing.</li>
-</ul>
-</div>
-
-<h2>License and citation</h2>
+<h2 id="license">License and citation</h2>
 <p class="lede">BetaNYC's work here (transcripts, speaker labels, exports, and this page's text) is licensed <a href="LICENSE-DATA">CC BY 4.0</a>. The code is <a href="LICENSE">MIT</a>. The video, audio and Legistar documents are public records produced by the New York City Council; our license does not cover them. To cite, see <a href="CITATION.cff">CITATION.cff</a>, or: BetaNYC (2026). <em>NYC Council hearing transcripts</em>. https://github.com/BetaNYC/hearings-transcripts</p>
+<p class="to-top-wrap"><a href="#top" class="to-top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
 </main>
-<footer><div class="wrap"><p class="feedback">See a mistake, a wrong name or a missing document? <a href="https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml&amp;title=Correction%3A%20the%20site%2C%20index.html&amp;page=https%3A%2F%2Fbetanyc.github.io%2Fhearings-transcripts%2Findex.html">Open an issue on GitHub</a>.</p>BetaNYC · <a href="https://beta.nyc/">beta.nyc</a> · <a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/README.md">About this repository</a> · <a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/README.md#corrections">How to report a correction</a> · <a href="whats-changed.html">What&rsquo;s changed</a></div></footer>
+<footer><div class="wrap"><img class="wordmark" src="assets/template/betanyc-wordmark-blue.svg" alt="BetaNYC" width="90" height="30"><p class="feedback">See a mistake, a wrong name or a missing document? <a href="mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20transcripts&amp;body=Page%3A%20https%3A%2F%2Fbetanyc.github.io%2Fhearings-transcripts%2Findex.html%0AHearing%3A%20%0ATime%20in%20the%20video%20%28for%20example%2001%3A23%3A45%29%3A%20%0AWhat%20is%20wrong%2C%20and%20what%20it%20should%20say%3A%20%0A">Email lab@beta.nyc</a> (no account needed), or <a href="https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml&amp;title=Correction%3A%20the%20site%2C%20index.html&amp;page=https%3A%2F%2Fbetanyc.github.io%2Fhearings-transcripts%2Findex.html">open an issue on GitHub</a> (needs a GitHub account).</p><p><strong>NYC Council hearing transcripts</strong> is built by <a href="https://beta.nyc/">BetaNYC</a>, a project of the Fund for the City of New York. <a href="https://github.com/BetaNYC/hearings-transcripts">Source code on GitHub</a>.</p><p><a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/README.md">About this repository</a> · <a href="about.html#corrections">How to report a correction</a> · <a href="whats-changed.html">What&rsquo;s changed</a></p><p class="small">BetaNYC&rsquo;s transcripts, speaker labels and exports are licensed <a href="LICENSE-DATA">CC BY 4.0</a>; the code is <a href="LICENSE">MIT</a>. The video, audio and Legistar documents are public records produced by the New York City Council; our license does not cover them.</p></div></footer>
 </body>
 </html>

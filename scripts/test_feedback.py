@@ -19,7 +19,9 @@ import feedback as fb  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 FORM = REPO / ".github" / "ISSUE_TEMPLATE" / fb.TEMPLATE
-LINK = re.compile(r'<footer><div class="wrap"><p class="feedback">[^<]*<a href="([^"]+)">Open an issue on GitHub</a>')
+LINK = re.compile(r'<footer><div class="wrap">(?:<img class="wordmark"[^>]*>)?<p class="feedback">[^<]*'
+                  r'<a href="(mailto:[^"]+)">Email lab@beta\.nyc</a> \(no account needed\), or '
+                  r'<a href="([^"]+)">open an issue on GitHub</a> \(needs a GitHub account\)')
 
 
 def generated_pages() -> list[Path]:
@@ -35,7 +37,7 @@ def link_params(page: Path) -> tuple[str, dict]:
     m = LINK.search(page.read_text(encoding="utf-8"))
     if not m:
         raise AssertionError(f"{page.relative_to(REPO)}: no feedback link in the footer")
-    url = html.unescape(m.group(1))
+    url = html.unescape(m.group(2))
     base, _, query = url.partition("?")
     return base, {k: v[0] for k, v in urllib.parse.parse_qs(query).items()}
 
@@ -61,6 +63,20 @@ class FeedbackLink(unittest.TestCase):
                 slug = rel.split("/")[1]
                 h = json.loads((REPO / "hearings" / slug / "hearing.json").read_text(encoding="utf-8"))
                 self.assertEqual(q["hearing"], f"{h['date']}, {h['body']}: {h['title']}", rel)
+
+    def test_every_page_has_the_email_option(self):
+        for page in generated_pages():
+            rel = page.relative_to(REPO).as_posix()
+            m = LINK.search(page.read_text(encoding="utf-8"))
+            to, _, query = html.unescape(m.group(1)).partition("?")
+            self.assertEqual(to, "mailto:lab@beta.nyc", rel)
+            q = {k: v[0] for k, v in urllib.parse.parse_qs(query).items()}
+            self.assertIn(fb.SITE + rel, q["body"], rel)
+            if rel == "index.html":
+                self.assertEqual(q["subject"], "Correction: hearing transcripts")
+            else:
+                h = json.loads((REPO / "hearings" / rel.split("/")[1] / "hearing.json").read_text(encoding="utf-8"))
+                self.assertEqual(q["subject"], f"Correction: {h['title']} ({h['date']})", rel)
 
     def test_url_encoding_round_trips(self):
         h = {"date": "2026-10-16", "body": "NYC Council Committee on Technology",
@@ -88,7 +104,7 @@ class FeedbackLink(unittest.TestCase):
         # GitHub renders the README and follows #corrections; the Pages copy is raw Markdown.
         self.assertEqual(fb.CORRECTIONS_URL,
                          "https://github.com/BetaNYC/hearings-transcripts/blob/main/README.md#corrections")
-        self.assertIn(f'href="{fb.CORRECTIONS_URL}"', (REPO / "index.html").read_text(encoding="utf-8"))
+        self.assertIn(f'href="{fb.CORRECTIONS_PAGE}"', (REPO / "index.html").read_text(encoding="utf-8"))
 
     def test_no_page_links_markdown_on_the_site(self):
         """Docs audit M5 (2026-10-19): GitHub Pages serves .md as text/markdown, so every link from

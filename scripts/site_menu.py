@@ -1,0 +1,85 @@
+"""The page frame every generated page carries: head links, top bar with the site menu, footer.
+
+Python 3.11 to 3.14, standard library only. No network access.
+
+The frame is BetaNYC's Pages template (BetaNYC/betanyc-pages-template): its `site.css`, `nav.js`
+and logos are copied unchanged into `assets/template/` (see the README there), and the markup
+below follows the template's `docs/index.html`. One helper for every builder (build_hearing.py,
+build_panels.py, build_wordclouds.py, build_qa.py), so the frame is the same everywhere. `root` is
+the relative path from the page to the site root: "" for index.html, "../../" for a hearing page,
+"../../../" for a word-cloud page.
+
+Below 782px wide the template's nav.js shows a Menu button and folds the links behind it. Without
+JavaScript the button stays hidden and the links wrap under the site name.
+"""
+
+from __future__ import annotations
+
+from feedback import (
+    ABOUT_URL,
+    CORRECTIONS_PAGE,
+    GITHUB_REPO,
+    WHATS_CHANGED_PAGE,
+    feedback_html,
+    whats_changed_link,
+)
+
+ABOUT_PAGE = "about.html"
+TEMPLATE = "assets/template/"
+SITE_NAME = "NYC Council hearing transcripts"
+
+
+def site_head(root: str) -> str:
+    """Favicon, the template's stylesheet and its menu script. Goes before the page's own <style>,
+    so page-specific rules win."""
+    return (f'<link rel="icon" href="{root}{TEMPLATE}favicon.svg" type="image/svg+xml">\n'
+            f'<link rel="stylesheet" href="{root}{TEMPLATE}site.css">\n'
+            f'<script src="{root}{TEMPLATE}nav.js" defer></script>')
+
+
+def site_header(root: str, current: str = "") -> str:
+    """Skip link and the template's top bar. `current` is the menu href (relative to the root) of
+    this page, marked aria-current."""
+    items = [("index.html", "Hearings"), (ABOUT_PAGE, "About"), (ABOUT_PAGE + "#dictionary", "Dictionary"),
+             (WHATS_CHANGED_PAGE, "What&rsquo;s changed"), (CORRECTIONS_PAGE, "Report a correction")]
+    here = ' aria-current="page"'
+    links = "".join(f'<li><a href="{root}{href}"{here if href == current else ""}>{label}</a></li>'
+                    for href, label in items)
+    return f"""<a class="skip" href="#main">Skip to content</a>
+<header class="site-bar" id="top" tabindex="-1">
+  <div class="wrap">
+    <a class="home" href="{root}index.html"><img src="{root}{TEMPLATE}betanyc-wordmark-white.svg" alt="BetaNYC" width="78" height="26"><span>{SITE_NAME}</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" hidden><svg aria-hidden="true" focusable="false" viewBox="0 0 20 20"><path d="M2 4h16M2 10h16M2 16h16" stroke="currentColor" stroke-width="2" fill="none"/></svg>Menu</button>
+    <nav id="site-menu" aria-label="Site">
+      <ul>{links}</ul>
+    </nav>
+  </div>
+</header>"""
+
+
+def site_footer(root: str, page_rel: str, hearing: dict | None = None) -> str:
+    """The template's footer, with the report-a-mistake link for this page (scripts/feedback.py)
+    and the license line."""
+    hearings = "" if page_rel == "index.html" else f'<a href="{root}index.html">All hearing transcripts</a> · '
+    return (f'<footer><div class="wrap"><img class="wordmark" src="{root}{TEMPLATE}betanyc-wordmark-blue.svg" '
+            f'alt="BetaNYC" width="90" height="30">{feedback_html(page_rel, hearing)}'
+            f'<p><strong>{SITE_NAME}</strong> is built by <a href="https://beta.nyc/">BetaNYC</a>, a project of the '
+            f'Fund for the City of New York. <a href="{GITHUB_REPO}">Source code on GitHub</a>.</p>'
+            f'<p>{hearings}<a href="{ABOUT_URL}">About this repository</a> · '
+            f'<a href="{root}{CORRECTIONS_PAGE}">How to report a correction</a> · {whats_changed_link(root)}</p>'
+            f'<p class="small">BetaNYC&rsquo;s transcripts, speaker labels and exports are licensed '
+            f'<a href="{root}LICENSE-DATA">CC BY 4.0</a>; the code is <a href="{root}LICENSE">MIT</a>. The video, audio '
+            f'and Legistar documents are public records produced by the New York City Council; our license does not '
+            f'cover them.</p></div></footer>')
+
+
+# "Back to top" at the end of each section. The target is the top bar (id="top", tabindex="-1"),
+# so following the link moves keyboard focus there too. Plain link: no JavaScript.
+TO_TOP_CSS = """
+.to-top-wrap { text-align:right; font-size:14px; line-height:20px; margin:12px 0 0; }
+#top:focus { outline:none; }
+"""
+
+
+def to_top() -> str:
+    return '<p class="to-top-wrap"><a href="#top" class="to-top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>'

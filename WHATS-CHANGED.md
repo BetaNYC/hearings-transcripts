@@ -7,6 +7,12 @@ This page lists the changes to BetaNYC's NYC Council hearing transcripts that a 
 
 These are machine transcripts, not an official record of the Council. To report a wrong name, a wrong word or a missing document, use the "Open an issue on GitHub" link at the bottom of any page, or [open an issue](https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml).
 
+## 2026-12-09: An About page and a site menu
+
+- **Tags:** Site
+- **What changed:** A new About page shows, step by step, how a hearing becomes this website. It also explains the transcription dictionary and links to BetaNYC's other public tools. "How this was made" and "Known limits" moved there from the front page. Every page now has BetaNYC's blue bar at the top, with links to the hearings, the About page, the dictionary, What's changed and a new Report a correction section. You can now report a mistake by email to lab@beta.nyc, with no account needed, as well as on GitHub. Each section of a long page ends with a Back to top link. On a phone the links fold behind a Menu button. A search box above the list of hearings finds them by title, committee, date or speaker.
+- **More detail:** [About](https://betanyc.github.io/hearings-transcripts/about.html) · [Issue](https://github.com/BetaNYC/hearings-transcripts/issues/30)
+
 ## 2026-12-09: Speaker names checked against the video at three hearings
 
 - **Tags:** Data

@@ -49,7 +49,7 @@ class PageParser(HTMLParser):
             self.nav_links.append(a["href"])
             if a.get("aria-current") == "page":
                 self.current.append(a["href"])
-        if tag == "svg":
+        if tag == "svg" and a.get("aria-hidden") != "true":  # skip the top bar's Menu icon
             self.svgs.append(a)
 
     def handle_endtag(self, tag):

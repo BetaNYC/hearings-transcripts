@@ -8,19 +8,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" href="../../../assets/template/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/template/site.css">
+<script src="../../../assets/template/nav.js" defer></script>
 <style>
 :root { --blue:#2359a8; --text:#414141; --muted:#595959; --border:#949494; --grid:#e6e6e6; --bg-blue:#EEF4FF; }
-* { box-sizing:border-box; }
 body { margin:0; font-family:Poppins, sans-serif; font-size:17px; line-height:30px; color:var(--text); background:#fff; }
 .wrap { max-width:1230px; margin:0 auto; padding:0 max(1.25rem, 5vw); }
-header.site { border-bottom:1px solid var(--border); padding:16px 0; }
-header.site img { height:48px; width:auto; display:block; }
 h1 { font-family:Poppins, sans-serif; font-weight:700; font-size:clamp(30px, 4.5vw, 44px); line-height:1.3; color:#000; margin:24px 0 8px; }
 h2, h3 { font-family:Roboto, sans-serif; font-weight:700; color:#000; }
 h2 { font-size:24px; line-height:34px; margin:0 0 8px; }
 h3 { font-size:20px; line-height:30px; margin:0 0 8px; }
-a { color:var(--blue); text-decoration:underline; }
-a:focus-visible, summary:focus-visible { outline:3px solid var(--blue); outline-offset:2px; }
 .crumbs { font-size:15px; margin:16px 0 0; }
 nav.groups ul { list-style:none; padding:0; margin:16px 0 0; display:flex; flex-wrap:wrap; gap:8px; }
 nav.groups a { display:inline-block; border:1px solid var(--border); padding:2px 14px; text-decoration:none; }
@@ -47,12 +45,26 @@ summary { cursor:pointer; color:var(--blue); }
 .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:24px; }
 .grid .card { margin:0; }
 .phrases { padding-left:20px; margin:8px 0; }
-footer { border-top:1px solid var(--border); margin-top:54px; padding:24px 0; font-size:15px; }
+/* Keep this page's look where the template's site.css styles the same elements. */
+.note { border:0; background:none; padding:0; }
+table { width:auto; margin:0; }
+th { background:none; color:inherit; }
+
+.to-top-wrap { text-align:right; font-size:14px; line-height:20px; margin:12px 0 0; }
+#top:focus { outline:none; }
 </style>
 </head>
 <body>
-<a href="#main" class="note" style="position:absolute;left:-999px" onfocus="this.style.left='8px'" onblur="this.style.left='-999px'">Skip to content</a>
-<header class="site"><div class="wrap"><a href="https://beta.nyc/"><img src="../../../assets/betanyc-logo.svg" alt="BetaNYC home" width="142" height="48"></a></div></header>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-bar" id="top" tabindex="-1">
+  <div class="wrap">
+    <a class="home" href="../../../index.html"><img src="../../../assets/template/betanyc-wordmark-white.svg" alt="BetaNYC" width="78" height="26"><span>NYC Council hearing transcripts</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" hidden><svg aria-hidden="true" focusable="false" viewBox="0 0 20 20"><path d="M2 4h16M2 10h16M2 16h16" stroke="currentColor" stroke-width="2" fill="none"/></svg>Menu</button>
+    <nav id="site-menu" aria-label="Site">
+      <ul><li><a href="../../../index.html">Hearings</a></li><li><a href="../../../about.html">About</a></li><li><a href="../../../about.html#dictionary">Dictionary</a></li><li><a href="../../../whats-changed.html">What&rsquo;s changed</a></li><li><a href="../../../about.html#corrections">Report a correction</a></li></ul>
+    </nav>
+  </div>
+</header>
 <main id="main" class="wrap">
 <p class="crumbs"><a href="../../../index.html#h-2026-03-02-technology-facial-recognition-technology-collection">NYC Council Committee on Technology, March 2, 2026</a> › <a href="index.html">What each group talked about</a></p>
 <nav class="groups" aria-label="Speaker groups"><ul><li><a href="council-members.html">Council Members</a></li><li><a href="city-officials.html">City officials</a></li><li><a href="witnesses.html" aria-current="page">Other witnesses</a></li></ul></nav>
@@ -63,6 +75,7 @@ footer { border-top:1px solid var(--border); margin-top:54px; padding:24px 0; fo
 <h2 id="cloud-h">Phrases the other witnesses used far more than everyone else</h2>
 <p class="note">Bigger means more distinctive: used often here, rarely by everyone else. The 12 most distinctive are blue and largest. Hover or tab to a phrase for its counts. The full list is in the table below.</p>
 <svg id="cloud" class="cloud" viewBox="0 0 980 520" role="group" aria-labelledby="cloud-t cloud-d" xmlns="http://www.w3.org/2000/svg"><title id="cloud-t">Word cloud of the 23 most distinctive phrases</title><desc id="cloud-d">Most distinctive first: surveillance, bills, crime, retail, consent, identity, home, accurate, protect, identification, biometric surveillance, biometric, digital, arrested, software, business, government, store, urge, state, secure, stores, patterns.</desc></svg>
+<p class="to-top-wrap"><a href="#top" class="to-top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
 </section>
 <section class="card" aria-labelledby="bars-h">
 <h2 id="bars-h">How many times the other witnesses said it</h2>
@@ -72,6 +85,7 @@ footer { border-top:1px solid var(--border); margin-top:54px; padding:24px 0; fo
 <table><caption>23 most distinctive phrases, most distinctive first</caption>
 <thead><tr><th scope="col">Phrase</th><th scope="col" class="num">This group</th><th scope="col" class="num">Everyone else</th><th scope="col" class="num">Distinctiveness score</th></tr></thead>
 <tbody><tr><td>surveillance</td><td class="num">39</td><td class="num">19</td><td class="num">3.21</td></tr><tr><td>bills</td><td class="num">17</td><td class="num">3</td><td class="num">3.06</td></tr><tr><td>crime</td><td class="num">13</td><td class="num">2</td><td class="num">2.71</td></tr><tr><td>retail</td><td class="num">14</td><td class="num">4</td><td class="num">2.52</td></tr><tr><td>consent</td><td class="num">18</td><td class="num">7</td><td class="num">2.52</td></tr><tr><td>identity</td><td class="num">11</td><td class="num">1</td><td class="num">2.50</td></tr><tr><td>home</td><td class="num">11</td><td class="num">1</td><td class="num">2.50</td></tr><tr><td>accurate</td><td class="num">10</td><td class="num">2</td><td class="num">2.31</td></tr><tr><td>protect</td><td class="num">10</td><td class="num">2</td><td class="num">2.31</td></tr><tr><td>identification</td><td class="num">9</td><td class="num">1</td><td class="num">2.27</td></tr><tr><td>biometric surveillance</td><td class="num">12</td><td class="num">4</td><td class="num">2.21</td></tr><tr><td>biometric</td><td class="num">67</td><td class="num">54</td><td class="num">2.18</td></tr><tr><td>digital</td><td class="num">9</td><td class="num">2</td><td class="num">2.15</td></tr><tr><td>arrested</td><td class="num">9</td><td class="num">2</td><td class="num">2.15</td></tr><tr><td>software</td><td class="num">9</td><td class="num">2</td><td class="num">2.15</td></tr><tr><td>business</td><td class="num">8</td><td class="num">1</td><td class="num">2.14</td></tr><tr><td>government</td><td class="num">24</td><td class="num">14</td><td class="num">2.13</td></tr><tr><td>store</td><td class="num">11</td><td class="num">4</td><td class="num">2.03</td></tr><tr><td>urge</td><td class="num">7</td><td class="num">1</td><td class="num">2.00</td></tr><tr><td>state</td><td class="num">7</td><td class="num">1</td><td class="num">2.00</td></tr><tr><td>secure</td><td class="num">7</td><td class="num">1</td><td class="num">2.00</td></tr><tr><td>stores</td><td class="num">12</td><td class="num">5</td><td class="num">1.98</td></tr><tr><td>patterns</td><td class="num">8</td><td class="num">2</td><td class="num">1.98</td></tr></tbody></table></details>
+<p class="to-top-wrap"><a href="#top" class="to-top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
 </section>
 <section class="how" aria-labelledby="how">
 <h2 id="how">How this was made</h2>
@@ -85,9 +99,10 @@ footer { border-top:1px solid var(--border); margin-top:54px; padding:24px 0; fo
 <li>This is a machine transcript, not an official record. Check the video before quoting anyone; search <a href="../transcript/transcript-clean.txt">the clean transcript</a> to find where a phrase was said.</li>
 <li>Data: <a href="witnesses.csv" download>witnesses.csv</a> (every phrase that passed). Code: <code>scripts/build_wordclouds.py</code>.</li>
 </ul>
+<p class="to-top-wrap"><a href="#top" class="to-top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
 </section>
 </main>
-<footer><div class="wrap"><p class="feedback">See a mistake, a wrong name or a missing document? <a href="https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml&amp;title=Correction%3A%202026-03-02%20Committee%20on%20Technology%2C%20hearings%2F2026-03-02-technology-facial-recognition-technology-collection%2Fwordclouds%2Fwitnesses.html&amp;page=https%3A%2F%2Fbetanyc.github.io%2Fhearings-transcripts%2Fhearings%2F2026-03-02-technology-facial-recognition-technology-collection%2Fwordclouds%2Fwitnesses.html&amp;hearing=2026-03-02%2C%20NYC%20Council%20Committee%20on%20Technology%3A%20Oversight%20-%20Facial%20Recognition%20Technology%20and%20the%20Collection%20of%20Biometric%20Data">Open an issue on GitHub</a>.</p>BetaNYC · <a href="https://beta.nyc/">beta.nyc</a> · <a href="../../../index.html">All hearing transcripts</a> · <a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/README.md">About this repository</a> · <a href="../../../whats-changed.html">What&rsquo;s changed</a></div></footer>
+<footer><div class="wrap"><img class="wordmark" src="../../../assets/template/betanyc-wordmark-blue.svg" alt="BetaNYC" width="90" height="30"><p class="feedback">See a mistake, a wrong name or a missing document? <a href="mailto:lab@beta.nyc?subject=Correction%3A%20Oversight%20-%20Facial%20Recognition%20Technology%20and%20the%20Collection%20of%20Biometric%20Data%20%282026-03-02%29&amp;body=Page%3A%20https%3A%2F%2Fbetanyc.github.io%2Fhearings-transcripts%2Fhearings%2F2026-03-02-technology-facial-recognition-technology-collection%2Fwordclouds%2Fwitnesses.html%0AHearing%3A%202026-03-02%2C%20NYC%20Council%20Committee%20on%20Technology%3A%20Oversight%20-%20Facial%20Recognition%20Technology%20and%20the%20Collection%20of%20Biometric%20Data%0ATime%20in%20the%20video%20%28for%20example%2001%3A23%3A45%29%3A%20%0AWhat%20is%20wrong%2C%20and%20what%20it%20should%20say%3A%20%0A">Email lab@beta.nyc</a> (no account needed), or <a href="https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml&amp;title=Correction%3A%202026-03-02%20Committee%20on%20Technology%2C%20hearings%2F2026-03-02-technology-facial-recognition-technology-collection%2Fwordclouds%2Fwitnesses.html&amp;page=https%3A%2F%2Fbetanyc.github.io%2Fhearings-transcripts%2Fhearings%2F2026-03-02-technology-facial-recognition-technology-collection%2Fwordclouds%2Fwitnesses.html&amp;hearing=2026-03-02%2C%20NYC%20Council%20Committee%20on%20Technology%3A%20Oversight%20-%20Facial%20Recognition%20Technology%20and%20the%20Collection%20of%20Biometric%20Data">open an issue on GitHub</a> (needs a GitHub account).</p><p><strong>NYC Council hearing transcripts</strong> is built by <a href="https://beta.nyc/">BetaNYC</a>, a project of the Fund for the City of New York. <a href="https://github.com/BetaNYC/hearings-transcripts">Source code on GitHub</a>.</p><p><a href="../../../index.html">All hearing transcripts</a> · <a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/README.md">About this repository</a> · <a href="../../../about.html#corrections">How to report a correction</a> · <a href="../../../whats-changed.html">What&rsquo;s changed</a></p><p class="small">BetaNYC&rsquo;s transcripts, speaker labels and exports are licensed <a href="../../../LICENSE-DATA">CC BY 4.0</a>; the code is <a href="../../../LICENSE">MIT</a>. The video, audio and Legistar documents are public records produced by the New York City Council; our license does not cover them.</p></div></footer>
 <div class="tip" id="tip" aria-hidden="true"></div>
 <script>
 const SUBJECT="This group", HL=12;

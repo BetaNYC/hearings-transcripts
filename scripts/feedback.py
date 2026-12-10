@@ -1,4 +1,5 @@
-"""The "report a mistake" link that every generated page carries in its footer.
+"""The "report a mistake" links that every generated page carries in its footer: an email to
+lab@beta.nyc (no account needed) and a prefilled GitHub issue (needs a GitHub account).
 
 Python 3.11 to 3.14, standard library only. No network access.
 
@@ -35,6 +36,9 @@ def repo_blob(path: str, anchor: str = "") -> str:
 
 
 ABOUT_URL = repo_blob("README.md")
+# The "Report a correction" section of about.html: both ways to report, email and GitHub.
+CORRECTIONS_PAGE = "about.html#corrections"
+CORRECTIONS_EMAIL = "lab@beta.nyc"
 CORRECTIONS_URL = repo_blob("README.md", "corrections")
 
 # The What's changed page (BetaNYC's What's changed standard): hand-written at the site root,
@@ -67,7 +71,21 @@ def issue_url(page_rel: str, hearing: dict | None) -> str:
     return ISSUES_NEW + "?" + urllib.parse.urlencode(params, quote_via=urllib.parse.quote)
 
 
+def email_url(page_rel: str, hearing: dict | None) -> str:
+    """mailto: link to lab@beta.nyc (RFC 6068: subject and body as percent-encoded query
+    parameters). The subject names the hearing when there is one; the body asks for the
+    timestamp and what is wrong."""
+    subject = (f"Correction: {hearing['title']} ({hearing['date']})" if hearing
+               else "Correction: hearing transcripts")
+    body = (f"Page: {SITE + page_rel}\n" + (f"Hearing: {hearing_label(hearing)}\n" if hearing else "Hearing: \n")
+            + "Time in the video (for example 01:23:45): \nWhat is wrong, and what it should say: \n")
+    return (f"mailto:{CORRECTIONS_EMAIL}?"
+            + urllib.parse.urlencode({"subject": subject, "body": body}, quote_via=urllib.parse.quote))
+
+
 def feedback_html(page_rel: str, hearing: dict | None) -> str:
     url = html.escape(issue_url(page_rel, hearing), quote=True)
+    mail = html.escape(email_url(page_rel, hearing), quote=True)
     return (f'<p class="feedback">{html.escape(TEXT)} '
-            f'<a href="{url}">Open an issue on GitHub</a>.</p>')
+            f'<a href="{mail}">Email {CORRECTIONS_EMAIL}</a> (no account needed), or '
+            f'<a href="{url}">open an issue on GitHub</a> (needs a GitHub account).</p>')
