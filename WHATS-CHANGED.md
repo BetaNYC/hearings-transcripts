@@ -5,7 +5,13 @@ This page lists the changes to BetaNYC's NYC Council hearing transcripts that a 
 - **History begins:** 2026-10-06, the day the first hearing was published. Every change since then is listed.
 - **Data refresh:** none on a schedule. BetaNYC adds a hearing by hand, and a change goes live on the website a few minutes after it is merged on GitHub.
 
-These are machine transcripts, not an official record of the Council. To report a wrong name, a wrong word or a missing document, use the "Open an issue on GitHub" link at the bottom of any page, or [open an issue](https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml).
+These are machine transcripts, not an official record of the Council. To report a wrong name, a wrong word or a missing document, email [lab@beta.nyc](mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20transcripts) (no account needed) or, if you have a GitHub account, [open an issue](https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml). Both ways are on the [About page](https://betanyc.github.io/hearings-transcripts/about.html#corrections).
+
+## 2026-12-10: Panel pages fit on a phone, and corrections by email here too
+
+- **Tags:** Site
+- **What changed:** On a phone, the "Who spoke, panel by panel" pages no longer slide sideways. The wide tables now scroll on their own, and the rest of the page stays still. The note at the top of this page now says you can report a mistake by email to lab@beta.nyc, with no account needed, as well as on GitHub.
+- **More detail:** [Report a correction](https://betanyc.github.io/hearings-transcripts/about.html#corrections)
 
 ## 2026-12-09: An About page and a site menu
 
