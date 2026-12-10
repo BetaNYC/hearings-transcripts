@@ -1,0 +1,421 @@
+{
+ "slug": "2026-03-02-technology-facial-recognition-technology-collection",
+ "page": "city-qa.html",
+ "topic": "facial recognition and biometric data",
+ "title": "What the City said: Council questions to the administration",
+ "draft": true,
+ "panel": {
+  "start_hms": "00:13:54",
+  "end_hms": "01:19:03",
+  "summary": "The administration's panel came after opening statements by the chair and the two bills' sponsors, and before public testimony. It ran about 1 hour 5 minutes. Alex Foard of OTI and Lucy Joffe of HPD each read an opening statement, then Council Members and Public Advocate Jumaane Williams asked questions. The Public Advocate also read his own statement partway through. The Department of Consumer and Worker Protection (DCWP) sent written testimony but did not testify."
+ },
+ "officials": [
+  {
+   "name": "Alex Foard",
+   "title": "Assistant Commissioner of Research and Collaboration, Office of Technology and Innovation (OTI)."
+  },
+  {
+   "name": "Lucy Joffe",
+   "title": "Deputy Commissioner for Policy and Strategy, Department of Housing Preservation and Development (HPD)."
+  }
+ ],
+ "titles_note": "Titles from the list of appearances in the Council's official transcript, which match how each witness introduced themselves. The chair introduced Alex Foard as OTI's executive director of research and collaboration.",
+ "opening": {
+  "turns": [
+   6,
+   7
+  ],
+  "speaker": "Alex Foard",
+  "start_hms": "00:14:11",
+  "summary": "the opening statements by Alex Foard for OTI and Lucy Joffe for HPD"
+ },
+ "positions_intro": "Our short summary of what each agency said about the bills, in the opening statements, in answers to questions, and in DCWP's written testimony. Read the opening statements themselves below.",
+ "positions": [
+  [
+   "Int 213 (Hanif)",
+   "Bars places or providers of public accommodation from using biometric recognition technology, and protects biometric identifier information they collect",
+   "DCWP's written testimony says \"DCWP has no position on this legislation,\" because it has no experience or expertise to regulate the technology. It was not read at the hearing; the chair said it would be posted with the hearing documents. Asked for OTI's position on both bills, Alex Foard said OTI is \"largely deferring to DCWP and HPD\" (01:13:43). HPD's statement covered only Int 428."
+  ],
+  [
+   "Int 428 (Sanchez)",
+   "Limits the use of facial recognition technology in residential buildings",
+   "HPD supports the bill's goals: \"we support the goals of limiting the collection and use of sensitive identifying information in residential settings,\" and looks forward to working with the Council. Asked how Int 428 should be enforced, HPD said education and a private right of action both matter, and that it is open to discussing what the Council wants (00:57:19). OTI deferred to HPD and DCWP."
+  ]
+ ],
+ "sections": [
+  {
+   "id": "de-la-rosa-1",
+   "who": "Chair Carmen De La Rosa (which agencies collect biometric data)",
+   "turns": [
+    8,
+    12
+   ],
+   "questions": [
+    [
+     "00:20:27",
+     "Which agencies collect biometric information: fingerprints, iris scans, facial geometry, voiceprints and DNA? (The committee asked at its June and December 2025 hearings.)"
+    ],
+    [
+     "00:22:24",
+     "Which are the three agencies?"
+    ]
+   ]
+  },
+  {
+   "id": "sanchez",
+   "who": "Council Member Pierina Sanchez",
+   "turns": [
+    13,
+    18
+   ],
+   "questions": [
+    [
+     "00:22:51",
+     "How is HPD enforcing Local Law 63 of 2021 on smart access systems, and how would Int 428 be enforced?"
+    ],
+    [
+     "00:25:05",
+     "Is HPD monitoring the law, or getting complaints from tenants?"
+    ],
+    [
+     "00:25:35",
+     "Is OTI aware of any complaints under the law?"
+    ]
+   ]
+  },
+  {
+   "id": "de-la-rosa-2",
+   "who": "Chair Carmen De La Rosa (reporting and enforcement)",
+   "turns": [
+    19,
+    30
+   ],
+   "questions": [
+    [
+     "00:25:56",
+     "What reporting must agencies do so that OTI knows which ones use biometric information?"
+    ],
+    [
+     "00:28:19",
+     "When a lawsuit shows an agency using facial recognition, does OTI follow up with that agency?"
+    ],
+    [
+     "00:29:45",
+     "What can OTI do if an agency says its tool does not have to be reported?"
+    ],
+    [
+     "00:31:24",
+     "Why is the vendor of DOI's facial recognition tool not disclosed? Are confidentiality agreements common in City contracts?"
+    ],
+    [
+     "00:32:31",
+     "Do the MTA's AI fare-gate cameras use facial recognition, and would that be reported?"
+    ]
+   ]
+  },
+  {
+   "id": "hanif-1",
+   "who": "Council Member Shahana Hanif (which agencies use biometric tools)",
+   "turns": [
+    31,
+    35
+   ],
+   "questions": [
+    [
+     "00:33:10",
+     "Besides those three, are other agencies using biometric tools?"
+    ],
+    [
+     "00:34:08",
+     "Do those agencies build the tools themselves or buy them from vendors?"
+    ]
+   ]
+  },
+  {
+   "id": "williams-statement",
+   "who": "Public Advocate Jumaane Williams (statement)",
+   "turns": [
+    36,
+    36
+   ],
+   "questions": [
+    [
+     "00:34:55",
+     "Not a question: the Public Advocate read his statement partway through the panel."
+    ]
+   ]
+  },
+  {
+   "id": "de-la-rosa-3",
+   "who": "Chair Carmen De La Rosa (DNA, cameras and federal requests)",
+   "turns": [
+    37,
+    49
+   ],
+   "questions": [
+    [
+     "00:38:22",
+     "The Council asked in June and December which agencies collect biometric information. Would OTI's Chief Privacy Officer have it?"
+    ],
+    [
+     "00:39:39",
+     "Which agencies collect DNA?"
+    ],
+    [
+     "00:40:36",
+     "Do any vendors collect DNA for City agencies?"
+    ],
+    [
+     "00:40:57",
+     "Is the NYPD's Fusus camera program still active? Does the NYPD report on it to OTI?"
+    ],
+    [
+     "00:42:07",
+     "Would the administration label City-owned surveillance cameras with the agency that runs them?"
+    ],
+    [
+     "00:43:02",
+     "What is the City's policy when a federal subpoena asks an agency for biometric data or DNA?"
+    ]
+   ]
+  },
+  {
+   "id": "hanif-2",
+   "who": "Council Member Shahana Hanif (bias, private retailers and the bills)",
+   "turns": [
+    50,
+    62
+   ],
+   "questions": [
+    [
+     "00:43:32",
+     "Does OTI see biased, error-prone biometric systems as a civil rights concern?"
+    ],
+    [
+     "00:44:42",
+     "How does OTI guide the NYPD on biometric data?"
+    ],
+    [
+     "00:46:26",
+     "Does the City know whether private retailers share biometric data with federal immigration authorities?"
+    ],
+    [
+     "00:46:41",
+     "What tools would enforce Int 213 and Int 428?"
+    ],
+    [
+     "00:47:31",
+     "Does OTI help when an agency has a data breach?"
+    ]
+   ]
+  },
+  {
+   "id": "williams",
+   "who": "Public Advocate Jumaane Williams (questions)",
+   "turns": [
+    63,
+    79
+   ],
+   "questions": [
+    [
+     "00:48:04",
+     "What contracts does the City have for facial recognition?"
+    ],
+    [
+     "00:48:48",
+     "What rules govern how private businesses use facial recognition, such as how long they keep footage or whether they post signs?"
+    ],
+    [
+     "00:49:37",
+     "Who oversees private use?"
+    ],
+    [
+     "00:50:02",
+     "So there may be no City policy or law on data collection by private businesses?"
+    ],
+    [
+     "00:50:43",
+     "What is being done about higher misidentification rates for people who are not white men?"
+    ],
+    [
+     "00:52:41",
+     "Has OTI talked with the NYPD about its misidentification rate?"
+    ],
+    [
+     "00:53:05",
+     "Are there rules for how agencies and their employees use generative AI tools?"
+    ]
+   ]
+  },
+  {
+   "id": "de-la-rosa-4",
+   "who": "Chair Carmen De La Rosa (expectations of OTI, and enforcing Int 428)",
+   "turns": [
+    80,
+    82
+   ],
+   "questions": [
+    [
+     "00:54:29",
+     "Not a question: the chair said the committee expects OTI to answer for citywide policy, and that it will write to ask for specific datasets."
+    ],
+    [
+     "00:54:29",
+     "Int 428 does not state how it would be enforced. What enforcement does HPD think is best, and should HPD enforce it?"
+    ]
+   ]
+  },
+  {
+   "id": "hanif-3",
+   "who": "Council Member Shahana Hanif (vendors, discrimination and tenants with disabilities)",
+   "turns": [
+    83,
+    101
+   ],
+   "questions": [
+    [
+     "00:58:45",
+     "Does OTI assess vendors, for example after a data leak or a wrongful charge, before agencies choose them?"
+    ],
+    [
+     "01:00:28",
+     "What happens if an agency uses a vendor with a bad record?"
+    ],
+    [
+     "01:01:11",
+     "This technology performs unequally across race and gender. Should the City treat it as discriminatory?"
+    ],
+    [
+     "01:03:51",
+     "For HPD: what does HPD assess about biometric technology for tenants with disabilities?"
+    ],
+    [
+     "01:04:23",
+     "Could flawed biometric systems wrongly lock tenants out?"
+    ],
+    [
+     "01:05:18",
+     "Does HPD know which property owners use this technology?"
+    ],
+    [
+     "01:05:47",
+     "Could 311 complaints show it?"
+    ]
+   ]
+  },
+  {
+   "id": "de-la-rosa-5",
+   "who": "Chair Carmen De La Rosa (who at HPD handles technology, and where enforcement lives)",
+   "turns": [
+    102,
+    113
+   ],
+   "questions": [
+    [
+     "01:06:40",
+     "Who leads technology at HPD, and what is that person's main job?"
+    ],
+    [
+     "01:07:38",
+     "Does that person have a role in complying with laws like these?"
+    ],
+    [
+     "01:08:24",
+     "Who at HPD works with OTI when needed?"
+    ],
+    [
+     "01:10:48",
+     "Where does enforcement live: in OTI or somewhere else?"
+    ]
+   ]
+  },
+  {
+   "id": "hanif-4",
+   "who": "Council Member Shahana Hanif (audits and OTI's position on the bills)",
+   "turns": [
+    114,
+    121
+   ],
+   "questions": [
+    [
+     "01:12:47",
+     "Have there been independent audits of agencies that use this data?"
+    ],
+    [
+     "01:13:35",
+     "What is OTI's position on the two bills?"
+    ]
+   ]
+  },
+  {
+   "id": "de-la-rosa-6",
+   "who": "Chair Carmen De La Rosa (DCWP's testimony, data brokers and accuracy)",
+   "turns": [
+    122,
+    135
+   ],
+   "questions": [
+    [
+     "01:15:48",
+     "Would OTI read DCWP's testimony into the record?"
+    ],
+    [
+     "01:15:58",
+     "Does the City or any agency buy data about people from private companies?"
+    ],
+    [
+     "01:16:20",
+     "Is there a part of OTI that deals with data collection and data brokers?"
+    ],
+    [
+     "01:16:59",
+     "Do agencies buy from or sell to data brokers, including biometric data? How does OTI make sure facial recognition is accurate across groups?"
+    ],
+    [
+     "01:17:52",
+     "Are vendors required to take part in the federal Face Recognition Vendor Test?"
+    ],
+    [
+     "01:18:06",
+     "What documentation do vendors give to show their systems are accurate and reliable?"
+    ]
+   ]
+  }
+ ],
+ "speaker_notes": {
+  "17": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "18": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "30": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "32": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "45": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "51": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "54": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "69": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "70": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "71": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "72": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "76": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "77": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "81": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "87": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "99": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "104": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "108": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "110": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "112": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "118": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "120": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "121": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "126": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "134": "The speaker's name in this turn is uncertain. Check the video.",
+  "39": "Part of this turn (\"I'm happy to take that request back... I'll take that.\") may be Alex Foard's words; the transcript did not split the speakers. Check the video."
+ },
+ "followups": [
+  [
+   "Alex Foard (in a turn the transcript credits to Carmen De La Rosa)",
+   "Chair Carmen De La Rosa",
+   "Take back the committee's request for which agencies collect biometric information, and say whether, and how, it can be shared.",
+   "00:39:39"
+  ]
+ ]
+}

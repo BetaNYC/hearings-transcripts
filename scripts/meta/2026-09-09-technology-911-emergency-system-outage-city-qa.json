@@ -1,0 +1,839 @@
+{
+ "slug": "2026-09-09-technology-911-emergency-system-outage",
+ "page": "city-qa.html",
+ "topic": "the August 2026 911 outage",
+ "title": "What the City said: Council questions to the administration",
+ "draft": true,
+ "panel": {
+  "start_hms": "00:14:33",
+  "end_hms": "03:01:15",
+  "summary": "The administration's panel came first, after the four chairs' opening statements, and before public testimony. It ran about 2 hours 45 minutes. OTI, the FDNY and the NYPD testified together. Lisa Gelobter, the City's Chief Technology Officer, read OTI's opening statement, then Council Members asked questions."
+ },
+ "officials": [
+  {
+   "name": "Lisa Gelobter",
+   "title": "Chief Technology Officer for the City of New York and Commissioner, Office of Technology and Innovation (OTI)."
+  },
+  {
+   "name": "Robert Barbera",
+   "title": "Deputy Commissioner of Public Safety and Emergency Management, OTI."
+  },
+  {
+   "name": "Charles Jackson",
+   "title": "Deputy Commissioner for Enterprise Technology and Chief Information Officer, FDNY."
+  },
+  {
+   "name": "Ryan Merola",
+   "title": "Chief of Staff, NYPD."
+  },
+  {
+   "name": "Richard Napolitano",
+   "title": "Assistant Chief, NYPD."
+  },
+  {
+   "name": "Elizabeth Matamoros",
+   "title": "Executive Director for Support Services, NYPD."
+  }
+ ],
+ "titles_note": "Titles as Lisa Gelobter introduced the panel in OTI's opening statement and as the chair welcomed it.",
+ "opening": {
+  "turns": [
+   8
+  ],
+  "speaker": "Lisa Gelobter",
+  "start_hms": "00:15:28",
+  "summary": "Lisa Gelobter's opening statement for OTI"
+ },
+ "positions": [],
+ "positions_note": "This was an oversight hearing. No bills were on the agenda, so the City did not take a position on any bill.",
+ "sections": [
+  {
+   "id": "de-la-rosa-1",
+   "who": "Chair Carmen De La Rosa (the timeline, Motorola, 911 staffing and NextGen 911)",
+   "turns": [
+    9,
+    38
+   ],
+   "questions": [
+    [
+     "00:26:16",
+     "The change ran from 9:45 PM to 4:13 AM, but the problem started at 3:13 AM. Why the gap?"
+    ],
+    [
+     "00:27:56",
+     "Were the alarm companies' calls to the NYPD at 7:30 what showed something was badly wrong?"
+    ],
+    [
+     "00:28:49",
+     "Before the outage, how would anyone outside the call centers know something had gone wrong? Is there manual monitoring?"
+    ],
+    [
+     "00:30:01",
+     "Is any staff charged with watching whether a system works after a change?"
+    ],
+    [
+     "00:30:50",
+     "What are Motorola's responsibilities as the vendor?"
+    ],
+    [
+     "00:31:40",
+     "Who approves an update that Motorola calls critically necessary?"
+    ],
+    [
+     "00:35:30",
+     "Is the \"low risk\" label being reconsidered?"
+    ],
+    [
+     "00:36:19",
+     "What is the status of 911 operator staffing, and did shortages affect the outage?"
+    ],
+    [
+     "00:38:27",
+     "What is the projected vacancy rate?"
+    ],
+    [
+     "00:38:34",
+     "Has the operators' forced overtime improved?"
+    ],
+    [
+     "00:40:39",
+     "What is the status of NextGen 911?"
+    ],
+    [
+     "00:43:24",
+     "The Council was told summer 2026. When in 2027 will it be done?"
+    ]
+   ]
+  },
+  {
+   "id": "feliz-1",
+   "who": "Chair Oswald Feliz (when the City knew, past outages and telling the public)",
+   "turns": [
+    39,
+    84
+   ],
+   "questions": [
+    [
+     "00:44:07",
+     "Did OTI learn the 911 system was affected at 9:30 or 9:50?"
+    ],
+    [
+     "00:44:31",
+     "Tickets about 911 calls came in at 6:40 AM. Why date the outage to 9:30?"
+    ],
+    [
+     "00:45:36",
+     "What did the City do after learning alarm company calls were failing?"
+    ],
+    [
+     "00:46:42",
+     "About how many alarm calls had failed by 6:40 AM?"
+    ],
+    [
+     "00:49:04",
+     "When was the Fire Department told about the outage?"
+    ],
+    [
+     "00:49:23",
+     "When was the Mayor told?"
+    ],
+    [
+     "00:49:45",
+     "What systems tell the City whether the call system is up?"
+    ],
+    [
+     "00:53:45",
+     "In 2022, did a private contractor trigger a shutdown by pressing a button?"
+    ],
+    [
+     "00:54:58",
+     "What has been done so that can't happen again?"
+    ],
+    [
+     "00:55:24",
+     "What about the seven-hour outage in the Bronx in September 2024?"
+    ],
+    [
+     "00:56:09",
+     "Was OTI planning to tell the public about the August outage? When?"
+    ],
+    [
+     "00:58:46",
+     "Is this the first outage this year?"
+    ],
+    [
+     "00:59:14",
+     "What caused the May text-to-911 outage, and why wasn't the public told?"
+    ],
+    [
+     "01:00:19",
+     "Who manages the 911 system, and is mismanagement a problem?"
+    ],
+    [
+     "01:01:10",
+     "Were there other outages this year besides May and August?"
+    ]
+   ]
+  },
+  {
+   "id": "ariola",
+   "who": "Chair Joann Ariola (the timeline, Motorola and notifying the NYPD and FDNY)",
+   "turns": [
+    85,
+    142
+   ],
+   "questions": [
+    [
+     "01:03:34",
+     "Why the gap between the first sign of trouble and the diagnosis? Who is in charge of diagnosing: OTI or Motorola?"
+    ],
+    [
+     "01:07:20",
+     "How long before the update did OTI know it was coming?"
+    ],
+    [
+     "01:08:13",
+     "Were the NYPD, EMS and FDNY told an update was coming?"
+    ],
+    [
+     "01:08:50",
+     "What is the threshold between low-risk and high-risk changes?"
+    ],
+    [
+     "01:09:05",
+     "Why isn't Motorola at the hearing?"
+    ],
+    [
+     "01:09:24",
+     "What was Motorola's role? Did it know before OTI did?"
+    ],
+    [
+     "01:10:01",
+     "What is OTI's protocol for telling the NYPD and FDNY when something goes wrong?"
+    ],
+    [
+     "01:12:38",
+     "How did OTI describe the impact in its outage notifications?"
+    ],
+    [
+     "01:13:36",
+     "Does the NYPD normally get notices from OTI about maintenance and changes?"
+    ],
+    [
+     "01:16:10",
+     "The Mayor said a Motorola software update caused the disruption. Shouldn't Motorola be here to explain?"
+    ],
+    [
+     "01:17:15",
+     "The update was scheduled and approved in advance. Why were the NYPD and FDNY not told, and why did OTI hear about the breakdown from them?"
+    ],
+    [
+     "01:18:01",
+     "A news outlet was told there was no impact to 911. Was that correct?"
+    ],
+    [
+     "01:19:12",
+     "Was the NYPD working with Motorola during the outage?"
+    ],
+    [
+     "01:19:37",
+     "When and how was the FDNY made aware of the outage?"
+    ],
+    [
+     "01:21:15",
+     "Why didn't OTI think the public needed to know?"
+    ]
+   ]
+  },
+  {
+   "id": "brewer",
+   "who": "Chair Gale Brewer",
+   "turns": [
+    143,
+    162
+   ],
+   "questions": [
+    [
+     "01:23:55",
+     "Will the NYPD honor the call taker who raised the alarm?"
+    ],
+    [
+     "01:24:15",
+     "PSAC 2 was built for redundancy. Why wasn't there redundancy between Brooklyn and the Bronx?"
+    ],
+    [
+     "01:25:42",
+     "Did Motorola do the change itself, or a subcontractor?"
+    ],
+    [
+     "01:26:00",
+     "What will NextGen 911 do that would help in a case like this?"
+    ],
+    [
+     "01:27:13",
+     "Would training have helped the people doing this upgrade?"
+    ],
+    [
+     "01:29:16",
+     "What role does Verizon play?"
+    ],
+    [
+     "01:29:49",
+     "Will Verizon continue under NextGen 911?"
+    ],
+    [
+     "01:30:18",
+     "Should Motorola have been the one to notify? Who was tasked with it?"
+    ]
+   ]
+  },
+  {
+   "id": "wong-1",
+   "who": "Council Member Phil Wong (testing and backup)",
+   "turns": [
+    163,
+    180
+   ],
+   "questions": [
+    [
+     "01:31:50",
+     "Motorola updates firewall firmware many times a year. Is that right?"
+    ],
+    [
+     "01:32:21",
+     "Does the City test updates after Motorola makes them, or rely on Motorola?"
+    ],
+    [
+     "01:33:03",
+     "Why did testing fail to catch the issue?"
+    ],
+    [
+     "01:34:04",
+     "Why send all traffic to PSAC 1 instead of switching on a backup for PSAC 2?"
+    ],
+    [
+     "01:36:37",
+     "Should there be a backup system with the original configuration, ready to switch on?"
+    ]
+   ]
+  },
+  {
+   "id": "morano-1",
+   "who": "Council Member Frank Morano (the callers who never got through)",
+   "turns": [
+    181,
+    191
+   ],
+   "questions": [
+    [
+     "01:37:18",
+     "If the system passed testing, how did calls fail from 3:13 AM without the City knowing?"
+    ],
+    [
+     "01:40:34",
+     "Has the City identified what emergencies the 113 callers who never got through had, and did any of them suffer harm?"
+    ],
+    [
+     "01:41:25",
+     "When can the Council get an itemized answer on those 113 emergencies?"
+    ],
+    [
+     "01:42:25",
+     "Has Motorola faced any financial consequence?"
+    ]
+   ]
+  },
+  {
+   "id": "hanif",
+   "who": "Council Member Shahana Hanif",
+   "turns": [
+    192,
+    208
+   ],
+   "questions": [
+    [
+     "01:43:32",
+     "What kinds of emergencies were the unanswered calls that needed callbacks?"
+    ],
+    [
+     "01:44:05",
+     "How many calls were there, and were people tried again?"
+    ],
+    [
+     "01:45:17",
+     "Was there another check after 24 hours for people who did not pick up?"
+    ],
+    [
+     "01:46:41",
+     "Were any callers in a mental health crisis, and was 988 affected?"
+    ],
+    [
+     "01:48:32",
+     "Is the City looking at how other cities reroute 911 calls when a system fails?"
+    ],
+    [
+     "01:48:32",
+     "How will the City address distrust in 911 after this outage?"
+    ]
+   ]
+  },
+  {
+   "id": "abreu",
+   "who": "Majority Leader Shaun Abreu (the text-to-911 outage and notifying the public)",
+   "turns": [
+    209,
+    218
+   ],
+   "questions": [
+    [
+     "01:51:54",
+     "People in the text outage were told to call. What if they were deaf or hard of hearing?"
+    ],
+    [
+     "01:52:46",
+     "What if their safety required them to stay quiet?"
+    ],
+    [
+     "01:53:35",
+     "Why is there no set policy on when to tell the public about an outage?"
+    ],
+    [
+     "01:54:24",
+     "If an outage happened today, is there a procedure for telling the public?"
+    ]
+   ]
+  },
+  {
+   "id": "zhuang",
+   "who": "Council Member Susan Zhuang",
+   "turns": [
+    219,
+    224
+   ],
+   "questions": [
+    [
+     "01:55:15",
+     "How many people who could not get through were harmed? Will the City or Motorola compensate them?"
+    ],
+    [
+     "01:56:11",
+     "If no one was injured, what were the 319 callers calling about?"
+    ]
+   ]
+  },
+  {
+   "id": "stevens",
+   "who": "Council Member Althea Stevens",
+   "turns": [
+    225,
+    232
+   ],
+   "questions": [
+    [
+     "01:57:37",
+     "What is this administration doing differently to staff and equip the 911 system?"
+    ],
+    [
+     "02:01:37",
+     "When will the analysis be done? Is there a deadline?"
+    ]
+   ]
+  },
+  {
+   "id": "maloney",
+   "who": "Council Member Virginia Maloney",
+   "turns": [
+    233,
+    247
+   ],
+   "questions": [
+    [
+     "02:04:15",
+     "Why did Motorola call this update low risk, and why didn't OTI push back?"
+    ],
+    [
+     "02:07:34",
+     "What liability does Motorola have, and what enforcement is there?"
+    ],
+    [
+     "02:08:52",
+     "Who tracks the metrics and does the testing, and who tells the public about an outage?"
+    ],
+    [
+     "02:09:33",
+     "Who told NYC Emergency Management, and when?"
+    ],
+    [
+     "02:10:35",
+     "Who is responsible for telling NYC Emergency Management about an outage?"
+    ]
+   ]
+  },
+  {
+   "id": "riley",
+   "who": "Council Member Kevin Riley",
+   "turns": [
+    248,
+    259
+   ],
+   "questions": [
+    [
+     "02:10:54",
+     "Why didn't calls move automatically from PSAC 2 in the Bronx to PSAC 1 in Brooklyn?"
+    ],
+    [
+     "02:11:49",
+     "What backup does the City have if this happens again?"
+    ],
+    [
+     "02:13:07",
+     "Is there data on FDNY and medical emergency calls during the outage?"
+    ],
+    [
+     "02:13:20",
+     "Of the 1,700 calls affected, how many were fire or medical emergencies?"
+    ],
+    [
+     "02:14:00",
+     "Will there be a protocol to tell Council Members about incidents like this?"
+    ]
+   ]
+  },
+  {
+   "id": "restler",
+   "who": "Council Member Lincoln Restler",
+   "turns": [
+    260,
+    267
+   ],
+   "questions": [
+    [
+     "02:15:02",
+     "Will the administration commit to better communication with stakeholders after any future 911 outage?"
+    ],
+    [
+     "02:17:16",
+     "Is OTI confident future upgrades won't cause problems? Are there new testing protocols?"
+    ],
+    [
+     "02:18:12",
+     "Why did this hit the Bronx center and not Downtown Brooklyn?"
+    ],
+    [
+     "02:19:11",
+     "Not a question: he argued that PSAC 1 should not be on the MetroTech campus."
+    ]
+   ]
+  },
+  {
+   "id": "feliz-2",
+   "who": "Chair Oswald Feliz (second round)",
+   "turns": [
+    268,
+    300
+   ],
+   "questions": [
+    [
+     "02:20:50",
+     "What caused the May text-to-911 outage?"
+    ],
+    [
+     "02:21:32",
+     "Why did it take 110 minutes to fix?"
+    ],
+    [
+     "02:21:48",
+     "How many minor outages or glitches have there been this year?"
+    ],
+    [
+     "02:22:27",
+     "Other than May and August, has the system been out at all?"
+    ],
+    [
+     "02:22:46",
+     "To the NYPD: what problems did call takers see at 6 AM, before the 6:40 ticket?"
+    ],
+    [
+     "02:23:39",
+     "About how many calls had that same problem?"
+    ],
+    [
+     "02:25:32",
+     "By 6 AM, did the City know it was more than alarm companies?"
+    ],
+    [
+     "02:26:09",
+     "What steps were taken to fix it?"
+    ],
+    [
+     "02:27:31",
+     "How often are systems updated, and was this a major update?"
+    ],
+    [
+     "02:28:12",
+     "How could management of the 911 system be improved?"
+    ],
+    [
+     "02:28:58",
+     "What systems tell the City whether 911 is up?"
+    ]
+   ]
+  },
+  {
+   "id": "morano-2",
+   "who": "Council Member Frank Morano (second round)",
+   "turns": [
+    301,
+    310
+   ],
+   "questions": [
+    [
+     "02:31:31",
+     "Who independently checks Motorola's account of what caused the outage?"
+    ],
+    [
+     "02:33:19",
+     "How dependent is the City on Motorola? Could it replace the company, and how long would that take?"
+    ],
+    [
+     "02:35:19",
+     "Could the City run the system tomorrow without Motorola?"
+    ],
+    [
+     "02:35:42",
+     "Who is the one City official accountable for 911 technology?"
+    ]
+   ]
+  },
+  {
+   "id": "wong-2",
+   "who": "Council Member Phil Wong (second round)",
+   "turns": [
+    311,
+    317
+   ],
+   "questions": [
+    [
+     "02:37:10",
+     "NextGen 911 has slipped from 2018 to 2026. When will it be done?"
+    ],
+    [
+     "02:39:18",
+     "Does the FDNY have its own way to check what happened to EMS calls during the outage?"
+    ]
+   ]
+  },
+  {
+   "id": "de-la-rosa-2",
+   "who": "Chair Carmen De La Rosa (the update, the contract, cybersecurity and AI)",
+   "turns": [
+    318,
+    362
+   ],
+   "questions": [
+    [
+     "02:40:25",
+     "Was the update to software or hardware?"
+    ],
+    [
+     "02:41:28",
+     "Were only the firewalls updated?"
+    ],
+    [
+     "02:41:49",
+     "Who is the network provider for 911: Verizon or T-Mobile?"
+    ],
+    [
+     "02:42:35",
+     "What is Motorola's role in the network?"
+    ],
+    [
+     "02:42:44",
+     "What liability does Motorola have under the contract if it causes an interruption?"
+    ],
+    [
+     "02:43:29",
+     "Does the contract have indemnification provisions for an outage?"
+    ],
+    [
+     "02:44:51",
+     "Does Motorola disclaim any warranties? What protections does the City keep?"
+    ],
+    [
+     "02:45:22",
+     "What is NYC Cyber Command's responsibility for 911 cybersecurity?"
+    ],
+    [
+     "02:46:34",
+     "How does OTI make sure Motorola and its subcontractors follow Cyber Command's requirements?"
+    ],
+    [
+     "02:47:18",
+     "Have there been audits, penetration tests or other independent security reviews of 911?"
+    ],
+    [
+     "02:48:08",
+     "What policies will govern photos, video, texts and location data under NextGen 911?"
+    ],
+    [
+     "02:49:16",
+     "What is the status of the predictive analysis project for staging first responders?"
+    ],
+    [
+     "02:50:45",
+     "What does \"predictive analysis\" mean here?"
+    ],
+    [
+     "02:51:12",
+     "Has the City used, tested or contracted for any AI features from Motorola in the 911 system?"
+    ],
+    [
+     "02:52:10",
+     "When will the committee get answers to its April 28 letter on data privacy and biometrics?"
+    ],
+    [
+     "02:52:56",
+     "For Council Member Gutiérrez: where is OTI in setting up the Office of Algorithmic Accountability, and how many people will work there?"
+    ],
+    [
+     "02:54:14",
+     "During the outage, a call about not reaching 911 was passed between 311 and the NYPD. Why?"
+    ]
+   ]
+  },
+  {
+   "id": "feliz-3",
+   "who": "Chair Oswald Feliz (final questions)",
+   "turns": [
+    363,
+    371
+   ],
+   "questions": [
+    [
+     "02:55:34",
+     "What does Motorola think: was this preventable?"
+    ],
+    [
+     "02:56:26",
+     "When does the City decide a call problem is systemic? Is there a policy?"
+    ],
+    [
+     "02:57:26",
+     "How quickly was the May text outage detected?"
+    ]
+   ]
+  }
+ ],
+ "speaker_notes": {
+  "10": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "13": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "14": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "21": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "29": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "33": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "37": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "38": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "41": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "53": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "54": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "55": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "60": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "76": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "77": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "81": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "87": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "93": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "98": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "100": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "102": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "105": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "115": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "119": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "121": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "128": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "144": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "149": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "152": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "154": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "156": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "160": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "165": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "166": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "169": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "172": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "173": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "176": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "196": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "198": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "199": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "200": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "203": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "215": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "222": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "228": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "230": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "231": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "234": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "241": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "243": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "247": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "251": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "259": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "260": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "264": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "269": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "277": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "278": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "282": "The speaker's name in this turn is uncertain. Check the video.",
+  "285": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "288": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "290": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "291": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "308": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "311": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "314": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "315": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "319": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "321": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "323": "The speaker's name in this turn is uncertain. Check the video.",
+  "325": "The speaker's name in this turn is uncertain. Check the video.",
+  "326": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "331": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "333": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "336": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "337": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "339": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "344": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "355": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "359": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "361": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "370": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "142": "The end of this turn (\"We'll go to Chair Brewer... Is PD gonna honor the call taker...\") is the chair and Council Member Brewer; the transcript did not split the speakers. Check the video."
+ },
+ "followups": [
+  [
+   "Lisa Gelobter",
+   "Council Member Shahana Hanif",
+   "Look at what other cities do to reroute or back up 911 calls, as part of the root cause analysis.",
+   "01:49:51"
+  ],
+  [
+   "Lisa Gelobter",
+   "Council Member Kevin Riley",
+   "Circle back on how to notify Council Members when incidents like this happen.",
+   "02:14:33"
+  ],
+  [
+   "Lisa Gelobter",
+   "Chair Carmen De La Rosa",
+   "Get back to the committee on its contract questions (liability, indemnification, warranties) once the root cause analysis is done.",
+   "02:45:05"
+  ],
+  [
+   "Lisa Gelobter",
+   "Chair Carmen De La Rosa",
+   "Circle back on the policies for access to, and keeping and deleting, NextGen 911 data such as photos, video and location.",
+   "02:48:26"
+  ]
+ ]
+}

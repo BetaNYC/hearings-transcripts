@@ -181,5 +181,106 @@ class Page311Tests(unittest.TestCase):
             self.assertTrue((self.page.parent / rel).resolve().exists(), rel)
 
 
+DRAFT_SLUGS = (
+    "2026-03-02-technology-facial-recognition-technology-collection",
+    "2026-03-18-technology-preliminary-budget-hearing-technology",
+    "2026-04-29-technology-protections-against-harassment-digital",
+    "2026-06-24-technology-artificial-intelligence-student-data",
+    "2026-09-09-technology-911-emergency-system-outage",
+)
+
+
+class DraftPageTests(unittest.TestCase):
+    """The 2026 Technology backfill's City Q&A pages: drafts, marked as such on the page (#27)."""
+
+    def each(self):
+        for slug in DRAFT_SLUGS:
+            cfg_path = REPO / "scripts" / "meta" / f"{slug}-city-qa.json"
+            if not cfg_path.is_file():
+                continue
+            cfg = json.loads(cfg_path.read_text())
+            h = REPO / "hearings" / slug
+            page = h / cfg["page"]
+            turns = {t["turn_id"]: t for t in json.loads((h / "transcript" / "turns.json").read_text())}
+            yield slug, cfg_path, cfg, page, page.read_text(), turns
+
+    def test_found_every_draft(self):
+        self.assertEqual(len(list(self.each())), len(DRAFT_SLUGS))
+
+    def test_page_is_current(self):
+        for slug, cfg_path, _, page, html, _ in self.each():
+            bq.build(cfg_path)
+            self.assertEqual(page.read_text(), html, f"{slug}: city-qa.html is stale: rerun build_qa.py")
+
+    def test_says_draft_on_the_page(self):
+        for slug, _, cfg, _, html, _ in self.each():
+            self.assertIs(cfg.get("draft"), True, slug)
+            self.assertIn('<p class="draft" role="note"><strong>Draft, not yet checked by a person.</strong>', html, slug)
+            self.assertIn("<strong>This page is a draft.</strong>", html, slug)
+
+    def test_turns_shown_once_and_inside_the_panel(self):
+        for slug, _, cfg, _, _, turns in self.each():
+            ids = list(cfg["opening"]["turns"])
+            for s in cfg["sections"]:
+                ids += [t["turn_id"] for t in bq.section_turns(turns, s)]
+            self.assertEqual(len(ids), len(set(ids)), slug)
+            lo, hi = bq.hms_to_sec(cfg["panel"]["start_hms"]), bq.hms_to_sec(cfg["panel"]["end_hms"])
+            for i in ids:
+                self.assertTrue(lo <= turns[i]["start_sec"] <= hi, (slug, i))
+
+    def test_question_times_fall_inside_their_section(self):
+        for slug, _, cfg, _, _, turns in self.each():
+            for s in cfg["sections"]:
+                ts = bq.section_turns(turns, s)
+                for hms, _ in s["questions"]:
+                    sec = bq.hms_to_sec(hms)
+                    self.assertTrue(ts[0]["start_sec"] - 1 <= sec <= ts[-1]["end_sec"], (slug, s["id"], hms))
+
+    def test_followups_point_at_the_promise(self):
+        # Each follow-up's time lands on a turn by the person named, or on a mixed,
+        # low-confidence or annotated turn (the "who" column then says so).
+        for slug, _, cfg, _, _, turns in self.each():
+            for who, _, _, hms in cfg["followups"]:
+                t = bq.turn_at(list(turns.values()), hms)
+                ok = who.startswith(t["speaker_name"]) and "credits to" not in who
+                ok = ok or t.get("mixed") in (True, "true") or t["confidence"] == "low"
+                ok = ok or str(t["turn_id"]) in cfg["speaker_notes"]
+                self.assertTrue(ok, (slug, who, hms, t["speaker_name"]))
+
+    def test_officials_spoke_and_city_turns_are_shaded(self):
+        for slug, _, cfg, _, html, turns in self.each():
+            names = {o["name"] for o in cfg["officials"]}
+            self.assertTrue(names <= {t["speaker_name"] for t in turns.values()}, slug)
+            for tid in re.findall(r'<div class="turn city" id="t(\d+)">', html):
+                t = turns[int(tid)]
+                self.assertTrue(t["speaker_name"] in names or "administration" in cfg["speaker_notes"].get(tid, ""),
+                                (slug, tid))
+
+    def test_mixed_and_uncertain_turns_carry_a_note(self):
+        for slug, _, cfg, _, _, turns in self.each():
+            ids = list(cfg["opening"]["turns"])
+            for s in cfg["sections"]:
+                ids += [t["turn_id"] for t in bq.section_turns(turns, s)]
+            for i in ids:
+                if turns[i].get("mixed") in (True, "true") or turns[i]["confidence"] == "low":
+                    self.assertIn(str(i), cfg["speaker_notes"], (slug, i))
+
+    def test_every_answer_is_verbatim_and_links_resolve(self):
+        import html as h
+        for slug, _, _, page, html, turns in self.each():
+            for tid, text in re.findall(r'<div class="turn[^"]*" id="t(\d+)">.*?<p>(.*?)</p>', html, re.S):
+                self.assertEqual(h.unescape(text), turns[int(tid)]["text_clean"], (slug, tid))
+            ids = set(re.findall(r'id="([^"]+)"', html))
+            for ref in re.findall(r'href="#([^"]+)"', html):
+                self.assertIn(ref, ids, slug)
+            for rel in relative_links(html):
+                self.assertTrue((page.parent / rel).resolve().exists(), (slug, rel))
+
+    def test_linked_from_home(self):
+        home = (REPO / "index.html").read_text()
+        for slug, *_ in self.each():
+            self.assertTrue(f'href="hearings/{slug}/city-qa.html"' in home, slug)
+
+
 if __name__ == "__main__":
     unittest.main()

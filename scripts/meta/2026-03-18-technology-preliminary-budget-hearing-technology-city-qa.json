@@ -1,0 +1,463 @@
+{
+ "slug": "2026-03-18-technology-preliminary-budget-hearing-technology",
+ "page": "city-qa.html",
+ "topic": "OTI's preliminary budget",
+ "title": "What the City said: Council questions to the administration",
+ "draft": true,
+ "panel": {
+  "start_hms": "00:07:12",
+  "end_hms": "01:46:52",
+  "summary": "The administration's panel came first, after the chair's opening statement, and before public testimony. It ran about 1 hour 40 minutes. Lisa Gelobter, the City's Chief Technology Officer and OTI's Commissioner, led it; she told the committee she had been in the job two weeks. She read OTI's opening statement, then Council Members asked questions. The Council's official transcript credits the chair's questions from 01:10:30 to 01:24:21 to Council Member Hanif; BetaNYC staff checked the video on 2026-12-09, and they are the chair's."
+ },
+ "officials": [
+  {
+   "name": "Lisa Gelobter",
+   "title": "Chief Technology Officer and Commissioner, Office of Technology and Innovation (OTI)."
+  },
+  {
+   "name": "Edwin Pemberton",
+   "title": "Deputy Commissioner for Management and Budget, OTI."
+  },
+  {
+   "name": "Chantal Senatus",
+   "title": "Deputy Commissioner for Legal Matters, OTI."
+  },
+  {
+   "name": "Ruby Choi",
+   "title": "Deputy Commissioner for Strategic Initiatives, OTI."
+  },
+  {
+   "name": "Joe Morrisroe",
+   "title": "Deputy Commissioner, OTI. He answered the 311 questions."
+  },
+  {
+   "name": "Samantha Wright",
+   "title": "OTI. Introduced at the hearing as both Assistant Commissioner and Associate Commissioner."
+  }
+ ],
+ "titles_note": "Titles as Lisa Gelobter introduced her team in OTI's opening statement, or as speakers were addressed at the hearing. The Council's official transcript lists each witness as \"Office of Technology and Innovation, OTI\" with no title. Robert Barbera of OTI was sworn in but did not speak.",
+ "opening": {
+  "turns": [
+   9,
+   10,
+   11
+  ],
+  "speaker": "Lisa Gelobter",
+  "start_hms": "00:07:57",
+  "summary": "Lisa Gelobter's opening statement for OTI"
+ },
+ "positions": [],
+ "positions_note": "This was a budget hearing. No bills were on the agenda, so the City did not take a position on any bill.",
+ "sections": [
+  {
+   "id": "de-la-rosa-1",
+   "who": "Chair Carmen De La Rosa (savings, Big Apple Connect and MyCity)",
+   "turns": [
+    12,
+    41
+   ],
+   "questions": [
+    [
+     "00:18:11",
+     "Is any part of OTI's budget, such as 311, exempt from the Mayor's savings targets?"
+    ],
+    [
+     "00:20:14",
+     "Will OTI have to eliminate vacancies? How many, and which positions?"
+    ],
+    [
+     "00:21:06",
+     "What is the new FAST team funding for, and how was the amount set?"
+    ],
+    [
+     "00:22:16",
+     "Will the FAST team's work eliminate any contracts?"
+    ],
+    [
+     "00:22:52",
+     "What savings is the FAST team expected to bring?"
+    ],
+    [
+     "00:23:37",
+     "With the State's Affordable Broadband Act, will OTI issue a new Big Apple Connect RFP or rethink City-owned broadband?"
+    ],
+    [
+     "00:25:41",
+     "With the State capping internet at $15 a month, would the administration change course?"
+    ],
+    [
+     "00:26:13",
+     "Is cable TV as important a part of Big Apple Connect as internet access?"
+    ],
+    [
+     "00:26:43",
+     "What are OTI's plans for MyCity? Has the administration given guidance?"
+    ],
+    [
+     "00:29:23",
+     "What other enrollments or applications will MyCity host?"
+    ],
+    [
+     "00:30:32",
+     "Does MyCity duplicate the ACCESS HRA portal? Will one be combined or dropped?"
+    ],
+    [
+     "00:31:53",
+     "Will the administration publish a MyCity timeline? When?"
+    ]
+   ]
+  },
+  {
+   "id": "lee",
+   "who": "Finance Chair Linda Lee",
+   "turns": [
+    42,
+    49
+   ],
+   "questions": [
+    [
+     "00:32:46",
+     "How can the City use technology to see how people are served across agencies? Is OTI looking at public-private partnerships or pilots?"
+    ],
+    [
+     "00:37:53",
+     "Has anyone studied how linking services across agencies could save the City money?"
+    ]
+   ]
+  },
+  {
+   "id": "hanif-1",
+   "who": "Council Member Shahana Hanif (311)",
+   "turns": [
+    50,
+    63
+   ],
+   "questions": [
+    [
+     "00:39:10",
+     "Average 311 wait times rose from 29 to 42 seconds. What is OTI doing about it?"
+    ],
+    [
+     "00:40:41",
+     "With 35 fewer positions budgeted for FY27, what will keep 311 service from getting worse?"
+    ],
+    [
+     "00:42:45",
+     "How is 311 advertised, and is there funding for community outreach?"
+    ]
+   ]
+  },
+  {
+   "id": "riley",
+   "who": "Council Member Kevin Riley",
+   "turns": [
+    64,
+    75
+   ],
+   "questions": [
+    [
+     "00:45:08",
+     "How will these technology investments improve access to City services for underserved New Yorkers, including language access?"
+    ],
+    [
+     "00:46:23",
+     "Does OTI partner with other agencies, such as NYC Public Schools and DOT?"
+    ],
+    [
+     "00:47:34",
+     "How does the larger technology budget fit the City's digital transformation strategy?"
+    ],
+    [
+     "00:48:55",
+     "What does the $12.8 million data protection modernization cover?"
+    ]
+   ]
+  },
+  {
+   "id": "gutierrez-1",
+   "who": "Council Member Jennifer Gutiérrez (Internet Master Plan and MyCity)",
+   "turns": [
+    76,
+    92
+   ],
+   "questions": [
+    [
+     "00:50:33",
+     "How will OTI carry out the Internet Master Plan law? Are there benchmarks and goals?"
+    ],
+    [
+     "00:54:04",
+     "Beyond grants, does OTI need more funding to write the plan?"
+    ],
+    [
+     "00:55:40",
+     "What is the future of MyCity, and which outside contracts was it built with?"
+    ],
+    [
+     "01:00:22",
+     "Can you name those contracts now?"
+    ]
+   ]
+  },
+  {
+   "id": "hanif-2",
+   "who": "Council Member Shahana Hanif (311 hiring, accessibility and Big Apple Connect)",
+   "turns": [
+    93,
+    121
+   ],
+   "questions": [
+    [
+     "01:00:56",
+     "Are the vacant 311 positions hard to fill?"
+    ],
+    [
+     "01:02:38",
+     "How many call center positions are vacant now?"
+    ],
+    [
+     "01:02:49",
+     "Will those positions be filled, and when?"
+    ],
+    [
+     "01:03:12",
+     "Constituents say complaints are closed without being resolved. What quality control does OTI have?"
+    ],
+    [
+     "01:04:48",
+     "Does 311 track complaints that are closed right away, and follow up?"
+    ],
+    [
+     "01:06:21",
+     "Is the 311 app fully compliant with the ADA and web accessibility guidelines?"
+    ],
+    [
+     "01:06:33",
+     "Does OTI audit 311 regularly for accessibility?"
+    ],
+    [
+     "01:06:58",
+     "Does any of the $17.7 million for 311 modernization pay for accessibility for disabled users?"
+    ],
+    [
+     "01:07:30",
+     "How is Big Apple Connect eligibility decided, and how does OTI reach eligible households?"
+    ]
+   ]
+  },
+  {
+   "id": "de-la-rosa-2",
+   "who": "Chair Carmen De La Rosa (MyCity contracts, the algorithmic accountability office, citywide contracts and LinkNYC)",
+   "turns": [
+    122,
+    171
+   ],
+   "questions": [
+    [
+     "01:10:30",
+     "Did Charter and Altice put in $1.2 million for digital literacy?"
+    ],
+    [
+     "01:12:53",
+     "What is the total value of the 117 MyCity contracts?"
+    ],
+    [
+     "01:13:20",
+     "How long does a typical MyCity contract run?"
+    ],
+    [
+     "01:13:36",
+     "Which procurement methods were used? Were any contracts no-bid emergency contracts?"
+    ],
+    [
+     "01:14:23",
+     "How many MyCity capital projects pay outside consultants?"
+    ],
+    [
+     "01:15:10",
+     "How much has OTI set aside to create the Office of Algorithmic Data Accountability?"
+    ],
+    [
+     "01:16:24",
+     "What will the office cost?"
+    ],
+    [
+     "01:16:56",
+     "How many citywide contracts does OTI hold, and for what?"
+    ],
+    [
+     "01:18:27",
+     "How does OTI negotiate them?"
+    ],
+    [
+     "01:19:16",
+     "Do OTI contracts limit subcontracting? How can subcontractors be examined?"
+    ],
+    [
+     "01:19:46",
+     "Does OTI hold any no-bid emergency contracts?"
+    ],
+    [
+     "01:20:04",
+     "Does the process for citywide contracts need changes?"
+    ],
+    [
+     "01:21:30",
+     "How much did CityBridge owe the City for LinkNYC in fiscal 2025, and how much did it pay?"
+    ],
+    [
+     "01:23:12",
+     "How much will CityBridge owe in future years?"
+    ],
+    [
+     "01:23:47",
+     "Has CityBridge paid on time since fiscal 2019?"
+    ]
+   ]
+  },
+  {
+   "id": "gutierrez-2",
+   "who": "Council Member Jennifer Gutiérrez (Big Apple Connect, the NYPD and the digital equity roadmap)",
+   "turns": [
+    172,
+    192
+   ],
+   "questions": [
+    [
+     "01:24:26",
+     "What is the future of Big Apple Connect?"
+    ],
+    [
+     "01:25:37",
+     "Does the NYPD still use Big Apple Connect bandwidth, and is that part of the new extension?"
+    ],
+    [
+     "01:27:44",
+     "Does OTI have privacy concerns about how the NYPD may use Big Apple Connect in public housing?"
+    ],
+    [
+     "01:31:31",
+     "How will the digital equity roadmap fit into the Internet Master Plan, and how will its goals be funded in future years?"
+    ]
+   ]
+  },
+  {
+   "id": "de-la-rosa-3",
+   "who": "Chair Carmen De La Rosa (Chromebooks, asylum seeker funding and earlier programs)",
+   "turns": [
+    193,
+    217
+   ],
+   "questions": [
+    [
+     "01:34:53",
+     "Why is $36.5 million needed for LTE service on 350,000 student Chromebooks, and how was the amount set?"
+    ],
+    [
+     "01:36:12",
+     "How long will the Chromebooks stay connected, and how long is the contract?"
+    ],
+    [
+     "01:36:44",
+     "If the connection is cut, are the Chromebooks still useful?"
+    ],
+    [
+     "01:37:25",
+     "How was T-Mobile chosen, and what is the rate?"
+    ],
+    [
+     "01:38:43",
+     "What is behind the $20.8 million cut to asylum seeker response?"
+    ],
+    [
+     "01:39:32",
+     "Is OTI's technology system for the asylum seeker response still running, or will it be shut down?"
+    ],
+    [
+     "01:40:06",
+     "Is there any funding for the Smart City Testbed and the blockchain initiatives?"
+    ],
+    [
+     "01:41:29",
+     "Is there a timeline for reviewing these programs?"
+    ]
+   ]
+  },
+  {
+   "id": "brewer",
+   "who": "Council Member Gale Brewer",
+   "turns": [
+    218,
+    228
+   ],
+   "questions": [
+    [
+     "01:41:50",
+     "Which City projects could use the kind of rethink Gelobter brought to federal college data?"
+    ],
+    [
+     "01:44:31",
+     "Does OTI work with the Office of Operations to improve the Open Data platform?"
+    ],
+    [
+     "01:45:06",
+     "Does OTI work with every agency, including the Department of Education?"
+    ]
+   ]
+  }
+ ],
+ "followups": [
+  [
+   "Lisa Gelobter (in a turn the transcript credits to Linda Lee)",
+   "Finance Chair Linda Lee",
+   "Ask OTI's team whether there have been any studies of how linking services across agencies could save the City money.",
+   "00:38:39"
+  ],
+  [
+   "Ruby Choi",
+   "Council Member Jennifer Gutiérrez",
+   "Send a list of all the MyCity contracts.",
+   "01:00:26"
+  ],
+  [
+   "Edwin Pemberton (per the Council's official transcript)",
+   "Chair Carmen De La Rosa",
+   "Send the CityBridge contracts, when asked what CityBridge will owe in future years. The transcript reads: \"We could send you the... Those contracts.\"",
+   "01:23:29"
+  ],
+  [
+   "Lisa Gelobter",
+   "Council Member Jennifer Gutiérrez",
+   "Confirm that the NYPD cannot see residents' internet traffic on Big Apple Connect Wi-Fi.",
+   "01:31:09"
+  ]
+ ],
+ "speaker_notes": {
+  "9": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "21": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "24": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "26": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "28": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "41": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "48": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "63": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "65": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "81": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "92": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "143": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "159": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "168": "This turn also contains a Council Member's words; the transcript did not split the speakers. The speaker's name in this turn is uncertain. Check the video.",
+  "176": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "177": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "179": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "188": "This turn also contains a Council Member's words; the transcript did not split the speakers. The speaker's name in this turn is uncertain. Check the video.",
+  "198": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "204": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "206": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "209": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. Check the video.",
+  "211": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "214": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+  "224": "This turn also contains another speaker's words, possibly a City official's; the transcript did not split the speakers. The speaker's name in this turn is uncertain. Check the video.",
+  "227": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video."
+ }
+}
