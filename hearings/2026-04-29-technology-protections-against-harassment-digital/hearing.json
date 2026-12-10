@@ -14,7 +14,7 @@
   "video": {
     "duration_hms": "01:09:10",
     "council_source_url": "https://councilnyc.viebit.com/vod/?s=true&v=NYCC-PV-CH-COM_260429-101752.mp4",
-    "internet_archive_url": "",
+    "internet_archive_url": "https://archive.org/details/nyc-council-women-gender-equity-technology-harassment-2026-04-29",
     "archive_playable": false
   },
   "oversight_topic": {
@@ -70,11 +70,11 @@
     },
     "audio_mp3": {
       "release_tag": "2026-04-29-technology-protections-against-harassment-digital",
-      "release_url": "",
+      "release_url": "https://github.com/BetaNYC/hearings-transcripts/releases/tag/2026-04-29-technology-protections-against-harassment-digital",
       "asset_name": "hearing-audio-64k.mp3",
       "bytes": 33202989,
       "format": "MP3 audio, 64 kbps mono, 16 kHz",
-      "release_published": false
+      "release_published": true
     }
   },
   "transcription": {
