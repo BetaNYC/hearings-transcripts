@@ -304,9 +304,9 @@ def panel_section(k: int, p: dict, st: dict) -> str:
 <h3 id="{pid}">{k + 1}. {esc(p['title'])}</h3>
 <p class="note">{esc(p['start_hms'])} to {esc(p['end_hms'])} · {len(p['turn_ids'])} turns · {clock(st['total'])} of talk</p>
 <p class="split"><strong>Who had the floor:</strong> {esc(split) if split else 'no turns'}</p>
-<table class="talk"><caption class="vh">Talk time by speaker, {esc(p['title'])}</caption>
+<div class="scroll" tabindex="0" role="region" aria-label="Talk time by speaker, {esc(p['title'])}"><table class="talk"><caption class="vh">Talk time by speaker, {esc(p['title'])}</caption>
 <thead><tr><th scope="col">Speaker</th><th scope="col">Role</th><th scope="col" class="num">Turns</th><th scope="col">Talk time</th><th scope="col" class="num">Seconds</th></tr></thead>
-<tbody>{''.join(rows)}</tbody></table>
+<tbody>{''.join(rows)}</tbody></table></div>
 {unheard}
 </section>"""
 
@@ -318,10 +318,10 @@ def turns_table(turns: list[dict], panels: list[dict]) -> str:
         f'<td class="num">{t["end"] - t["start"]:.0f}</td><td>{esc(t["name"])}</td><td>{esc(t["role"])}</td>'
         f'<td>{(pof[t["i"]] + 1) if t["i"] in pof else ""}</td></tr>' for t in turns)
     return (f'<details id="all-turns"><summary>Every turn as a table ({len(turns)} rows)</summary>'
-            f'<table><caption>Every speaker turn in time order. Part numbers match the bands and the sections below.</caption>'
+            f'<div class="scroll" tabindex="0" role="region" aria-label="Every turn"><table><caption>Every speaker turn in time order. Part numbers match the bands and the sections below.</caption>'
             f'<thead><tr><th scope="col" class="num">Turn</th><th scope="col">Start</th><th scope="col">End</th>'
             f'<th scope="col" class="num">Seconds</th><th scope="col">Speaker</th><th scope="col">Role</th>'
-            f'<th scope="col">Part</th></tr></thead><tbody>{rows}</tbody></table></details>')
+            f'<th scope="col">Part</th></tr></thead><tbody>{rows}</tbody></table></div></details>')
 
 
 STYLE = """
