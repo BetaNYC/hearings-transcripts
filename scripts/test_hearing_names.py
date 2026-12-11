@@ -28,6 +28,7 @@ import test_tech_hearings as tt  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 SLUG = "2026-03-02-technology-facial-recognition"
+TODAY = "2026-12-02"  # the date the correction tests run "on"
 TURNS = [
     ("Carmen De La Rosa", "Council Member", "Thank you. Nina Kaji, please begin.", "Thank you. Nina Kaji please begin."),
     ("Nina Kaji", "Witness — NYU Law", "Good morning. My name is Nina Kaji.", "good morning my name is nina kaji"),
@@ -65,8 +66,21 @@ def published_files(root: Path) -> None:
     (root / "index.html").write_text("<p>Nina Kaji</p>\n", encoding="utf-8")
     (root / "scripts").mkdir()
     shutil.copy2(REPO / "scripts" / "whats_changed.py", root / "scripts" / "whats_changed.py")
-    for f in ("WHATS-CHANGED.md", "whats-changed.html"):
-        shutil.copy2(REPO / f, root / f)
+    shutil.copy2(REPO / "whats-changed.html", root / "whats-changed.html")
+    (root / "WHATS-CHANGED.md").write_text(whats_changed_before(TODAY), encoding="utf-8")
+
+
+def whats_changed_before(day: str) -> str:
+    """The repo's WHATS-CHANGED.md with only the entries dated before `day`.
+
+    The tests add a correction entry dated TODAY at the top. The live file keeps growing, so
+    copying it whole put newer entries below that one and whats_changed.py refused the file as
+    out of order (the tests broke on 2026-12-03, when the first entry after 2026-12-02 landed)."""
+    head, *entries = (REPO / "WHATS-CHANGED.md").read_text(encoding="utf-8").split("\n## ")
+    kept = [e for e in entries if e[:10] < day]
+    if not kept:
+        raise AssertionError(f"WHATS-CHANGED.md has no entry before {day} to build the fixture from")
+    return "\n## ".join([head, *kept])
 
 
 class NamesFixture(unittest.TestCase):
@@ -125,13 +139,13 @@ class CompareTest(NamesFixture):
 
 class CorrectTest(NamesFixture):
     def test_correction_branch_changes_only_names_and_opens_a_pr_with_gh(self):
-        res = hn.correct(self.hdir, self.st, "2026-12-02", self.repo, str(self.gh), fetch=False)
+        res = hn.correct(self.hdir, self.st, TODAY, self.repo, str(self.gh), fetch=False)
         self.assertEqual(res["status"], "pr-opened", res)
         self.assertEqual(res["pr"], "https://github.com/BetaNYC/hearings-transcripts/pull/999")
         args = json.loads(self.gh_log.read_text())
         self.assertEqual(args[:2], ["pr", "create"])
-        self.assertIn(f"correction/{SLUG}-names-2026-12-02", args)
-        self.assertIn(f"correction/{SLUG}-names-2026-12-02", git(self.origin, "branch"))
+        self.assertIn(f"correction/{SLUG}-names-{TODAY}", args)
+        self.assertIn(f"correction/{SLUG}-names-{TODAY}", git(self.origin, "branch"))
 
         w = Path(res["worktree"])
         h = w / "hearings" / SLUG
@@ -164,14 +178,14 @@ class CorrectTest(NamesFixture):
 
     def test_a_failed_check_stops_before_any_commit_or_pr(self):
         with mock.patch.object(hn, "run_tests", lambda work: ["FAIL: test_x"]):
-            res = hn.correct(self.hdir, self.st, "2026-12-02", self.repo, str(self.gh), fetch=False)
+            res = hn.correct(self.hdir, self.st, TODAY, self.repo, str(self.gh), fetch=False)
         self.assertEqual(res["status"], "failed")
         self.assertFalse(self.gh_log.exists())
         self.assertNotIn("correction/", git(self.origin, "branch"))
 
     def test_names_that_agree_open_nothing(self):
         with mock.patch.object(hn, "compare", lambda names, off: {"agree": names, "fix": [], "not_found": []}):
-            res = hn.correct(self.hdir, self.st, "2026-12-02", self.repo, str(self.gh), fetch=False)
+            res = hn.correct(self.hdir, self.st, TODAY, self.repo, str(self.gh), fetch=False)
         self.assertEqual(res["status"], "agree")
         self.assertFalse(self.gh_log.exists())
 
@@ -183,7 +197,7 @@ class PipelineRecheckTest(NamesFixture):
         names = {"repo": self.repo, "gh": str(self.gh), "fetched": True}
         run = hp.Run(root)
         with redirect_stderr(io.StringIO()):
-            hp.stage_names_recheck(run, self.hdir, self.st, Date(2026, 12, 2), names)
+            hp.stage_names_recheck(run, self.hdir, self.st, Date.fromisoformat(TODAY), names)
         self.assertEqual(self.st["names_recheck"]["status"], "pr-opened")
         self.assertTrue(any("name correction PR opened (Nina Kaji -> Nina Lashkajian)" in n["text"]
                             for n in run.notices))
@@ -195,7 +209,7 @@ class PipelineRecheckTest(NamesFixture):
 
     def test_no_recheck_before_the_official_transcript_is_found(self):
         st = self.st | {"official_transcript": {"status": "watching"}}
-        hp.stage_names_recheck(hp.Run(Path(self.tmp.name)), self.hdir, st, Date(2026, 12, 2),
+        hp.stage_names_recheck(hp.Run(Path(self.tmp.name)), self.hdir, st, Date.fromisoformat(TODAY),
                                {"repo": self.repo, "gh": str(self.gh), "fetched": True})
         self.assertNotIn("names_recheck", st)
         self.assertFalse(self.gh_log.exists())
