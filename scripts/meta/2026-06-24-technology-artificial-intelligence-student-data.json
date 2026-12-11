@@ -23,7 +23,7 @@
     "duration_hms": "05:09:27",
     "council_source_url": "https://councilnyc.viebit.com/vod/?s=true&v=NYCC-PV-CH-CHA_260624-130421.mp4",
     "internet_archive_url": "https://archive.org/details/nyc-council-education-technology-ai-student-data-2026-06-24",
-    "archive_playable": false
+    "archive_playable": true
   },
   "oversight_topic": {
     "file": "T2026-2085",

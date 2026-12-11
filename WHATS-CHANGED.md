@@ -7,6 +7,12 @@ This page lists the changes to BetaNYC's NYC Council hearing transcripts that a 
 
 These are machine transcripts, not an official record of the Council. To report a wrong name, a wrong word or a missing document, email [lab@beta.nyc](mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20transcripts) (no account needed) or, if you have a GitHub account, [open an issue](https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml). Both ways are on the [About page](https://betanyc.github.io/hearings-transcripts/about.html#corrections).
 
+## 2026-12-11: Four hearing videos now play on the Internet Archive
+
+- **Tags:** Site
+- **What changed:** The Internet Archive has finished processing the videos for four of the five 2026 Committee on Technology hearings: March 2 (facial recognition), April 29 (harassment), June 24 (AI and student data) and September 9 (911 outage). Their Watch buttons now open the Internet Archive copy, and the "still being processed" note is gone. The March 18 preliminary budget hearing's video is not on the Internet Archive yet, so its Watch button still opens the Council's own video.
+- **More detail:** [The hearings](https://betanyc.github.io/hearings-transcripts/) · [Issue](https://github.com/BetaNYC/hearings-transcripts/issues/38)
+
 ## 2026-12-10: Audio and video for five more hearings
 
 - **Tags:** Data, Site
