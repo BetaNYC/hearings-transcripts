@@ -3,7 +3,7 @@
 **2026-04-29, 10:00, Committee Room, City Hall, New York, NY.** Legistar event
 [22393](https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22393&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3). Video length 01:09:10.
 
-- Internet Archive copy: [archive.org](https://archive.org/details/nyc-council-women-gender-equity-technology-harassment-2026-04-29) (The Internet Archive copy is still being processed and may not play yet; until it does, watch the Council's video.)
+- Watch: [Internet Archive](https://archive.org/details/nyc-council-women-gender-equity-technology-harassment-2026-04-29)
 - Council's own video: [councilnyc.viebit.com](https://councilnyc.viebit.com/vod/?s=true&v=NYCC-PV-CH-COM_260429-101752.mp4)
 
 This is a machine transcript with speaker names added by BetaNYC. **It is not an official
@@ -109,4 +109,3 @@ with the administration's answers from the transcript. Built by
 - Speaker names, panels and the clean verbatim edit are AI drafts that passed the automatic checks (scripts/hearing_drafts.py, on the open pull request #26). A person has not yet reviewed every name and every meaning-changing edit against the video (docs/PIPELINE.md stage 8).
 - The witness from the Ali Forney Center gave one name, Galloway, at the hearing and in the official transcript's list of appearances, so the label is "Galloway".
 - The word lists for this hearing's word clouds were not reviewed by hand. They reuse the stopwords made for the 2026-10-05 hearing.
-- The Internet Archive copy is still being processed and may not play yet; until it does, watch the Council's video.

@@ -3,7 +3,7 @@
 **2026-09-09, 10:00, Council Chambers, City Hall, New York, NY.** Legistar event
 [22696](https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22696&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3). Video length 03:11:26.
 
-- Internet Archive copy: [archive.org](https://archive.org/details/nyc-council-technology-911-outage-2026-09-09) (The Internet Archive copy is still being processed and may not play yet; until it does, watch the Council's video.)
+- Watch: [Internet Archive](https://archive.org/details/nyc-council-technology-911-outage-2026-09-09)
 - Council's own video: [councilnyc.viebit.com](https://councilnyc.viebit.com/vod/?s=true&v=NYCC-PV-CH-CHA_260909-102709.mp4)
 
 This is a machine transcript with speaker names added by BetaNYC. **It is not an official
@@ -104,4 +104,3 @@ with the administration's answers from the transcript. Built by
 - The Majority Leader is called only "Abreu" at the hearing; his first name, Shaun, comes from the Legistar roster.
 - Lincoln Restler and Shaun Abreu are not in the official transcript's list of Council Members present; the meeting minutes list both.
 - The word lists for this hearing's word clouds were not reviewed by hand. They reuse the stopwords made for the 2026-10-05 hearing.
-- The Internet Archive copy is still being processed and may not play yet; until it does, watch the Council's video.

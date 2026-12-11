@@ -18,7 +18,7 @@
     "duration_hms": "03:11:26",
     "council_source_url": "https://councilnyc.viebit.com/vod/?s=true&v=NYCC-PV-CH-CHA_260909-102709.mp4",
     "internet_archive_url": "https://archive.org/details/nyc-council-technology-911-outage-2026-09-09",
-    "archive_playable": false
+    "archive_playable": true
   },
   "oversight_topic": {
     "file": "T2026-2481",

@@ -5,7 +5,7 @@ license does not cover them.
 
 | What | Where |
 |---|---|
-| Video (Internet Archive copy) | https://archive.org/details/nyc-council-education-technology-ai-student-data-2026-06-24 The Internet Archive copy is still being processed and may not play yet; until it does, watch the Council's video. |
+| Video (Internet Archive copy) | https://archive.org/details/nyc-council-education-technology-ai-student-data-2026-06-24  |
 | Video (Council source) | https://councilnyc.viebit.com/vod/?s=true&v=NYCC-PV-CH-CHA_260624-130421.mp4 |
 | Audio, small | `hearing-audio-16k.opus` in this folder. Opus audio, 16 kbps mono |
 | Audio, full quality | GitHub Release `2026-06-24-technology-artificial-intelligence-student-data`, asset `hearing-audio-64k.mp3` (141.7 MB, MP3 audio, 64 kbps mono, 16 kHz): https://github.com/BetaNYC/hearings-transcripts/releases/tag/2026-06-24-technology-artificial-intelligence-student-data  |

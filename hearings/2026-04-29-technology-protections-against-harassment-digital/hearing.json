@@ -15,7 +15,7 @@
     "duration_hms": "01:09:10",
     "council_source_url": "https://councilnyc.viebit.com/vod/?s=true&v=NYCC-PV-CH-COM_260429-101752.mp4",
     "internet_archive_url": "https://archive.org/details/nyc-council-women-gender-equity-technology-harassment-2026-04-29",
-    "archive_playable": false
+    "archive_playable": true
   },
   "oversight_topic": {
     "file": "T2026-1644",
