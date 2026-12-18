@@ -62,7 +62,7 @@ class SiteCase(unittest.TestCase):
         (self.root / "in").mkdir()
         self.patch = mock.patch.object(bh, "REPO", self.root / "site")
         self.patch.start()
-        self.h = self.root / "site" / "hearings" / SLUG
+        self.h = self.root / "site" / "rabrc" / SLUG
 
     def tearDown(self):
         self.patch.stop()
@@ -110,11 +110,11 @@ class BoardDocumentsBuild(SiteCase):
     def test_card_lists_documents_from_the_manifest(self):
         card = bh.hearing_card(SLUG)
         self.assertIn("<summary>Documents (1 file, 1 more on www.nyc.gov)</summary>", card)
-        self.assertIn(f'<a href="hearings/{SLUG}/documents/test-meeting-deck.pdf" download>Test Meeting Deck</a> '
+        self.assertIn(f'<a href="rabrc/{SLUG}/documents/test-meeting-deck.pdf" download>Test Meeting Deck</a> '
                       f'<span class="meta">Deck, PDF, {len(PDF)} B</span>', card)
         self.assertIn(f'<a href="{RECORDING}">Test Recording</a> <span class="meta">Recording. On www.nyc.gov '
                       "(not copied here: a video, kept at its source)</span>", card)
-        self.assertIn(f'<a href="hearings/{SLUG}/documents/manifest.csv" download>Document list</a>', card)
+        self.assertIn(f'<a href="rabrc/{SLUG}/documents/manifest.csv" download>Document list</a>', card)
         self.assertNotIn("Legistar", card)
 
     def test_build_refuses_a_bad_manifest(self):
@@ -173,21 +173,21 @@ class DocumentErrors(SiteCase):
 def council_slugs() -> list[str]:
     """The published Council hearings (the RABRC meetings, issue #51, have documents/ on purpose)."""
     return [s for s in bh.hearing_slugs()
-            if bh.is_council(json.loads((bh.REPO / "hearings" / s / "hearing.json").read_text(encoding="utf-8")))]
+            if bh.is_council(json.loads((bh.meeting_dir(s) / "hearing.json").read_text(encoding="utf-8")))]
 
 
 class CouncilHearingsUnchanged(unittest.TestCase):
     def test_published_hearings_have_no_documents_folder(self):
         self.assertEqual(len(council_slugs()), 8)
         for slug in council_slugs():
-            self.assertEqual(bh.read_documents(bh.REPO / "hearings" / slug), [], slug)
+            self.assertEqual(bh.read_documents(bh.meeting_dir(slug)), [], slug)
 
     def test_council_license_line(self):
         """Every Council hearing's license line is what the build writes now (a control-flow slip
         while adding documents once changed it)."""
         for slug in bh.hearing_slugs():
-            h = json.loads((bh.REPO / "hearings" / slug / "hearing.json").read_text(encoding="utf-8"))
-            docs = bh.read_documents(bh.REPO / "hearings" / slug)
+            h = json.loads((bh.meeting_dir(slug) / "hearing.json").read_text(encoding="utf-8"))
+            docs = bh.read_documents(bh.meeting_dir(slug))
             self.assertEqual(bh.public_records_line(h, docs), h["license"]["public_records"], slug)
             if slug in council_slugs():
                 self.assertIn("Legistar documents", h["license"]["public_records"], slug)

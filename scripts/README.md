@@ -30,9 +30,9 @@ Clean verbatim copy edit            → transcript-clean.txt
   │  number formatting fixed; words the transcription clearly misheard, including names,
   │  corrected. Speaker labels and timestamps unchanged (build_hearing.py enforces this).
   ▼
-build_hearing.py                    → hearings/<slug>/… exports + index.html, about.html
+build_hearing.py                    → <body>/<meeting>/… exports + index.html, about.html
   ▼
-build_wordclouds.py                 → hearings/<slug>/wordclouds/… (then build_hearing.py --index-only)
+build_wordclouds.py                 → <body>/<meeting>/wordclouds/… (then build_hearing.py --index-only)
 ```
 
 Steps 1 to 3 (documents, media, transcription) and the last two steps have scripts. Speaker
@@ -109,7 +109,7 @@ with no network calls. A joint hearing is one Legistar event per committee, and 
 linked on only one of them, often not Technology's (on 2026-06-24 it is on Education's event).
 So events at the same start time are grouped when one is Technology's or names Technology in its
 "Jointly with" note, and the video is taken from whichever event has it. A hearing is new when it
-is not Deferred, has a public video, and none of its event ids is in a `hearings/*/hearing.json`.
+is not Deferred, has a public video, and none of its event ids is in a `<body>/*/hearing.json` (bodies.json).
 
 **The pipeline** (`hearing_pipeline.py`) keeps each hearing in `<root>/<slug>/` (default
 `~/Movies/BetaNYC/council-hearings/`, or `HEARINGS_RAW_ROOT`) with its state in `pipeline.json`:
@@ -267,7 +267,7 @@ by code in this repository:
 ```sh
 python deepgram_transcribe.py "$D/hearing-audio-64k.mp3" \
   --out "$D/deepgram-intermediate.json" --raw-out "$D/deepgram-response.json" \
-  --keyterms-file ~/Code/hearings-transcripts/hearings/<slug>/lexicon.txt --no-core
+  --keyterms-file ~/Code/hearings-transcripts/council/<slug>/lexicon.txt --no-core
 ```
 
 (The keyterms path is absolute: the command runs from the workspace `scripts/` folder, not from
@@ -367,7 +367,7 @@ meetings (issue #51) are built this way:
 - **Inputs** are the same as a Council hearing's: `deepgram-intermediate.json`,
   `speaker-labels.json`, `<slug>-transcript.txt` and `<slug>-transcript-clean.txt`. No
   `--legistar-*`, `--panels` or `--audio-opus`.
-- **Documents** are copied by hand into `hearings/<slug>/documents/` with a hand-written
+- **Documents** are copied by hand into `rabrc/<date>/documents/` (a board meeting's folder, `<body>/<meeting>/`) with a hand-written
   `manifest.csv` (see `DOCUMENT_FIELDS`), from the copy of the RABRC page made on 2026-12-17. The
   recording is listed with `hosted` = `no`. A testimony PDF that shows a member of the public's
   personal contact details is listed with `hosted` = `no` and a note, as for the Council.
@@ -398,7 +398,7 @@ commission is (from NYC Charter § 1113), every meeting newest first, and the re
 python3 scripts/build_rabrc.py
 ```
 
-- **Meetings with a transcript** come from `hearings/*/hearing.json` with `body_kind` `RABRC`, and
+- **Meetings with a transcript** come from `rabrc/*/hearing.json` with `body_kind` `RABRC`, and
   their documents from each folder's `documents/manifest.csv`.
 - **Meetings without one** (no recording posted) are listed in `scripts/meta/rabrc-page.json`:
   `date` (sort key, newest first), `when`, `title`, `recording` (what the City's page says about
@@ -471,8 +471,8 @@ with a written label and every value is in a table on the page.
 ## build_wordclouds.py
 
 Python 3.11 to 3.14, standard library only. No network access. Reads
-`hearings/<slug>/transcript/turns.csv`, `speakers.csv` and `hearing.json`, plus
-`scripts/meta/wordclouds.json`, and writes `hearings/<slug>/wordclouds/`:
+`<body>/<meeting>/transcript/turns.csv`, `speakers.csv` and `hearing.json`, plus
+`scripts/meta/wordclouds.json`, and writes `<body>/<meeting>/wordclouds/`:
 
 - `<group>.html` and `<group>.csv` for each group in the config;
 - `people/<person>.html` and `.csv` for each person in the config;

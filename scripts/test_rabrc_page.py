@@ -21,13 +21,13 @@ from pathlib import Path
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bodies  # noqa: E402
 import build_hearing as bh  # noqa: E402
 import build_rabrc as br  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 PAGE = REPO / "rabrc" / "index.html"
-RABRC_SLUGS = sorted(p.parent.name for p in (REPO / "hearings").glob("*/hearing.json")
-                     if bh.body_kind(json.loads(p.read_text(encoding="utf-8"))) == "RABRC")
+RABRC_SLUGS = sorted(slug for b, slug, _ in bodies.meetings(REPO) if b["kind"] == "RABRC")
 
 
 class Links(HTMLParser):
@@ -89,9 +89,9 @@ class RabrcPage(unittest.TestCase):
             self.assertIn(f'href="documents/{f}" download', html_text, f)
         # The transcribed meetings' documents too: every hosted one is linked from the page.
         for slug in RABRC_SLUGS:
-            for d in bh.read_documents(REPO / "hearings" / slug):
+            for d in bh.read_documents(bodies.find(REPO, slug)):
                 if d["hosted"] == "yes":
-                    self.assertIn(f'href="../hearings/{slug}/documents/{d["filename"]}"', html_text, d["filename"])
+                    self.assertIn(f'href="{slug[:10]}/documents/{d["filename"]}"', html_text, d["filename"])
 
     def test_every_meeting_newest_first(self):
         cfg = br.read_config()
@@ -103,9 +103,9 @@ class RabrcPage(unittest.TestCase):
     def test_transcribed_meetings_link_transcript_recording_and_card(self):
         text = PAGE.read_text(encoding="utf-8")
         for slug in RABRC_SLUGS:
-            h = json.loads((REPO / "hearings" / slug / "hearing.json").read_text(encoding="utf-8"))
+            h = json.loads((bodies.find(REPO, slug) / "hearing.json").read_text(encoding="utf-8"))
             with self.subTest(slug=slug):
-                self.assertIn(f'href="../hearings/{slug}/transcript/transcript-clean.txt"', text)
+                self.assertIn(f'href="{slug[:10]}/transcript/transcript-clean.txt"', text)
                 self.assertIn(f'href="../index.html#h-{slug}"', text)
                 self.assertIn(f'href="{bh.esc(h["video"]["source_url"])}"', text)
 
@@ -145,7 +145,7 @@ class RabrcPage(unittest.TestCase):
             with self.subTest(slug=slug):
                 card = next(c for c in cards if f'id="h-{slug}"' in c)
                 self.assertIn('href="rabrc/index.html"', card)
-                readme = (REPO / "hearings" / slug / "README.md").read_text(encoding="utf-8")
+                readme = (bodies.find(REPO, slug) / "README.md").read_text(encoding="utf-8")
                 self.assertIn("(https://betanyc.github.io/hearings-transcripts/rabrc/)", readme)
         council = [c for c in cards[1:] if not any(f'id="h-{s}"' in c for s in RABRC_SLUGS)]
         self.assertTrue(council)
@@ -199,7 +199,8 @@ class RabrcPage(unittest.TestCase):
 
     def test_meeting_without_source_video_gets_no_empty_link(self):
         """QA code N5."""
-        m = {"date": "2099-01-01", "title": "T", "slug": "2099-01-01-rabrc", "when": "w", "duration": "00:01:00",
+        m = {"date": "2099-01-01", "title": "T", "slug": "2099-01-01-rabrc", "base": "2099-01-01/",
+             "readme": "https://github.com/x", "page": "../index.html#h-2099-01-01-rabrc", "when": "w", "duration": "00:01:00",
              "recording_url": "", "documents": [], "disclosure": ""}
         card = br.meeting_html(m)
         self.assertNotIn('href=""', card)

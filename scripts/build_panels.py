@@ -6,14 +6,14 @@ Python 3.11 to 3.14, standard library only. No network access.
     python3 scripts/build_panels.py [--slug <slug>]     # default: every hearing with panels.json
     python3 scripts/build_hearing.py --index-only        # adds the page link to index.html and the README
 
-Reads, from hearings/<slug>/:
+Reads, from the meeting folder <body>/<folder>/ (scripts/bodies.py):
   panels.json             [{panel_id, title, start_hms, end_hms, turn_ids, members:[{name, role, org}]}]
                           (copied in by build_hearing.py --panels, which validates it)
   transcript/turns.csv    turn times, speakers and clean text
   speakers.csv            each speaker's category
   hearing.json            title, date, duration, video links, mixed_turns
 
-Writes hearings/<slug>/panels.html: one self-contained page (no external files except the
+Writes <body>/<folder>/panels.html: one self-contained page (no external files except the
 repository's own logo), with
   (a) a timeline of the whole hearing: the panels as bands across the top, one row per speaker
       grouped by category, each turn a bar at its real time and length. Hover or focus shows
@@ -43,6 +43,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bodies  # noqa: E402
 from build_hearing import is_council, recording_of  # noqa: E402
 from feedback import repo_blob  # noqa: E402
 from site_menu import TO_TOP_CSS, site_footer, site_head, site_header, to_top  # noqa: E402
@@ -437,6 +438,7 @@ def render(hearing: dict, panels: list[dict], turns: list[dict]) -> str:
     keys = "".join(f"<li>{esc(p['title'])} <span class=\"note\">{esc(p['start_hms'])} to {esc(p['end_hms'])}</span></li>"
                    for p in panels)
     root, slug = "../../", hearing["slug"]
+    rel = bodies.meeting_rel_of(REPO, slug)
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -450,7 +452,7 @@ def render(hearing: dict, panels: list[dict], turns: list[dict]) -> str:
 <body>
 {site_header(root)}
 <main id="main" class="wrap">
-<p class="crumbs"><a href="{root}index.html#h-{esc(slug)}">{esc(name)}</a> › <a href="{repo_blob(f'hearings/{slug}/README.md')}">Hearing README</a></p>
+<p class="crumbs"><a href="{root}{esc(bodies.meeting_page(REPO, slug))}">{esc(name)}</a> › <a href="{repo_blob(rel + 'README.md')}">Hearing README</a></p>
 <h1>Who spoke, panel by panel</h1>
 <p class="sub">{esc(hearing['title'])}. {esc(name)}, {esc(hearing['video']['duration_hms'])} of video, {len(turns)} speaker turns in {len(panels)} parts.</p>
 
@@ -482,7 +484,7 @@ def render(hearing: dict, panels: list[dict], turns: list[dict]) -> str:
 </div>
 {to_top()}
 </main>
-{site_footer(root, f"hearings/{slug}/panels.html", hearing)}
+{site_footer(root, rel + "panels.html", hearing)}
 <div class="tip" id="tip" aria-hidden="true"></div>
 <script>
 const TURNS={json_for_script(js_turns)};
@@ -493,7 +495,7 @@ const TURNS={json_for_script(js_turns)};
 
 
 def build(slug: str) -> Path:
-    hdir = REPO / "hearings" / slug
+    hdir = bodies.find_or_plan(REPO, slug)
     hearing, panels, turns = load(hdir)
     out = hdir / "panels.html"
     text = render(hearing, panels, turns)
@@ -507,7 +509,7 @@ def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--slug", action="append", help="hearing slug (repeatable); default: every hearing with panels.json")
     a = ap.parse_args(argv)
-    slugs = a.slug or sorted(p.parent.name for p in (REPO / "hearings").glob("*/panels.json"))
+    slugs = a.slug or sorted(slug for _, slug, d in bodies.meetings(REPO) if (d / "panels.json").is_file())
     if not slugs:
         die("no hearings with panels.json")
     for s in slugs:

@@ -15,6 +15,7 @@ import urllib.parse
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bodies  # noqa: E402
 import feedback as fb  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
@@ -28,8 +29,8 @@ def generated_pages() -> list[Path]:
     """Every HTML page the builds write: index.html, and each hearing's panels, word cloud and
     City Q&A pages."""
     pages = [REPO / "index.html", REPO / "rabrc" / "index.html"]
-    for h in sorted((REPO / "hearings").glob("*/hearing.json")):
-        pages += sorted(h.parent.rglob("*.html"))
+    for _, _, d in bodies.meetings(REPO):
+        pages += sorted(d.rglob("*.html"))
     return pages
 
 
@@ -57,11 +58,10 @@ class FeedbackLink(unittest.TestCase):
             self.assertEqual(q["page"], fb.SITE + rel, rel)
             self.assertIn(rel, q["title"], rel)
             self.assertNotIn("labels", q, rel)
-            if not rel.startswith("hearings/"):  # index.html and the RABRC page cover many meetings
+            if rel.count("/") < 2:  # index.html and a body's page cover many meetings
                 self.assertNotIn("hearing", q)
             else:
-                slug = rel.split("/")[1]
-                h = json.loads((REPO / "hearings" / slug / "hearing.json").read_text(encoding="utf-8"))
+                h = json.loads((REPO / "/".join(rel.split("/")[:2]) / "hearing.json").read_text(encoding="utf-8"))
                 self.assertEqual(q["hearing"], f"{h['date']}, {h['body']}: {h['title']}", rel)
 
     def test_every_page_has_the_email_option(self):
@@ -72,10 +72,10 @@ class FeedbackLink(unittest.TestCase):
             self.assertEqual(to, "mailto:lab@beta.nyc", rel)
             q = {k: v[0] for k, v in urllib.parse.parse_qs(query).items()}
             self.assertIn(fb.SITE + rel, q["body"], rel)
-            if not rel.startswith("hearings/"):  # index.html and the RABRC page cover many meetings
+            if rel.count("/") < 2:  # index.html and a body's page cover many meetings
                 self.assertEqual(q["subject"], "Correction: hearing and meeting transcripts")
             else:
-                h = json.loads((REPO / "hearings" / rel.split("/")[1] / "hearing.json").read_text(encoding="utf-8"))
+                h = json.loads((REPO / "/".join(rel.split("/")[:2]) / "hearing.json").read_text(encoding="utf-8"))
                 self.assertEqual(q["subject"], f"Correction: {h['title']} ({h['date']})", rel)
 
     def test_url_encoding_round_trips(self):

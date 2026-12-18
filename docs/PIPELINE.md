@@ -11,13 +11,17 @@ SLUG=2026-10-16-technology-ai                              # <date>-<body>-<topi
 D=~/Movies/BetaNYC/council-hearings/$SLUG                  # raw files; never inside the repo
 ```
 
+A Council hearing is published in `council/$SLUG/`. A City board meeting goes in its body's folder
+instead (for the RABRC, `rabrc/<date>/`): see `bodies.json` and "How to add a body" in the
+[README](../README.md#how-to-add-a-body).
+
 **Committee on Technology hearings run on their own up to the first person step.**
 `scripts/hearing_pipeline.py` (see [`scripts/README.md`](../scripts/README.md#technology-hearings-automatically-watch_hearingspy-hearing_lexiconpy-hearing_pipelinepy))
 finds each new Technology hearing, joint hearings included, in the local Legistar index, does
 stages 1 and 2 with their checks, drafts the keyterm list in `$D/lexicon-draft.txt`, and stops.
 A person edits that list and approves it (`hearing_pipeline.py approve <slug> --by <name> --yes`),
 which is also the yes to pay for transcription; the next run then does stage 3. Copy the approved
-`$D/lexicon.txt` into `hearings/$SLUG/lexicon.txt` when publishing. Everything from stage 4 on is
+`$D/lexicon.txt` into `council/$SLUG/lexicon.txt` when publishing. Everything from stage 4 on is
 still done by a person.
 
 ## 1. Legistar documents (scripted)
@@ -67,7 +71,7 @@ request against Deepgram's pre-recorded API (see [`scripts/README.md`](../script
 the published data but cannot rerun a published hearing from scratch.
 
 - [ ] Note the audio duration from `media.json` before sending: Deepgram bills by audio length.
-- [ ] **Build the keyterm list** `hearings/$SLUG/lexicon.txt` (rules and format:
+- [ ] **Build the keyterm list** `council/$SLUG/lexicon.txt` (rules and format:
       [`lexicon/README.md`](../lexicon/README.md)). Only this hearing's people, organizations and
       terms, each with a source comment: the committee roster and the Speaker from the Legistar
       Web API (OfficeRecords), the committee report, and the Council's `.vtt` captions. No
@@ -81,7 +85,7 @@ the published data but cannot rerun a published hearing from scratch.
       ```sh
       python deepgram_transcribe.py "$D/hearing-audio-64k.mp3" \
         --out "$D/deepgram-intermediate.json" --raw-out "$D/deepgram-response.json" \
-        --keyterms-file ~/Code/hearings-transcripts/hearings/$SLUG/lexicon.txt --no-core
+        --keyterms-file ~/Code/hearings-transcripts/council/$SLUG/lexicon.txt --no-core
       ```
 
       Before any rerun, rename the previous outputs (`*-run1-<what>.*`); never overwrite them.
@@ -250,8 +254,8 @@ Checklist:
 
 ## 9. Publish (manual)
 
-- [ ] `hearings/$SLUG/lexicon.txt` stays in git: it records what Deepgram was told.
-- [ ] Opus audio goes into git (`hearings/$SLUG/media/hearing-audio-16k.opus`, well under 100 MB).
+- [ ] `council/$SLUG/lexicon.txt` stays in git: it records what Deepgram was told.
+- [ ] Opus audio goes into git (`council/$SLUG/media/hearing-audio-16k.opus`, well under 100 MB).
       A hearing can be built and reviewed before this: without `--audio-opus` the pages say the
       small audio is not published yet. Rebuild with `--audio-opus` to add it.
 - [ ] MP3 goes to a GitHub Release tagged `$SLUG`, asset `hearing-audio-64k.mp3`; then set

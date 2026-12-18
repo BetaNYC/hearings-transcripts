@@ -17,7 +17,7 @@ from test_build import relative_links
 
 REPO = Path(__file__).resolve().parent.parent
 SLUG = "2026-10-05-committee-of-the-whole-ai"
-H = REPO / "hearings" / SLUG
+H = REPO / "council" / SLUG
 CFG_PATH = REPO / "scripts" / "meta" / f"{SLUG}-city-qa.json"
 CFG = json.loads(CFG_PATH.read_text())
 PAGE = H / CFG["page"]
@@ -105,7 +105,7 @@ class PageTests(unittest.TestCase):
     def test_linked_from_gallery_officials_and_home(self):
         for p, href in ((H / "wordclouds" / "index.html", "../city-qa.html"),
                         (H / "wordclouds" / "city-officials.html", "../city-qa.html"),
-                        (REPO / "index.html", f"hearings/{SLUG}/city-qa.html")):
+                        (REPO / "index.html", f"council/{SLUG}/city-qa.html")):
             self.assertIn(f'href="{href}"', p.read_text(), p)
 
 
@@ -116,7 +116,7 @@ class Page311Tests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.h = REPO / "hearings" / cls.SLUG
+        cls.h = REPO / "council" / cls.SLUG
         cls.cfg_path = REPO / "scripts" / "meta" / f"{cls.SLUG}-city-qa.json"
         cls.cfg = json.loads(cls.cfg_path.read_text())
         cls.page = cls.h / cls.cfg["page"]
@@ -165,7 +165,7 @@ class Page311Tests(unittest.TestCase):
 
     def test_linked_from_gallery_and_home(self):
         for p, href in ((self.h / "wordclouds" / "index.html", "../city-qa.html"),
-                        (REPO / "index.html", f"hearings/{self.SLUG}/city-qa.html")):
+                        (REPO / "index.html", f"council/{self.SLUG}/city-qa.html")):
             self.assertIn(f'href="{href}"', p.read_text(), p)
 
     def test_topic_and_opening_summary_used(self):
@@ -199,7 +199,7 @@ class DraftPageTests(unittest.TestCase):
             if not cfg_path.is_file():
                 continue
             cfg = json.loads(cfg_path.read_text())
-            h = REPO / "hearings" / slug
+            h = REPO / "council" / slug
             page = h / cfg["page"]
             turns = {t["turn_id"]: t for t in json.loads((h / "transcript" / "turns.json").read_text())}
             yield slug, cfg_path, cfg, page, page.read_text(), turns
@@ -279,7 +279,7 @@ class DraftPageTests(unittest.TestCase):
     def test_linked_from_home(self):
         home = (REPO / "index.html").read_text()
         for slug, *_ in self.each():
-            self.assertTrue(f'href="hearings/{slug}/city-qa.html"' in home, slug)
+            self.assertTrue(f'href="council/{slug}/city-qa.html"' in home, slug)
 
 
 if __name__ == "__main__":

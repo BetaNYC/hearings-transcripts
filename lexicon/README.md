@@ -17,7 +17,7 @@ Reference: Deepgram, Keyterm Prompting, https://developers.deepgram.com/docs/key
 | Tier | Where | Status |
 |---|---|---|
 | 1. NYC reference list | [`lexicon/civic-dictionary/`](civic-dictionary/) | Built 2026-12-02. |
-| 2. Per-hearing list | `hearings/<slug>/lexicon.txt` | In use from the 2026-10-16 hearing on. |
+| 2. Per-hearing list | `<body>/<meeting>/lexicon.txt` (for example `council/<slug>/lexicon.txt`) | In use from the 2026-10-16 hearing on. |
 
 **Tier 1** is the [NYC civic dictionary](civic-dictionary/): about 4,100 correctly spelled
 City names (agencies and their acronyms, titles, Council Members and committees, community
@@ -77,7 +77,7 @@ turned off:
 ```sh
 python deepgram_transcribe.py "$D/hearing-audio-64k.mp3" --out "$D/deepgram-intermediate.json" \
   --raw-out "$D/deepgram-response.json" \
-  --keyterms-file ~/Code/hearings-transcripts/hearings/<slug>/lexicon.txt --no-core
+  --keyterms-file ~/Code/hearings-transcripts/council/<slug>/lexicon.txt --no-core
 ```
 
 (An absolute path: the command runs from the workspace `scripts/` folder, not from this

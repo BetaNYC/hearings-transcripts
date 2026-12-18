@@ -51,7 +51,7 @@ def att(i, name, url, sort=0):
 
 class LegistarHelpers(unittest.TestCase):
     def test_slug_and_filename_match_2026_10_05_rule(self):
-        # Rows from hearings/2026-10-05-committee-of-the-whole-ai/legistar/manifest.csv
+        # Rows from council/2026-10-05-committee-of-the-whole-ai/legistar/manifest.csv
         self.assertEqual(fl.attachment_filename("Int 0161-2026", "Fiscal Impact Statement - City Council",
                                                 "https://nyc.legistar1.com/nyc/attachments/819e.docx"),
                          "int-0161-2026-fiscal-impact-statement-city-council.docx")
@@ -156,7 +156,7 @@ class LegistarHelpers(unittest.TestCase):
         self.assertEqual([s["attachment_name"] for s in skipped], ["Press release"])
 
     def test_manifest_columns_equal_the_published_manifest(self):
-        published = REPO / "hearings" / "2026-10-05-committee-of-the-whole-ai" / "legistar" / "manifest.csv"
+        published = REPO / "council" / "2026-10-05-committee-of-the-whole-ai" / "legistar" / "manifest.csv"
         header = published.read_text(encoding="utf-8").splitlines()[0]
         rows, _ = fl.plan_files(EVENT, MATTERS, {79637: [att(1, "Committee Report", "https://nyc.legistar1.com/a.docx")]})
         for r in rows:

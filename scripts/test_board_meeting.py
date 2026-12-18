@@ -80,7 +80,7 @@ class BoardMeetingBuild(unittest.TestCase):
         cls.patch = mock.patch.object(bh, "REPO", root / "site")
         cls.patch.start()
         bh.build_hearing(write_inputs(root / "in", board_meta()))
-        cls.h = root / "site" / "hearings" / SLUG
+        cls.h = root / "site" / "rabrc" / SLUG
         cls.hearing = json.loads((cls.h / "hearing.json").read_text(encoding="utf-8"))
         cls.readme = (cls.h / "README.md").read_text(encoding="utf-8")
         cls.media = (cls.h / "media" / "README.md").read_text(encoding="utf-8")
@@ -217,7 +217,7 @@ class MixedTurnsAndRoleFixes(unittest.TestCase):
         cls.meta = board_meta(mixed_turns=2, role_fixes=[LEE_FIX],
                               naming_sources="the roll call and Zoom name labels read from video frames")
         bh.build_hearing(write_mixed_inputs(cls.root / "in", cls.meta))
-        cls.t = cls.root / "site" / "hearings" / SLUG / "transcript"
+        cls.t = cls.root / "site" / "rabrc" / SLUG / "transcript"
         cls.text = (cls.t / "transcript.txt").read_text(encoding="utf-8")
 
     @classmethod
@@ -242,7 +242,7 @@ class MixedTurnsAndRoleFixes(unittest.TestCase):
         self.assertTrue(head.endswith(bh.MIXED_LEGEND + "\n\n\n"), repr(head[-80:]))  # spacing kept
 
     def test_role_fix_reaches_every_file(self):
-        site = self.root / "site" / "hearings" / SLUG
+        site = self.root / "site" / "rabrc" / SLUG
         for p in (site / "speakers.csv", self.t / "turns.csv", self.t / "turns.json", self.t / "captions.vtt"):
             text = p.read_text(encoding="utf-8")
             self.assertIn("RABRC advisory member, DORIS", text, p.name)
@@ -283,7 +283,7 @@ class RefusesBeforeWriting(unittest.TestCase):
         (self.root / "in").mkdir()
         self.patch = mock.patch.object(bh, "REPO", self.root / "site")
         self.patch.start()
-        self.h = self.root / "site" / "hearings" / SLUG
+        self.h = self.root / "site" / "rabrc" / SLUG
 
     def tearDown(self):
         self.patch.stop()

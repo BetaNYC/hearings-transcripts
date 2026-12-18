@@ -11,27 +11,37 @@ How the transcripts are made, their known limits, the transcription dictionary a
 
 What's changed: every change a reader would notice, newest first, is in [`WHATS-CHANGED.md`](WHATS-CHANGED.md) and on the site at https://betanyc.github.io/hearings-transcripts/whats-changed.html, linked from the bottom of every page.
 
+## Where things are
+
+Each body has its own folder at the top of the repository, listed in [`bodies.json`](bodies.json):
+`council/` for NYC Council hearings and `rabrc/` for the Report and Advisory Board Review
+Commission. A meeting's folder is under its body's: `council/<slug>/` (for example
+`council/2026-09-30-technology-311/`) and `rabrc/<date>/` (for example `rabrc/2021-01-27/`).
+Until December 18, 2026 every meeting was in `hearings/<slug>/`; each old address now holds a small
+forwarding page to the new one ([`moved.json`](moved.json) lists them, and `404.html` forwards a
+link to any other file in an old folder).
+
 ## Hearings and meetings
 
 | Date | Body | Title | Folder |
 |---|---|---|---|
-| 2026-10-16 | Committee on Technology | Oversight - Continuing Discussion about the Risks Posed by Artificial Intelligence | [`hearings/2026-10-16-technology-ai/`](hearings/2026-10-16-technology-ai/) |
-| 2026-10-05 | Committee of the Whole | Oversight - Examining the Risks Posed by Artificial Intelligence | [`hearings/2026-10-05-committee-of-the-whole-ai/`](hearings/2026-10-05-committee-of-the-whole-ai/) |
-| 2026-09-30 | Committee on Technology | Oversight - New York City’s 311 System | [`hearings/2026-09-30-technology-311/`](hearings/2026-09-30-technology-311/) |
-| 2026-09-09 | Committee on Technology, jointly with the Committees on Public Safety, Fire and Emergency Management, and Governmental Operations, State & Federal Legislation | Oversight - Examining New York City’s 911 Emergency System Outage | [`hearings/2026-09-09-technology-911-emergency-system-outage/`](hearings/2026-09-09-technology-911-emergency-system-outage/) |
-| 2026-06-24 | Committee on Education, jointly with the Committee on Technology | Oversight - Artificial Intelligence, Student Data, and Privacy in NYC Public Schools | [`hearings/2026-06-24-technology-artificial-intelligence-student-data/`](hearings/2026-06-24-technology-artificial-intelligence-student-data/) |
-| 2026-04-29 | Committee on Women and Gender Equity, jointly with the Committee on Technology | Oversight - Protections against harassment in digital and physical spaces for women and gender expansive people | [`hearings/2026-04-29-technology-protections-against-harassment-digital/`](hearings/2026-04-29-technology-protections-against-harassment-digital/) |
-| 2026-03-18 | Committee on Technology | Preliminary Budget Hearing - Technology | [`hearings/2026-03-18-technology-preliminary-budget-hearing-technology/`](hearings/2026-03-18-technology-preliminary-budget-hearing-technology/) |
-| 2026-03-02 | Committee on Technology | Oversight - Facial Recognition Technology and the Collection of Biometric Data | [`hearings/2026-03-02-technology-facial-recognition-technology-collection/`](hearings/2026-03-02-technology-facial-recognition-technology-collection/) |
-| 2024-12-13 | Report and Advisory Board Review Commission (RABRC) | Public Meeting #15 | [`hearings/2024-12-13-rabrc/`](hearings/2024-12-13-rabrc/) |
-| 2023-06-15 | Report and Advisory Board Review Commission (RABRC) | Public Meeting #14 | [`hearings/2023-06-15-rabrc/`](hearings/2023-06-15-rabrc/) |
-| 2023-01-11 | Report and Advisory Board Review Commission (RABRC) | Public Meeting #13 | [`hearings/2023-01-11-rabrc/`](hearings/2023-01-11-rabrc/) |
-| 2022-07-13 | Report and Advisory Board Review Commission (RABRC) | Public Meeting #11 | [`hearings/2022-07-13-rabrc/`](hearings/2022-07-13-rabrc/) |
-| 2022-03-31 | Report and Advisory Board Review Commission (RABRC) | Public Meeting #10 | [`hearings/2022-03-31-rabrc/`](hearings/2022-03-31-rabrc/) |
-| 2021-12-10 | Report and Advisory Board Review Commission (RABRC) | 2021 Public Hearing | [`hearings/2021-12-10-rabrc/`](hearings/2021-12-10-rabrc/) |
-| 2021-07-28 | Report and Advisory Board Review Commission (RABRC) | Public Meeting #9 | [`hearings/2021-07-28-rabrc/`](hearings/2021-07-28-rabrc/) |
-| 2021-05-19 | Report and Advisory Board Review Commission (RABRC) | Public Meeting #8 | [`hearings/2021-05-19-rabrc/`](hearings/2021-05-19-rabrc/) |
-| 2021-01-27 | Report and Advisory Board Review Commission (RABRC) | 2020 Public Hearing | [`hearings/2021-01-27-rabrc/`](hearings/2021-01-27-rabrc/) |
+| 2026-10-16 | Committee on Technology | Oversight - Continuing Discussion about the Risks Posed by Artificial Intelligence | [`council/2026-10-16-technology-ai/`](council/2026-10-16-technology-ai/) |
+| 2026-10-05 | Committee of the Whole | Oversight - Examining the Risks Posed by Artificial Intelligence | [`council/2026-10-05-committee-of-the-whole-ai/`](council/2026-10-05-committee-of-the-whole-ai/) |
+| 2026-09-30 | Committee on Technology | Oversight - New York City’s 311 System | [`council/2026-09-30-technology-311/`](council/2026-09-30-technology-311/) |
+| 2026-09-09 | Committee on Technology, jointly with the Committees on Public Safety, Fire and Emergency Management, and Governmental Operations, State & Federal Legislation | Oversight - Examining New York City’s 911 Emergency System Outage | [`council/2026-09-09-technology-911-emergency-system-outage/`](council/2026-09-09-technology-911-emergency-system-outage/) |
+| 2026-06-24 | Committee on Education, jointly with the Committee on Technology | Oversight - Artificial Intelligence, Student Data, and Privacy in NYC Public Schools | [`council/2026-06-24-technology-artificial-intelligence-student-data/`](council/2026-06-24-technology-artificial-intelligence-student-data/) |
+| 2026-04-29 | Committee on Women and Gender Equity, jointly with the Committee on Technology | Oversight - Protections against harassment in digital and physical spaces for women and gender expansive people | [`council/2026-04-29-technology-protections-against-harassment-digital/`](council/2026-04-29-technology-protections-against-harassment-digital/) |
+| 2026-03-18 | Committee on Technology | Preliminary Budget Hearing - Technology | [`council/2026-03-18-technology-preliminary-budget-hearing-technology/`](council/2026-03-18-technology-preliminary-budget-hearing-technology/) |
+| 2026-03-02 | Committee on Technology | Oversight - Facial Recognition Technology and the Collection of Biometric Data | [`council/2026-03-02-technology-facial-recognition-technology-collection/`](council/2026-03-02-technology-facial-recognition-technology-collection/) |
+| 2024-12-13 | Report and Advisory Board Review Commission (RABRC) | Public Meeting #15 | [`rabrc/2024-12-13/`](rabrc/2024-12-13/) |
+| 2023-06-15 | Report and Advisory Board Review Commission (RABRC) | Public Meeting #14 | [`rabrc/2023-06-15/`](rabrc/2023-06-15/) |
+| 2023-01-11 | Report and Advisory Board Review Commission (RABRC) | Public Meeting #13 | [`rabrc/2023-01-11/`](rabrc/2023-01-11/) |
+| 2022-07-13 | Report and Advisory Board Review Commission (RABRC) | Public Meeting #11 | [`rabrc/2022-07-13/`](rabrc/2022-07-13/) |
+| 2022-03-31 | Report and Advisory Board Review Commission (RABRC) | Public Meeting #10 | [`rabrc/2022-03-31/`](rabrc/2022-03-31/) |
+| 2021-12-10 | Report and Advisory Board Review Commission (RABRC) | 2021 Public Hearing | [`rabrc/2021-12-10/`](rabrc/2021-12-10/) |
+| 2021-07-28 | Report and Advisory Board Review Commission (RABRC) | Public Meeting #9 | [`rabrc/2021-07-28/`](rabrc/2021-07-28/) |
+| 2021-05-19 | Report and Advisory Board Review Commission (RABRC) | Public Meeting #8 | [`rabrc/2021-05-19/`](rabrc/2021-05-19/) |
+| 2021-01-27 | Report and Advisory Board Review Commission (RABRC) | 2020 Public Hearing | [`rabrc/2021-01-27/`](rabrc/2021-01-27/) |
 
 The RABRC rows are public meetings of the City's Report and Advisory Board Review Commission
 (NYC Charter § 1113), from the commission's page on nyc.gov. They are not Council hearings. Their
@@ -60,6 +70,9 @@ City board meetings are public too. The RABRC's page on nyc.gov posts recordings
 documents, but no transcripts.
 
 ## What each hearing folder holds
+
+A meeting's folder is `<body>/<meeting>/`, for example `council/2026-09-30-technology-311/` or
+`rabrc/2021-01-27/`.
 
 | File | Format | Contents |
 |---|---|---|
@@ -202,6 +215,36 @@ See [`CITATION.cff`](CITATION.cff). Short form:
 
 > BetaNYC (2026). *NYC Council hearing transcripts*. https://github.com/BetaNYC/hearings-transcripts.
 > Machine transcript; not an official Council record.
+
+## How to add a body
+
+A body is any City body whose meetings we transcribe: the NYC Council, the RABRC, and the next one.
+Adding one needs no code change.
+
+1. **Add a row to [`bodies.json`](bodies.json).** `slug` is the body's folder at the top of the
+   repository and the start of its web address (lower case, digits and hyphens); `kind` is the
+   value its meetings carry as `body_kind`; `name` and `short_name` are what the pages call it;
+   `meeting_noun` is `hearing` or `meeting`; `source` (https) and `source_name` say where the City
+   posts its meetings; `description` is one sentence for the front page; `order` sets its place
+   among the bodies; `all_link` is the text of the link to its page. Optional: `meeting_suffix`,
+   the end of its meetings' slugs to leave out of their folder names (`-rabrc` makes
+   `2021-01-27-rabrc` live in `rabrc/2021-01-27/`); `readme_link`, the text of the link from each
+   meeting's README to the body's page; and `page_config`, a JSON file listing meetings that have no
+   transcript (the RABRC's is `scripts/meta/rabrc-page.json`). `scripts/bodies.py` checks every
+   row and stops the build on a mistake.
+2. **Write each meeting's `scripts/meta/<slug>.json`** with `body_kind` set to the body's `kind`,
+   `source` (the https page the City posted the meeting on) and `public_record_by` (see
+   `check_meta()` in `scripts/build_hearing.py`). Copy a RABRC meeting's meta to start.
+3. **Build each meeting** with `scripts/build_hearing.py` as in [`docs/PIPELINE.md`](docs/PIPELINE.md). The
+   build puts it in `<body slug>/<meeting folder>/`, and refuses a meeting that sits in another
+   body's folder or in a folder its slug does not name.
+4. **Rebuild the site's pages** with `python3 scripts/build_hearing.py --index-only`, then run
+   `python3 -m unittest discover -s scripts -p 'test_*.py'` and `python3 scripts/check_links.py`.
+5. **Add a `WHATS-CHANGED.md` entry** (below).
+
+If a published folder ever moves, add an `"old/": "new/"` row to [`moved.json`](moved.json) and never
+remove one: the build writes a forwarding page at every old page address and `404.html` forwards
+links to the old folder's files.
 
 ## Adding a hearing
 

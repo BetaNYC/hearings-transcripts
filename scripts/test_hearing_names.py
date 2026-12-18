@@ -43,7 +43,7 @@ def git(cwd: Path, *args: str) -> str:
 
 def published_files(root: Path) -> None:
     """A published hearing with the turn files the build writes, plus the What's changed files."""
-    h = root / "hearings" / SLUG
+    h = root / "council" / SLUG
     (h / "transcript").mkdir(parents=True)
     turns, unedited, clean = [], ["Header line.\n"], ["Header line.\n"]
     for i, (name, role, tc, tu) in enumerate(TURNS):
@@ -148,7 +148,7 @@ class CorrectTest(NamesFixture):
         self.assertIn(f"correction/{SLUG}-names-{TODAY}", git(self.origin, "branch"))
 
         w = Path(res["worktree"])
-        h = w / "hearings" / SLUG
+        h = w / "council" / SLUG
         t = h / "transcript"
         self.assertIn("Nina Lashkajian,Witness — NYU Law", (h / "speakers.csv").read_text())
         self.assertIn("Pat Lee,Witness — counsel to Nina Lashkajian", (h / "speakers.csv").read_text())
@@ -173,7 +173,7 @@ class CorrectTest(NamesFixture):
         self.assertIn('"Nina Kaji" is now "Nina Lashkajian"', top)
         self.assertIn("Nina Lashkajian", (w / "whats-changed.html").read_text())
         # The user's own checkout is untouched.
-        self.assertIn("Nina Kaji,", (self.repo / "hearings" / SLUG / "speakers.csv").read_text())
+        self.assertIn("Nina Kaji,", (self.repo / "council" / SLUG / "speakers.csv").read_text())
         self.assertEqual(git(self.repo, "rev-parse", "--abbrev-ref", "HEAD").strip(), "main")
 
     def test_a_failed_check_stops_before_any_commit_or_pr(self):

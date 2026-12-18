@@ -6,11 +6,11 @@ Pure standard library. Tested range: Python 3.11 to 3.14. No network access.
   python3 scripts/build_wordclouds.py                      # every hearing with a turns.csv
   python3 scripts/build_wordclouds.py --slug 2026-10-05-committee-of-the-whole-ai
 
-Reads   hearings/<slug>/transcript/turns.csv, hearings/<slug>/speakers.csv,
-        hearings/<slug>/hearing.json, scripts/meta/wordclouds.json
-Writes  hearings/<slug>/wordclouds/<group>.html and <group>.csv     (one per speaker group)
-        hearings/<slug>/wordclouds/people/<person>.html and .csv    (one per listed person)
-        hearings/<slug>/wordclouds/index.html                       (gallery)
+The meeting folder is <body>/<folder>/ (scripts/bodies.py), written <m>/ below.
+Reads   <m>/transcript/turns.csv, <m>/speakers.csv, <m>/hearing.json, scripts/meta/wordclouds.json
+Writes  <m>/wordclouds/<group>.html and <group>.csv     (one per speaker group)
+        <m>/wordclouds/people/<person>.html and .csv    (one per listed person)
+        <m>/wordclouds/index.html                       (gallery)
 
 Method: weighted log-odds ratio with an informative Dirichlet prior (Monroe, Colaresi and
 Quinn 2008, "Fightin' Words"), comparing one group's 1- to 3-word phrases from text_clean
@@ -37,6 +37,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bodies  # noqa: E402
 from site_menu import TO_TOP_CSS, site_footer, site_head, site_header, to_top  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
@@ -466,7 +467,7 @@ def render_page(*, hearing: dict, groups: list[dict], current_group: str | None,
 <body>
 {site_header(root)}
 <main id="main" class="wrap">
-<p class="crumbs"><a href="{root}index.html#h-{esc(hearing['slug'])}">{esc(hearing_name)}</a> › <a href="{gallery_href}">What each group talked about</a></p>
+<p class="crumbs"><a href="{root}{esc(bodies.meeting_page(REPO, hearing['slug']))}">{esc(hearing_name)}</a> › <a href="{gallery_href}">What each group talked about</a></p>
 {group_nav(groups, current_group, nav_prefix)}
 <h1>What {esc(title_who)} talked about</h1>
 <p class="sub">{subline}</p>
@@ -509,7 +510,7 @@ def gallery_card(title: str, note: str, href: str, phrases: list[dict], cap: dic
 
 def qa_link(slug: str, prefix: str) -> str:
     """Pointer to the City Q&A page, if build_qa.py has made one."""
-    if not (REPO / "hearings" / slug / "city-qa.html").is_file():
+    if not (bodies.find_or_plan(REPO, slug) / "city-qa.html").is_file():
         return ""
     return (f'<p class="brief"><a href="{prefix}city-qa.html">Read every '
             f'question Council Members asked the City, and the administration&#x27;s answers</a>.</p>')
@@ -532,7 +533,7 @@ def render_gallery(hearing: dict, group_cards: list[str], person_cards: list[str
 <body>
 {site_header(root)}
 <main id="main" class="wrap">
-<p class="crumbs"><a href="{root}index.html#h-{esc(hearing['slug'])}">{esc(hearing_name)}</a> › What each group talked about</p>
+<p class="crumbs"><a href="{root}{esc(bodies.meeting_page(REPO, hearing['slug']))}">{esc(hearing_name)}</a> › What each group talked about</p>
 {group_nav(cfg["groups"], None, "")}
 <h1>What each group talked about</h1>
 <p class="sub">{esc(hearing['title'])}. For each group of speakers, the phrases they used far more often than everyone else at the hearing. Each page has a word cloud, a bar chart of counts, and the data as a table.</p>
@@ -548,7 +549,7 @@ def render_gallery(hearing: dict, group_cards: list[str], person_cards: list[str
 {to_top()}
 </section>
 </main>
-{footer(root, f"hearings/{hearing['slug']}/wordclouds/index.html", hearing)}
+{footer(root, bodies.meeting_rel_of(REPO, hearing['slug']) + "wordclouds/index.html", hearing)}
 </body>
 </html>
 """
@@ -596,7 +597,8 @@ def compute(hdir: Path, cfg: dict) -> dict:
 
 
 def build(slug: str, cfg: dict) -> None:
-    hdir = REPO / "hearings" / slug
+    hdir = bodies.find_or_plan(REPO, slug)
+    rel = bodies.meeting_rel_of(REPO, slug)
     hearing = json.loads((hdir / "hearing.json").read_text(encoding="utf-8"))
     res = compute(hdir, cfg)
     wdir = hdir / "wordclouds"
@@ -623,7 +625,7 @@ def build(slug: str, cfg: dict) -> None:
                            subject="This group", subject_kind="group",
                            min_count=cfg["method"]["min_group_count"], csv_name=f"{g['slug']}.csv",
                            root="../../../", hearing_root="../", nav_prefix="", gallery_href="index.html", notes=cfg,
-                           page_rel=f"hearings/{slug}/wordclouds/{g['slug']}.html")
+                           page_rel=f"{rel}wordclouds/{g['slug']}.html")
         write_text(wdir / f"{g['slug']}.html", page)
         write_phrase_csv(wdir / f"{g['slug']}.csv", result["phrases"])
         title = g["who"][0].upper() + g["who"][1:]
@@ -647,7 +649,7 @@ def build(slug: str, cfg: dict) -> None:
                            subject=p["name"], subject_kind="person", min_count=pm["min_person_count"],
                            csv_name=f"{p['slug']}.csv", root="../../../../", hearing_root="../../",
                            nav_prefix="../", gallery_href="../index.html", notes=cfg,
-                           page_rel=f"hearings/{slug}/wordclouds/people/{p['slug']}.html")
+                           page_rel=f"{rel}wordclouds/people/{p['slug']}.html")
         write_text(wdir / "people" / f"{p['slug']}.html", page)
         write_phrase_csv(wdir / "people" / f"{p['slug']}.csv", result["phrases"])
         pcards.append(gallery_card(f"{p['name']} ({p['affiliation']})", "", f"people/{p['slug']}.html",
@@ -660,7 +662,7 @@ def build(slug: str, cfg: dict) -> None:
 def skipped_by_default(slug: str) -> bool:
     """A City board meeting (hearing.json body_kind set, not "Council") gets word clouds only when it
     has its own scripts/meta/<slug>-wordclouds.json: the default groups are the Council's."""
-    hearing = json.loads((REPO / "hearings" / slug / "hearing.json").read_text(encoding="utf-8"))
+    hearing = json.loads((bodies.find_or_plan(REPO, slug) / "hearing.json").read_text(encoding="utf-8"))
     if hearing.get("body_kind", "Council") == "Council":
         return False
     if (REPO / "scripts" / "meta" / f"{slug}-wordclouds.json").is_file():
@@ -677,7 +679,7 @@ def main(argv: list[str] | None = None) -> None:
     a = ap.parse_args(argv)
     if a.config and not Path(a.config).is_file():
         die(f"config missing: {a.config}")
-    slugs = a.slug or [s for s in sorted(p.parent.parent.name for p in (REPO / "hearings").glob("*/transcript/turns.csv"))
+    slugs = a.slug or [s for s in sorted(slug for _, slug, d in bodies.meetings(REPO) if (d / "transcript" / "turns.csv").is_file())
                        if not skipped_by_default(s)]
     if not slugs:
         die("no hearings with transcript/turns.csv")

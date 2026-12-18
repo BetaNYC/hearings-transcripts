@@ -44,7 +44,7 @@
     "model": "nova-3",
     "diarized": true,
     "generated": "2026-12-03",
-    "keyterms": "hearings/2026-09-09-technology-911-emergency-system-outage/lexicon.txt (50 terms, sources in the file); BetaNYC's organization list not used.",
+    "keyterms": "council/2026-09-09-technology-911-emergency-system-outage/lexicon.txt (50 terms, sources in the file); BetaNYC's organization list not used.",
     "turn_merge_rule": "Consecutive Deepgram segments merged into one turn when they share a speaker cluster and the gap between them is under 5 seconds.",
     "runs": "One run (2026-12-03), with the hearing's own keyterm list."
   },

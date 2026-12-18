@@ -14,8 +14,8 @@ line above the bill table, when the positions come from more than the opening st
 says that no follow-up promises were found.
 
 Reads   scripts/meta/<slug>-city-qa.json (sections, question headlines, follow-ups)
-        hearings/<slug>/transcript/turns.json, hearings/<slug>/hearing.json
-Writes  hearings/<slug>/<page>
+        <body>/<folder>/transcript/turns.json and hearing.json (scripts/bodies.py)
+Writes  <body>/<folder>/<page>
 
 The exchanges are the transcript's own turns, word for word. Only the question headlines,
 titles, bill-position table and follow-up list are written by hand, in the config file.
@@ -29,6 +29,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bodies  # noqa: E402
 from build_wordclouds import FONTS, STYLE, esc, footer, long_date  # noqa: E402
 from site_menu import TO_TOP_CSS, site_head, site_header, to_top  # noqa: E402
 
@@ -84,7 +85,8 @@ def render_turn(t: dict, officials: set[str], notes: dict) -> str:
 
 def build(cfg_path: Path) -> Path:
     cfg = json.loads(cfg_path.read_text())
-    hdir = REPO / "hearings" / cfg["slug"]
+    hdir = bodies.find_or_plan(REPO, cfg["slug"])
+    rel = bodies.meeting_rel_of(REPO, cfg["slug"])
     hearing = json.loads((hdir / "hearing.json").read_text())
     turns = json.loads((hdir / "transcript" / "turns.json").read_text())
     by_id = {t["turn_id"]: t for t in turns}
@@ -155,7 +157,7 @@ def build(cfg_path: Path) -> Path:
 <body>
 {site_header(root)}
 <main id="main" class="wrap">
-<p class="crumbs"><a href="{root}index.html#h-{esc(hearing['slug'])}">{esc(hearing_name)}</a> › <a href="wordclouds/index.html">What each group talked about</a></p>
+<p class="crumbs"><a href="{root}{esc(bodies.meeting_page(REPO, hearing['slug']))}">{esc(hearing_name)}</a> › <a href="wordclouds/index.html">What each group talked about</a></p>
 <h1>{esc(cfg['title'])}</h1>
 {draft_html}<p class="sub">{esc(hearing['title'])}. {esc(p['summary'])} In the video it runs from {esc(p['start_hms'])} to {esc(p['end_hms'])}.</p>
 <p class="brief">Each Council Member's questions are listed first, then the full exchange from the transcript. <span class="key"></span> Shaded turns are labeled as the administration.</p>
@@ -202,7 +204,7 @@ def build(cfg_path: Path) -> Path:
 {draft_how}{to_top()}
 </section>
 </main>
-{footer(root, f"hearings/{hearing['slug']}/{cfg['page']}", hearing)}
+{footer(root, rel + cfg['page'], hearing)}
 </body>
 </html>
 """

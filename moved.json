@@ -1,0 +1,22 @@
+{
+  "about": "Meeting folders that moved on 2026-12-18 (issue #62), old path to new path, both relative to the site root. scripts/bodies.py writes a forwarding page at each old address (the folder and every HTML page in it) and puts this map in 404.html, which forwards any other old file link. Add a row whenever a published folder moves; never remove one.",
+  "moved": {
+    "hearings/2026-03-02-technology-facial-recognition-technology-collection/": "council/2026-03-02-technology-facial-recognition-technology-collection/",
+    "hearings/2026-03-18-technology-preliminary-budget-hearing-technology/": "council/2026-03-18-technology-preliminary-budget-hearing-technology/",
+    "hearings/2026-04-29-technology-protections-against-harassment-digital/": "council/2026-04-29-technology-protections-against-harassment-digital/",
+    "hearings/2026-06-24-technology-artificial-intelligence-student-data/": "council/2026-06-24-technology-artificial-intelligence-student-data/",
+    "hearings/2026-09-09-technology-911-emergency-system-outage/": "council/2026-09-09-technology-911-emergency-system-outage/",
+    "hearings/2026-09-30-technology-311/": "council/2026-09-30-technology-311/",
+    "hearings/2026-10-05-committee-of-the-whole-ai/": "council/2026-10-05-committee-of-the-whole-ai/",
+    "hearings/2026-10-16-technology-ai/": "council/2026-10-16-technology-ai/",
+    "hearings/2021-01-27-rabrc/": "rabrc/2021-01-27/",
+    "hearings/2021-05-19-rabrc/": "rabrc/2021-05-19/",
+    "hearings/2021-07-28-rabrc/": "rabrc/2021-07-28/",
+    "hearings/2021-12-10-rabrc/": "rabrc/2021-12-10/",
+    "hearings/2022-03-31-rabrc/": "rabrc/2022-03-31/",
+    "hearings/2022-07-13-rabrc/": "rabrc/2022-07-13/",
+    "hearings/2023-01-11-rabrc/": "rabrc/2023-01-11/",
+    "hearings/2023-06-15-rabrc/": "rabrc/2023-06-15/",
+    "hearings/2024-12-13-rabrc/": "rabrc/2024-12-13/"
+  }
+}
