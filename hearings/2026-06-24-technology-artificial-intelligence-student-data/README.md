@@ -101,8 +101,8 @@ with the administration's answers from the transcript. Built by
 - The clean verbatim copy edit was AI-assisted: fillers, stutters and false starts removed; punctuation, spelling and number formatting fixed; and words the transcription clearly misheard, including names, corrected. Speaker labels and timestamps are unchanged. The build checks that every turn's
   timestamp and speaker label match the unedited transcript, which is kept alongside in every
   export.
-- Talk time is approximate: 90 turns contain two voices. It runs from each turn's start to its end, so it
-  includes short pauses (under 5 seconds) inside a turn. They are marked `mixed` in `turns.csv`; check the video before quoting one of them.
+- Talk time is approximate because 90 turns contain two voices. It runs from each turn's start to its end, so it
+  includes short pauses (under 5 seconds) inside a turn. They are marked `mixed` in `turns.csv` and `[more than one voice]` after the name in the transcripts; check the video before quoting one of them.
 - Speaker names, panels and the clean verbatim edit are AI drafts that passed the automatic checks (scripts/hearing_drafts.py, on the open pull request #26). A person has not yet reviewed every name and every meaning-changing edit against the video (docs/PIPELINE.md stage 8).
 - Turns 197, 315, 317 and 319 (02:02:10, 02:50:01, 02:51:28, 02:52:25) are labeled Tara Carrozza (NYC Public Schools). BetaNYC staff checked them against the video on 2026-12-09, and the label is right. The official transcript gives these words to other NYC Public Schools witnesses (Suzanne Sanchez, Miatheresa Pate, Veronica Chellar).
 - Turn 397 (03:44:54) is labeled Travis Proof (Fordham University). BetaNYC staff checked it against the video on 2026-12-09, and the label is right. The official transcript gives these words to Edgar Troudt.

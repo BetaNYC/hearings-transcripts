@@ -98,8 +98,8 @@ with the administration's answers from the transcript. Built by
 - The clean verbatim copy edit was AI-assisted: fillers, stutters and false starts removed; punctuation, spelling and number formatting fixed; and words the transcription clearly misheard, including names, corrected. Speaker labels and timestamps are unchanged. The build checks that every turn's
   timestamp and speaker label match the unedited transcript, which is kept alongside in every
   export.
-- Talk time is approximate: 61 turns contain two voices. It runs from each turn's start to its end, so it
-  includes short pauses (under 5 seconds) inside a turn. They are marked `mixed` in `turns.csv`; check the video before quoting one of them.
+- Talk time is approximate because 61 turns contain two voices. It runs from each turn's start to its end, so it
+  includes short pauses (under 5 seconds) inside a turn. They are marked `mixed` in `turns.csv` and `[more than one voice]` after the name in the transcripts; check the video before quoting one of them.
 - The in-person public witness gave only her surname, Jennings ("Miss Jennings" in the chair's call and the official transcript), so her label reads "Jennings [first name unknown]".
 - Council Member Schulman's opening statement (00:08:09) describes a bill on complaints about conditions in city jails. At 00:25:59 she says that statement was for a different 311 bill. Int 0800-2026, as titled in Legistar, is about redirecting 311 requests to the appropriate agency.
 - The Committee Counsel who read the affirmation is not named on tape (the committee report lists Irene Byhovsky as Legislative Counsel), so the label stays "Committee Counsel".

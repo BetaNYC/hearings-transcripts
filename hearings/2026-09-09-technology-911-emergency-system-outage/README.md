@@ -97,8 +97,8 @@ with the administration's answers from the transcript. Built by
 - The clean verbatim copy edit was AI-assisted: fillers, stutters and false starts removed; punctuation, spelling and number formatting fixed; and words the transcription clearly misheard, including names, corrected. Speaker labels and timestamps are unchanged. The build checks that every turn's
   timestamp and speaker label match the unedited transcript, which is kept alongside in every
   export.
-- Talk time is approximate: 82 turns contain two voices. It runs from each turn's start to its end, so it
-  includes short pauses (under 5 seconds) inside a turn. They are marked `mixed` in `turns.csv`; check the video before quoting one of them.
+- Talk time is approximate because 82 turns contain two voices. It runs from each turn's start to its end, so it
+  includes short pauses (under 5 seconds) inside a turn. They are marked `mixed` in `turns.csv` and `[more than one voice]` after the name in the transcripts; check the video before quoting one of them.
 - Speaker names, panels and the clean verbatim edit are AI drafts that passed the automatic checks (scripts/hearing_drafts.py, on the open pull request #26). A person has not yet reviewed every name and every meaning-changing edit against the video (docs/PIPELINE.md stage 8).
 - Turns 264 and 266 (02:18:12, 02:19:11) are labeled Council Member Lincoln Restler. BetaNYC staff checked them against the video on 2026-12-09, and the label is right. The official transcript heads them COUNCIL MEMBER RILEY.
 - The Majority Leader is called only "Abreu" at the hearing; his first name, Shaun, comes from the Legistar roster.

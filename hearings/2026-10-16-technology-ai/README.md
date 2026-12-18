@@ -89,8 +89,8 @@ others_count, z`. Built by `scripts/build_wordclouds.py`; groups and word lists 
 - The clean verbatim copy edit was AI-assisted: fillers, stutters and false starts removed; punctuation, spelling and number formatting fixed; and words the transcription clearly misheard, including names, corrected. Speaker labels and timestamps are unchanged. The build checks that every turn's
   timestamp and speaker label match the unedited transcript, which is kept alongside in every
   export.
-- Talk time is approximate: 56 turns contain two voices. It runs from each turn's start to its end, so it
-  includes short pauses (under 5 seconds) inside a turn. They are marked `mixed` in `turns.csv`; check the video before quoting one of them.
+- Talk time is approximate because 56 turns contain two voices. It runs from each turn's start to its end, so it
+  includes short pauses (under 5 seconds) inside a turn. They are marked `mixed` in `turns.csv` and `[more than one voice]` after the name in the transcripts; check the video before quoting one of them.
 - Kalima gave only one name; no surname was found, so her label reads "Kalima [surname unknown]". Her group's own name is Demilitarize Brooklyn Navy Yard; in her testimony she says "Demilitarized", and the transcript keeps her words.
 - Bryce Rogers, Megan Lagerquist, Ajeet Singh and Chowdhury Hasan Mahmud are spelled as they appeared at the hearing (Zoom labels, self-introductions); none was confirmed in public sources.
 - "Sophie Cote" follows her Oct 16 Zoom label and is not confirmed elsewhere. She is very likely the speaker transcribed as "Sophie Cody" at the 2026-10-05 hearing.

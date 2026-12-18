@@ -1,18 +1,19 @@
 NYC Report and Advisory Board Review Commission (RABRC, Charter § 1113), meeting of 2021-12-10
 Recording: nyc.gov RABRC page (copy of 2026-12-17). Transcript: Deepgram Nova-3 with diarization, generated 2026-12-17. Timestamps are video time.
-Speaker names assigned by AI assistants from self-introductions, roll calls and the meeting's documents; not reviewed by staff. [?] = low confidence.
+Speaker names assigned by AI assistants from self-introductions, roll calls, Zoom name labels read from video frames, the waiver determination posted for this meeting, and voice clusters; not reviewed by staff. [?] = low confidence.
 Machine transcript: not an official record; check against the video before quoting.
+[more than one voice] = the turn holds more than one person's words under one label (mixed = true in turns.csv). Check the video before quoting it, above all a roll call or vote.
 
 
 [00:00:06] Dan Steinberg (RABRC Chair, Mayor's Office of Operations): Hi, everyone. I'm Dan Steinberg. I'm the acting chair and also the acting director of the mayor's office of operations, which, I guess, makes me the actually the the real chair. But, anyway, thanks for joining us today, twenty twenty one Report and Advisory Board Review Commission hearing. The purpose of the commission is to review the city's reporting and advisory board meeting requirements, which are often written into the admin code or the charter for their uniqueness, effectiveness, and relevance, all with the goal of improving the way New York City agencies work. This is our mission.
 
 [00:00:48] Dan Steinberg (RABRC Chair, Mayor's Office of Operations): So at at the mayor's office of operations, I'm sure you're all familiar, we're dedicated to making local government as efficient and effective as possible. As chair of the commission operations provides project management guidance and access to coordinator between commission members and city agencies and offices. I'd like to thank our commission members who are here today from the city council, the Department of Information Technology and Telecommunications, the Office of Management and Budget. Also like to thank the Department of Records and Information Services for their work on the commission and the law department representatives who are who are active participants. And we wanna especially recognize Kwame Akosah for for all of his contributions, at this his last meeting, and and best of luck,
 
-[00:01:30] Dan Steinberg (RABRC Chair, Mayor's Office of Operations): going forward. Thank you.
+[00:01:30] Dan Steinberg (RABRC Chair, Mayor's Office of Operations) [more than one voice]: going forward. Thank you.
 
 [00:01:33] Dan Steinberg (RABRC Chair, Mayor's Office of Operations): Today, we'll be discussing waiver recommendations for six reporting requirements. These candidates have been gathered through extensive agency outreach and research. They've been vetted by members of the commission, discussed at length in public meetings this year. Operations is confident these reports meet the requirements for waiver and that by reducing the burden on affected agencies, New Yorkers can be better served by redirected resources, the very purpose of this. A few housekeeping notes for for holding this meeting in a virtual format. All participants have been muted upon joining the meeting. You can unmute by selecting the unmute button or by pressing 6 if you're joining by phone. We kindly ask that all members of the public remain muted during the opening remarks and waiver candidate, candidates segments of the hearing. There will be time for public questions and comments at the end of the hearing, which we look forward to. The two things that that we should do before we continue with the rest of the agenda. One is that we do want to acknowledge the ongoing pandemic. The last few years have been challenging for every single one of us. Many of us have been deployed directly to pandemic response, and and and many of you performed heroically and and deserve that recognition. So so we really appreciate the hard work that the commission and and our agency's partners put in despite the extenuating circumstances and sort of generally proud that operations was able to stay focused on a lot of our core work even while responding to the pandemic. So, thank you all for that. And, I and I neglected to introduce the committee, the commissioners. Do we have a slide for that, Ryan?
 
-[00:03:12] Ryan Joel (Mayor's Office of Operations staff): Okay. Just this just this slide so we can go down the list with city council to start. Great. So so you all know well that the city council, the law department,
+[00:03:12] Ryan Joel (Mayor's Office of Operations staff) [more than one voice]: Okay. Just this just this slide so we can go down the list with city council to start. Great. So so you all know well that the city council, the law department,
 
 [00:03:23] Dan Steinberg (RABRC Chair, Mayor's Office of Operations): DOITT, OMB, and and advisory member, department of records. And, and there you have it. So So I think we're ready to to kick off the meeting improper. So thanks for tolerating the formalities.
 
@@ -34,7 +35,7 @@ Machine transcript: not an official record; check against the video before quoti
 
 [00:04:26] Zachary Pyle (RABRC member, OMB): Around, like, expectation management. Or
 
-[00:04:30] Ryan Joel (Mayor's Office of Operations staff): And I'll pass it over to Sienna. Hi,
+[00:04:30] Ryan Joel (Mayor's Office of Operations staff) [more than one voice]: And I'll pass it over to Sienna. Hi,
 
 [00:04:33] Fiona Peach (Mayor's Office of Operations staff): everyone. Thanks for joining us. Dan, thank you for the opening remarks, and, welcome to one of your new duties as chair of this commission. So I'm going to give a very brief overview of what we've been doing here for the past couple of years. Our mission is that reports should serve as informative and transparent tools that help New Yorkers to evaluate the efficacy and efficiency of their local government. And we believe that advisory boards should advance collaboration and provide relevant insights to city agencies, partners, and constituents. We have been convening regularly since 2018. We met regularly in 2019 as well, and then our work was on pause during the majority of COVID response. So we restarted this work in earnest in January of this year. At our May 2021 meeting, we agreed to a new standardized schedule for report review, which will enable us to do this on an ongoing basis. And we identified nine waiver candidates for the 2021 cycle. This was a short list of the waiver requests that were originally submitted by agencies back in 2018. So all of these candidates have been under review by this commission and others for quite some time. At our July 2021 meeting, we finalized the list of 2021 cycle candidates. We ended up with six. We recapped agencies' waiver requests and solicited follow-up questions from commissioners. And since then, we have been obtaining agency answers to those open questions, facilitating meetings, one on one with commissioners as needed. Today is, the peak of all that work. We're gonna vote on these waiver candidates for this year. We're recapping what the timeline is going forward, just that you, as commissioners, know what's coming. It'll look very much like this year. We're transitioning to this standardized timeline so that we can review at least five to 10 reports and advisories... Advisory boards in-depth each calendar year. We're going to solicit waiver candidates directly from agencies each year. We will hold our quarterly, quarterly meetings, selecting candidates for consideration and discussing those candidates with agencies. So this year was the pilot approach. I think it went very well. We've heard feedback from you that you, appreciated the predictability of it and the structure. So I think we're gonna call this pilot a success and move right into it. And just a recap of what that looks like is January, we will open a window for agency waiver requests. In March, we'll close that window. Then we will use the middle of the year to do that solicitation between agencies and commissioners as needed. And in November and December, we will pick a date and have another hearing with another vote. We're going to go through very briefly our waiver candidates. You've seen these all before. You've seen some of the rationale before. In the past couple of months, we've been working closely with the law department to draft up the documentation needed to, create these waivers. So we have pulled language out of the documentation, and we'll go through that. But just taking a step back, in plain English, we, look at reports for three guiding themes, really. We try to make sure that the reports all have utility, and that means they should aid city operations, oversight, decision making, and or resource allocation. We check for relevance. So is this report still relevant, to the city at this current time and take into account that agency, office, and citywide bills do change over time. And we also use the lens of value. So the report needs to be worth the cost of production and staff time it takes to develop the product and should not be duplicative in its efforts. Here's our final list. We'll go through each of these, but just so you know, these are the six. There are five agencies represented here. One agency has two reports. Up first, I'll go through three, and then I'll pass to Ryan to cover the last three. This report is an assist... Assessment of city facilities regarding certain clean on-site power generation technologies. DCAS is tasked with doing this report, And it... What it's supposed to do is determine whether cogeneration and natural gas based based distributed generation projects are appropriate for city facilities with a peak demand of at least 500 kilowatts. The rationale for proposing this for waiver is that it's irrelevant. Since that local law was passed in 2007, there have been significant changes in the energy landscape within New York State that have affected the economic and social value of distributed air... Energy resources, including CHP. The carbon intensity of the electric grid has declined. In addition, due to the growing physical and economic threats associated with climate change, the policy imperative for resiliency has increased. We're also saying that this report is duplicative. The Mayor's Office of Sustainability is mandated by Local Law two forty eight of 2017 to create the broader long term energy planning process report, and that entails an evaluation of cogeneration applicability. And thirdly, the benefits do not outweigh the expenditure to produce. This report is prepared using approximately two hundred hours of municipal employee time and a $120,000 of consulting resources. It requires the agency to gather inputs, which are transferred to the consultant to produce a high level simplistic cost estimate. For For any particular facility, more detailed studies are needed to assess the true feasibility, cost, and benefit of installing cogeneration. Up next, we have the High Pedestrian Crash Location Report that DOT is required to produce. This identifies 20 high pedestrian crash locations and recommends safety enhancements. So our rationale for waiver on this one is that it's irrelevant at this point. The report uses stale data and does not assist in decision making. The report is highly prescriptive with a narrow definition of crash locations and requires the Department of Transportation to use data from York State for a particular five year period. With such a limited scope, the Department of Transportation is not able to use more up to date information. Secondly, this report is duplicative. The report is duplicative of several available resources. Much of the information in this report is also available in the Annual Vision Zero reports, the Borrower Pedestrian Safety Action Plans, the Vision Zero View website, and on the NYC Open Data Portal. Thirdly, benefits do not outweigh expenditure to produce. The report requires approximately a hundred hours of municipal employee time to produce. The report is completed to satisfy the legal requirement but does not result in any any other benefit to the city. Decisions about safety treatments are made using more recent data than specified in the reporting requirement. Our third report is the New York City Sports Commission report. This one is, currently prescribed to NYC and Company. It is situated there, but the Sports Commission has not been in in existence for a number of years. So the background of this is the the report is supposed to, talk about the goals and operations of the NYC Sports Commission. The rationale for this waiver is that it's irrelevant because the Sports Commission was established in 1986 primarily to attract athletic events to New York City for the purpose of economic development. In 2010, mayor Michael Bloomberg integrated the New York City Sports Commission with NYC and Company, the city's tourism agency. NYC and Company has a sports marketing division, but it's not charged with the same responsibilities outlined for the Sports Commission in the charter. The city's economic development goals have shifted away from incentives for sports teams.
 
@@ -54,17 +55,17 @@ Machine transcript: not an official record; check against the video before quoti
 
 [00:19:34] Ryan Joel (Mayor's Office of Operations staff): Thanks, Hannah. So, I'll just share on the screen now and then review what these documents are and our plan here for as we proceed with the vote. So, as I mentioned, this document that was sent out beforehand is the draft proposed, waiver determination notice. So if we vote to approve waiver, the next step will be to publish this document, publicly and then send it to city council as well, letting them know that the commission is over to waive. It's a pretty simple document that goes through, all six reports and includes the rationales we just discussed, for repealing... Or, sorry, for waiving each reporting requirement. So I won't read through the entire thing, but just wanted to share this screen and and make sure everyone was aware of this document. And then the next document I'll walk through is the, waiver resolution. So this is the final thing we'll be voting on in this meeting. So our process here will be to first hold a vote on the six, reporting requirements, and we'll ask commissions to vote, in favor of waiving, in favor of retaining, or to abstain. We will tally the votes here on exhibit a of this resolution. Vote to waive, vote to retain, not voting. And then we will ask everyone to vote on this resolution itself. The text of the resolution is here. I won't read the whole thing, but, essentially, this authorizes us to proceed with issuing the waiver determination notice for all, candidates that receive a majority vote from the commission members today. And so exhibit a will be the vote tally sheet and exhibit b will be those proposed waiver determinations, the the document, the document I just shared. So if we can vote to approve this resolution, that'll authorize us to proceed with, the final edits and publishing of the document, final non substantive only small technical edits if needed. And we then circulate this around for a commissioner's signature as well. So those are the documents. And then if any if any questions, we'd like to hear them now. And if not, you can proceed with voting on the six reports, and then with the resolution overall.
 
-[00:21:58] Ryan Joel (Mayor's Office of Operations staff): Okay. I think we're good to proceed with the Great.
+[00:21:58] Ryan Joel (Mayor's Office of Operations staff) [more than one voice]: Okay. I think we're good to proceed with the Great.
 
 [00:22:03] Fiona Peach (Mayor's Office of Operations staff): I'm going to roll call these, starting... We're going to go through the, reports in order that we just went through them. I'll say the name of the report with the relevant code, and then I will call your name and agency. And you can say, waive... Vote... You're voting to waive it. You can vote to retain or you're not voting.
 
 [00:22:25] Unidentified [?]: Okay.
 
-[00:22:26] Fiona Peach (Mayor's Office of Operations staff): So up first is the assessment of city facilities regarding certain clean on-site power generation technologies. This is add code 4207C. Dan Steinberg, operations. Wave. Bradley Reid, counsel.
+[00:22:26] Fiona Peach (Mayor's Office of Operations staff) [more than one voice]: So up first is the assessment of city facilities regarding certain clean on-site power generation technologies. This is add code 4207C. Dan Steinberg, operations. Wave. Bradley Reid, counsel.
 
 [00:22:47] Bradley Reid (RABRC member, City Council): Wave.
 
-[00:22:48] Fiona Peach (Mayor's Office of Operations staff): Rose Martinez, counsel. Wave. John Russell, counsel.
+[00:22:48] Fiona Peach (Mayor's Office of Operations staff) [more than one voice]: Rose Martinez, counsel. Wave. John Russell, counsel.
 
 [00:22:54] John Russell (RABRC member, City Council): I vote to a waive.
 
@@ -72,15 +73,15 @@ Machine transcript: not an official record; check against the video before quoti
 
 [00:23:00] Kwame Akosah (RABRC member, Law Department): Waive.
 
-[00:23:01] Fiona Peach (Mayor's Office of Operations staff): Stacy Gardener, do it. Waive. Zach Pyle, OMB.
+[00:23:01] Fiona Peach (Mayor's Office of Operations staff) [more than one voice]: Stacy Gardener, do it. Waive. Zach Pyle, OMB.
 
 [00:23:08] Zachary Pyle (RABRC member, OMB): Wave.
 
-[00:23:11] Fiona Peach (Mayor's Office of Operations staff): Great. Two, we have the high pedestrian crash location report. Add code 19180 point 1A2B. Dan Steinberg, operations. Waive. Bradley Reid, counsel.
+[00:23:11] Fiona Peach (Mayor's Office of Operations staff) [more than one voice]: Great. Two, we have the high pedestrian crash location report. Add code 19180 point 1A2B. Dan Steinberg, operations. Waive. Bradley Reid, counsel.
 
 [00:23:30] Bradley Reid (RABRC member, City Council): Waive.
 
-[00:23:31] Fiona Peach (Mayor's Office of Operations staff): Rose Martinez, counsel. Waive. John Russell, counsel.
+[00:23:31] Fiona Peach (Mayor's Office of Operations staff) [more than one voice]: Rose Martinez, counsel. Waive. John Russell, counsel.
 
 [00:23:37] John Russell (RABRC member, City Council): Wave.
 
@@ -88,7 +89,7 @@ Machine transcript: not an official record; check against the video before quoti
 
 [00:23:42] Kwame Akosah (RABRC member, Law Department): Wave.
 
-[00:23:43] Fiona Peach (Mayor's Office of Operations staff): Stacy Gardener, DoITT. Wave. Zach Pyle, OMB.
+[00:23:43] Fiona Peach (Mayor's Office of Operations staff) [more than one voice]: Stacy Gardener, DoITT. Wave. Zach Pyle, OMB.
 
 [00:23:49] Zachary Pyle (RABRC member, OMB): Wave.
 
@@ -100,7 +101,7 @@ Machine transcript: not an official record; check against the video before quoti
 
 [00:24:09] Bradley Reid (RABRC member, City Council): Wave.
 
-[00:24:10] Fiona Peach (Mayor's Office of Operations staff): Rose, Council. Wave. John, Council.
+[00:24:10] Fiona Peach (Mayor's Office of Operations staff) [more than one voice]: Rose, Council. Wave. John, Council.
 
 [00:24:15] John Russell (RABRC member, City Council): Wave.
 
@@ -108,15 +109,15 @@ Machine transcript: not an official record; check against the video before quoti
 
 [00:24:19] Kwame Akosah (RABRC member, Law Department): Wave.
 
-[00:24:20] Fiona Peach (Mayor's Office of Operations staff): Stacy DoITT. Wave. Zach, o m b.
+[00:24:20] Fiona Peach (Mayor's Office of Operations staff) [more than one voice]: Stacy DoITT. Wave. Zach, o m b.
 
 [00:24:25] Zachary Pyle (RABRC member, OMB): Wave.
 
-[00:24:29] Fiona Peach (Mayor's Office of Operations staff): Number 4911 operational time analysis report. Add code, 14149BC. Dan, operations. Waive. Brad, counsel.
+[00:24:29] Fiona Peach (Mayor's Office of Operations staff) [more than one voice]: Number 4911 operational time analysis report. Add code, 14149BC. Dan, operations. Waive. Brad, counsel.
 
 [00:24:43] Bradley Reid (RABRC member, City Council): With appreciation for the discussion on this. At this time, retain.
 
-[00:24:49] Fiona Peach (Mayor's Office of Operations staff): Thank you. Rose, counsel. Retain. John, counsel.
+[00:24:49] Fiona Peach (Mayor's Office of Operations staff) [more than one voice]: Thank you. Rose, counsel. Retain. John, counsel.
 
 [00:24:55] John Russell (RABRC member, City Council): Retain.
 
@@ -124,15 +125,15 @@ Machine transcript: not an official record; check against the video before quoti
 
 [00:24:58] Kwame Akosah (RABRC member, Law Department): Waive.
 
-[00:25:00] Fiona Peach (Mayor's Office of Operations staff): Stacy, DoITT. Wave. Zach, OMB.
+[00:25:00] Fiona Peach (Mayor's Office of Operations staff) [more than one voice]: Stacy, DoITT. Wave. Zach, OMB.
 
 [00:25:07] Zachary Pyle (RABRC member, OMB): Wave.
 
-[00:25:10] Fiona Peach (Mayor's Office of Operations staff): Thank you. Five, Annual Youth Services Report. Add code 21402. Dan, operations. Waive. Brad Counsel.
+[00:25:10] Fiona Peach (Mayor's Office of Operations staff) [more than one voice]: Thank you. Five, Annual Youth Services Report. Add code 21402. Dan, operations. Waive. Brad Counsel.
 
 [00:25:28] Bradley Reid (RABRC member, City Council): Waive.
 
-[00:25:30] Fiona Peach (Mayor's Office of Operations staff): Rose, counsel. Wave. John, counsel.
+[00:25:30] Fiona Peach (Mayor's Office of Operations staff) [more than one voice]: Rose, counsel. Wave. John, counsel.
 
 [00:25:38] John Russell (RABRC member, City Council): I just wanted to clarify. This is, the Annual Youth Services Report?
 
@@ -146,7 +147,7 @@ Machine transcript: not an official record; check against the video before quoti
 
 [00:26:06] Dan Steinberg (RABRC Chair, Mayor's Office of Operations): Waive.
 
-[00:26:07] Fiona Peach (Mayor's Office of Operations staff): Brad, counsel. Retain. Retain. Rose, counsel. Retain. John, counsel. Retain. Kwame, Corporation Counsel. Waive. Stacy, DoITT. Waive. Zach, OMB.
+[00:26:07] Fiona Peach (Mayor's Office of Operations staff) [more than one voice]: Brad, counsel. Retain. Retain. Rose, counsel. Retain. John, counsel. Retain. Kwame, Corporation Counsel. Waive. Stacy, DoITT. Waive. Zach, OMB.
 
 [00:26:26] Zachary Pyle (RABRC member, OMB): Waive.
 
@@ -158,7 +159,7 @@ Machine transcript: not an official record; check against the video before quoti
 
 [00:26:43] Bradley Reid (RABRC member, City Council): I think I gave away how I'm voting on this one. Wave.
 
-[00:26:47] Fiona Peach (Mayor's Office of Operations staff): Rose, cancel. Wave. John, cancel.
+[00:26:47] Fiona Peach (Mayor's Office of Operations staff) [more than one voice]: Rose, cancel. Wave. John, cancel.
 
 [00:26:51] John Russell (RABRC member, City Council): Wave.
 
@@ -166,13 +167,13 @@ Machine transcript: not an official record; check against the video before quoti
 
 [00:26:55] Kwame Akosah (RABRC member, Law Department): Wave.
 
-[00:26:56] Fiona Peach (Mayor's Office of Operations staff): Stacy DoITT. Wave. Zach OMB.
+[00:26:56] Fiona Peach (Mayor's Office of Operations staff) [more than one voice]: Stacy DoITT. Wave. Zach OMB.
 
 [00:27:02] Zachary Pyle (RABRC member, OMB): Wave.
 
 [00:27:04] Fiona Peach (Mayor's Office of Operations staff): That brings us through our roll call vote. Thank you, everyone, for bearing with me through that slightly tedious roll call, even though it was thrilling to find out how you're voting. We will tally these votes and submit to the commission, the outcome of this. What we do now is that we ask for ask for you to approve this resolution, which also hinges on the, documentation that Ryan just presented. We should make non substantive edits to that following this hearing. I think we are good to go. Kwame, do I have to read this resolution
 
-[00:27:58] Kwame Akosah (RABRC member, Law Department): through at this hearing? You you do not have to read it. But Okay. If if folks want it to be read Yeah. Do you want me to read it? It could be as a different story. You
+[00:27:58] Kwame Akosah (RABRC member, Law Department) [more than one voice]: through at this hearing? You you do not have to read it. But Okay. If if folks want it to be read Yeah. Do you want me to read it? It could be as a different story. You
 
 [00:28:09] Fiona Peach (Mayor's Office of Operations staff): all have a copy of it, and you've probably heard my voice enough so far.
 
@@ -196,7 +197,7 @@ Machine transcript: not an official record; check against the video before quoti
 
 [00:29:38] Bradley Reid (RABRC member, City Council): Yes.
 
-[00:29:40] Fiona Peach (Mayor's Office of Operations staff): Rose? Yes. John?
+[00:29:40] Fiona Peach (Mayor's Office of Operations staff) [more than one voice]: Rose? Yes. John?
 
 [00:29:44] John Russell (RABRC member, City Council): Yes.
 
@@ -204,7 +205,7 @@ Machine transcript: not an official record; check against the video before quoti
 
 [00:29:46] Kwame Akosah (RABRC member, Law Department): Yes.
 
-[00:29:48] Fiona Peach (Mayor's Office of Operations staff): Stacy? Yes. Zach?
+[00:29:48] Fiona Peach (Mayor's Office of Operations staff) [more than one voice]: Stacy? Yes. Zach?
 
 [00:29:51] Zachary Pyle (RABRC member, OMB): Yes.
 
@@ -222,6 +223,6 @@ Machine transcript: not an official record; check against the video before quoti
 
 [00:32:22] Dan Steinberg (RABRC Chair, Mayor's Office of Operations): Does that require a formal closing?
 
-[00:32:25] Kwame Akosah (RABRC member, Law Department): Not usually. Looking at quantum. You can bang a stapler like a gavel. Yeah. Yeah. You close aside. We can... Someone can give you a second.
+[00:32:25] Kwame Akosah (RABRC member, Law Department) [more than one voice]: Not usually. Looking at quantum. You can bang a stapler like a gavel. Yeah. Yeah. You close aside. We can... Someone can give you a second.
 
-[00:32:33] Dan Steinberg (RABRC Chair, Mayor's Office of Operations): Yeah. Okay. Well, congrats, everyone. You know where to find us, and and we look forward to continuing the work. Thanks, everyone. Thank you, everyone. Have a good holiday. Thank you. Appreciate it. Thank you, everyone.... Care.
+[00:32:33] Dan Steinberg (RABRC Chair, Mayor's Office of Operations) [more than one voice]: Yeah. Okay. Well, congrats, everyone. You know where to find us, and and we look forward to continuing the work. Thanks, everyone. Thank you, everyone. Have a good holiday. Thank you. Appreciate it. Thank you, everyone.... Care.

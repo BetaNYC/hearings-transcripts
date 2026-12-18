@@ -75,7 +75,7 @@ def transcribed_meetings() -> list[dict]:
         if bh.body_kind(h) != "RABRC":
             continue
         base = f"hearings/{slug}/"
-        docs = [d for d in bh.read_documents(REPO / "hearings" / slug) if bh.is_hosted(d)]
+        docs = [d for d in bh.check_documents(REPO / "hearings" / slug) if bh.is_hosted(d)]
         rows.append({"date": h["date"], "title": h["title"], "slug": slug,
                      "when": f"{long_date(h['date'])}, {clock(h['start_time_local'])}, {h['location']}",
                      "duration": h["video"]["duration_hms"], "recording_url": bh.video_source_url(h),
@@ -130,7 +130,8 @@ def pdf_links(meetings: list[dict]) -> dict[str, str]:
 def doc_item(href: str, d: dict) -> str:
     kind = d["kind"][:1].upper() + d["kind"][1:]
     if bh.is_hosted(d):
-        return (f'<li><a href="{esc(href)}" download>{esc(d["title"])}</a> <span class="meta">{esc(kind)}, PDF, '
+        ext = Path(d["filename"]).suffix.lstrip(".").upper()  # as the meeting cards do
+        return (f'<li><a href="{esc(href)}" download>{esc(d["title"])}</a> <span class="meta">{esc(kind)}, {esc(ext)}, '
                 f'{bh.human_bytes(int(d["bytes"]))}. <a href="{esc(d["source_url"])}">The City&rsquo;s copy</a></span></li>')
     return (f'<li><a href="{esc(d["source_url"])}">{esc(d["title"])}</a> <span class="meta">{esc(kind)}. On '
             f'{esc(bh.host(d["source_url"]))} (not copied here: {esc(d["note"])})</span></li>')
@@ -139,11 +140,16 @@ def doc_item(href: str, d: dict) -> str:
 def meeting_html(m: dict) -> str:
     anchor = f"m-{m['date']}"
     if m.get("slug"):
-        base = f"{ROOT}hearings/{m['slug']}/"
+        slug = m["slug"]
+        base = f"{ROOT}hearings/{slug}/"
+        readme = repo_blob(f"hearings/{slug}/README.md")
+        # No link with an empty href when a meeting has no source video.
+        watch = (f'<a href="{esc(m["recording_url"])}">Watch the City&rsquo;s recording</a> ({esc(m["duration"])}) · '
+                 if m["recording_url"] else "")
         links = (f'<a class="button" href="{esc(base)}transcript/transcript-clean.txt">Read the transcript</a>\n'
-                 f'  <a href="{esc(m["recording_url"])}">Watch the City&rsquo;s recording</a> ({esc(m["duration"])}) · '
-                 f'<a href="{ROOT}index.html#h-{esc(m["slug"])}">Speakers and downloads</a> · '
-                 f'<a href="{esc(repo_blob(f"hearings/{m["slug"]}/README.md"))}">Meeting README</a>')
+                 f'  {watch}'
+                 f'<a href="{ROOT}index.html#h-{esc(slug)}">Speakers and downloads</a> · '
+                 f'<a href="{esc(readme)}">Meeting README</a>')
         recording = f'<p class="actions">\n  {links}\n</p>'
     else:
         recording = f'<p class="meta">{esc(m["recording"])}</p>'
@@ -200,30 +206,35 @@ table.reports thead th { background:var(--bg-blue); }
 def charter_html(config: dict) -> str:
     url = esc(config["charter_url"])
     return f"""<h2 id="what">What the commission does</h2>
-<p class="lede">The Report and Advisory Board Review Commission (RABRC) was created by <a href="{url}">section 1113 of the New York City Charter</a>. It reviews two kinds of City law: laws that make City agencies or officials issue reports again and again, and laws that set up commissions, committees, boards, task forces or similar bodies that only give advice.</p>
+<p class="lede">The Report and Advisory Board Review Commission (RABRC) was created by section 1113 of the <a href="{url}">New York City Charter</a>. It reviews two kinds of City law: laws that make City agencies or officials issue reports again and again, and laws that set up commissions, committees, boards, task forces or similar bodies that only give advice.</p>
 <ul class="lede links">
 <li><strong>It can waive them.</strong> A waived report is no longer required, and a waived advisory body ceases to exist once the waiver is approved. The commission can also waive part of a report and keep the rest.</li>
-<li><strong>The City Council can disapprove a waiver.</strong> Each waiver is filed with the Council and the Mayor, published in the City Record and posted on the City&rsquo;s website. Within 120 days, the Council can approve or disapprove it by a majority of all Council Members. If the Council does nothing, the waiver takes effect. The Mayor can veto a disapproval within 10 days, and the Council can override that veto by a two-thirds vote within 15 days.</li>
+<li><strong>The City Council can disapprove a waiver.</strong> Each waiver is filed with the Council and the Mayor, published in the City Record and posted on the City&rsquo;s website. Within 120 days, the Council can approve or disapprove it by a majority of all Council Members. If the Council does nothing, the waiver takes effect. The Mayor can veto a disapproval within 10 days, and the Council can override that veto by a two-thirds vote of all Council Members within 15 days.</li>
 <li><strong>What it weighs.</strong> For a report: whether it gives useful information about how programs work and how City resources are managed, whether it repeats another required report, whether it is still relevant, and whether it is worth what it costs to produce. For an advisory body: whether it furthers the mission of the agencies it works with, repeats another body&rsquo;s work, only produces reports that have been waived, is still relevant, and is worth what it costs. The Charter lets the commission add its own criteria.</li>
 <li><strong>What it cannot waive.</strong> The Mayor&rsquo;s Management Report, anything required by state or federal law, some Charter requirements in effect on July 1, 2010, and any requirement within three years of the most recent local law that imposed it.</li>
 <li><strong>Who sits on it.</strong> The Speaker of the City Council, two Council Members the Speaker chooses, the Corporation Counsel, the director of the Mayor&rsquo;s Office of Operations (who chairs it), the director of the Office of Management and Budget and the commissioner of information technology and telecommunications. Each can send someone from their agency instead; the Council can send its employees.</li>
-<li><strong>It meets in public.</strong> It must hold at least one public hearing a year. Before it waives a requirement, it must, where it can, ask for the views of the groups the requirement affects.</li>
+<li><strong>It meets regularly.</strong> It must hold at least one public hearing a year. Before it waives a requirement, it must, where it can, ask for the views of the groups the requirement affects.</li>
 </ul>
 <p class="lede meta">Source: NYC Charter § 1113, subdivisions (a) to (e). The commission can also recommend changes to reporting requirements (§ 1113(f)). This summary is BetaNYC&rsquo;s; read the Charter for the exact wording.</p>"""
 
 
+# The in-person meeting the known-limits note describes by its numbers.
+ONE_CAMERA_MEETING = "2021-07-28"
+
+
 def caveats_html(meetings: list[dict]) -> str:
-    def stats(day: str) -> dict:
-        return next(m["stats"] for m in meetings if m.get("slug") and m["date"] == day)
-    s = stats("2021-07-28")
+    s = next((m["stats"] for m in meetings if m.get("slug") and m["date"] == ONE_CAMERA_MEETING), None)
+    if s is None:
+        bh.die(f"no transcribed RABRC meeting on {ONE_CAMERA_MEETING}: update ONE_CAMERA_MEETING and its note in build_rabrc.py")
     low, turns, unid = s["confidence_counts"]["low"], s["turns"], s["unidentified_turns"]
     return f"""<h2 id="limits">Known limits of the transcripts</h2>
 <div class="note">
 <ul>
 <li><strong>Speaker names on every RABRC transcript were assigned by AI assistants and have not been reviewed by BetaNYC staff.</strong> They come from roll calls, people calling on each other, on-screen name labels and the meetings&rsquo; documents. <code>[?]</code> after a name marks a label we are unsure of. Check the City&rsquo;s recording before quoting anyone.</li>
+<li><code>[more than one voice]</code> after a name marks a turn that holds more than one person&rsquo;s words under one label, often a roll call or a round of introductions. The members&rsquo; answers in such a turn are not the named speaker&rsquo;s. Check the recording before quoting one.</li>
 <li>These are machine transcripts. The City&rsquo;s page posts no transcripts of these meetings, so we have no official transcript to check them against.</li>
 <li>July 28, 2021 was an in-person meeting filmed by one wide camera, with no names on screen. Most names rest on the roll call and the seating order: {low} of its {turns} turns are low confidence and {unid} are Unidentified.</li>
-<li>At the May 19, 2021 meeting, nobody stated which agency they were from, so the members&rsquo; roles carry no agency.</li>
+<li>At the May 19, 2021 meeting, nobody stated which agency they were from, so John Russell&rsquo;s and Brad Reid&rsquo;s roles carry no agency. Pauline Toole is labeled an advisory member from DORIS, as other meetings&rsquo; documents list her; the agenda slide shown in this recording names a DORIS proposal, which she presented.</li>
 </ul>
 </div>"""
 
@@ -236,7 +247,7 @@ REPORT_CAVEATS = [
     "In August and September 2018 the commission listed reports &ldquo;for discussion&rdquo;. Only the Department of Education class-size item proposes a change, so it is <code>modify</code>; the rest are <code>other</code>. Two August 2018 rows are examples of a score card, not reports under review.",
     "The August 2018 deck contradicts itself on the local law behind three Sports Commission reports. The table follows the deck&rsquo;s table.",
     "March 2022 rows: every agency submission is <code>waive</code>, because the agency asked for a waiver. The deck lists 56 candidates and says 9 more were not recommended without naming them; the July 2022 deck says 62 candidates.",
-    "The 2021 waivers: later decks say the Council approved 4 of the 6 in April 2022 and disapproved 2 (the Department of Youth and Community Development&rsquo;s Annual Youth Services Report and the NYPD&rsquo;s 911 Operational Time Analysis Report). No document gives the Council&rsquo;s final vote report by report, so the table does not record it. The documents record no Council action on the 2023 or 2024 waivers.",
+    "The 2021 waivers: the March 2022 deck says a Council resolution, then pending, would approve 4 of the 6 and disapprove 2 (the Department of Youth and Community Development&rsquo;s Annual Youth Services Report and the NYPD&rsquo;s 911 Operational Time Analysis Report). Later decks say the Council approved 4 of the 6 in an April 2022 vote. No document gives the Council&rsquo;s final vote report by report, so the table does not record it. The documents record no Council action on the 2023 or 2024 waivers.",
     "The 2012 determination lists 15 waived items, which read to us as 8 reports and 7 advisory boards; a June 2023 deck says 7 reports and 8 boards. The 2012 retained reports give no agency. Two reports waived in 2012 appear again as 2022 candidates; the documents do not say why.",
     "January 2023: six rows are reports Reinvent Albany&rsquo;s testimony names that were not among the eight voted on; they say &ldquo;no decision recorded&rdquo;.",
     "Citations are copied as the documents wrote them, even where they look wrong or the documents disagree with each other.",
@@ -262,12 +273,14 @@ def build_page() -> str:
         bh.die(f"{REPORTS.name} has rows for {', '.join(missing)}, which is no meeting on the page")
     n_transcribed = sum(bool(m.get("slug")) for m in meetings)
     n_docs = sum(len(m["documents"]) for m in meetings)
+    years = sorted(m["date"][:4] for m in meetings)
+    not_yet = f" {esc(config['not_yet_added'])}" if config.get("not_yet_added") else ""
     source = esc(config["source"])
     meetings_html = "\n".join(meeting_html(m) for m in meetings)
     caveats = "".join(f"<li>{c}</li>" for c in REPORT_CAVEATS)
     body = f"""<h1>Report and Advisory Board Review Commission</h1>
-<p class="lede">Every public meeting of the City&rsquo;s Report and Advisory Board Review Commission (RABRC) listed on <a href="{source}">its page on nyc.gov</a> (copied on {long_date(config['source_copied'])}): {len(meetings)} meetings from 2012 to 2024, with the City&rsquo;s recordings, our transcripts of the {n_transcribed} that were recorded, and {n_docs} documents. The recordings and documents are public records produced by the NYC Mayor&rsquo;s Office of Operations.</p>
-<p class="lede">The commission is a City body chaired by the Mayor&rsquo;s Office of Operations. It is not a Council committee, though the Council has seats on it.</p>
+<p class="lede">Every past public meeting of the City&rsquo;s Report and Advisory Board Review Commission (RABRC) listed on <a href="{source}">its page on nyc.gov</a> (copied on {long_date(config['source_copied'])}): {len(meetings)} meetings from {years[0]} to {years[-1]}, with the City&rsquo;s recordings, our transcripts of the {n_transcribed} whose recordings the City posted, and {n_docs} documents. The recordings and documents are public records posted by the NYC Mayor&rsquo;s Office of Operations; the testimony was written by the agencies and organizations named on it.{not_yet}</p>
+<p class="lede">The commission is a City body chaired by the director of the Mayor&rsquo;s Office of Operations. It is not a Council committee, though the Council has seats on it.</p>
 <ul class="lede links">
 <li><a href="#what">What the commission does</a></li>
 <li><a href="#meetings">Every meeting, newest first</a></li>

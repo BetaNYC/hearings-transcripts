@@ -1,6 +1,6 @@
 # Media: Public Meeting #14 (2023-06-15)
 
-The video and audio are a public record produced by the NYC Mayor's Office of Operations. BetaNYC's
+The video and audio are a public record posted by the NYC Mayor's Office of Operations. BetaNYC's
 license does not cover them.
 
 | What | Where |

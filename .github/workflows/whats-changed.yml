@@ -19,9 +19,15 @@ permissions:
 
 jobs:
   whats-changed:
-    name: What's changed
+    name: What's changed and tests (Python ${{ matrix.python-version }})
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
+    # The scripts' documented range is Python 3.11 to 3.14; test both ends (3.12 alone missed a
+    # 3.12-only f-string in build_rabrc.py).
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.14"]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -31,7 +37,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python-version }}
 
       - name: Check WHATS-CHANGED.md
         run: python3 scripts/whats_changed.py check WHATS-CHANGED.md --base-ref "origin/${{ github.base_ref || 'main' }}"
@@ -42,35 +48,9 @@ jobs:
           --into whats-changed.html
           --repo-url https://github.com/BetaNYC/hearings-transcripts --check
 
-      - name: Page tests (structure, footer link on every page, the two checks above)
-        run: python3 -m unittest scripts/test_whats_changed.py -v
-
-      - name: Civic dictionary tests (terms.csv matches its sources; no Green Book staff columns)
-        run: python3 -m unittest scripts/test_civic_dictionary.py -v
-
-      - name: Council pacing tests (2-second gap, no retry on 403 or 429)
-        run: python3 -m unittest scripts/test_council_http.py -v
-
-      - name: Technology hearings automation tests (finder, keyterm draft, pipeline gates)
-        run: python3 -m unittest scripts/test_tech_hearings.py -v
-
-      - name: AI drafts checks (labels, names, panels, clean edit)
-        run: python3 -m unittest scripts/test_hearing_drafts.py -v
-
-      - name: City board meetings (builds from a source page, no Legistar event)
-        run: python3 -m unittest scripts/test_board_meeting.py -v
-
-      - name: City board meeting documents (documents/manifest.csv)
-        run: python3 -m unittest scripts/test_board_documents.py -v
-
-      - name: RABRC meetings (complete folders, valid manifests, AI-assigned names said on every page)
-        run: python3 -m unittest scripts/test_rabrc_meetings.py -v
-
-      - name: RABRC page (up to date, links resolve, every hosted PDF in a manifest)
-        run: python3 -m unittest scripts/test_rabrc_page.py -v
-
-      - name: Build tests (2026-10-05 exports, menu and frame on every page, search box and Body filter)
-        run: python3 -m unittest scripts/test_build.py -v
-
-      - name: Panel page tests (build_panels.py and the built panel pages)
-        run: python3 -m unittest scripts/test_panels.py -v
+      # One step runs every test file, so a new test_*.py is gated the day it lands (QA code S4). It
+      # replaced eleven per-file steps: -v prints each test's name and docstring, so a failure still
+      # says what broke, and no file is left out by mistake (test_feedback, test_wordclouds, test_qa,
+      # test_fetch, test_hearing_names and test_validate_clean were never run in CI before).
+      - name: Every test (python3 -m unittest discover -s scripts -p 'test_*.py')
+        run: python3 -m unittest discover -s scripts -p 'test_*.py' -v

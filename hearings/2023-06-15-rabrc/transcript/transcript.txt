@@ -1,12 +1,13 @@
 NYC Report and Advisory Board Review Commission (RABRC, Charter § 1113), meeting of 2023-06-15
 Recording: nyc.gov RABRC page (copy of 2026-12-17). Transcript: Deepgram Nova-3 with diarization, generated 2026-12-17. Timestamps are video time.
-Speaker names assigned by AI assistants from self-introductions, roll calls and the meeting's documents; not reviewed by staff. [?] = low confidence.
+Speaker names assigned by AI assistants from roll calls, people calling on each other, video-call name labels, the roster in the meeting deck, the signature pages of the two resolutions, and voice clusters; not reviewed by staff. [?] = low confidence.
 Machine transcript: not an official record; check against the video before quoting.
+[more than one voice] = the turn holds more than one person's words under one label (mixed = true in turns.csv). Check the video before quoting it, above all a roll call or vote.
 
 
 [00:00:00] Dan Steinberg (RABRC Chair, Mayor's Office of Operations): And and a real kind of close analysis and understanding of the relevant stakeholders. And and, obviously, there's a public process component of this that we take very seriously also. So all that's to say, thank you for joining us. We're meeting in a virtual format today. Participants have been muted upon joining the meeting. If you dialed into the meeting by phone, you can unmute by pressing 6. In compliance with the open meetings law, we're recording the meeting, and we'll publish the recording online. We kindly ask that any members of the public joining today's meeting remain muted until the public comment period. So I'll pass it off to Kevin Scherhardt, who who you heard from earlier, and he'll go over the agenda items that we'll cover today and take us off for the rest of the meeting. But but as you heard, this is really the kickoff of a new cycle, and and we're looking forward to working with you to find candidates and and properly vet them.
 
-[00:00:56] Kevin Tschirhart (Mayor's Office of Operations staff): Take it away, Kevin. Thank you, Dan. So we have a short agenda today. We're gonna start... We have a couple of virtual meeting resolutions that have been circulated to the commissioners and have our website. They're posted there on the RABRC section of our website. So we're gonna go over those resolutions. We'll discuss a little bit of the background and scope of RABRC. Then we're gonna talk a little bit about how we solicit, candidates for waiver from the agencies, the process that goes into that. And and, certainly, we'll wanna hear the commissioner and public input into that process. I know law department has been very helpful, to this point, but we certainly wanna make sure that every commissioner has the opportunity to make sure that their opinions are part of this process. And then we'll talk, next steps for the twenty twenty three, twenty twenty four RABRC cycle. So we're gonna talk about virtual meeting resolution. I'm gonna pull them up now on here. The first one that we're gonna vote on is a resolution to acknowledge the current state of emergency that exists and holding a vote to hold the meeting, virtually today. I'm not gonna read the whole, the whole resolution, but you can see it here on your screens. I'll give everyone a minute to refamiliarize themselves with what's in it, and and we'll try to move ahead... Move forward with a vote.
+[00:00:56] Kevin Tschirhart (Mayor's Office of Operations staff) [more than one voice]: Take it away, Kevin. Thank you, Dan. So we have a short agenda today. We're gonna start... We have a couple of virtual meeting resolutions that have been circulated to the commissioners and have our website. They're posted there on the RABRC section of our website. So we're gonna go over those resolutions. We'll discuss a little bit of the background and scope of RABRC. Then we're gonna talk a little bit about how we solicit, candidates for waiver from the agencies, the process that goes into that. And and, certainly, we'll wanna hear the commissioner and public input into that process. I know law department has been very helpful, to this point, but we certainly wanna make sure that every commissioner has the opportunity to make sure that their opinions are part of this process. And then we'll talk, next steps for the twenty twenty three, twenty twenty four RABRC cycle. So we're gonna talk about virtual meeting resolution. I'm gonna pull them up now on here. The first one that we're gonna vote on is a resolution to acknowledge the current state of emergency that exists and holding a vote to hold the meeting, virtually today. I'm not gonna read the whole, the whole resolution, but you can see it here on your screens. I'll give everyone a minute to refamiliarize themselves with what's in it, and and we'll try to move ahead... Move forward with a vote.
 
 [00:02:25] Kevin Tschirhart (Mayor's Office of Operations staff): Dan, do you wanna start the vote to... We're gonna vote to adopt this resolution to meet remotely virtually today.
 
@@ -14,7 +15,7 @@ Machine transcript: not an official record; check against the video before quoti
 
 [00:02:37] Kevin Tschirhart (Mayor's Office of Operations staff): How about Malcolm and counsel?
 
-[00:02:41] Malcom Butehorn (RABRC member, City Council): Yes. Rose? Yes.
+[00:02:41] Malcom Butehorn (RABRC member, City Council) [more than one voice]: Yes. Rose? Yes.
 
 [00:02:46] Kevin Tschirhart (Mayor's Office of Operations staff): Jack?
 
@@ -38,15 +39,15 @@ Machine transcript: not an official record; check against the video before quoti
 
 [00:05:01] Kevin Tschirhart (Mayor's Office of Operations staff): A little bit.
 
-[00:05:11] Kevin Tschirhart (Mayor's Office of Operations staff): Do we think we're ready to take a vote on these procedures for future possible future, virtual meetings or part... Partial virtual meetings? Yep.
+[00:05:11] Kevin Tschirhart (Mayor's Office of Operations staff) [more than one voice]: Do we think we're ready to take a vote on these procedures for future possible future, virtual meetings or part... Partial virtual meetings? Yep.
 
 [00:05:25] Dan Steinberg (RABRC Chair, Mayor's Office of Operations): Yep. If no objections, I vote yes.
 
 [00:05:30] Kevin Tschirhart (Mayor's Office of Operations staff): How about Malcolm and Jack from
 
-[00:05:32] Malcom Butehorn (RABRC member, City Council): I vote yes. Yes.
+[00:05:32] Malcom Butehorn (RABRC member, City Council) [more than one voice]: I vote yes. Yes.
 
-[00:05:36] Kevin Tschirhart (Mayor's Office of Operations staff): Julia? Yes. Is it Ryan and or Ray?
+[00:05:36] Kevin Tschirhart (Mayor's Office of Operations staff) [more than one voice]: Julia? Yes. Is it Ryan and or Ray?
 
 [00:05:44] Ryan Birchmeier (RABRC member, OTI): Yes.
 
@@ -54,7 +55,7 @@ Machine transcript: not an official record; check against the video before quoti
 
 [00:05:48] Deborah Cohen (RABRC member, OMB): Yes.
 
-[00:05:49] Kevin Tschirhart (Mayor's Office of Operations staff): Okay. So I have a count of seven zero on that as well. Thank you very much for that. We can move on to the rest of our agenda today. We're gonna quickly go over a little bit of the background of Robert just to make sure that it's familiar with everybody. I know we have one new commissioner, Malcom, and, RABRC dates back to 2010. The voters brought it into into existence as part of a, charter referendum. We have seven charter mandated agency representatives, and we have two advisory representatives, three representatives from the New York City Council, one from operations, Dan, one from OTI, law, OMB. And then commissioner, Politschool from DORIS and the chief efficiency officer of New York, Melanie La Rocca, are also advisory members of this commission. I think it's a good idea now. Maybe we wanna give the commissioners a chance to say a few words and introduce introduce themselves. Maybe we start with the newest commissioner of RABRC, the newest RABRC rep, Malcom Butehorn. Malcom, do wanna say a few words? Sure. Hi, everyone. Malcom Butehorn at the city council.
+[00:05:49] Kevin Tschirhart (Mayor's Office of Operations staff) [more than one voice]: Okay. So I have a count of seven zero on that as well. Thank you very much for that. We can move on to the rest of our agenda today. We're gonna quickly go over a little bit of the background of Robert just to make sure that it's familiar with everybody. I know we have one new commissioner, Malcom, and, RABRC dates back to 2010. The voters brought it into into existence as part of a, charter referendum. We have seven charter mandated agency representatives, and we have two advisory representatives, three representatives from the New York City Council, one from operations, Dan, one from OTI, law, OMB. And then commissioner, Politschool from DORIS and the chief efficiency officer of New York, Melanie La Rocca, are also advisory members of this commission. I think it's a good idea now. Maybe we wanna give the commissioners a chance to say a few words and introduce introduce themselves. Maybe we start with the newest commissioner of RABRC, the newest RABRC rep, Malcom Butehorn. Malcom, do wanna say a few words? Sure. Hi, everyone. Malcom Butehorn at the city council.
 
 [00:07:06] Malcom Butehorn (RABRC member, City Council): I run the compliance unit here at the legislative division. And before this, I was committee staff for committee on education and the committee on civil service and labor. And the work of the compliance unit is complementary to what's going on with RABRC. We just recently passed a series of bills that repealed 85 outdated, unnecessary, or duplicative provisions of the charter and the code. And so definitely looking forward to serving on RABRC to doing more culling of inefficiencies that we identify or that agencies identify in the charter of the code. So thanks.
 

@@ -1,8 +1,9 @@
 {
-  "about": "Input for scripts/build_rabrc.py, which writes rabrc/index.html. Meetings without a transcript are listed here; meetings with one come from hearings/*/hearing.json (body_kind RABRC). Each document named here must be a row of rabrc/documents/manifest.csv.",
+  "about": "Input for scripts/build_rabrc.py, which writes rabrc/index.html. Meetings without a transcript are listed here; meetings with one come from hearings/*/hearing.json (body_kind RABRC). Each document named here must be a row of rabrc/documents/manifest.csv. charter_url is the Charter's root on American Legal (no section 1113 link was found in our sources), so the page links the words New York City Charter, not section 1113. not_yet_added (optional) is printed after the page's first paragraph: remove it when that meeting is added.",
   "source": "https://www.nyc.gov/site/operations/programs/rabrc.page",
   "source_copied": "2026-12-17",
   "charter_url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-1",
+  "not_yet_added": "The City’s page also lists Public Meeting #16 on December 18, 2026, which is not here yet.",
   "meetings": [
     {
       "date": "2022-09-28",

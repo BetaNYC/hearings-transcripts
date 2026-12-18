@@ -93,6 +93,11 @@ TURN_FIELDS = [
 ]
 MIXED_FIELD = "mixed"  # added when the labels record two-voice turns (meta "mixed_turns" set)
 MIXED_MARK = "MIXED:"  # how a label's evidence marks a turn that holds more than one voice
+# What the published transcripts print after the speaker's name on such a turn, and the header line
+# that explains it. The raw transcripts do not carry it: the build adds it (render_transcript).
+MIXED_TAG = "[more than one voice]"
+MIXED_LEGEND = (f"{MIXED_TAG} = the turn holds more than one person's words under one label "
+                "(mixed = true in turns.csv). Check the video before quoting it, above all a roll call or vote.")
 DEFAULT_WITNESS_SPELLING = ("Witness names are spelled as the transcription heard them and have not been checked "
                             "against a witness list or written testimony. Some are likely misspelled; corrections "
                             "are welcome as GitHub issues.")
@@ -112,7 +117,7 @@ NOT_HOSTED_FIELDS = ["hosted", "note"]
 # ---- speaker categories ---------------------------------------------------------
 # Derived from the label's role (and name, for unidentified speakers). Documented in README.md.
 CATEGORIES = {
-    "board-member": ("Board member", "#a8326e"),  # City board meetings; first, as the meeting's own body
+    "board-member": ("Board or advisory member", "#a8326e"),  # City board meetings; first, as the meeting's own body
     "council": ("Council Member or Speaker", "#2359a8"),
     "council-staff": ("Council staff", "#5a6b80"),
     "city-official": ("City official", "#1b7a5a"),
@@ -245,8 +250,18 @@ def board_page_md(meta: dict) -> str:
 
 
 def public_record_by(meta: dict) -> str:
-    """Who produced the video, audio and documents, as in "public records produced by ..."."""
+    """Whose public records the video, audio and documents are: the Council, which produced them, or
+    for a board meeting the City office that posted them (meta public_record_by)."""
     return meta.get("public_record_by") or COUNCIL_RECORD_BY
+
+
+def record_verb(meta: dict) -> str:
+    """The Council produces its own hearing video and documents. A board meeting's records were posted
+    by a City office, which did not write all of them: testimony is its authors'."""
+    return "produced" if is_council(meta) else "posted"
+
+
+TESTIMONY_AUTHORS = "the testimony was written by the agencies and organizations named on it"
 
 
 def host(url: str) -> str:
@@ -260,16 +275,20 @@ def video_source_url(meta: dict) -> str:
     return v.get("council_source_url") or v.get("source_url") or ""
 
 
-def public_records_line(meta: dict) -> str:
-    """hearing.json's license.public_records."""
+def public_records_line(meta: dict, documents: list[dict] | None = None) -> str:
+    """hearing.json's license.public_records. A board meeting whose documents include testimony credits
+    its authors."""
     if meta.get("legistar"):
         return "Video, audio and Legistar documents are public records produced by the New York City Council."
-    return f"Video, audio and documents are public records produced by {public_record_by(meta)}."
+    testimony = any(d["kind"] == "testimony" for d in documents or [])
+    return (f"Video, audio and documents are public records {record_verb(meta)} by {public_record_by(meta)}"
+            + (f"; {TESTIMONY_AUTHORS}." if testimony else "."))
 
 
 def check_meta(meta: dict) -> None:
     """Fail before writing anything when the meta names neither a Legistar event nor a source page,
-    or names a board without the page it came from."""
+    names a board without the page it came from, calls itself a Council hearing without a Legistar
+    event, or has a malformed role_fixes list."""
     leg = meta.get("legistar")
     if leg is not None and not (isinstance(leg, dict) and leg.get("event_id") and leg.get("url")):
         die("meta legistar must have event_id and url")
@@ -280,8 +299,22 @@ def check_meta(meta: dict) -> None:
         die("meta needs legistar (a Council hearing) or source (a City board meeting's page)")
     if not is_council(meta) and not src:
         die(f"meta body_kind is {body_kind(meta)!r}: a board meeting needs source")
+    if is_council(meta) and not leg:
+        # The README would say names were "checked against Legistar" for a hearing with no event.
+        die("a Council hearing's meta needs legistar; a City board meeting needs body_kind and source")
     if not leg and (meta.get("oversight_topic") or meta.get("legistar_not_hosted")):
         die("meta oversight_topic and legistar_not_hosted need a legistar event")
+    fixes = meta.get("role_fixes", [])
+    keys = ("name", "role", "fixed_role", "why")
+    if not isinstance(fixes, list) or not all(
+            isinstance(f, dict) and set(f) == set(keys) and all(isinstance(f[k], str) and f[k].strip() for k in keys)
+            for f in fixes):
+        die(f"meta role_fixes must be a list of {{{', '.join(keys)}}} with every value filled in")
+    for f in fixes:
+        try:
+            categorize(f["name"], f["fixed_role"])  # a fixed role must still map to a category
+        except ValueError as e:
+            die(f"meta role_fixes: {e}")
 
 
 def opus_published(meta: dict) -> bool:
@@ -400,6 +433,9 @@ def merge_turns(segments: list[dict]) -> list[dict]:
 
 
 TURN_LINE = re.compile(r"^\[(\d{2}:\d{2}:\d{2})\] ")
+TURN_LINE_ANY = re.compile(r"^\[\d{2}:\d{2}:\d{2}\] ", re.MULTILINE)  # the first turn, wherever it starts
+# A board meeting transcript's naming line, as the RABRC import wrote it (2026-12-17).
+BOARD_NAMES_LINE = re.compile(r"^Speaker names assigned by AI assistants from [^\n]*?; not reviewed by staff\.", re.MULTILINE)
 
 
 def parse_transcript(path: Path) -> list[tuple[str, str]]:
@@ -431,8 +467,9 @@ def parse_transcript_text(text: str) -> list[tuple[str, str]]:
     return out
 
 
-def display_name(name: str, role: str, confidence: str) -> str:
-    """The speaker string the transcripts print before the colon."""
+def display_name(name: str, role: str, confidence: str, mixed: bool = False) -> str:
+    """The speaker string the transcripts print before the colon. `mixed` adds MIXED_TAG, which only the
+    published transcripts carry."""
     if role == "Speaker":
         d = f"Speaker {name}"
     elif role == "Council Member":
@@ -443,18 +480,32 @@ def display_name(name: str, role: str, confidence: str) -> str:
         d = f"{name} ({role})"
     else:
         d = name
-    return d + (" [?]" if confidence == "low" else "")
+    return d + (" [?]" if confidence == "low" else "") + (f" {MIXED_TAG}" if mixed else "")
 
 
-def split_turn_text(rest: str, label: dict, which: str, i: int) -> str:
-    display = display_name(label["name"], label["role"], label["confidence"])
-    prefix = display + ": "
-    if not rest.startswith(prefix):
-        die(f"{which} turn {i}: expected speaker {display!r}, got {rest[:60]!r}")
-    return rest[len(prefix):]
+def split_turn_text(rest: str, label: dict, which: str, i: int, role: str | None = None, mixed: bool = False) -> str:
+    """The turn's words after its `Name (role): ` prefix. The prefix is the label's as written, or, for a
+    rebuild from the published transcripts, the published one: the fixed role (meta role_fixes) and the
+    MIXED_TAG."""
+    roles = dict.fromkeys([label["role"], role or label["role"]])
+    prefixes = sorted({display_name(label["name"], r, label["confidence"], m) + ": "
+                       for r in roles for m in dict.fromkeys([False, mixed])}, key=len, reverse=True)
+    for prefix in prefixes:
+        if rest.startswith(prefix):
+            return rest[len(prefix):]
+    die(f"{which} turn {i}: expected speaker {prefixes[-1][:-2]!r}, got {rest[:60]!r}")
 
 
-def build_turns(dg: dict, labels: list[dict], t_unedited: Path, t_clean: Path) -> list[dict]:
+def role_fixes(meta: dict) -> dict[tuple[str, str], str]:
+    """meta role_fixes as {(name, role as labeled): fixed role}."""
+    return {(f["name"], f["role"]): f["fixed_role"] for f in meta.get("role_fixes", [])}
+
+
+def build_turns(dg: dict, labels: list[dict], t_unedited: Path, t_clean: Path,
+                fixes: dict[tuple[str, str], str] | None = None) -> list[dict]:
+    """One dict per turn. `fixes` (meta role_fixes) replaces a speaker's role everywhere it is published;
+    each fix must match at least one label."""
+    fixes = fixes or {}
     raw = merge_turns(dg["segments"])
     if len(raw) != len(labels):
         die(f"turn count {len(raw)} != label count {len(labels)}")
@@ -462,7 +513,7 @@ def build_turns(dg: dict, labels: list[dict], t_unedited: Path, t_clean: Path) -
     for which, parsed in (("unedited", unedited), ("clean", clean)):
         if len(parsed) != len(raw):
             die(f"{which} transcript has {len(parsed)} turns, expected {len(raw)}")
-    turns = []
+    turns, used = [], set()
     for i, (t, lab) in enumerate(zip(raw, labels)):
         if lab["i"] != i:
             die(f"label index {lab['i']} at position {i}")
@@ -471,6 +522,11 @@ def build_turns(dg: dict, labels: list[dict], t_unedited: Path, t_clean: Path) -
         for which, parsed in (("unedited", unedited), ("clean", clean)):
             if parsed[i][0] != hms(t["start"]):
                 die(f"{which} turn {i}: prefix {parsed[i][0]} != computed {hms(t['start'])}")
+        key = (lab["name"], lab["role"])
+        role = fixes.get(key, lab["role"])
+        if key in fixes:
+            used.add(key)
+        mixed = MIXED_MARK in lab.get("evidence", "")
         turns.append({
             "turn_id": i,
             "start_sec": round(t["start"], 3),
@@ -478,15 +534,51 @@ def build_turns(dg: dict, labels: list[dict], t_unedited: Path, t_clean: Path) -
             "start_hms": hms(t["start"]),
             "end_hms": hms(t["end"]),
             "speaker_name": lab["name"],
-            "speaker_role": lab["role"],
+            "speaker_role": role,
             "confidence": lab["confidence"],
             "deepgram_cluster": t["cluster"],
-            "text_clean": split_turn_text(clean[i][1], lab, "clean", i),
-            "text_unedited": split_turn_text(unedited[i][1], lab, "unedited", i),
-            MIXED_FIELD: MIXED_MARK in lab.get("evidence", ""),
+            "text_clean": split_turn_text(clean[i][1], lab, "clean", i, role, mixed),
+            "text_unedited": split_turn_text(unedited[i][1], lab, "unedited", i, role, mixed),
+            MIXED_FIELD: mixed,
+            "_raw_role": lab["role"],
             "_segments": t["segments"],
         })
+    unused = sorted(set(fixes) - used)
+    if unused:
+        die("meta role_fixes match no speaker label: " + "; ".join(f"{n} ({r})" for n, r in unused))
     return turns
+
+
+def render_transcript(text: str, turns: list[dict], meta: dict) -> str:
+    """The published copy of a raw transcript: each turn's prefix is rewritten from its turn (fixed role,
+    MIXED_TAG when the meta counts mixed turns), and the header gains MIXED_LEGEND when a turn is mixed.
+    A board meeting's header names this meeting's own naming sources. Spacing is kept; running it on its
+    own output changes nothing."""
+    marks = MIXED_FIELD in turn_fields(meta)
+    blocks = re.split(r"(\n\s*\n)", text)
+    k = 0
+    for b, block in enumerate(blocks):
+        m = TURN_LINE.match(block)
+        if not m:
+            continue
+        t = turns[k]
+        k += 1
+        rest = block[m.end():]
+        lab = {"name": t["speaker_name"], "role": t["speaker_role"], "confidence": t["confidence"]}
+        # The words, whichever prefix (raw label or published) the block carries.
+        body = split_turn_text(rest, {**lab, "role": t["_raw_role"]}, "published", t["turn_id"],
+                               t["speaker_role"], bool(marks and t[MIXED_FIELD]))
+        blocks[b] = block[:m.end()] + display_name(**lab, mixed=bool(marks and t[MIXED_FIELD])) + ": " + body
+    out = "".join(blocks)
+    first = TURN_LINE_ANY.search(out)
+    head, rest = (out[:first.start()], out[first.start():]) if first else (out, "")
+    if not is_council(meta) and meta.get("naming_sources"):
+        head = BOARD_NAMES_LINE.sub(lambda _: f"Speaker names assigned by AI assistants from {meta['naming_sources']}; "
+                                              "not reviewed by staff.", head, count=1)
+    if marks and any(t[MIXED_FIELD] for t in turns) and MIXED_LEGEND not in head:
+        top = head.rstrip("\n")
+        head = top + "\n" + MIXED_LEGEND + head[len(top):]
+    return head + rest
 
 
 def public_turn(t: dict, fields: list[str] = TURN_FIELDS) -> dict:
@@ -687,6 +779,11 @@ def read_documents(out: Path) -> list[dict]:
         return list(reader)
 
 
+def plain_filename(fname: str) -> bool:
+    """A file name with no directory part, not hidden, and not the manifest itself."""
+    return not ("/" in fname or "\\" in fname or fname.startswith(".") or fname == "manifest.csv")
+
+
 def document_errors(out: Path, docs: list[dict]) -> list[str]:
     """Every problem with documents/: a bad row, a hosted file that is missing or the wrong size, or a
     file in the folder that the manifest does not list."""
@@ -705,11 +802,14 @@ def document_errors(out: Path, docs: list[dict]) -> list[str]:
             errors.append(f"{where}: retrieved must be YYYY-MM-DD")
         if d["bytes"] and not d["bytes"].isdigit():
             errors.append(f"{where}: bytes must be a whole number or empty")
+        fname = d["filename"]
+        if d["hosted"] == "yes" and not fname:
+            errors.append(f"{where}: a hosted document needs a plain filename, got {fname!r}")
+            continue
+        if fname and not plain_filename(fname):  # hosted or not: never a path out of documents/
+            errors.append(f"{where}: filename must be a plain file name, got {fname!r}")
+            continue
         if d["hosted"] == "yes":
-            fname = d["filename"]
-            if not fname or "/" in fname or "\\" in fname or fname.startswith(".") or fname == "manifest.csv":
-                errors.append(f"{where}: a hosted document needs a plain filename, got {fname!r}")
-                continue
             if fname in hosted:
                 errors.append(f"{where}: {fname} is listed twice")
             hosted.add(fname)
@@ -721,8 +821,8 @@ def document_errors(out: Path, docs: list[dict]) -> list[str]:
         elif d["hosted"] == "no":
             if not d["note"].strip():
                 errors.append(f"{where}: a document that is not hosted needs a note saying why")
-            if d["filename"] and (out / "documents" / d["filename"]).exists():
-                errors.append(f"{where}: documents/{d['filename']} is marked hosted = no but is in the folder")
+            if fname and (out / "documents" / fname).exists():
+                errors.append(f"{where}: documents/{fname} is marked hosted = no but is in the folder")
         else:
             errors.append(f"{where}: hosted must be yes or no")
     if (out / "documents").is_dir():
@@ -733,13 +833,15 @@ def document_errors(out: Path, docs: list[dict]) -> list[str]:
 
 
 def check_documents(out: Path) -> list[dict]:
+    """documents/manifest.csv, checked; dies naming the folder and the first ten problems."""
     try:
         docs = read_documents(out)
     except ValueError as e:
         die(str(e))
     errors = document_errors(out, docs)
     if errors:
-        die("; ".join(errors[:10]) + (f"; and {len(errors) - 10} more" if len(errors) > 10 else ""))
+        where = f"{out.relative_to(REPO).as_posix()}/" if out.is_relative_to(REPO) else f"{out}/"
+        die(where + ("; " + where).join(errors[:10]) + (f"; and {len(errors) - 10} more" if len(errors) > 10 else ""))
     return docs
 
 
@@ -857,8 +959,9 @@ def hearing_readme(meta: dict, stats: dict, speakers: list[dict], manifest: list
     cats = {}
     for s in speakers:
         cats[s["category"]] = cats.get(s["category"], 0) + 1
+    # A board meeting lists only the categories it has: Council-only rows (council, ai-company...) would be noise.
     cat_lines = "\n".join(f"| `{k}` | {CATEGORIES[k][0]} | {cats.get(k, 0)} |" for k in CATEGORIES
-                          if k not in LISTED_WHEN_PRESENT or cats.get(k))
+                          if cats.get(k) or (is_council(meta) and k not in LISTED_WHEN_PRESENT))
     docs = len({m["filename"] for m in manifest if is_hosted(m)})
     linked = len({m["filename"] for m in manifest if not is_hosted(m)})
     linked_notes = {m["note"] for m in manifest if not is_hosted(m)}
@@ -904,7 +1007,7 @@ def hearing_readme(meta: dict, stats: dict, speakers: list[dict], manifest: list
 | `transcript/captions.vtt` | WebVTT captions, speaker in a `<v>` tag, cues of 7 seconds or less |
 | `speakers.csv` | One row per speaker: `{', '.join(SPEAKER_FIELDS)}` |
 {legistar_row}| `media/` | {'16 kbps Opus audio, and pointers' if opus_published(meta) else 'Pointers'} to the video and the full-quality MP3{'' if opus_published(meta) else ' (the 16 kbps Opus audio is not published yet)'} |
-{panels_file_rows(meta['slug'])}{lexicon_file_row(meta['slug'])}
+{panels_file_rows(meta['slug'])}{lexicon_file_row(meta['slug'], meta)}
 Times are seconds from the start of {recording_of(meta)} (00:00:00 is the first frame,
 not {clock_12h(meta['start_time_local'])}).
 
@@ -931,8 +1034,8 @@ Speaker categories (derived from the role, see the repository README for the rul
 - The clean verbatim copy edit was AI-assisted: fillers, stutters and false starts removed; punctuation, spelling and number formatting fixed; and words the transcription clearly misheard, including names, corrected. Speaker labels and timestamps are unchanged. The build checks that every turn's
   timestamp and speaker label match the unedited transcript, which is kept alongside in every
   export.
-- Talk time is approximate: {mixed_turns_phrase(meta)}. It runs from each turn's start to its end, so it
-  includes short pauses (under 5 seconds) inside a turn.{(' They are marked `mixed` in `turns.csv`; check the video before quoting one of them.') if 'mixed_turns' in meta else ''}
+- Talk time is approximate because {mixed_turns_phrase(meta)}. It runs from each turn's start to its end, so it
+  includes short pauses (under 5 seconds) inside a turn.{(' They are marked `mixed` in `turns.csv` and `' + MIXED_TAG + '` after the name in the transcripts; check the video before quoting one of them.') if 'mixed_turns' in meta else ''}
 {''.join('- ' + g + chr(10) for g in meta.get('known_gaps', []))}{pending}"""
 
 
@@ -945,7 +1048,7 @@ def media_readme(meta: dict) -> str:
         video_row = f"| Video (source) | {video_source_url(meta)} |\n" if video_source_url(meta) else ""
     return f"""# Media: {meta['title']} ({meta['date']})
 
-The video and audio are a public record produced by {public_record_by(meta)}. BetaNYC's
+The video and audio are a public record {record_verb(meta)} by {public_record_by(meta)}. BetaNYC's
 license does not cover them.
 
 | What | Where |
@@ -1054,11 +1157,12 @@ def panels_file_rows(slug: str) -> str:
             "(built by `scripts/build_panels.py`) |\n")
 
 
-def lexicon_file_row(slug: str) -> str:
+def lexicon_file_row(slug: str, meta: dict | None = None) -> str:
     """The README's lexicon.txt row, when the hearing has one (with or without panels)."""
     if not (REPO / "hearings" / slug / "lexicon.txt").is_file():
         return ""
-    return "| `lexicon.txt` | The keyterms sent to Deepgram for this hearing, with their sources |\n"
+    what = "hearing" if meta is None or is_council(meta) else "meeting"
+    return f"| `lexicon.txt` | The keyterms sent to Deepgram for this {what}, with their sources |\n"
 
 
 def panels_readme_section(slug: str) -> str:
@@ -1193,7 +1297,7 @@ def hearing_card(slug: str) -> str:
     ]
     if meta.get("legistar"):
         files.append(("legistar/manifest.csv", "Legistar document list", "CSV"))
-    documents = read_documents(hdir)
+    documents = check_documents(hdir)  # --index-only reads it too: never trust an unchecked manifest
     if documents:
         files.append(("documents/manifest.csv", "Document list", "CSV"))
     opus = meta["media"]["audio_opus"]
@@ -1297,7 +1401,7 @@ def hearing_card(slug: str) -> str:
   <ul class="legend" aria-label="Chart legend">{legend}</ul>
   {chart_svg(speakers, slug)}
   {top_two_note(hdir, speakers)}
-  <p class="meta">Talk time is approximate: {esc(mixed_turns_phrase(meta))}.</p>
+  <p class="meta">Talk time is approximate because {esc(mixed_turns_phrase(meta))}.</p>
   <details>
     <summary>Chart data as a table</summary>
     <table><caption>{top_phrase(speakers)} by talk time</caption>
@@ -1494,7 +1598,7 @@ KNOWN_LIMITS_HTML = """<h2 id="limits">Known limits</h2>
 <ul>
 <li><code>[?]</code> after a name marks a low-confidence speaker label. Some hearings have short turns labeled Unidentified; each hearing&#x27;s README gives the count.</li>
 <li>Unless a hearing&#x27;s README says otherwise, witness names are spelled as the transcription heard them and have not been checked against a witness list or written testimony. Some are likely misspelled; corrections are welcome as GitHub issues.</li>
-<li>Talk time is approximate: some turns contain two voices, credited to the person named on the turn. Where a hearing records them, <code>turns.csv</code> marks them in a <code>mixed</code> column. Talk time runs from a turn&#x27;s start to its end, so it includes short pauses inside a turn.</li>
+<li>Talk time is approximate because some turns contain two voices, credited to the person named on the turn. Where a hearing records them, <code>turns.csv</code> marks them in a <code>mixed</code> column and the transcripts print <code>[more than one voice]</code> after the name. Check the video before quoting such a turn. Talk time runs from a turn&#x27;s start to its end, so it includes short pauses inside a turn.</li>
 <li>Check the video at the timestamp before quoting anyone.</li>
 <li>Timestamps count from the start of the recording, not the clock time of the hearing or meeting.</li>
 <li><strong>City board meetings</strong> (the <a href="rabrc/index.html">RABRC meetings</a>): the recordings are video calls and in-person meetings that the NYC Mayor&#x27;s Office of Operations posted. Speaker names were assigned by AI assistants and have not been reviewed by BetaNYC staff. The City has posted no official transcript of these meetings, so there is none to check ours against. <a href="rabrc/index.html#limits">More on these meetings&#x27; limits</a>.</li>
@@ -1532,6 +1636,34 @@ DICT = "lexicon/civic-dictionary/"
 def dictionary_count() -> int:
     with open(REPO / DICT / "terms.csv", encoding="utf-8", newline="") as f:
         return sum(1 for _ in csv.DictReader(f))
+
+
+# How the About page names each source in the dictionary's SOURCES.json. Several sources share a phrase
+# (three NYC Open Data datasets). None marks a source of spelling words only (words.txt), not of terms.
+# A source missing here is named by its own "name", so a new source is never left out.
+DICT_SOURCE_PHRASES = {
+    "agencies": "NYC Open Data",
+    "greenbook": "NYC Open Data",
+    "neighborhoods": "NYC Open Data",
+    "checkbook": "the Comptroller&#x27;s Checkbook NYC",
+    "council": "the Council&#x27;s Legistar records",
+    "nys": "NYS Open Legislation",
+    "rabrc": "the Report and Advisory Board Review Commission&#x27;s meeting records",
+    "charter-code-rules": None,
+    "pdd-1993-reviewed": None,
+}
+
+
+def dictionary_sources() -> str:
+    """The About page's list of the dictionary's term sources, from SOURCES.json, so it stays right when
+    a source is added."""
+    sources = read_json(REPO / DICT / "SOURCES.json")
+    phrases = []
+    for key, src in sources.items():
+        phrase = DICT_SOURCE_PHRASES[key] if key in DICT_SOURCE_PHRASES else esc(src.get("name", key))
+        if phrase and phrase not in phrases:
+            phrases.append(phrase)
+    return phrases[0] if len(phrases) == 1 else ", ".join(phrases[:-1]) + " and " + phrases[-1]
 
 
 def build_about() -> None:
@@ -1574,7 +1706,7 @@ def build_about() -> None:
 {to_top()}
 
 <h2 id="dictionary">The transcription dictionary</h2>
-<p class="lede">The NYC civic dictionary is a list of {dictionary_count():,} New York City civic names spelled the way the City spells them: agencies and their acronyms, job titles, Council Members, committees, State legislators, community boards and neighborhoods. Every term comes from a named public source: NYC Open Data, the Comptroller&#x27;s Checkbook NYC, the Council&#x27;s Legistar records and NYS Open Legislation.</p>
+<p class="lede">The NYC civic dictionary is a list of {dictionary_count():,} New York City civic names spelled the way the City spells them: agencies and their acronyms, job titles, Council Members, committees, State legislators, community boards and neighborhoods. Every term comes from a named public source: {dictionary_sources()}.</p>
 <p class="lede">We use it to pick the names a transcription tool should listen for at each hearing, and to check spellings. It is a list to pick from, never a list to send whole: a tool given a name that is not in the room can put it in someone&#x27;s mouth. So only the names of the people and organizations at a hearing go into that hearing&#x27;s list.</p>
 <ul class="lede links">
 <li><a href="{esc(repo_blob(DICT + 'README.md'))}">README</a>: what each file holds, the sources, and how to refresh it.</li>
@@ -1652,7 +1784,7 @@ function apply(){const terms=q.value.toLowerCase().split(/\\s+/).filter(Boolean)
  items.forEach(it=>{const ok=(!b||it.body===b)&&terms.every(t=>it.text.includes(t));it.r.hidden=!ok;if(it.c)it.c.hidden=!ok;if(ok)n++});
  st.textContent=(terms.length||b)?`Showing ${n} of ${items.length} hearings and meetings.`:'';
  const u=new URLSearchParams();if(q.value)u.set('q',q.value);if(b)u.set('body',b);
- history.replaceState(null,'',u.toString()?'?'+u:location.pathname)}
+ history.replaceState(null,'',(u.toString()?'?'+u:location.pathname)+location.hash)}
 q.addEventListener('input',apply);radios.forEach(r=>r.addEventListener('change',apply));
 q.form.addEventListener('submit',e=>{e.preventDefault();apply()});
 const p=new URLSearchParams(location.search),v=p.get('q'),b=p.get('body');
@@ -1686,7 +1818,7 @@ def build_index() -> None:
         sync_readme_wordclouds(s)
     cards = "\n".join(hearing_card(s) for s in slugs)
     body = f"""<h1>{SITE_NAME}</h1>
-<p class="lede">Searchable transcripts, speaker data, captions and documents for New York City Council hearings and City board meetings, free to download and reuse. Each one has a plain-text transcript, a table of every speaker turn with timestamps, word-level timings, captions, a speaker list, and its documents: for a Council hearing, the Legistar documents that were before the Council; for a board meeting, what the City posted with the recording. Use them to read, quote (after checking the video), search, or chart who said what.</p>
+<p class="lede">Searchable transcripts, speaker data, captions and documents for New York City Council hearings and City board meetings, free to download and reuse. Each one has a plain-text transcript, a table of every speaker turn with timestamps, word-level timings, captions, a speaker list, and any documents: for a Council hearing, the Legistar documents that were before the Council; for a board meeting, what the City posted with the recording. Use them to read, quote (after checking the video), search, or chart who said what.</p>
 <p class="lede">The board meetings so far are those of the City&rsquo;s <a href="{RABRC_PAGE}">Report and Advisory Board Review Commission (RABRC)</a>, which reviews the reports and advisory boards that City law requires.</p>
 <p class="lede">Published by <a href="https://beta.nyc/">BetaNYC</a>. Source code and full history: <a href="https://github.com/BetaNYC/hearings-transcripts">github.com/BetaNYC/hearings-transcripts</a>.</p>
 <p class="lede">These are machine transcripts, not an official record of the Council or of any City board. See <a href="about.html#how">how they were made</a> and their <a href="about.html#limits">known limits</a>.</p>
@@ -1717,23 +1849,47 @@ def build_hearing(a: argparse.Namespace) -> None:
     meta = read_json(Path(a.meta))
     check_meta(meta)
     out = REPO / "hearings" / meta["slug"]
+    leg = (a.legistar_pre_readme, a.legistar_pre_dir, a.legistar_post_json, a.legistar_post_dir)
+    # Everything that can refuse the build does so here, before the first file is written.
+    pre_readme, pre_dir, post_json, post_dir = (Path(x) if x else None for x in leg)
+    if any(leg):
+        if not meta.get("legistar"):
+            die("--legistar-* options need a legistar event in the meta")
+        if not pre_dir:
+            die("--legistar-* options need --legistar-pre-dir")
+        if not pre_readme and not (pre_dir / "manifest.csv").is_file():
+            die(f"{pre_dir} has no manifest.csv (fetch_legistar.py writes one); else give --legistar-pre-readme")
+        if post_json and not post_dir:
+            die("--legistar-post-json needs --legistar-post-dir")
+        if post_dir and not post_json and not (post_dir / "manifest.csv").is_file():
+            die(f"{post_dir} has no manifest.csv (fetch_legistar.py writes one); else give --legistar-post-json")
+    else:
+        check_not_hosted(meta, out, read_manifest(out))
+    documents = check_documents(out)
     dg = read_json(Path(a.deepgram))
     labels = read_json(Path(a.labels))
-    turns = build_turns(dg, labels, Path(a.transcript), Path(a.transcript_clean))
+    turns = build_turns(dg, labels, Path(a.transcript), Path(a.transcript_clean), role_fixes(meta))
+    t_unedited = render_transcript(Path(a.transcript).read_text(encoding="utf-8"), turns, meta)
+    t_clean = render_transcript(Path(a.transcript_clean).read_text(encoding="utf-8"), turns, meta)
+    panels = read_json(Path(a.panels)) if a.panels else None
+    if panels is not None:
+        check_panels(panels, len(turns))
+    if a.audio_opus and Path(a.audio_opus).stat().st_size >= MAX_FILE_BYTES:
+        die(f"{a.audio_opus} is {Path(a.audio_opus).stat().st_size} bytes; GitHub refuses files over 100 MB")
     words = build_words(turns)
     cues = build_cues(turns)
     speakers = build_speakers(turns)
     log("parsed", turns=len(turns), words=len(words), cues=len(cues), speakers=len(speakers))
 
-    tdir = out / "transcript"
-    tdir.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(a.transcript, tdir / "transcript.txt")
-    shutil.copyfile(a.transcript_clean, tdir / "transcript-clean.txt")
     fields = turn_fields(meta)
     if MIXED_FIELD in fields:
         n_mixed = sum(t[MIXED_FIELD] for t in turns)
         if n_mixed != meta["mixed_turns"]:
             die(f"meta mixed_turns is {meta['mixed_turns']}, but {n_mixed} labels are marked {MIXED_MARK!r}")
+    tdir = out / "transcript"
+    tdir.mkdir(parents=True, exist_ok=True)
+    write_text(tdir / "transcript.txt", t_unedited)
+    write_text(tdir / "transcript-clean.txt", t_clean)
     pub = [public_turn(t, fields) for t in turns]
     write_csv(tdir / "turns.csv", fields,
               [{k: (str(v).lower() if isinstance(v, bool) else v) for k, v in r.items()} for r in pub])
@@ -1744,35 +1900,19 @@ def build_hearing(a: argparse.Namespace) -> None:
 
     if a.audio_opus:
         src = Path(a.audio_opus)
-        if src.stat().st_size >= MAX_FILE_BYTES:
-            die(f"{src} is {src.stat().st_size} bytes; GitHub refuses files over 100 MB")
         dst = out / meta["media"]["audio_opus"]["path"]
         dst.parent.mkdir(parents=True, exist_ok=True)
         if not dst.exists() or dst.stat().st_size != src.stat().st_size:
             shutil.copyfile(src, dst)
     write_text(out / "media" / "README.md", media_readme(meta))
 
-    if a.panels:
-        panels = read_json(Path(a.panels))
-        check_panels(panels, len(turns))
+    if panels is not None:
         write_text(out / "panels.json", json.dumps(panels, ensure_ascii=False, indent=2) + "\n")
 
-    leg = (a.legistar_pre_readme, a.legistar_pre_dir, a.legistar_post_json, a.legistar_post_dir)
     if any(leg):
-        pre_readme, pre_dir, post_json, post_dir = (Path(x) if x else None for x in leg)
-        if not pre_dir:
-            die("--legistar-* options need --legistar-pre-dir")
-        if not pre_readme and not (pre_dir / "manifest.csv").is_file():
-            die(f"{pre_dir} has no manifest.csv (fetch_legistar.py writes one); else give --legistar-pre-readme")
-        if post_json and not post_dir:
-            die("--legistar-post-json needs --legistar-post-dir")
-        if post_dir and not post_json and not (post_dir / "manifest.csv").is_file():
-            die(f"{post_dir} has no manifest.csv (fetch_legistar.py writes one); else give --legistar-post-json")
         manifest = build_legistar(meta, out, pre_readme, pre_dir, post_json, post_dir)
     else:
         manifest = read_manifest(out)
-        check_not_hosted(meta, out, manifest)
-    documents = check_documents(out)
 
     conf = {c: sum(t["confidence"] == c for t in turns) for c in VALID_CONFIDENCE}
     stats = {"turns": len(turns), "speakers": len(speakers), "words": len(words),
@@ -1785,7 +1925,7 @@ def build_hearing(a: argparse.Namespace) -> None:
         stats["documents"] = sum(is_hosted(d) for d in documents)
     hearing = {**meta, "stats": stats,
                "license": {"data": "CC-BY-4.0 (BetaNYC's transcripts, labels and exports)",
-                           "public_records": public_records_line(meta)}}
+                           "public_records": public_records_line(meta, documents)}}
     write_text(out / "hearing.json", json.dumps(hearing, ensure_ascii=False, indent=2) + "\n")
     write_text(out / "README.md", hearing_readme(meta, stats, speakers, manifest, documents))
 

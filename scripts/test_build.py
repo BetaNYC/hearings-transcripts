@@ -7,16 +7,22 @@ from __future__ import annotations
 
 import csv
 import functools
+import html
 import http.server
 import json
+import os
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 import threading
 import unittest
 import urllib.parse
 import urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_hearing as bh
@@ -131,7 +137,7 @@ class UnitTests(unittest.TestCase):
         council = bh.hearing_readme(meta, meta["stats"], speakers, manifest)
         self.assertNotIn("`board-member`", council)
         board = bh.hearing_readme(meta, meta["stats"], speakers + [{"category": "board-member"}], manifest)
-        self.assertIn("| `board-member` | Board member | 1 |", board)
+        self.assertIn("| `board-member` | Board or advisory member | 1 |", board)
 
     def test_readmes_rebuild_unchanged(self):
         """Every published hearing's README is exactly what hearing_readme() writes from its
@@ -483,6 +489,21 @@ class AboutAndMenuTests(unittest.TestCase):
             n = sum(1 for _ in csv.DictReader(f))
         self.assertIn(f"list of {n:,} New York City civic names", (REPO / "about.html").read_text(encoding="utf-8"))
 
+    def test_dictionary_sources_follow_sources_json(self):
+        """QA content S9: the About page names the dictionary's term sources from SOURCES.json, so a new
+        source (the RABRC records, #54) shows up when the page is rebuilt, in either merge order."""
+        about = (REPO / "about.html").read_text(encoding="utf-8")
+        self.assertIn(f"Every term comes from a named public source: {bh.dictionary_sources()}.</p>", about)
+        real = bh.read_json(REPO / "lexicon/civic-dictionary/SOURCES.json")
+        fake = {**real, "rabrc": {"name": "RABRC meeting records"}, "zz-new": {"name": "A <new> source"}}
+        with mock.patch.object(bh, "read_json", return_value=fake):
+            text = bh.dictionary_sources()
+        self.assertTrue(text.startswith("NYC Open Data, the Comptroller&#x27;s Checkbook NYC"), text)
+        self.assertIn("the Report and Advisory Board Review Commission&#x27;s meeting records", text)
+        self.assertTrue(text.endswith(" and A &lt;new&gt; source"), text)  # an unknown source is named, escaped
+        self.assertEqual(text.count("NYC Open Data"), 1)
+        self.assertNotIn("Charter", text)  # words-only sources are not term sources
+
     def test_about_relative_links_resolve(self):
         for link in relative_links((REPO / "about.html").read_text(encoding="utf-8")):
             self.assertTrue((REPO / link).is_file(), link)
@@ -558,6 +579,8 @@ class AboutAndMenuTests(unittest.TestCase):
         self.assertIn("(!b||it.body===b)&&terms.every(t=>it.text.includes(t))", text)
         self.assertIn("u.set('body',b)", text)
         self.assertIn("radios.forEach(r=>r.addEventListener('change',apply))", text)
+        # A shared link keeps its card anchor (QA code N1).
+        self.assertIn("history.replaceState(null,'',(u.toString()?'?'+u:location.pathname)+location.hash)", text)
         # Touch targets: each choice is at least 44px tall.
         self.assertIn("form.search .body-filter label { display:inline-flex; align-items:center; gap:6px; min-height:44px;", text)
 
@@ -589,6 +612,96 @@ class AboutAndMenuTests(unittest.TestCase):
                                       "betanyc-wordmark-blue.svg", "favicon.svg"})
         for name, digest in table.items():
             self.assertEqual(hashlib.sha256((tdir / name).read_bytes()).hexdigest(), digest, name)
+
+def headless_browser() -> str | None:
+    """A headless Chromium already on this machine, or None. Nothing is installed: CHROME_BIN, then a
+    browser on PATH (GitHub's Ubuntu runners have google-chrome), then Playwright's cached headless shell."""
+    if os.environ.get("CHROME_BIN"):
+        return os.environ["CHROME_BIN"]
+    for name in ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "chrome-headless-shell"):
+        if shutil.which(name):
+            return shutil.which(name)
+    for cache in (Path.home() / "Library/Caches/ms-playwright", Path.home() / ".cache/ms-playwright"):
+        found = sorted(cache.glob("chromium_headless_shell-*/*/chrome-headless-shell"))
+        if found:
+            return str(found[-1])
+    return None
+
+
+# Appended to a copy of index.html: runs after the page's own DOMContentLoaded handler and writes what
+# a person would see into the DOM, which --dump-dom prints. `act` (read before the page rewrites the URL)
+# clicks that Body radio first.
+PROBE = """<script>const act=new URLSearchParams(location.search).get('act');document.addEventListener('DOMContentLoaded',()=>{
+if(act!==null){const r=document.querySelector('input[name=body][value="'+act+'"]');r.checked=true;r.dispatchEvent(new Event('change'))}
+const rows=[...document.querySelectorAll('table.toc tbody tr')],cards=[...document.querySelectorAll('article.card[data-body]')];
+const o=document.createElement('pre');o.id='probe';o.textContent=JSON.stringify({
+ status:document.getElementById('site-q-status').textContent,shown:rows.filter(r=>!r.hidden).map(r=>r.dataset.body),
+ cards:cards.filter(c=>!c.hidden).length,fieldset:!document.getElementById('site-body').hidden,
+ q:document.getElementById('site-q').value,url:location.search+location.hash});document.body.append(o)})</script>"""
+
+
+@unittest.skipUnless(headless_browser(), "no headless Chromium on this machine (set CHROME_BIN to run)")
+class FilterInABrowser(unittest.TestCase):
+    """QA code N2: the search box and Body filter, run by a real browser, not read as source text."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.page = Path(cls.tmp.name) / "index.html"
+        cls.page.write_text((REPO / "index.html").read_text(encoding="utf-8").replace("</body>", PROBE + "</body>"),
+                            encoding="utf-8")
+        cls.kinds = [bh.body_kind(json.loads((REPO / "hearings" / s / "hearing.json").read_text(encoding="utf-8")))
+                     for s in bh.hearing_slugs()]
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def run_page(self, query: str) -> dict:
+        profile = Path(self.tmp.name) / "profile"
+        cmd = [headless_browser(), "--headless", "--disable-gpu", "--no-sandbox", f"--user-data-dir={profile}",
+               "--virtual-time-budget=5000", "--dump-dom", self.page.as_uri() + query]
+        out = subprocess.run(cmd, capture_output=True, text=True, timeout=60, check=False).stdout
+        m = re.search(r'<pre id="probe">(.*?)</pre>', out, re.DOTALL)
+        self.assertIsNotNone(m, f"the page did not run: {out[:300]!r}")
+        return json.loads(html.unescape(m.group(1)))
+
+    def test_no_filter_shows_everything(self):
+        r = self.run_page("")
+        self.assertEqual(len(r["shown"]), len(self.kinds))
+        self.assertEqual(r["cards"], len(self.kinds))
+        self.assertEqual(r["status"], "")
+        self.assertTrue(r["fieldset"])  # the script reveals the radios
+
+    def test_body_from_the_url(self):
+        r = self.run_page("?body=RABRC")
+        self.assertEqual(r["shown"], ["RABRC"] * self.kinds.count("RABRC"))
+        self.assertEqual(r["cards"], self.kinds.count("RABRC"))
+        self.assertEqual(r["status"], f"Showing {self.kinds.count('RABRC')} of {len(self.kinds)} hearings and meetings.")
+
+    def test_body_and_search_together(self):
+        r = self.run_page("?body=Council&q=311")
+        self.assertEqual(r["shown"], ["Council"])
+        self.assertEqual(r["q"], "311")
+        self.assertEqual(self.run_page("?q=xyzzy")["shown"], [])
+
+    def test_unknown_body_is_ignored(self):
+        r = self.run_page("?body=bogus")
+        self.assertEqual(len(r["shown"]), len(self.kinds))
+        self.assertEqual(r["status"], "")
+
+    def test_fragment_survives(self):
+        r = self.run_page("?q=ai#h-2026-10-16-technology-ai")
+        self.assertEqual(r["url"], "?q=ai#h-2026-10-16-technology-ai")
+
+    def test_clicking_a_radio(self):
+        r = self.run_page("?act=RABRC#h-2022-03-31-rabrc")
+        self.assertEqual(r["shown"], ["RABRC"] * self.kinds.count("RABRC"))
+        self.assertEqual(r["url"], "?body=RABRC#h-2022-03-31-rabrc")
+        r = self.run_page("?body=RABRC&act=")  # back to All
+        self.assertEqual(len(r["shown"]), len(self.kinds))
+        self.assertEqual(r["url"], "")
+
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *args):

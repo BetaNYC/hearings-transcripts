@@ -24,7 +24,7 @@ quoting anyone.
 | `speakers.csv` | One row per speaker: `speaker_name, speaker_role, category, turns, talk_seconds, first_heard_hms` |
 | `documents/` | 2 documents copied from the meeting's source page plus `manifest.csv`: each document's kind, title, source URL, last-modified time (when known) and the day BetaNYC copied it. 1 more is listed in `manifest.csv` and links to the source instead of being copied here, for the reason in its `note` column |
 | `media/` | Pointers to the video and the full-quality MP3 (the 16 kbps Opus audio is not published yet) |
-| `lexicon.txt` | The keyterms sent to Deepgram for this hearing, with their sources |
+| `lexicon.txt` | The keyterms sent to Deepgram for this meeting, with their sources |
 
 Times are seconds from the start of the recording (00:00:00 is the first frame,
 not 2:00 PM).
@@ -39,13 +39,8 @@ Speaker categories (derived from the role, see the repository README for the rul
 
 | Category | Meaning | Speakers |
 |---|---|---|
-| `board-member` | Board member | 6 |
-| `council` | Council Member or Speaker | 0 |
-| `council-staff` | Council staff | 0 |
+| `board-member` | Board or advisory member | 6 |
 | `city-official` | City official | 3 |
-| `state-or-other-elected` | State or other elected | 0 |
-| `ai-company` | AI company | 0 |
-| `witness` | Other witness | 0 |
 | `unidentified` | Unidentified | 1 |
 
 ## Known gaps
@@ -60,8 +55,8 @@ Speaker categories (derived from the role, see the repository README for the rul
 - The clean verbatim copy edit was AI-assisted: fillers, stutters and false starts removed; punctuation, spelling and number formatting fixed; and words the transcription clearly misheard, including names, corrected. Speaker labels and timestamps are unchanged. The build checks that every turn's
   timestamp and speaker label match the unedited transcript, which is kept alongside in every
   export.
-- Talk time is approximate: 6 turns contain two voices. It runs from each turn's start to its end, so it
-  includes short pauses (under 5 seconds) inside a turn. They are marked `mixed` in `turns.csv`; check the video before quoting one of them.
+- Talk time is approximate because 6 turns contain two voices. It runs from each turn's start to its end, so it
+  includes short pauses (under 5 seconds) inside a turn. They are marked `mixed` in `turns.csv` and `[more than one voice]` after the name in the transcripts; check the video before quoting one of them.
 - The video has not been uploaded to the Internet Archive yet.
 - The full-quality MP3 has not been published as a GitHub Release yet.
 - The small Opus audio file has not been published yet.
