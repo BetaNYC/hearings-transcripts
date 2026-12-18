@@ -657,6 +657,18 @@ def build(slug: str, cfg: dict) -> None:
     log("gallery_written", slug=slug, groups=len(gcards), people=len(pcards))
 
 
+def skipped_by_default(slug: str) -> bool:
+    """A City board meeting (hearing.json body_kind set, not "Council") gets word clouds only when it
+    has its own scripts/meta/<slug>-wordclouds.json: the default groups are the Council's."""
+    hearing = json.loads((REPO / "hearings" / slug / "hearing.json").read_text(encoding="utf-8"))
+    if hearing.get("body_kind", "Council") == "Council":
+        return False
+    if (REPO / "scripts" / "meta" / f"{slug}-wordclouds.json").is_file():
+        return False
+    log("skipped", slug=slug, reason="board meeting without its own word-cloud config")
+    return True
+
+
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--slug", action="append", help="hearing slug (repeatable); default: every hearing")
@@ -665,7 +677,8 @@ def main(argv: list[str] | None = None) -> None:
     a = ap.parse_args(argv)
     if a.config and not Path(a.config).is_file():
         die(f"config missing: {a.config}")
-    slugs = a.slug or sorted(p.parent.parent.name for p in (REPO / "hearings").glob("*/transcript/turns.csv"))
+    slugs = a.slug or [s for s in sorted(p.parent.parent.name for p in (REPO / "hearings").glob("*/transcript/turns.csv"))
+                       if not skipped_by_default(s)]
     if not slugs:
         die("no hearings with transcript/turns.csv")
     for slug in slugs:

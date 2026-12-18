@@ -149,9 +149,16 @@ class DocumentErrors(SiteCase):
             bh.read_documents(self.h)
 
 
+def council_slugs() -> list[str]:
+    """The published Council hearings (the RABRC meetings, issue #51, have documents/ on purpose)."""
+    return [s for s in bh.hearing_slugs()
+            if bh.is_council(json.loads((bh.REPO / "hearings" / s / "hearing.json").read_text(encoding="utf-8")))]
+
+
 class CouncilHearingsUnchanged(unittest.TestCase):
     def test_published_hearings_have_no_documents_folder(self):
-        for slug in bh.hearing_slugs():
+        self.assertEqual(len(council_slugs()), 8)
+        for slug in council_slugs():
             self.assertEqual(bh.read_documents(bh.REPO / "hearings" / slug), [], slug)
 
     def test_council_license_line(self):
@@ -160,7 +167,8 @@ class CouncilHearingsUnchanged(unittest.TestCase):
         for slug in bh.hearing_slugs():
             h = json.loads((bh.REPO / "hearings" / slug / "hearing.json").read_text(encoding="utf-8"))
             self.assertEqual(bh.public_records_line(h), h["license"]["public_records"], slug)
-            self.assertIn("Legistar documents", h["license"]["public_records"], slug)
+            if slug in council_slugs():
+                self.assertIn("Legistar documents", h["license"]["public_records"], slug)
 
 
 if __name__ == "__main__":

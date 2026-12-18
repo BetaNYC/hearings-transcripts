@@ -22,6 +22,21 @@ What's changed: every change a reader would notice, newest first, is in [`WHATS-
 | 2026-04-29 | Committee on Women and Gender Equity, jointly with the Committee on Technology | Oversight - Protections against harassment in digital and physical spaces for women and gender expansive people | [`hearings/2026-04-29-technology-protections-against-harassment-digital/`](hearings/2026-04-29-technology-protections-against-harassment-digital/) |
 | 2026-03-18 | Committee on Technology | Preliminary Budget Hearing - Technology | [`hearings/2026-03-18-technology-preliminary-budget-hearing-technology/`](hearings/2026-03-18-technology-preliminary-budget-hearing-technology/) |
 | 2026-03-02 | Committee on Technology | Oversight - Facial Recognition Technology and the Collection of Biometric Data | [`hearings/2026-03-02-technology-facial-recognition-technology-collection/`](hearings/2026-03-02-technology-facial-recognition-technology-collection/) |
+| 2024-12-13 | Report and Advisory Board Review Commission (RABRC) | Public Meeting #15 | [`hearings/2024-12-13-rabrc/`](hearings/2024-12-13-rabrc/) |
+| 2023-06-15 | Report and Advisory Board Review Commission (RABRC) | Public Meeting #14 | [`hearings/2023-06-15-rabrc/`](hearings/2023-06-15-rabrc/) |
+| 2023-01-11 | Report and Advisory Board Review Commission (RABRC) | Public Meeting #13 | [`hearings/2023-01-11-rabrc/`](hearings/2023-01-11-rabrc/) |
+| 2022-07-13 | Report and Advisory Board Review Commission (RABRC) | Public Meeting #11 | [`hearings/2022-07-13-rabrc/`](hearings/2022-07-13-rabrc/) |
+| 2022-03-31 | Report and Advisory Board Review Commission (RABRC) | Public Meeting #10 | [`hearings/2022-03-31-rabrc/`](hearings/2022-03-31-rabrc/) |
+| 2021-12-10 | Report and Advisory Board Review Commission (RABRC) | 2021 Public Hearing | [`hearings/2021-12-10-rabrc/`](hearings/2021-12-10-rabrc/) |
+| 2021-07-28 | Report and Advisory Board Review Commission (RABRC) | Public Meeting #9 | [`hearings/2021-07-28-rabrc/`](hearings/2021-07-28-rabrc/) |
+| 2021-05-19 | Report and Advisory Board Review Commission (RABRC) | Public Meeting #8 | [`hearings/2021-05-19-rabrc/`](hearings/2021-05-19-rabrc/) |
+| 2021-01-27 | Report and Advisory Board Review Commission (RABRC) | 2020 Public Hearing | [`hearings/2021-01-27-rabrc/`](hearings/2021-01-27-rabrc/) |
+
+The RABRC rows are public meetings of the City's Report and Advisory Board Review Commission
+(NYC Charter § 1113), from the commission's page on nyc.gov. They are not Council hearings. Their
+speaker names were assigned by AI assistants from roll calls, on-screen name labels and the
+meetings' documents, and have not been reviewed by BetaNYC staff. Their folders have no panel,
+word-cloud or "What the City said" pages, and their audio is not published yet.
 
 BetaNYC's executive director, Noel Hidalgo, testified at the 2026-10-05 hearing; his testimony is transcribed and labeled the same way as everyone else's.
 

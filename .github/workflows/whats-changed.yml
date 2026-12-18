@@ -62,3 +62,6 @@ jobs:
 
       - name: City board meeting documents (documents/manifest.csv)
         run: python3 -m unittest scripts/test_board_documents.py -v
+
+      - name: RABRC meetings (complete folders, valid manifests, AI-assigned names said on every page)
+        run: python3 -m unittest scripts/test_rabrc_meetings.py -v

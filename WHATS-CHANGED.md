@@ -7,6 +7,12 @@ This page lists the changes to BetaNYC's NYC Council hearing transcripts that a 
 
 These are machine transcripts, not an official record of the Council. To report a wrong name, a wrong word or a missing document, email [lab@beta.nyc](mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20transcripts) (no account needed) or, if you have a GitHub account, [open an issue](https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml). Both ways are on the [About page](https://betanyc.github.io/hearings-transcripts/about.html#corrections).
 
+## 2026-12-18: Nine meetings of the City's Report and Advisory Board Review Commission
+
+- **Tags:** Data, Site
+- **What changed:** Transcripts of nine recorded public meetings of the Report and Advisory Board Review Commission (RABRC), from January 2021 to December 2024. Set up by NYC Charter § 1113, the commission reviews the reports and advisory boards that City law requires and can waive the ones it finds outdated. Each meeting has transcripts, speaker data and the documents the Mayor's Office of Operations posted with it: meeting decks, testimony, waiver determinations and resolutions. These are the first meetings here that are not Council hearings. AI assistants assigned the speaker names from roll calls, on-screen name labels and the meeting documents. BetaNYC staff have not reviewed them, and each meeting's page says so. Names we are unsure of show [?]. The audio is not published yet.
+- **More detail:** [The meetings](https://betanyc.github.io/hearings-transcripts/) · [Issue](https://github.com/BetaNYC/hearings-transcripts/issues/51)
+
 ## 2026-12-11: The March 18 budget hearing video now plays on the Internet Archive
 
 - **Tags:** Site

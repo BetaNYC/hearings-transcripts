@@ -1,0 +1,213 @@
+NYC Report and Advisory Board Review Commission (RABRC, Charter § 1113), meeting of 2023-01-11
+Recording: nyc.gov RABRC page (copy of 2026-12-17). Transcript: Deepgram Nova-3 with diarization, generated 2026-12-17. Timestamps are video time.
+Speaker names assigned by AI assistants from self-introductions, roll calls and the meeting's documents; not reviewed by staff. [?] = low confidence.
+Machine transcript: not an official record; check against the video before quoting.
+
+
+[00:00:01] Unidentified [?]: Hello... Meeting is being recorded.
+
+[00:00:06] Dan Steinberg (RABRC Chair, Mayor's Office of Operations): Hi, everyone. Welcome to today's meeting of the Report and Advisory Board Review Commission, RABRC. I'm Dan Steinberg, Director of the Mayor's Office of Operations and Chair of the Commission. As a reminder, RABRC's mission is to review the City's reporting and advisory board meeting requirements for their utility, relevance and value, with the goal of waiving outdated requirements and improving government efficiency. And, as a reminder, the Commission had been dormant for some time, so we're very grateful for all the work that so many people put in to revitalizing it. We had to make up for lost time, which meant that we had a very healthy universe of reports to scrutinize. And so grateful to the agencies that partnered with us, and particularly to the commissioners who were our partners in assessing the merits of the reports. So, we're meeting today in a virtual format. The participants have been muted upon joining the meeting. If you dialed into the meeting by phone, you can unmute by pressing *6. In compliance with the Open Meetings Law, we're recording the meeting, and we'll publish the recording online. We kindly ask that any members of the public joining today's meeting remain muted until the public comment period. So with that, we'd like the commissioners to introduce themselves. Maybe we could start with our partners at the City Council.
+
+[00:01:31] Brad Reid (RABRC member, City Council): Brad Reid, City Council appointee. Rose Martinez, City Council appointee. And Jack Storey, City Council appointee.
+
+[00:01:44] Dan Steinberg (RABRC Chair, Mayor's Office of Operations): Thank you. How about Law Department?
+
+[00:01:51] Julia Lichtenstein (RABRC member, Law Department): Hi. Julia Lichtenstein from the Law Department.
+
+[00:01:55] Dan Steinberg (RABRC Chair, Mayor's Office of Operations): Thank you, Julia. From OTI, formerly known as DoITT.
+
+[00:02:01] Stacy Gardener (RABRC member, OTI): Hi. I'm Stacy Gardener, Senior Director of External Affairs for the Office of Tech and Innovation.
+
+[00:02:07] Dan Steinberg (RABRC Chair, Mayor's Office of Operations): Thank you, Stacy. And from OMB.
+
+[00:02:11] Deborah Cohen (RABRC member, OMB): Hi. I'm Deborah Cohen, delegate for the Budget Director.
+
+[00:02:15] Dan Steinberg (RABRC Chair, Mayor's Office of Operations): Thanks, Deborah. And finally, I see we have at least one of our advisory members. Our commissioner, DORIS, is here. Do you mind introducing yourself?
+
+[00:02:25] Pauline Toole (RABRC advisory member, DORIS): Hi. Pauline Toole, Commissioner at the Department of Records and Information Services.
+
+[00:02:31] Dan Steinberg (RABRC Chair, Mayor's Office of Operations): Thank you so much for joining voluntarily. We rely a lot on DORIS' assiduous archiving and reporting on reports. So thank you. And Chief Efficiency Officer Melanie La Rocca is also an onboarding member. Are you out there, Melanie? Okay. No problem. All right. So thank you, commissioners. Before I make opening remarks, our first order of business is voting on a resolution acknowledging the ongoing state of emergency and authorizing us to hold the meeting virtually. Would the Law Department like to make any additional comments on that front?
+
+[00:03:13] Julia Lichtenstein (RABRC member, Law Department): Nope. I think you've introduced the issue properly.
+
+[00:03:17] Ryan Joel (Mayor's Office of Operations staff): Okay. Great. Thanks, Dan. I'll just go ahead and share screen. Give me one moment to pull up the resolution, and then we'll conduct a vote.
+
+[00:03:39] Ryan Joel (Mayor's Office of Operations staff): Okay. So jumping a bit ahead in introductions, Ryan Joel, Mayor's Office of Operations. I'm going to be guiding us through a few votes today. So this vote on the resolution to hold this meeting virtually, it's shared here on your screen. I'm not going to read the full text, since the text was provided to Commission members beforehand. But the vote for this resolution will just simply be a yes or no on adopting the resolution, and I'll call the roll of everyone on the Commission. Commission members only; we won't be recording votes for advisory members. So first up, Dan Steinberg, Mayor's Office of Operations. Yes or no on this resolution? Thanks. Bradley Reid, City Council. Yes. Rose Martinez, City Council. Yes. Jack Storey, City Council.
+
+[00:04:33] Jack Storey (RABRC member, City Council): Yes.
+
+[00:04:34] Ryan Joel (Mayor's Office of Operations staff): Julia Lichtenstein, Law Department. Yes. Stacy Gardener, OTI? Yes. And Deborah Cohen, OMB.
+
+[00:04:47] Deborah Cohen (RABRC member, OMB): Yes.
+
+[00:04:48] Ryan Joel (Mayor's Office of Operations staff): Great. So resolution passes with a vote of seven.
+
+[00:04:53] Dan Steinberg (RABRC Chair, Mayor's Office of Operations): Thanks, Dan. I'll pass it back to you. Thank you, Ryan. So this is the Commission's fourth meeting of the 2022–2023 RABRC cycle. Operations kicked off the cycle last spring by requesting agencies submit candidates for report waivers. And since then, we've held three meetings where we previewed all 62 candidates for waiver and collected commissioner feedback. We also reached out to agencies for follow-up, and conducted a robust outreach campaign to solicit testimony from public interest groups that work on issues related to the candidates for waiver. These include Reinvent Albany, who's here today, and we're very glad to see them, Building and Construction Trades Council, Citizens Union, Greater New York Chamber of Commerce, Association for Better New York, New York Public Interest Research Group, among others. And we did receive feedback from two groups, Reinvent Albany and the Building and Construction Trades Council. We really do appreciate input from these groups. And in fact, based on their feedback, we removed votes or delayed votes on reports to allow for further consideration. So we appreciate your partnership, and we'll keep consulting you. Now we'll proceed with the main business for today's meeting, voting on the eight finalist waiver candidates for the 2022 cycle. I'll pass things off to the RABRC project team from Ops, Ryan Joel, Policy Adviser, who you've met, and Destini Hornbuckle, Senior Policy Analyst, who's done terrific work on this project.
+
+[00:06:17] Ryan Joel (Mayor's Office of Operations staff): Thank you. Hello.
+
+[00:06:20] Destini Hornbuckle (Mayor's Office of Operations staff): I'm Destini Hornbuckle, and I'll go over the work to date. So in the 2021 cycle, we were able to pass six waivers in December 2021. And then following that vote... I'm sorry for the background. I'm in the office, and someone's having a call. City Council approved four of six waivers in the April 2022 vote. And then in this current cycle, the 2022 cycle, we have three meetings, as Dan described. And in those meetings, we previewed 62 report candidates and discussed the commissioner feedback for all of those candidates. We've also been able to meet with the Office of Appointments to solicit board recommendations. And all of this work allowed us to set the agenda for today's vote and come to our eight final candidates. So we'll start to go through the candidate finalists. So out of the 62 report waiver candidates reviewed, eight are up for a vote today. Yeah. Three of which are from BIC, two from OTI, one from DOT, DOB and MOCS. And Ryan and I will go through the reports quickly and give a little background and information. So the first from BIC is the Shipboard Gambling Report. It is in the Admin Code, 20-9017. The rationale for waiver here is that the report is deemed irrelevant. When it was created, shipboard gambling was more popular, but due to different factors, this no longer is in it. The report is no longer reporting on anything that is necessary. You can go to the next. The next is a Report on Other Public Wholesale Markets, also from BIC, found in the Admin Code, 22-269. The rationale here is that the report is irrelevant and also duplicative, as the MMR contains data on criminal violations issued at the public wholesale markets. And the final BIC report is the Seafood Distribution Areas and Fulton Fish Market Report, in the Admin Code, 22-226. The rationale here is irrelevant, similar to the former report, and also duplicative, as the MMR contains data on the criminal violations issued at public wholesale markets, though it doesn't break out the Fulton Fish Market explicitly. And the next is the OTI Monthly Report on Directory Assistance Calls, which can be found in the Charter, 1075(c). This report is duplicative, as the information can be found on NYC Open Data, and it's actually updated daily. Also, the cost outweighs the benefit. It's not an effective use of resources, since the information can be found on Open Data. And I'll pass to Ryan for the next few reports.
+
+[00:09:37] Ryan Joel (Mayor's Office of Operations staff): Thanks, Destini. Can everyone hear me okay? Thumbs up, thumbs down? Okay. Thanks. Yep. As Destini mentioned, we're in the office. There's a little bit of background noise. The next report, from OTI, Monthly Report on Service Request Calls, similar reports to one Destini just discussed. Charter section 1075(b). The rationale is the same: the data underlying this report are now available on Open Data and updated automatically, so the report is duplicative. Next up, DOT Neighborhood Slow Zones Report. Ad Code section 19-177(d)(2). The rationale here is that the report is no longer relevant. Neighborhood slow zones is not a priority program for traffic safety for the City. Vision Zero is the newer framework that directs a lot of the City's traffic safety... Or sorry, traffic and pedestrian safety work. And the Vision Zero reports cover the subject matter that slow zones would generally contain. So, again, rationale for this one is irrelevant and duplicative. Next up, the DOB Article 214 Closings Report. Ad Code section 28-214.1.6. This is a report required from DOB on any building closures issued under Article 214 of the Ad Code. DOB does not use that provision of the Ad Code to issue closures of buildings. So to meet this reporting requirement, it regularly publishes a "nothing to report" letter, which does not provide utility. Instead, DOB uses Article 216 to issue closings for buildings, for a variety of policy reasons we lay out in the waiver determination notice. And finally, sorry, maybe not finally. MOCS Small Purchase Report, Ad Code section 314(b). This is a quarterly report on small purchases, and rationale for waiver for this one is that it's duplicative of data available in Checkbook NYC and PASSPort Public. That was our last one. So those are our eight reports. We'll proceed to a vote momentarily. First one to leave time for comment from any members of the public joining today's meeting. Please come off mute now.
+
+[00:12:06] Rachael Fauss (Reinvent Albany): Hi. I'm sorry. I typed in a message, but is it okay to jump in at this point? Or do you... Yeah. Go ahead. Welcome, Rachael. Okay. Hi, everyone. My name is Rachael Fauss. I'm the Senior Policy Adviser for Reinvent Albany. I know you have a written comment, and appreciated the opportunity to provide some feedback. I'd just like to make a request for your future meetings that, while we were able to see the list of final reports that you were interested in proceeding with the waivers for, I'll note that they weren't on your website. So other members of the public who weren't reached out to you specifically may not have been aware of the waivers that you were considering. I know that many of them were discussed in 2022, but I think it's helpful for meetings where you have a known agenda and materials that have been circulated in advance just to make sure you get that on your website in advance. And, again, we very much support the mission of the Reports and Advisory Board Review Committee. It's important for you all to think about how Open Data fits into your work, and it's really clear you've done that with this list. And we think that your work is part of the continuous improvement of government. So overall, we very much support your mission. And, again, thank you for the opportunity. I'm not going to speak to the individual reporting requirements, since they're in our written testimony. Thank you.
+
+[00:13:33] Ryan Joel (Mayor's Office of Operations staff): Thanks, Rachael. Any other comment from members of the public?
+
+[00:13:43] Ryan Joel (Mayor's Office of Operations staff): Okay. Thank you. So now we'll proceed to any final discussion among Commission members, and then the vote. So final call, I guess I'd say, for any comments, thoughts from any of our voting Commission members on any of the eight reports or other items.
+
+[00:14:09] Brad Reid (RABRC member, City Council): I will just jump in. I do want to thank Dan, but also Ryan, Kevin, Destini, Fiona. Literally, this stuff is not possible without all your hard work. So thank you very much.
+
+[00:14:26] Ryan Joel (Mayor's Office of Operations staff): Thank you, Brad.
+
+[00:14:29] Dan Steinberg (RABRC Chair, Mayor's Office of Operations): I'll just say we're very grateful to have a good-faith partner in the Council. As everyone knows, the Council has every ability to restore reports, and it's important to us in general to build consensus wherever possible. So we're grateful to have a real partnership on this work also.
+
+[00:14:56] Ryan Joel (Mayor's Office of Operations staff): Okay. If no other comments, then we'll go ahead and proceed with the vote. So I'll first just introduce our plan and the documents. Those of you that were on the Commission last year will be a little bit familiar with this process, so just bear with me as I pull up the documents and share screen.
+
+[00:15:27] Ryan Joel (Mayor's Office of Operations staff): Okay. So I'll just first introduce this. Can everyone see my screen with the resolution? Great. So this is the resolution that was shared before with Commission members. Again, the resolution is structurally very similar to the resolution last year. It establishes that the Commission approves, or authorizes rather, the Commission staff to finalize the proposed waiver determination, and then issue it to the Speaker of the City Council, the Mayor, the City Speaker... Or sorry, the City Clerk, and other stakeholders. And we will finalize that waiver determination notice in accordance with this tally sheet here. So Exhibit A is the tally sheet. We'll go ahead and conduct a vote on each waiver shortly, and we'll note the tally in this Exhibit A. And then Exhibit B will be the proposed waiver determination. So that's the document we've been working on, and we shared with the Commission members, that lays out the rationale for every waiver. So I'll go ahead and move to that document next. One moment.
+
+[00:16:39] Ryan Joel (Mayor's Office of Operations staff): Okay. And this is the proposed waiver determination. Again, the document that lays out the grounds for waiving each report. So in the document, it says "determination waiver." So we'll now conduct a vote. We will update this to say waiver or retain depending on the outcome of every vote. Any questions on the process from members of the Commission? Yeah. Okay. Not hearing any, so I'll just go ahead and proceed. For this vote, we're going to vote on each waiver one by one. Apologies in advance. It's going to take a little bit of time. We'll do a roll call vote as I did before. Call each Commission member by name. For this vote, we're asking you to state your vote on each report and each waiver candidate. So we'd like you to say "waive" if you want to support waiver, "retain" if you want to retain the reporting requirement, or "present" if you'd like to be recorded as present, not voting. Okay. Any additional questions? Want to pause one more time. All right. First up, we have the Shipboard Gambling Report, Ad Code section 20-9017. Dan Steinberg, Operations. Waive. Brad Reid, City Council.
+
+[00:18:02] Brad Reid (RABRC member, City Council): Waive.
+
+[00:18:03] Ryan Joel (Mayor's Office of Operations staff): Rose Martinez, City Council.
+
+[00:18:05] Rose Martinez (RABRC member, City Council): Waive.
+
+[00:18:07] Ryan Joel (Mayor's Office of Operations staff): Jack Storey, City Council. Waive. Julia Lichtenstein, Law Department.
+
+[00:18:13] Julia Lichtenstein (RABRC member, Law Department): Waive.
+
+[00:18:15] Ryan Joel (Mayor's Office of Operations staff): Stacy Gardener, OTI.
+
+[00:18:18] Stacy Gardener (RABRC member, OTI): Waive.
+
+[00:18:19] Ryan Joel (Mayor's Office of Operations staff): And Deborah Cohen, OMB.
+
+[00:18:22] Deborah Cohen (RABRC member, OMB): Waive.
+
+[00:18:24] Ryan Joel (Mayor's Office of Operations staff): Thank you. Next up, we have the Report on Other Wholesale Markets, Ad Code section 22-269. Dan. Waive. Brad. Waive. Rose.
+
+[00:18:40] Rose Martinez (RABRC member, City Council): Waive.
+
+[00:18:42] Ryan Joel (Mayor's Office of Operations staff): Jack.
+
+[00:18:43] Jack Storey (RABRC member, City Council): Waive.
+
+[00:18:44] Ryan Joel (Mayor's Office of Operations staff): Julia.
+
+[00:18:46] Julia Lichtenstein (RABRC member, Law Department): Waive.
+
+[00:18:47] Ryan Joel (Mayor's Office of Operations staff): Stacy.
+
+[00:18:49] Stacy Gardener (RABRC member, OTI): Waive.
+
+[00:18:50] Ryan Joel (Mayor's Office of Operations staff): Deb.
+
+[00:18:51] Deborah Cohen (RABRC member, OMB): Waive.
+
+[00:18:52] Ryan Joel (Mayor's Office of Operations staff): Thank you. Next up, Seafood Distribution Areas/Fulton Fish Market Report. Ad Code section 22-226. Dan? Waive. Brad? Waive. Rose?
+
+[00:19:11] Rose Martinez (RABRC member, City Council): Waive.
+
+[00:19:12] Ryan Joel (Mayor's Office of Operations staff): Jack? Waive. Julia?
+
+[00:19:16] Julia Lichtenstein (RABRC member, Law Department): Waive.
+
+[00:19:17] Ryan Joel (Mayor's Office of Operations staff): Stacy?
+
+[00:19:19] Stacy Gardener (RABRC member, OTI): Waive.
+
+[00:19:20] Ryan Joel (Mayor's Office of Operations staff): Deborah?
+
+[00:19:23] Deborah Cohen (RABRC member, OMB): Waive.
+
+[00:19:24] Ryan Joel (Mayor's Office of Operations staff): Thank you. Okay. Next up, the Monthly Report on Directory Assistance Calls, Charter section 1075(c). Dan? Waive. Brad? Waive. Rose?
+
+[00:19:42] Rose Martinez (RABRC member, City Council): Waive.
+
+[00:19:43] Ryan Joel (Mayor's Office of Operations staff): Jack? Waive. Julia?
+
+[00:19:47] Julia Lichtenstein (RABRC member, Law Department): Waive.
+
+[00:19:49] Ryan Joel (Mayor's Office of Operations staff): Stacy?
+
+[00:19:50] Stacy Gardener (RABRC member, OTI): Waive.
+
+[00:19:52] Ryan Joel (Mayor's Office of Operations staff): And Deborah?
+
+[00:19:53] Deborah Cohen (RABRC member, OMB): Waive.
+
+[00:19:54] Ryan Joel (Mayor's Office of Operations staff): Thank you. Next up, the Monthly Report on Service Request Calls, Charter section 1075(b). Dan? Waive. Brad? Waive. Rose?
+
+[00:20:11] Rose Martinez (RABRC member, City Council): Waive.
+
+[00:20:12] Ryan Joel (Mayor's Office of Operations staff): Jack? Waive. Julia?
+
+[00:20:17] Julia Lichtenstein (RABRC member, Law Department): Waive.
+
+[00:20:19] Ryan Joel (Mayor's Office of Operations staff): Stacy?
+
+[00:20:21] Stacy Gardener (RABRC member, OTI): Waive.
+
+[00:20:22] Ryan Joel (Mayor's Office of Operations staff): Deborah?
+
+[00:20:23] Deborah Cohen (RABRC member, OMB): Waive.
+
+[00:20:24] Ryan Joel (Mayor's Office of Operations staff): Thank you. And next up, the Small Purchases Report, Charter section 314(b). Dan? Waive. Brad? Waive. Rose?
+
+[00:20:40] Rose Martinez (RABRC member, City Council): Waive.
+
+[00:20:41] Ryan Joel (Mayor's Office of Operations staff): Jack? Waive. Julia?
+
+[00:20:45] Julia Lichtenstein (RABRC member, Law Department): Waive.
+
+[00:20:47] Ryan Joel (Mayor's Office of Operations staff): Stacy?
+
+[00:20:49] Stacy Gardener (RABRC member, OTI): Waive.
+
+[00:20:50] Ryan Joel (Mayor's Office of Operations staff): And Deb? Waive. Thank you. Next up, the Article 214 Closings Report, Ad Code section 28-214.1.6. Dan? Waive. Brad? Waive. Rose?
+
+[00:21:11] Rose Martinez (RABRC member, City Council): Waive.
+
+[00:21:13] Ryan Joel (Mayor's Office of Operations staff): Jack? Waive. Julia?
+
+[00:21:18] Julia Lichtenstein (RABRC member, Law Department): Waive.
+
+[00:21:19] Ryan Joel (Mayor's Office of Operations staff): Stacy?
+
+[00:21:21] Stacy Gardener (RABRC member, OTI): Waive.
+
+[00:21:23] Ryan Joel (Mayor's Office of Operations staff): And Deborah? Waive. Thank you. Almost done. Next up, the Neighborhood Slow Zones Report. Ad Code section 19-177(d)(2). Dan? Waive. Brad? Waive. Rose?
+
+[00:21:43] Rose Martinez (RABRC member, City Council): Waive.
+
+[00:21:44] Ryan Joel (Mayor's Office of Operations staff): Jack? Waive. Julia? Waive. Stacy?
+
+[00:21:50] Stacy Gardener (RABRC member, OTI): Waive.
+
+[00:21:52] Ryan Joel (Mayor's Office of Operations staff): Deborah? Waive. All right. I think I've covered them all. I want to give a moment. Destini, do we have them all? Yep. Awesome. So I'm going to ask Destini to share her screen with the final resolution. Great. Everyone see Destini's screen? Hey. We've recorded the vote tally there. All eight pass with seven votes to waive, zero to retain, zero not voting. So now we'll do a quick vote to adopt this resolution. For this vote, we'll again do a roll call, and just please say yes if you'd like to adopt the resolution, no if not. Dan Steinberg, Operations?
+
+[00:22:42] Dan Steinberg (RABRC Chair, Mayor's Office of Operations): Yes.
+
+[00:22:43] Ryan Joel (Mayor's Office of Operations staff): Brad, City Council? Yes. Rose, City Council? Yes. Jack, City Council?
+
+[00:22:51] Jack Storey (RABRC member, City Council): Yes.
+
+[00:22:53] Ryan Joel (Mayor's Office of Operations staff): Julia, Law?
+
+[00:22:55] Julia Lichtenstein (RABRC member, Law Department): Yes.
+
+[00:22:56] Ryan Joel (Mayor's Office of Operations staff): Stacy, OTI?
+
+[00:22:58] Stacy Gardener (RABRC member, OTI): Yes.
+
+[00:23:00] Ryan Joel (Mayor's Office of Operations staff): And Deborah, OMB?
+
+[00:23:01] Deborah Cohen (RABRC member, OMB): Yes.
+
+[00:23:03] Ryan Joel (Mayor's Office of Operations staff): Okay. Resolution passes with a vote of seven. All right. We'll go back to our meeting deck. One moment. All right. That concludes the vote. I'll pass it to Destini to talk us through the next steps.
+
+[00:23:28] Destini Hornbuckle (Mayor's Office of Operations staff): Yes. Thank you all for that. And just giving you an idea of what comes next. So now that we have the votes, we'll finalize the waiver determination, and the signed resolution will be submitted to the Mayor, Speaker of the Council and City Clerk. Then the City Council will have 120 days to review, and they can either approve or disapprove. If there's no disapproval of resolution, then the waivers will stand. And if Council disapproves, then the resolution would be subject to mayoral veto. So we will just keep everyone posted on that process. And then we will also be preparing for this 2023 cycle. And within that, we will first notify agencies of the outcome of the 2022 cycle, and then we'll open the 2023 agency submission form, probably in the upcoming months. And then we will also keep everyone updated on the advisory boards and any DM submissions from the outreach that we did with the Office of Appointments. Yeah. So thank you for your participation today.
+
+[00:24:33] Dan Steinberg (RABRC Chair, Mayor's Office of Operations): Thank you, Destini, and thanks to everyone for joining today's meeting. We're looking forward to continued partnership in the next cycle, including further discussion with good government groups on how to do this work as transparently as possible. And so we're very grateful for the time and effort that commissioners and agencies put in, and it's important work. And I want to thank my own staff for their fortitude in doing this so assiduously. So thank you all, and have a great afternoon.
