@@ -99,6 +99,7 @@ NOT_HOSTED_FIELDS = ["hosted", "note"]
 # ---- speaker categories ---------------------------------------------------------
 # Derived from the label's role (and name, for unidentified speakers). Documented in README.md.
 CATEGORIES = {
+    "board-member": ("Board member", "#a8326e"),  # City board meetings; first, as the meeting's own body
     "council": ("Council Member or Speaker", "#2359a8"),
     "council-staff": ("Council staff", "#5a6b80"),
     "city-official": ("City official", "#1b7a5a"),
@@ -107,6 +108,9 @@ CATEGORIES = {
     "witness": ("Other witness", "#8a6d00"),
     "unidentified": ("Unidentified", "#6f6f6f"),
 }
+# Listed in a hearing README's category table only when a speaker has it, so adding a category for
+# City board meetings leaves every Council hearing's README unchanged.
+LISTED_WHEN_PRESENT = {"board-member"}
 COUNCIL_ROLES = {"Speaker", "Council Member"}
 COUNCIL_STAFF_ROLES = {"Committee Counsel", "Sergeant-at-Arms"}
 ELECTED_ROLE_PREFIXES = ("NY State Senator", "NY State Assembly Member", "NYC Public Advocate",
@@ -122,6 +126,16 @@ CITY_AGENCY_ORGS = {"oti", "nyc cyber command / oti", "dcwp", "nyc emergency man
                     "mayor's office to end domestic and gender-based violence (endgbv)",
                     "commission on gender equity (cge)"}
 ELECTED_WITNESS_ORGS = {"ny state senate"}
+# City board meetings: a seat on the board is written "<BOARD> Chair, <appointing office>",
+# "<BOARD> member, <appointing office>" or "<BOARD> advisory member, <office>" (the office may be
+# missing when it is not known). A board member appointed from the City Council seat is Council
+# staff or a mayoral appointee, not a Council Member, so the seat never makes a speaker "council".
+BOARDS = ("RABRC",)  # Report and Advisory Board Review Commission, NYC Charter section 1113
+BOARD_SEATS = ("Chair", "member", "advisory member")
+BOARD_ROLE = re.compile(rf"^(?:{'|'.join(map(re.escape, BOARDS))}) (?:{'|'.join(BOARD_SEATS)})(?:, .+)?$")
+# City staff who present to a board without a seat on it (RABRC: the Mayor's Office of Operations
+# staffs the commission).
+CITY_STAFF_ROLES = {"Mayor's Office of Operations staff"}
 
 
 def categorize(name: str, role: str) -> str:
@@ -133,6 +147,10 @@ def categorize(name: str, role: str) -> str:
         return "council-staff"
     if role.startswith(ELECTED_ROLE_PREFIXES):
         return "state-or-other-elected"
+    if BOARD_ROLE.match(role):
+        return "board-member"
+    if role in CITY_STAFF_ROLES:
+        return "city-official"
     if role.startswith(WITNESS_PREFIX):
         org = role[len(WITNESS_PREFIX):].strip().lower()
         if org in AI_COMPANY_ORGS:
@@ -574,7 +592,8 @@ def hearing_readme(meta: dict, stats: dict, speakers: list[dict], manifest: list
     cats = {}
     for s in speakers:
         cats[s["category"]] = cats.get(s["category"], 0) + 1
-    cat_lines = "\n".join(f"| `{k}` | {CATEGORIES[k][0]} | {cats.get(k, 0)} |" for k in CATEGORIES)
+    cat_lines = "\n".join(f"| `{k}` | {CATEGORIES[k][0]} | {cats.get(k, 0)} |" for k in CATEGORIES
+                          if k not in LISTED_WHEN_PRESENT or cats.get(k))
     docs = len({m["filename"] for m in manifest if is_hosted(m)})
     linked = len({m["filename"] for m in manifest if not is_hosted(m)})
     linked_notes = {m["note"] for m in manifest if not is_hosted(m)}

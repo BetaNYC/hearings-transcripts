@@ -61,12 +61,20 @@ it has no rule for.
 | Category | Rule |
 |---|---|
 | `unidentified` | Role is `Unidentified`, or the name starts with `Unidentified` (applied first) |
+| `board-member` | City board meetings: role is `RABRC Chair`, `RABRC member` or `RABRC advisory member`, alone or followed by `, ` and the appointing office (for example `RABRC member, OMB`) |
 | `council` | Role is `Speaker` or `Council Member` |
 | `council-staff` | Role is `Committee Counsel` or `Sergeant-at-Arms` |
 | `state-or-other-elected` | Role starts with `NY State Senator`, `NY State Assembly Member`, `NYC Public Advocate` or `UK Member of Parliament`, or is `Witness — NY State Senate` |
 | `ai-company` | `Witness — OpenAI`, `Anthropic`, `Meta`, `Google`, or `company panel` (the 2026-10-05 AI company panel), or `Witness — SpaceXAI` (2026-10-16) |
-| `city-official` | `Witness — OTI`, `NYC Cyber Command / OTI`, `DCWP`, `NYC Emergency Management`, `NYC Equal Employment Practices Commission`, `HPD`, `NYPD`, `FDNY`, `NYC Public Schools`, `Mayor's Office to End Domestic and Gender-Based Violence (ENDGBV)`, `Commission on Gender Equity (CGE)` |
+| `city-official` | `Witness — OTI`, `NYC Cyber Command / OTI`, `DCWP`, `NYC Emergency Management`, `NYC Equal Employment Practices Commission`, `HPD`, `NYPD`, `FDNY`, `NYC Public Schools`, `Mayor's Office to End Domestic and Gender-Based Violence (ENDGBV)`, `Commission on Gender Equity (CGE)`; or role is `Mayor's Office of Operations staff` (staff who present to the RABRC without a seat on it) |
 | `witness` | Any other `Witness — …` role: advocates, researchers, unions, other companies, members of the public |
+
+A board member who holds a City Council seat on the RABRC is `board-member`, not `council`.
+NYC Charter § 1113(b) lets the Speaker and the two Council Members on the commission send
+designated Council employees instead, and in the recorded meetings the Council's seats are held by
+Council staff. A Council Member heard at a board meeting would be labeled `Council Member`.
+A hearing README lists `board-member` in its category table only when a speaker has it, and the
+panel pages show board members as their own side.
 
 Smaller AI startups that testified in the public portion (for example Babble AI, Trina AI)
 are `witness`, not `ai-company`. `ai-company` means a company the Council called to testify as
