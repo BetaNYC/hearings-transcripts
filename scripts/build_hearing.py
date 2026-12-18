@@ -29,6 +29,10 @@ Inputs (all local files):
                     to the Council's copy. Used when a document shows a member of the public's
                     personal contact details.
 
+  documents/        a City board meeting's documents are hand-built, not fetched: put the files and
+                    documents/manifest.csv in the hearing folder (see DOCUMENT_FIELDS); the build
+                    checks them and the pages list them. Council hearings use legistar/.
+
   python3 scripts/build_hearing.py --index-only     rebuilds the site's root pages only: index.html,
                                                    about.html, and the menu and footer around
                                                    whats-changed.html's generated list.
@@ -232,6 +236,13 @@ def video_source_url(meta: dict) -> str:
     meeting, wherever the City posted it (video.source_url). Empty when there is none."""
     v = meta["video"]
     return v.get("council_source_url") or v.get("source_url") or ""
+
+
+def public_records_line(meta: dict) -> str:
+    """hearing.json's license.public_records."""
+    if meta.get("legistar"):
+        return "Video, audio and Legistar documents are public records produced by the New York City Council."
+    return f"Video, audio and documents are public records produced by {public_record_by(meta)}."
 
 
 def check_meta(meta: dict) -> None:
@@ -622,6 +633,86 @@ def build_legistar(meta: dict, out: Path, pre_readme: Path | None, pre_dir: Path
     return manifest
 
 
+# ---- documents/ (City board meetings) --------------------------------------------------------------
+# A board meeting has no Legistar event, so its documents are listed by hand in documents/manifest.csv,
+# one row per document on the page the City posted the meeting on (meta "source").
+DOCUMENT_FIELDS = ["kind", "title", "source_url", "last_modified_utc", "retrieved", "filename", "bytes",
+                   "hosted", "note"]
+# kind: what the document is, so the pages can say so. "recording" is a video kept at its source.
+DOCUMENT_KINDS = ("agenda", "deck", "minutes", "waiver determination", "resolution", "testimony",
+                  "recording", "other")
+LAST_MODIFIED = re.compile(r"^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$")  # same form as legistar/manifest.csv
+DAY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def read_documents(out: Path) -> list[dict]:
+    """documents/manifest.csv rows, or [] when the hearing has none."""
+    p = out / "documents" / "manifest.csv"
+    if not p.exists():
+        return []
+    with open(p, encoding="utf-8", newline="") as f:
+        reader = csv.DictReader(f)
+        if reader.fieldnames != DOCUMENT_FIELDS:
+            raise ValueError(f"{p}: columns must be {','.join(DOCUMENT_FIELDS)}; got {','.join(reader.fieldnames or [])}")
+        return list(reader)
+
+
+def document_errors(out: Path, docs: list[dict]) -> list[str]:
+    """Every problem with documents/: a bad row, a hosted file that is missing or the wrong size, or a
+    file in the folder that the manifest does not list."""
+    errors, hosted = [], set()
+    for n, d in enumerate(docs, 2):  # line numbers, after the header
+        where = f"documents/manifest.csv line {n}"
+        if d["kind"] not in DOCUMENT_KINDS:
+            errors.append(f"{where}: kind {d['kind']!r} is not one of {', '.join(DOCUMENT_KINDS)}")
+        if not d["title"].strip():
+            errors.append(f"{where}: no title")
+        if not d["source_url"].startswith("https://"):
+            errors.append(f"{where}: source_url must be an https URL")
+        if d["last_modified_utc"] and not LAST_MODIFIED.match(d["last_modified_utc"]):
+            errors.append(f"{where}: last_modified_utc must be YYYY-MM-DD HH:MM or empty")
+        if not DAY.match(d["retrieved"]):
+            errors.append(f"{where}: retrieved must be YYYY-MM-DD")
+        if d["bytes"] and not d["bytes"].isdigit():
+            errors.append(f"{where}: bytes must be a whole number or empty")
+        if d["hosted"] == "yes":
+            fname = d["filename"]
+            if not fname or "/" in fname or "\\" in fname or fname.startswith(".") or fname == "manifest.csv":
+                errors.append(f"{where}: a hosted document needs a plain filename, got {fname!r}")
+                continue
+            if fname in hosted:
+                errors.append(f"{where}: {fname} is listed twice")
+            hosted.add(fname)
+            f = out / "documents" / fname
+            if not f.is_file():
+                errors.append(f"{where}: documents/{fname} is missing")
+            elif str(f.stat().st_size) != d["bytes"]:
+                errors.append(f"{where}: documents/{fname} is {f.stat().st_size} bytes, manifest says {d['bytes'] or 'nothing'}")
+        elif d["hosted"] == "no":
+            if not d["note"].strip():
+                errors.append(f"{where}: a document that is not hosted needs a note saying why")
+            if d["filename"] and (out / "documents" / d["filename"]).exists():
+                errors.append(f"{where}: documents/{d['filename']} is marked hosted = no but is in the folder")
+        else:
+            errors.append(f"{where}: hosted must be yes or no")
+    if (out / "documents").is_dir():
+        for f in sorted((out / "documents").iterdir()):
+            if f.name != "manifest.csv" and f.name not in hosted and not f.name.startswith("."):
+                errors.append(f"documents/{f.name} is not in manifest.csv")
+    return errors
+
+
+def check_documents(out: Path) -> list[dict]:
+    try:
+        docs = read_documents(out)
+    except ValueError as e:
+        die(str(e))
+    errors = document_errors(out, docs)
+    if errors:
+        die("; ".join(errors[:10]) + (f"; and {len(errors) - 10} more" if len(errors) > 10 else ""))
+    return docs
+
+
 def is_hosted(m: dict) -> bool:
     return m.get("hosted", "yes") != "no"
 
@@ -702,7 +793,21 @@ def hearing_json_row(meta: dict) -> str:
     return "Machine-readable metadata: body, date, source page, video links, counts"
 
 
-def hearing_readme(meta: dict, stats: dict, speakers: list[dict], manifest: list[dict]) -> str:
+def documents_row(documents: list[dict]) -> str:
+    """The README's documents/ row, when the hearing has a documents/manifest.csv."""
+    if not documents:
+        return ""
+    copied = sum(is_hosted(d) for d in documents)
+    linked = len(documents) - copied
+    more = (f". {linked} more {'is listed in `manifest.csv` and links' if linked == 1 else 'are listed in `manifest.csv` and link'} "
+            "to the source instead of being copied here, for the reason in its `note` column") if linked else ""
+    return (f"| `documents/` | {copied} document{'' if copied == 1 else 's'} copied from the meeting's source page "
+            "plus `manifest.csv`: each document's kind, title, source URL, last-modified time (when known) and "
+            f"the day BetaNYC copied it{more} |\n")
+
+
+def hearing_readme(meta: dict, stats: dict, speakers: list[dict], manifest: list[dict],
+                   documents: list[dict] | None = None) -> str:
     conf = stats["confidence_counts"]
     cats = {}
     for s in speakers:
@@ -724,6 +829,7 @@ def hearing_readme(meta: dict, stats: dict, speakers: list[dict], manifest: list
     pending = "".join(f"- {n}\n" for n in notes if n)
     legistar_row = (f"| `legistar/` | {docs} documents from Legistar plus `manifest.csv` with each document's Legistar "
                     f"URL and last-modified time{linked_note} |\n") if meta.get("legistar") else ""
+    legistar_row += documents_row(documents or [])
     unid = stats["unidentified_turns"]
     unid_line = ("No turn is labeled Unidentified." if unid == 0 else
                  f"{unid} turns are labeled Unidentified: short interjections, audience\n"
@@ -1033,6 +1139,9 @@ def hearing_card(slug: str) -> str:
     ]
     if meta.get("legistar"):
         files.append(("legistar/manifest.csv", "Legistar document list", "CSV"))
+    documents = read_documents(hdir)
+    if documents:
+        files.append(("documents/manifest.csv", "Document list", "CSV"))
     opus = meta["media"]["audio_opus"]
     if opus_published(meta):
         files.append((opus["path"], "Audio, small", opus["format"]))
@@ -1103,6 +1212,8 @@ def hearing_card(slug: str) -> str:
     <summary>Legistar documents ({docs_summary})</summary>
     <ul class="files">{''.join(doc_items)}</ul>
   </details>""" if leg else ""
+    if documents:
+        docs_details += ("\n  " if docs_details else "") + documents_details(p, documents)
     st = meta["stats"]
     return f"""
 <article class="card" aria-labelledby="h-{slug}">
@@ -1139,6 +1250,29 @@ def hearing_card(slug: str) -> str:
   </details>
   {to_top()}
 </article>"""
+
+
+def documents_details(p: str, documents: list[dict]) -> str:
+    """The card's list of a board meeting's documents, from documents/manifest.csv, in its order."""
+    items, elsewhere = [], set()
+    for d in documents:
+        kind = d["kind"][:1].upper() + d["kind"][1:]
+        if is_hosted(d):
+            ext = Path(d["filename"]).suffix.lstrip(".").upper()
+            items.append(f'<li><a href="{esc(p + "documents/" + d["filename"])}" download>{esc(d["title"])}</a> '
+                         f'<span class="meta">{esc(kind)}, {ext}, {human_bytes(int(d["bytes"]))}</span></li>')
+        else:
+            elsewhere.add(host(d["source_url"]))
+            items.append(f'<li><a href="{esc(d["source_url"])}">{esc(d["title"])}</a> <span class="meta">'
+                         f'{esc(kind)}. On {esc(host(d["source_url"]))} (not copied here: {esc(d["note"])})</span></li>')
+    copied = sum(is_hosted(d) for d in documents)
+    linked = len(documents) - copied
+    where = f"on {next(iter(elsewhere))}" if len(elsewhere) == 1 else "linked at their source"
+    summary = f"{copied} file{'' if copied == 1 else 's'}" + (f", {linked} more {where}" if linked else "")
+    return f"""<details>
+    <summary>Documents ({esc(summary)})</summary>
+    <ul class="files">{''.join(items)}</ul>
+  </details>"""
 
 
 def hearing_slugs() -> list[str]:
@@ -1534,6 +1668,7 @@ def build_hearing(a: argparse.Namespace) -> None:
     else:
         manifest = read_manifest(out)
         check_not_hosted(meta, out, manifest)
+    documents = check_documents(out)
 
     conf = {c: sum(t["confidence"] == c for t in turns) for c in VALID_CONFIDENCE}
     stats = {"turns": len(turns), "speakers": len(speakers), "words": len(words),
@@ -1542,14 +1677,13 @@ def build_hearing(a: argparse.Namespace) -> None:
                                        for t in turns)}
     if meta.get("legistar"):
         stats["legistar_documents"] = len({m["filename"] for m in manifest if is_hosted(m)})
-        records = "Video, audio and Legistar documents are public records produced by the New York City Council."
-    else:
-        records = f"Video, audio and documents are public records produced by {public_record_by(meta)}."
+    if documents:
+        stats["documents"] = sum(is_hosted(d) for d in documents)
     hearing = {**meta, "stats": stats,
                "license": {"data": "CC-BY-4.0 (BetaNYC's transcripts, labels and exports)",
-                           "public_records": records}}
+                           "public_records": public_records_line(meta)}}
     write_text(out / "hearing.json", json.dumps(hearing, ensure_ascii=False, indent=2) + "\n")
-    write_text(out / "README.md", hearing_readme(meta, stats, speakers, manifest))
+    write_text(out / "README.md", hearing_readme(meta, stats, speakers, manifest, documents))
 
     for f in out.rglob("*"):
         if f.is_file() and f.stat().st_size >= MAX_FILE_BYTES:

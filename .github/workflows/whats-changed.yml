@@ -59,3 +59,6 @@ jobs:
 
       - name: City board meetings (builds from a source page, no Legistar event)
         run: python3 -m unittest scripts/test_board_meeting.py -v
+
+      - name: City board meeting documents (documents/manifest.csv)
+        run: python3 -m unittest scripts/test_board_documents.py -v
