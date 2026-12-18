@@ -1,6 +1,6 @@
 # NYC civic dictionary
 
-A list of New York City civic names spelled the way the City spells them: agencies, acronyms, job titles, Council members, committees, State legislators, community boards and neighborhoods. Every term comes from a named public source.
+A list of New York City civic names spelled the way the City spells them: agencies, acronyms, job titles, Council members, committees, State legislators, community boards and neighborhoods, plus the reports and advisory boards reviewed by the Report and Advisory Board Review Commission (RABRC). Every term comes from a named public source.
 
 Use it to:
 
@@ -18,10 +18,11 @@ The dictionary only answers "is this a real NYC name, and how is it spelled?" It
 | [`words.txt`](words.txt) | Every word in the terms, plus the words of the NYC Charter, Administrative Code and Rules, lowercase, one per line, for spell-checking |
 | [`hotwords.txt`](hotwords.txt) | Names a speech-to-text tool is likely to get wrong: agencies, acronyms, Council members, State legislators, boroughs, community boards and neighborhoods. Job titles are left out because they are ordinary words |
 | [`misheard.csv`](misheard.csv) | Pairs of "what a tool heard" and the right spelling. Only a person adds a row, after checking the recording |
+| [`misheard-unchecked.csv`](misheard-unchecked.csv) | The same columns, for pairs an AI assistant found while transcribing and checked against the meeting's documents, but no person has checked against the recording. Treat each row as a lead, not a fix. A row moves to `misheard.csv` only after a person listens |
 | [`SOURCES.json`](SOURCES.json) | What each source is, who publishes it, the link, and the date it was pulled |
 | `sources/` | One file per source, as pulled |
 
-Kinds in `terms.csv`: `agency`, `agency-former`, `acronym`, `acronym-former`, `division`, `title`, `council-member`, `state-senator`, `state-assembly-member`, `council-committee`, `council-caucus`, `council-task-force`, `council-delegation`, `council-conference`, `council-council`, `community-board`, `borough`, `neighborhood`. A term found in several places lists every kind.
+Kinds in `terms.csv`: `agency`, `agency-former`, `acronym`, `acronym-former`, `division`, `title`, `council-member`, `state-senator`, `state-assembly-member`, `council-committee`, `council-caucus`, `council-task-force`, `council-delegation`, `council-conference`, `council-council`, `community-board`, `borough`, `neighborhood`, and from the RABRC source `report`, `advisory-board`, `legal-citation`, `program`, `organization` and `term`. A term found in several places lists every kind.
 
 ## Sources
 
@@ -33,10 +34,11 @@ Kinds in `terms.csv`: `agency`, `agency-former`, `acronym`, `acronym-former`, `d
 | [NYC Council Legistar](https://legistar.council.nyc.gov/) and [City Council Members](https://data.cityofnewyork.us/d/uvw5-9znb) (`uvw5-9znb`) | New York City Council | Members, committees, caucuses, task forces and delegations, Council titles. Read from the local index of [nyc-council-mcp](https://github.com/BetaNYC/nyc-council-mcp), built from [jehiah/nyc_legislation](https://github.com/jehiah/nyc_legislation) |
 | [NYS Open Legislation](https://legislation.nysenate.gov/) | New York State Senate | Names of State Senate and Assembly members, 2009 to 2025 sessions. Read from the local copy kept by [nys-openlegislation-mcp](https://github.com/BetaNYC/nys-openlegislation-mcp). State committees are left out because the source gives only short names such as "Aging" |
 | [Checkbook NYC](https://www.checkbooknyc.com/) budget, fiscal year 2026 | Office of the New York City Comptroller | Agency names and the 59 community boards, from all 197,650 budget lines. Pulled through [nyc-checkbook-mcp](https://github.com/BetaNYC/nyc-checkbook-mcp) |
+| [Report and Advisory Board Review Commission](https://www.nyc.gov/site/operations/programs/rabrc.page) meeting records, 2012 to 2024 | Mayor's Office of Operations | The commission's name and acronym, Charter §1113, its Chief Efficiency Officer title, the names of the 102 reports and 11 advisory boards it reviewed, and a program and an organization named in testimony (HOME-STAT, Reinvent Albany), as printed in its meeting decks, waiver determinations and testimony. Picked by hand; each row of `sources/rabrc.csv` links the PDF it came from, and each name was checked against that PDF's text. **No City staff names**: elected officials are already in the Council source, and the people who served on or spoke to the commission are left out |
 | NYC Charter, Administrative Code and Rules | American Legal Publishing, via [nyc-charter-laws-rules](https://github.com/BetaNYC/nyc-charter-laws-rules) | Lowercase words seen at least twice (`words.txt` only) |
 | [1993 NYC Public Data Directory](https://github.com/BetaNYC/nyc-public-data-directory-1993) | BetaNYC | 94 words a person checked against the 1993 scan (`words.txt` only) |
 
-BetaNYC modified this data: we picked the columns above, trimmed spaces, dropped duplicates, and left out all-capital copies of names that also appear in normal case. Checkbook names its community boards "Bronx Community Board #1"; we write "Bronx Community Board 1". It is not an official City record. To check a term, follow its source link.
+BetaNYC modified this data: we picked the columns above, trimmed spaces, dropped duplicates, and left out all-capital copies of names that also appear in normal case. Checkbook names its community boards "Bronx Community Board #1"; we write "Bronx Community Board 1". From the RABRC PDFs we kept names as printed, except that "The Electric Vehicle Advisory Committee and Report" is listed as "Electric Vehicle Advisory Committee", and names printed with a typo are left out. It is not an official City record. To check a term, follow its source link.
 
 ## Refreshing it
 
@@ -56,5 +58,6 @@ python3 -m unittest scripts/test_civic_dictionary.py
 - To refresh only the local sources, add `--no-open-data`.
 - **Checkbook** is never called by this script. The Comptroller's office asks for no more than one request a second, and breaking that blocks a whole network. Pull the budget pages with nyc-checkbook-mcp's `search_budget` tool (fiscal year, `page_size` 20000, every page), save each page's `records` as JSON in one folder, and pass that folder. Leave out `--checkbook-dir` to keep the current file.
 - The two word lists in `sources/` are copied in by hand.
+- `sources/rabrc.csv` is picked by hand, so `pull` never touches it. Its extra `source_url` column links each name's PDF; `build` reads only the first three columns. To add a name, add a row with its PDF link, after checking the spelling against the PDF. Never add a person's name.
 
-To add a misheard word, add a row to `misheard.csv` with the date and your name, after listening to the recording yourself.
+To add a misheard word, add a row to `misheard.csv` with the date and your name, after listening to the recording yourself. If you checked a row against documents but not the recording, put it in `misheard-unchecked.csv` and say so in `added_by`. The RABRC rows leave out every fix whose right spelling is a City staff member's name, because the dictionary never holds City staff names.

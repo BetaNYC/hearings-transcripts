@@ -7,6 +7,7 @@ import contextlib
 import csv
 import importlib.util
 import io
+import json
 import os
 import tempfile
 import unittest
@@ -62,6 +63,68 @@ class CommittedOutputsTest(unittest.TestCase):
                     if 'soda("mdcw-n682"' in l)
         for col in ("first_name", "last_name", "m_i", "phone", "fax", "address"):
             self.assertNotIn(col, line)
+
+
+class RabrcSourceTest(unittest.TestCase):
+    """sources/rabrc.csv is curated by hand from the commission's PDFs (issue #52)."""
+
+    D = ROOT / "lexicon" / "civic-dictionary"
+    PDFS = "https://www.nyc.gov/assets/operations/downloads/pdf/rabrc/"
+    KINDS = {"agency", "acronym", "legal-citation", "title", "term", "program", "organization",
+             "advisory-board", "report"}
+
+    def rows(self):
+        return list(csv.DictReader(io.StringIO((self.D / "sources" / "rabrc.csv").read_text())))
+
+    def test_every_row_links_its_pdf(self):
+        rows = self.rows()
+        self.assertTrue(rows)
+        for r in rows:
+            urls = [u.strip() for u in r["source_url"].split(";")]
+            self.assertTrue(urls and all(u.startswith(self.PDFS) and u.endswith(".pdf") for u in urls), r)
+
+    def test_no_people(self):
+        # No City staff names; elected officials come from the Council source.
+        for r in self.rows():
+            self.assertIn(r["kind"], self.KINDS, r)
+
+    def test_sources_json_row_count(self):
+        meta = json.loads((self.D / "SOURCES.json").read_text())["rabrc"]
+        self.assertEqual(meta["rows"], len(self.rows()))
+
+    def test_extra_column_is_ignored_by_build(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            (d / "sources").mkdir()
+            (d / "sources" / "x.csv").write_text(
+                "term,kind,expansion,source_url\nRABRC,acronym,Report and Advisory Board Review Commission,https://x/a.pdf\n")
+            with mock.patch.object(cd, "DIR", d), mock.patch.object(cd, "SRC", d / "sources"), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                terms, _, hot = cd.build()
+            self.assertEqual(terms["RABRC"]["expansions"], {"Report and Advisory Board Review Commission"})
+            self.assertIn("RABRC", hot)
+
+
+class MisheardFilesTest(unittest.TestCase):
+    """misheard.csv holds only rows a person checked against the recording. Rows an AI
+    assistant checked against documents only go in misheard-unchecked.csv, and say so."""
+
+    D = ROOT / "lexicon" / "civic-dictionary"
+
+    def test_same_columns(self):
+        head = lambda f: next(csv.reader(io.StringIO((self.D / f).read_text())))
+        self.assertEqual(head("misheard.csv"), head("misheard-unchecked.csv"))
+
+    def test_unchecked_rows_say_so(self):
+        rows = list(csv.DictReader(io.StringIO((self.D / "misheard-unchecked.csv").read_text())))
+        self.assertTrue(rows)
+        for r in rows:
+            self.assertIn("not against the recording", r["added_by"], r)
+            self.assertTrue(r["heard"] and r["correct"] and r["heard"] != r["correct"], r)
+
+    def test_checked_file_has_no_ai_rows(self):
+        for r in csv.DictReader(io.StringIO((self.D / "misheard.csv").read_text())):
+            self.assertNotIn("AI assistant", r["added_by"], r)
 
 
 if __name__ == "__main__":

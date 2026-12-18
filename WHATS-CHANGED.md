@@ -7,6 +7,12 @@ This page lists the changes to BetaNYC's NYC Council hearing transcripts that a 
 
 These are machine transcripts, not an official record of the Council. To report a wrong name, a wrong word or a missing document, email [lab@beta.nyc](mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20transcripts) (no account needed) or, if you have a GitHub account, [open an issue](https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml). Both ways are on the [About page](https://betanyc.github.io/hearings-transcripts/about.html#corrections).
 
+## 2026-12-18: Report and Advisory Board Review Commission names in the civic dictionary
+
+- **Tags:** Data
+- **What changed:** The NYC civic dictionary now spells 120 names from the records of the Report and Advisory Board Review Commission (RABRC), the City board that decides which reports agencies still have to publish: its name, Charter §1113, and the 102 reports and 11 advisory boards it has reviewed since 2012, as printed in its meeting decks and waiver determinations. Each name links the PDF it came from. No City staff names are included. A new file, `misheard-unchecked.csv`, lists 35 words the transcription tool misheard at RABRC meetings, such as "Rambrooke" for RABRC. An AI assistant checked each one against the meeting's documents, but no person has checked them against the recordings yet, so treat them as leads.
+- **More detail:** [The dictionary](lexicon/civic-dictionary/README.md) · [Issue](https://github.com/BetaNYC/hearings-transcripts/issues/52)
+
 ## 2026-12-11: The March 18 budget hearing video now plays on the Internet Archive
 
 - **Tags:** Site
