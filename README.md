@@ -35,7 +35,7 @@ what, jump to the moment in the video, and count who got the floor.
 
 | File | Format | Contents |
 |---|---|---|
-| `hearing.json` | JSON | Title, date, body, Legistar event id and URL, video links, duration, bills heard (file number, subject, lead sponsor), counts |
+| `hearing.json` | JSON | Title, date, body, video links, duration, counts. A Council hearing adds its Legistar event id and URL (`legistar`), the oversight topic and the bills heard (file number, subject, lead sponsor). A City board meeting has no Legistar event: it has `source` (the https URL of the page the City posted the meeting on), `body_kind` (the body's short name, for example `RABRC`), `public_record_by` (who produced the video and documents) and, when the City posted the video, `video.source_url`. `body_kind` is absent for Council hearings and means `Council` |
 | `transcript/transcript.txt` | text | Unedited machine transcript, `[HH:MM:SS] Name: text`, one turn per paragraph |
 | `transcript/transcript-clean.txt` | text | Clean verbatim edit of the same turns |
 | `transcript/turns.csv`, `turns.json` | CSV, JSON | One row per speaker turn: `turn_id, start_sec, end_sec, start_hms, end_hms, speaker_name, speaker_role, confidence, deepgram_cluster, text_clean, text_unedited`, plus `mixed` (`true`/`false`) for 2026-09-30, 2026-10-16 and the 2026 Committee on Technology hearings added on 2026-12-03: the turn holds more than one voice and is credited to the person named on it |
