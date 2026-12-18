@@ -7,6 +7,12 @@ This page lists the changes to BetaNYC's NYC Council hearing transcripts that a 
 
 These are machine transcripts, not an official record of the Council. To report a wrong name, a wrong word or a missing document, email [lab@beta.nyc](mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20transcripts) (no account needed) or, if you have a GitHub account, [open an issue](https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml). Both ways are on the [About page](https://betanyc.github.io/hearings-transcripts/about.html#corrections).
 
+## 2026-12-18: A page for the Report and Advisory Board Review Commission
+
+- **Tags:** Data, Site
+- **What changed:** A new RABRC page, linked from the menu at the top of every page, explains in plain words what the Report and Advisory Board Review Commission does under NYC Charter § 1113, including how the City Council can disapprove its waivers. It lists all 17 of the commission's meetings on the City's page, from 2012 to 2024, newest first. Each of the nine recorded meetings links to our transcript and the City's recording. The page also has the documents for meetings that have no recording: the September 2022 meeting's deck and six agency testimonies, the agendas, decks and minutes of the four 2018 meetings, testimony from BetaNYC and Reinvent Albany for the 2018 public hearing, and the 2012 waiver determination. The page notes that BetaNYC, which built this site, is one of those who testified. A table lists, meeting by meeting, the reports the documents show the commission taking up (141 rows). AI assistants compiled that table, BetaNYC staff have not reviewed it, and the page says so above it. Each RABRC meeting's card and README now link to the page.
+- **More detail:** [The RABRC page](https://betanyc.github.io/hearings-transcripts/rabrc/) · [Issue](https://github.com/BetaNYC/hearings-transcripts/issues/48)
+
 ## 2026-12-18: Nine meetings of the City's Report and Advisory Board Review Commission
 
 - **Tags:** Data, Site

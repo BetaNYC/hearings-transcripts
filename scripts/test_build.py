@@ -430,14 +430,14 @@ def parse_menu(page: Path) -> MenuParser:
 
 
 def site_pages() -> list[Path]:
-    return [REPO / "index.html", REPO / "about.html", REPO / "whats-changed.html",
+    return [REPO / "index.html", REPO / "about.html", REPO / "whats-changed.html", REPO / "rabrc" / "index.html",
             *sorted((REPO / "hearings").rglob("*.html"))]
 
 
 class AboutAndMenuTests(unittest.TestCase):
     """Issue #30: the About page, and the site menu on every page."""
 
-    MENU = ("index.html", "about.html", "about.html#dictionary", "whats-changed.html", "about.html#corrections")
+    MENU = ("index.html", "rabrc/index.html", "about.html", "about.html#dictionary", "whats-changed.html", "about.html#corrections")
 
     def test_about_page_sections(self):
         p = parse_menu(REPO / "about.html")

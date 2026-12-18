@@ -363,6 +363,9 @@ meetings (issue #51) are built this way:
 - **Names** were assigned by AI assistants and have not been reviewed by BetaNYC staff. The
   README, the captions' NOTE and the front-page card say so.
 
+After building a RABRC meeting, run `python3 scripts/build_rabrc.py` (below) so the RABRC page
+lists it.
+
 ```sh
 D=<raw folder>/2022-03-31-rabrc
 python3 scripts/build_hearing.py --meta scripts/meta/2022-03-31-rabrc.json \
@@ -370,6 +373,32 @@ python3 scripts/build_hearing.py --meta scripts/meta/2022-03-31-rabrc.json \
   --transcript "$D/2022-03-31-rabrc-transcript.txt" \
   --transcript-clean "$D/2022-03-31-rabrc-transcript-clean.txt"
 ```
+
+### build_rabrc.py: the RABRC page
+
+Python 3.11 to 3.14, standard library only. No network access. Writes `rabrc/index.html`: what the
+commission is (from NYC Charter § 1113), every meeting newest first, and the reports it reviewed.
+
+```sh
+python3 scripts/build_rabrc.py
+```
+
+- **Meetings with a transcript** come from `hearings/*/hearing.json` with `body_kind` `RABRC`, and
+  their documents from each folder's `documents/manifest.csv`.
+- **Meetings without one** (no recording posted) are listed in `scripts/meta/rabrc-page.json`:
+  `date` (sort key, newest first), `when`, `title`, `recording` (what the City's page says about
+  the recording), `documents` (filenames) and an optional `disclosure`. Their PDFs are in
+  `rabrc/documents/` with a `manifest.csv` in the same columns as a meeting's (`DOCUMENT_FIELDS`).
+  The build fails when a manifest row is wrong, a file is not in the manifest, a meeting names a
+  document the manifest lacks, or a document is listed under no meeting.
+- **Reports reviewed** are `rabrc/reports-reviewed.csv`, one row per report per meeting:
+  `meeting_date, report, legal_citation, agency, proposal, outcome, source_pdf, source_page,
+  video_timestamp`. AI assistants compiled it from the meetings' documents and transcripts, and
+  BetaNYC staff have not reviewed it; the page says so above the table and lists its caveats
+  (`REPORT_CAVEATS`).
+
+Each RABRC meeting's card on `index.html` and its README link to the page (`BOARD_PAGES` in
+`build_hearing.py`).
 
 ## validate_clean.py
 
@@ -529,6 +558,11 @@ hosted, the "assigned by AI assistants, not reviewed by BetaNYC staff" wording o
 captions and card, `[?]` on every low-confidence turn, no audio, no file of 10 MB or more and no
 local paths, and no panel, word-cloud or Q&A pages.
 
+`test_rabrc_page.py` checks the RABRC page: it matches a fresh build, every link on it goes to a
+file in the repository or an https URL, every PDF in `rabrc/documents/` is in a valid manifest and
+under a meeting, all 17 meetings are there newest first, the AI-made parts say they are not
+staff-reviewed, each RABRC card and README links to it, and it makes no claim about 311.
+
 `test_panels.py` checks `build_panels.py` (talk-time sums, row order, band labels, every turn drawn
 once in time order and keyboard-reachable, bars inside the plot, no external resources, links and
 ids, idempotence), the `panels.json` checks in `build_hearing.py`, per-hearing word cloud configs,
@@ -537,7 +571,7 @@ link states, the top-two talk-time note, mixed-turn notes on word-cloud pages, s
 
 ## site_menu.py
 
-The page frame on every page, from BetaNYC's Pages template ([BetaNYC/betanyc-pages-template](https://github.com/BetaNYC/betanyc-pages-template)): `site_head(root)` links the template's `site.css`, `nav.js` and favicon, `site_header(root)` writes the blue top bar with the site menu (Hearings, About, Dictionary, What's changed, Report a correction; the last goes to the corrections section of `about.html`), `site_footer(root, page_rel, hearing)` writes the footer with the correction links and license line, and `to_top()` writes the "Back to top" link that ends each section (its target is the top bar, `id="top"`). The template's files are copied unchanged into `assets/template/` (its README gives the commit and hashes; never edit them). Page-specific styles stay in each builder's own `<style>`. Below 782px the template's `nav.js` folds the links behind a Menu button. The search box is on `index.html` only, above the list of hearings: it filters the list and cards as you type, and `index.html?q=…` applies a search on load. `test_build.py` checks the frame on every page, the search box, and the template files' hashes.
+The page frame on every page, from BetaNYC's Pages template ([BetaNYC/betanyc-pages-template](https://github.com/BetaNYC/betanyc-pages-template)): `site_head(root)` links the template's `site.css`, `nav.js` and favicon, `site_header(root)` writes the blue top bar with the site menu (Hearings, RABRC, About, Dictionary, What's changed, Report a correction; the last goes to the corrections section of `about.html`), `site_footer(root, page_rel, hearing)` writes the footer with the correction links and license line, and `to_top()` writes the "Back to top" link that ends each section (its target is the top bar, `id="top"`). The template's files are copied unchanged into `assets/template/` (its README gives the commit and hashes; never edit them). Page-specific styles stay in each builder's own `<style>`. Below 782px the template's `nav.js` folds the links behind a Menu button. The search box is on `index.html` only, above the list of hearings: it filters the list and cards as you type, and `index.html?q=…` applies a search on load. `test_build.py` checks the frame on every page, the search box, and the template files' hashes.
 
 `test_feedback.py` checks the report-a-mistake footer links on every generated page (an email to
 lab@beta.nyc with the page and hearing filled in, and the GitHub issue) against the

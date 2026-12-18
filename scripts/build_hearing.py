@@ -62,6 +62,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from feedback import (  # noqa: E402
     CORRECTIONS_EMAIL,
     ISSUES_NEW,
+    SITE,
     TEMPLATE,
     WHATS_CHANGED_PAGE,
     email_url,
@@ -69,6 +70,7 @@ from feedback import (  # noqa: E402
 )
 from site_menu import (  # noqa: E402
     ABOUT_PAGE,
+    RABRC_PAGE,
     TO_TOP_CSS,
     site_footer,
     site_head,
@@ -220,6 +222,24 @@ def body_kind(meta: dict) -> str:
 
 def is_council(meta: dict) -> bool:
     return body_kind(meta) == COUNCIL_BODY_KIND
+
+
+# A board's own page on this site (scripts/build_rabrc.py for RABRC), linked from each of its meetings.
+BOARD_PAGES = {"RABRC": (RABRC_PAGE, "All RABRC meetings and documents")}
+
+
+def board_page(meta: dict) -> tuple[str, str] | None:
+    """(href from the site root, link text) of the meeting's board page, or None (Council hearings)."""
+    return BOARD_PAGES.get(body_kind(meta))
+
+
+def board_page_md(meta: dict) -> str:
+    """The README line linking a board meeting to its board's page on the site."""
+    page = board_page(meta)
+    if not page:
+        return ""
+    url = SITE + page[0].removesuffix("index.html")
+    return f"- {page[1]}, and the reports the commission reviewed: [{url.removeprefix('https://')}]({url})\n"
 
 
 def public_record_by(meta: dict) -> str:
@@ -867,7 +887,7 @@ def hearing_readme(meta: dict, stats: dict, speakers: list[dict], manifest: list
 **{meta['date']}, {meta['start_time_local']}, {meta['location']}.** {where_md(meta)} Video length {meta['video']['duration_hms']}.
 
 {archive_md(meta)}
-{video_source_md(meta)}
+{video_source_md(meta)}{board_page_md(meta)}
 {intro_md(meta)}
 {(chr(10) + meta['disclosure'] + chr(10)) if meta.get('disclosure') else ''}
 ## Files
@@ -1232,6 +1252,8 @@ def hearing_card(slug: str) -> str:
     leg = meta.get("legistar")
     where = (f'<a href="{esc(leg["url"])}">Legistar event {leg["event_id"]}</a> ·' if leg
              else f'<a href="{esc(meta["source"])}">Meeting page on {esc(host(meta["source"]))}</a> ·')
+    if board_page(meta):
+        where += f'\n    <a href="{esc(board_page(meta)[0])}">{esc(board_page(meta)[1])}</a> ·'
     topic = meta.get("oversight_topic")
     bills_block = (f"<summary>Bills heard ({len(bill_list)}) and oversight topic</summary>" if bill_list
                    else "<summary>Oversight topic</summary>")

@@ -25,6 +25,7 @@ from feedback import (
 )
 
 ABOUT_PAGE = "about.html"
+RABRC_PAGE = "rabrc/index.html"  # built by scripts/build_rabrc.py
 TEMPLATE = "assets/template/"
 SITE_NAME = "NYC Council hearing transcripts"
 
@@ -40,7 +41,7 @@ def site_head(root: str) -> str:
 def site_header(root: str, current: str = "") -> str:
     """Skip link and the template's top bar. `current` is the menu href (relative to the root) of
     this page, marked aria-current."""
-    items = [("index.html", "Hearings"), (ABOUT_PAGE, "About"), (ABOUT_PAGE + "#dictionary", "Dictionary"),
+    items = [("index.html", "Hearings"), (RABRC_PAGE, "RABRC"), (ABOUT_PAGE, "About"), (ABOUT_PAGE + "#dictionary", "Dictionary"),
              (WHATS_CHANGED_PAGE, "What&rsquo;s changed"), (CORRECTIONS_PAGE, "Report a correction")]
     here = ' aria-current="page"'
     links = "".join(f'<li><a href="{root}{href}"{here if href == current else ""}>{label}</a></li>'

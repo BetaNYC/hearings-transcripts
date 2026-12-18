@@ -34,8 +34,8 @@ def run(args: list[str]) -> subprocess.CompletedProcess:
 
 
 def published_pages() -> list[Path]:
-    """Every HTML page on the site: the two at the root and everything under hearings/."""
-    return [REPO / "index.html", PAGE, *sorted((REPO / "hearings").rglob("*.html"))]
+    """Every HTML page on the site: the two at the root, the RABRC page and everything under hearings/."""
+    return [REPO / "index.html", PAGE, REPO / "rabrc" / "index.html", *sorted((REPO / "hearings").rglob("*.html"))]
 
 
 def footer(page: Path) -> str:
