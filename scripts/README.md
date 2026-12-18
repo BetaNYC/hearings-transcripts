@@ -376,10 +376,10 @@ meetings (issue #51) are built this way:
   own `scripts/meta/<slug>-wordclouds.json`) and "What the City said" pages. The audio is not
   published yet.
 - **Names** were assigned by AI assistants and have not been reviewed by BetaNYC staff. The
-  README, the captions' NOTE and the front-page card say so.
+  README, the captions' NOTE and the meeting's page say so.
 
-After building a RABRC meeting, run `python3 scripts/build_rabrc.py` (below) so the RABRC page
-lists it.
+After building a RABRC meeting, run `python3 scripts/build_hearing.py --index-only`, which also
+rebuilds the body pages (below), so the RABRC page lists it.
 
 ```sh
 D=<raw folder>/2022-03-31-rabrc
@@ -389,14 +389,21 @@ python3 scripts/build_hearing.py --meta scripts/meta/2022-03-31-rabrc.json \
   --transcript-clean "$D/2022-03-31-rabrc-transcript-clean.txt"
 ```
 
-### build_rabrc.py: the RABRC page
+### build_bodies.py and body_rabrc.py: each body's page
 
-Python 3.11 to 3.14, standard library only. No network access. Writes `rabrc/index.html`: what the
-commission is (from NYC Charter § 1113), every meeting newest first, and the reports it reviewed.
+Python 3.11 to 3.14, standard library only. No network access. `build_bodies.py` writes one page per
+body in `bodies.json`, `<body>/index.html`: one list of all its meetings, newest first, each linking
+its transcript, its recording and its own page (`<body>/<meeting>/index.html`, written by
+`build_hearing.py`), then its documents. `build_hearing.py --index-only` runs it last; it can also run
+alone:
 
 ```sh
-python3 scripts/build_rabrc.py
+python3 scripts/build_bodies.py [--body rabrc]
 ```
+
+A body whose registry row names `page_extras` gets that module's sections too (see the docstring of
+`build_bodies.py`). The RABRC's, `body_rabrc.py`, adds what the commission is (from NYC Charter
+§ 1113), the reports it reviewed and its transcripts' known limits. For the RABRC:
 
 - **Meetings with a transcript** come from `rabrc/*/hearing.json` with `body_kind` `RABRC`, and
   their documents from each folder's `documents/manifest.csv`.
@@ -525,8 +532,8 @@ python3 -m unittest discover -s scripts -p 'test_*.py' -v
 ```
 
 CI (`.github/workflows/whats-changed.yml`) runs exactly this, on Python 3.11 and 3.14, after the two
-`whats_changed.py` checks. `test_build.py`'s `FilterInABrowser` runs the front page's search box and
-Body filter in a headless Chromium (`--dump-dom`, with a probe script that records what is shown and
+`whats_changed.py` checks. `test_build.py`'s `SearchInABrowser` runs the Council page's search box
+in a headless Chromium (`--dump-dom`, with a probe script that records what is shown and
 the URL): GitHub's runners have `google-chrome`; on a Mac it finds Playwright's cached headless
 shell, or set `CHROME_BIN`. It skips when there is none. Nothing is installed for it.
 

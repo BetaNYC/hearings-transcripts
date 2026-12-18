@@ -1,24 +1,14 @@
-#!/usr/bin/env python3
-"""Build the RABRC page (rabrc/index.html): what the Report and Advisory Board Review Commission is,
-every one of its meetings with their transcripts and documents, and the reports it reviewed.
+"""The RABRC's own sections on its body page (rabrc/index.html): what the Report and Advisory Board
+Review Commission is under NYC Charter section 1113, the reports it reviewed, and the known limits of its
+transcripts. bodies.json names this module as the RABRC's page_extras; scripts/build_bodies.py builds
+the page and its one list of meetings, and calls the functions below.
 
 Python 3.11 to 3.14, standard library only. No network access.
 
-    python3 scripts/build_rabrc.py
-
-Reads:
-  rabrc/*/hearing.json and documents/manifest.csv      the transcribed meetings (body_kind "RABRC")
-  scripts/meta/rabrc-page.json                          the meetings with no transcript, and the
-                                                        documents each one lists
-  rabrc/documents/manifest.csv                          those meetings' documents (the same columns
-                                                        as a meeting's documents/manifest.csv,
-                                                        build_hearing.DOCUMENT_FIELDS), checked here
-  rabrc/reports-reviewed.csv                            the reports the commission reviewed, one row
-                                                        per report per meeting
-
-Writes rabrc/index.html. Re-running produces identical bytes. Fails, writing nothing, when a manifest
-row is wrong, a file in rabrc/documents/ is not in the manifest, a meeting names a document the
-manifest does not have, or a hosted document is listed under no meeting.
+Reads, besides what build_bodies.py reads:
+  scripts/meta/rabrc-page.json   (the RABRC's page_config) source, source_copied, charter_url,
+                                 not_yet_added, and the meetings with no transcript
+  rabrc/reports-reviewed.csv     the reports the commission reviewed, one row per report per meeting
 
 The page says plainly that the speaker names on the transcripts and the reports table were made by
 AI assistants and have not been reviewed by BetaNYC staff.
@@ -27,149 +17,49 @@ AI assistants and have not been reviewed by BetaNYC staff.
 from __future__ import annotations
 
 import csv
-import json
 import sys
 from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_hearing as bh  # noqa: E402
-from feedback import repo_blob  # noqa: E402
-from site_menu import (  # noqa: E402
-    RABRC_PAGE,
-    SITE_NAME,
-    TO_TOP_CSS,
-    site_footer,
-    site_head,
-    site_header,
-    to_top,
-)
+from site_menu import to_top  # noqa: E402
 
-REPO = Path(__file__).resolve().parent.parent
-OUT = REPO / "rabrc"
-CONFIG = REPO / "scripts" / "meta" / "rabrc-page.json"
-REPORTS = OUT / "reports-reviewed.csv"
 REPORT_FIELDS = ["meeting_date", "report", "legal_citation", "agency", "proposal", "outcome", "source_pdf",
                  "source_page", "video_timestamp"]
 PROPOSALS = ("waive", "keep", "modify", "other")
-ROOT = "../"
 esc = bh.esc
+long_date = bh.long_date
+
+TITLE = "Report and Advisory Board Review Commission (RABRC)"
+DESCRIPTION = ("Every public meeting of NYC's Report and Advisory Board Review Commission (Charter § 1113): "
+               "recordings, transcripts, documents and the reports it reviewed.")
+STYLE = """
+table.reports { min-width:860px; }
+table.reports thead th { background:var(--bg-blue); }
+"""
 
 
-def long_date(iso: str) -> str:
-    """'2024-12-13' -> 'December 13, 2024'."""
-    d = date.fromisoformat(iso)
-    return f"{d:%B} {d.day}, {d.year}"
-
-
-def clock(hhmm: str) -> str:
-    """'14:00' -> '2:00 pm' (BetaNYC's style: lower case, no periods)."""
-    return bh.clock_12h(hhmm).replace("AM", "am").replace("PM", "pm")
-
-
-def from_page(rel: str) -> str:
-    """An href from rabrc/index.html to a path relative to the site root."""
-    return rel.removeprefix("rabrc/") if rel.startswith("rabrc/") else ROOT + rel
-
-
-def transcribed_meetings() -> list[dict]:
-    """Every published RABRC meeting, as a meeting row for the page."""
-    rows = []
-    for slug in bh.hearing_slugs():
-        h = bh.read_json(bh.meeting_dir(slug) / "hearing.json")
-        if bh.body_kind(h) != "RABRC":
-            continue
-        base = from_page(bh.meeting_rel(slug))
-        docs = [d for d in bh.check_documents(bh.meeting_dir(slug)) if bh.is_hosted(d)]
-        rows.append({"date": h["date"], "title": h["title"], "slug": slug, "base": base,
-                     "readme": repo_blob(bh.meeting_rel(slug) + "README.md"),
-                     "page": from_page(bh.meeting_page(slug)),
-                     "when": f"{long_date(h['date'])}, {clock(h['start_time_local'])}, {h['location']}",
-                     "duration": h["video"]["duration_hms"], "recording_url": bh.video_source_url(h),
-                     "documents": [(base + "documents/" + d["filename"], d) for d in docs],
-                     "disclosure": h.get("disclosure", ""), "stats": h["stats"]})
-    return rows
-
-
-def read_config() -> dict:
-    return json.loads(CONFIG.read_text(encoding="utf-8"))
-
-
-def other_meetings(config: dict, docs: list[dict]) -> list[dict]:
-    """The meetings with no transcript, from the config, with their manifest rows. Dies when a
-    meeting names a document the manifest lacks, or a hosted document belongs to no meeting."""
-    by_file = {d["filename"]: d for d in docs if d["filename"]}
-    used, rows = set(), []
-    for m in config["meetings"]:
-        listed = []
-        for fname in m["documents"]:
-            if fname not in by_file:
-                bh.die(f"{CONFIG.name}: {m['date']} lists {fname}, which rabrc/documents/manifest.csv does not")
-            used.add(fname)
-            d = by_file[fname]
-            listed.append(("documents/" + fname if bh.is_hosted(d) else d["source_url"], d))
-        rows.append({**m, "documents": listed})
-    unused = sorted(set(by_file) - used)
-    if unused:
-        bh.die(f"rabrc/documents/manifest.csv lists {', '.join(unused)} under no meeting in {CONFIG.name}")
-    return rows
+def reports_path() -> Path:
+    return bh.REPO / "rabrc" / "reports-reviewed.csv"
 
 
 def read_reports() -> list[dict]:
-    with open(REPORTS, encoding="utf-8", newline="") as f:
+    with open(reports_path(), encoding="utf-8", newline="") as f:
         reader = csv.DictReader(f)
         if reader.fieldnames != REPORT_FIELDS:
-            bh.die(f"{REPORTS.name}: columns must be {','.join(REPORT_FIELDS)}")
+            bh.die(f"{reports_path().name}: columns must be {','.join(REPORT_FIELDS)}")
         rows = list(reader)
     for n, r in enumerate(rows, 2):
         if r["proposal"] not in PROPOSALS:
-            bh.die(f"{REPORTS.name} line {n}: proposal {r['proposal']!r} is not one of {', '.join(PROPOSALS)}")
+            bh.die(f"{reports_path().name} line {n}: proposal {r['proposal']!r} is not one of {', '.join(PROPOSALS)}")
         date.fromisoformat(r["meeting_date"])
     return rows
 
 
 def pdf_links(meetings: list[dict]) -> dict[str, str]:
-    """Each hosted document's filename -> its href from rabrc/index.html."""
+    """Each hosted document's filename -> its href from the RABRC page."""
     return {d["filename"]: href for m in meetings for href, d in m["documents"] if bh.is_hosted(d)}
-
-
-# ---- the page -----------------------------------------------------------------------------------
-def doc_item(href: str, d: dict) -> str:
-    kind = d["kind"][:1].upper() + d["kind"][1:]
-    if bh.is_hosted(d):
-        ext = Path(d["filename"]).suffix.lstrip(".").upper()  # as the meeting cards do
-        return (f'<li><a href="{esc(href)}" download>{esc(d["title"])}</a> <span class="meta">{esc(kind)}, {esc(ext)}, '
-                f'{bh.human_bytes(int(d["bytes"]))}. <a href="{esc(d["source_url"])}">The City&rsquo;s copy</a></span></li>')
-    return (f'<li><a href="{esc(d["source_url"])}">{esc(d["title"])}</a> <span class="meta">{esc(kind)}. On '
-            f'{esc(bh.host(d["source_url"]))} (not copied here: {esc(d["note"])})</span></li>')
-
-
-def meeting_html(m: dict) -> str:
-    anchor = f"m-{m['date']}"
-    if m.get("slug"):
-        slug = m["slug"]
-        base, readme = m["base"], m["readme"]
-        # No link with an empty href when a meeting has no source video.
-        watch = (f'<a href="{esc(m["recording_url"])}">Watch the City&rsquo;s recording</a> ({esc(m["duration"])}) · '
-                 if m["recording_url"] else "")
-        links = (f'<a class="button" href="{esc(base)}transcript/transcript-clean.txt">Read the transcript</a>\n'
-                 f'  {watch}'
-                 f'<a href="{esc(m["page"])}">Speakers and downloads</a> · '
-                 f'<a href="{esc(readme)}">Meeting README</a>')
-        recording = f'<p class="actions">\n  {links}\n</p>'
-    else:
-        recording = f'<p class="meta">{esc(m["recording"])}</p>'
-    docs = ("<ul class=\"files\">" + "".join(doc_item(h, d) for h, d in m["documents"]) + "</ul>"
-            if m["documents"] else '<p class="meta">No documents are posted for this meeting.</p>')
-    disclosure = f'<p>{esc(m["disclosure"])}</p>' if m.get("disclosure") else ""
-    return f"""<article class="card" aria-labelledby="{anchor}">
-  <h3 id="{anchor}">{esc(m['title'])}</h3>
-  <p class="facts"><strong>{esc(m['when'])}</strong></p>
-  {recording}
-  {disclosure}
-  <h4>Documents</h4>
-  {docs}
-</article>"""
 
 
 def reports_html(reports: list[dict], titles: dict[str, str], links: dict[str, str]) -> str:
@@ -199,16 +89,6 @@ def reports_html(reports: list[dict], titles: dict[str, str], links: dict[str, s
     return "\n".join(parts)
 
 
-STYLE = """
-.card .actions { margin:8px 0; }
-.card .actions .button { margin-bottom:6px; }
-ul.links li { margin:4px 0; }
-table.reports { min-width:860px; }
-table.reports thead th { background:var(--bg-blue); }
-@media (max-width: 620px) { .card { padding:16px; } }
-"""
-
-
 def charter_html(config: dict) -> str:
     url = esc(config["charter_url"])
     return f"""<h2 id="what">What the commission does</h2>
@@ -231,7 +111,7 @@ ONE_CAMERA_MEETING = "2021-07-28"
 def caveats_html(meetings: list[dict]) -> str:
     s = next((m["stats"] for m in meetings if m.get("slug") and m["date"] == ONE_CAMERA_MEETING), None)
     if s is None:
-        bh.die(f"no transcribed RABRC meeting on {ONE_CAMERA_MEETING}: update ONE_CAMERA_MEETING and its note in build_rabrc.py")
+        bh.die(f"no transcribed RABRC meeting on {ONE_CAMERA_MEETING}: update ONE_CAMERA_MEETING and its note in body_rabrc.py")
     low, turns, unid = s["confidence_counts"]["low"], s["turns"], s["unidentified_turns"]
     return f"""<h2 id="limits">Known limits of the transcripts</h2>
 <div class="note">
@@ -262,46 +142,43 @@ REPORT_CAVEATS = [
 ]
 
 
-def build_page() -> str:
-    config = read_config()
-    try:
-        docs = bh.read_documents(OUT)
-    except ValueError as e:
-        bh.die(str(e))
-    errors = bh.document_errors(OUT, docs)
-    if errors:
-        bh.die("rabrc/" + "; rabrc/".join(errors[:10]))
-    meetings = sorted(transcribed_meetings() + other_meetings(config, docs), key=lambda m: m["date"], reverse=True)
-    reports = read_reports()
-    titles = {m["date"]: m["title"] for m in meetings}
-    missing = sorted({r["meeting_date"] for r in reports} - set(titles))
-    if missing:
-        bh.die(f"{REPORTS.name} has rows for {', '.join(missing)}, which is no meeting on the page")
+def lede(ctx: dict) -> str:
+    config, meetings = ctx["config"], ctx["meetings"]
     n_transcribed = sum(bool(m.get("slug")) for m in meetings)
     n_docs = sum(len(m["documents"]) for m in meetings)
     years = sorted(m["date"][:4] for m in meetings)
     not_yet = f" {esc(config['not_yet_added'])}" if config.get("not_yet_added") else ""
     source = esc(config["source"])
-    meetings_html = "\n".join(meeting_html(m) for m in meetings)
-    caveats = "".join(f"<li>{c}</li>" for c in REPORT_CAVEATS)
-    body = f"""<h1>Report and Advisory Board Review Commission</h1>
-<p class="lede">Every past public meeting of the City&rsquo;s Report and Advisory Board Review Commission (RABRC) listed on <a href="{source}">its page on nyc.gov</a> (copied on {long_date(config['source_copied'])}): {len(meetings)} meetings from {years[0]} to {years[-1]}, with the City&rsquo;s recordings, our transcripts of the {n_transcribed} whose recordings the City posted, and {n_docs} documents. The recordings and documents are public records posted by the NYC Mayor&rsquo;s Office of Operations; the testimony was written by the agencies and organizations named on it.{not_yet}</p>
-<p class="lede">The commission is a City body chaired by the director of the Mayor&rsquo;s Office of Operations. It is not a Council committee, though the Council has seats on it.</p>
-<ul class="lede links">
+    return f"""<p class="lede">Every past public meeting of the City&rsquo;s Report and Advisory Board Review Commission (RABRC) listed on <a href="{source}">its page on nyc.gov</a> (copied on {long_date(config['source_copied'])}): {len(meetings)} meetings from {years[0]} to {years[-1]}, with the City&rsquo;s recordings, our transcripts of the {n_transcribed} whose recordings the City posted, and {n_docs} documents. The recordings and documents are public records posted by the NYC Mayor&rsquo;s Office of Operations; the testimony was written by the agencies and organizations named on it.{not_yet}</p>
+<p class="lede">The commission is a City body chaired by the director of the Mayor&rsquo;s Office of Operations. It is not a Council committee, though the Council has seats on it.</p>"""
+
+
+def intro(ctx: dict) -> str:
+    return f"""<ul class="lede links">
 <li><a href="#what">What the commission does</a></li>
 <li><a href="#meetings">Every meeting, newest first</a></li>
 <li><a href="#reports">Reports the commission reviewed</a></li>
 <li><a href="#limits">Known limits of the transcripts</a></li>
 </ul>
 
-{charter_html(config)}
-{to_top()}
+{charter_html(ctx["config"])}
+{to_top()}"""
 
-<h2 id="meetings">Every meeting, newest first</h2>
-<p class="lede">Each document links to our copy and to the City&rsquo;s. Meetings with a recording link to our transcript; its speakers, captions and data are under &ldquo;Speakers and downloads&rdquo;.</p>
-{meetings_html}
-{to_top()}
 
+def meetings_note(ctx: dict) -> str:
+    return ("<p class=\"lede\">Each document links to our copy and to the City&rsquo;s. Meetings with a recording link "
+            "to our transcript; its speakers, captions and data are under &ldquo;Speakers and downloads&rdquo;.</p>")
+
+
+def documents(ctx: dict) -> str:
+    meetings = ctx["meetings"]
+    reports = read_reports()
+    titles = {m["date"]: m["title"] for m in meetings}
+    missing = sorted({r["meeting_date"] for r in reports} - set(titles))
+    if missing:
+        bh.die(f"{reports_path().name} has rows for {', '.join(missing)}, which is no meeting on the page")
+    caveats = "".join(f"<li>{c}</li>" for c in REPORT_CAVEATS)
+    return f"""
 <h2 id="reports">Reports the commission reviewed</h2>
 <div class="note">
 <p><strong>AI assistants compiled this table from the meetings&rsquo; documents and transcripts. BetaNYC staff have not reviewed it.</strong> Check the source PDF before relying on a row.</p>
@@ -310,37 +187,10 @@ def build_page() -> str:
 {reports_html(reports, titles, pdf_links(meetings))}
 <h3 id="reports-limits">What to know about this table</h3>
 <ul class="lede">{caveats}</ul>
-{to_top()}
-
-{caveats_html(meetings)}
 {to_top()}"""
-    return f"""<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Report and Advisory Board Review Commission (RABRC) · {SITE_NAME} · BetaNYC</title>
-<meta name="description" content="Every public meeting of NYC's Report and Advisory Board Review Commission (Charter § 1113): recordings, transcripts, documents and the reports it reviewed.">
-{bh.FONTS}
-{site_head(ROOT)}
-<style>{bh.PAGE_STYLE}{TO_TOP_CSS}{STYLE}</style>
-</head>
-<body>
-{site_header(ROOT, RABRC_PAGE)}
-<main id="main" class="wrap">
-{body}
-</main>
-{site_footer(ROOT, RABRC_PAGE)}
-</body>
-</html>
-"""
 
 
-def main() -> None:
-    page = build_page()
-    bh.write_text(OUT / "index.html", page)
-    bh.log("rabrc_page_written", out=OUT / "index.html")
-
-
-if __name__ == "__main__":
-    main()
+def after(ctx: dict) -> str:
+    return f"""
+{caveats_html(ctx["meetings"])}
+{to_top()}"""

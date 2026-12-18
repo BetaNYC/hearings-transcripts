@@ -23,6 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bodies  # noqa: E402
 import build_hearing as bh  # noqa: E402
 import check_links  # noqa: E402
+import site_menu  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 MOVED = json.loads((REPO / "moved.json").read_text(encoding="utf-8"))["moved"]
@@ -212,7 +213,8 @@ class FakeBody(unittest.TestCase):
         h.update(slug="2099-01-01-test-board", body_kind="TESTB", body="Test Board", date="2099-01-01",
                  title="Fake Meeting #1")
         (d / "hearing.json").write_text(json.dumps(h, indent=2), encoding="utf-8")
-        cls.patches = [mock.patch.object(bh, "REPO", cls.site), mock.patch.object(bh, "log")]
+        cls.patches = [mock.patch.object(bh, "REPO", cls.site), mock.patch.object(bh, "log"),
+                       mock.patch.object(site_menu, "MENU_REPO", cls.site)]
         for p in cls.patches:
             p.start()
         bh.build_index()
@@ -228,16 +230,29 @@ class FakeBody(unittest.TestCase):
         self.assertEqual(found["2099-01-01-test-board"], self.site / "test-board" / "2099-01-01")
         self.assertEqual(bh.hearing_slugs()[0], "2099-01-01-test-board")
 
-    def test_front_page_lists_it_with_its_own_links(self):
+    def test_front_page_has_a_section_for_it(self):
         index = (self.site / "index.html").read_text(encoding="utf-8")
-        self.assertIn('id="h-2099-01-01-test-board"', index)
-        self.assertIn('href="test-board/2099-01-01/transcript/transcript-clean.txt"', index)
-        self.assertIn('value="TESTB"> Test Board (1)', index)
-        self.assertIn('href="test-board/index.html">All Test Board meetings</a>', index)
+        sec = index.split('id="b-test-board"', 1)[1].split("</section>", 1)[0]
+        self.assertIn('href="test-board/index.html">All Test Board meetings</a>', sec)
+        self.assertIn("1 meeting transcribed here, on January 1, 2099.", sec)
+        self.assertIn('href="test-board/2099-01-01/index.html">Fake Meeting #1</a>', sec)
+        self.assertLess(index.index('id="b-rabrc"'), index.index('id="b-test-board"'))  # registry order
 
-    def test_built_site_has_no_broken_links_except_the_body_page_not_built_here(self):
-        bad = [b for b in check_links.broken_links(self.site) if "test-board/index.html" not in b]
-        self.assertEqual(bad, [])
+    def test_its_page_lists_only_its_meetings(self):
+        page = (self.site / "test-board" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("<h1>Test Board</h1>", page)
+        self.assertIn('href="2099-01-01/transcript/transcript-clean.txt"', page)
+        self.assertIn('href="2099-01-01/index.html">Speakers and downloads</a>', page)
+        self.assertEqual(page.count('<article class="card"'), 1)
+        self.assertIn('href="../test-board/index.html" aria-current="page">Test Board</a>', page)  # in the menu
+        meeting = (self.site / "test-board" / "2099-01-01" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('id="h-2099-01-01-test-board"', meeting)
+        self.assertIn('href="../../test-board/index.html">All Test Board meetings</a>', meeting)
+        for b in ("council", "rabrc"):
+            self.assertNotIn("test-board", (self.site / b / "index.html").read_text(encoding="utf-8").split("<main")[1].split("</main>")[0])
+
+    def test_built_site_has_no_broken_links(self):
+        self.assertEqual(check_links.broken_links(self.site), [])
 
 
 if __name__ == "__main__":

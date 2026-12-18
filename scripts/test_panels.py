@@ -192,7 +192,8 @@ class PanelsPage(unittest.TestCase):
         self.assertIn("Times are seconds from the start of the Council's recording", text)
 
     def test_linked_from_index_and_readme(self):
-        self.assertIn(f'href="council/{SLUG}/panels.html"', (REPO / "index.html").read_text(encoding="utf-8"))
+        self.assertIn('href="panels.html"', (H / "index.html").read_text(encoding="utf-8"))
+        self.assertIn(f'href="{SLUG}/panels.html"', (REPO / "council" / "index.html").read_text(encoding="utf-8"))
         self.assertIn("[`panels.html`](panels.html)", (H / "README.md").read_text(encoding="utf-8"))
 
     def test_build_is_idempotent(self):
@@ -239,7 +240,7 @@ class Hearing20261016(unittest.TestCase):
         self.assertIn(f"- Internet Archive copy: [archive.org]({ia})", readme)
         self.assertNotIn("- Watch: [Internet Archive]", readme)
         self.assertNotIn("has not been published as a GitHub Release", readme)
-        card = (REPO / "index.html").read_text(encoding="utf-8").split(f'id="h-{SLUG}"', 1)[1].split("</article>", 1)[0]
+        card = (H / "index.html").read_text(encoding="utf-8").split(f'id="h-{SLUG}"', 1)[1].split("</article>", 1)[0]
         self.assertIn(f'<a class="button" href="{bh.esc(h["video"]["council_source_url"])}">Watch the Council', card)
         self.assertNotIn("Watch on the Internet Archive", card)
         self.assertIn(f'<a href="{ia}">Internet Archive copy</a>', card)
@@ -249,7 +250,7 @@ class Hearing20261016(unittest.TestCase):
         self.assertFalse(any(H.rglob("*.mp3")) or any(H.rglob("*.mp4")))
 
     def test_index_card_has_no_empty_links(self):
-        text = (REPO / "index.html").read_text(encoding="utf-8")
+        text = (H / "index.html").read_text(encoding="utf-8")
         self.assertNotIn('href=""', text)
 
     def test_legistar_manifest(self):
@@ -366,7 +367,7 @@ class QaRound1(unittest.TestCase):
         self.assertNotIn("Council Member Wong", clean)
 
     def test_index_chart_counts_speakers(self):
-        text = (REPO / "index.html").read_text(encoding="utf-8")
+        text = (H / "index.html").read_text(encoding="utf-8") + (REPO / "council" / "2026-10-05-committee-of-the-whole-ai" / "index.html").read_text(encoding="utf-8")
         self.assertIn("All 17 speakers by total talk time", text)
         self.assertIn("Top 25 of 106 speakers by total talk time", text)
         self.assertIn(f'<title id="chart-title-{SLUG}">All 17 speakers by talk time</title>', text)
@@ -377,23 +378,25 @@ class QaRound1(unittest.TestCase):
         self.assertIn("(Zoom)", titles["panel-1-spacexai"])
 
 
-class IndexToc(unittest.TestCase):
-    def test_index_lists_every_hearing_newest_first(self):
-        text = (REPO / "index.html").read_text(encoding="utf-8")
-        toc = text.split('<nav aria-labelledby="toc-h"', 1)[1].split("</nav>", 1)[0]
-        hearings = sorted(((json.loads((d / "hearing.json").read_text(encoding="utf-8"))["date"], slug)
-                           for _, slug, d in bodies.meetings(REPO)), reverse=True)
-        self.assertGreaterEqual(len(hearings), 2)
-        linked = re.findall(r'<th scope="row"><a href="#h-([^"]+)">', toc)
-        self.assertEqual(linked, [slug for _, slug in hearings])
-        dates = re.findall(r'<td class="nowrap">(\d{4}-\d{2}-\d{2})</td>', toc)
-        self.assertEqual(dates, [d for d, _ in hearings])
-        for _, slug in hearings:
-            self.assertIn(f'id="h-{slug}"', text)
-            self.assertIn(f'href="{bh.repo_blob(bodies.meeting_rel_of(REPO, slug) + "README.md")}"', toc)
-        self.assertIn(f'href="council/{SLUG}/panels.html"', toc)
-        self.assertIn('href="council/2026-10-05-committee-of-the-whole-ai/city-qa.html"', toc)
-        self.assertLess(text.index('id="toc-h"'), text.index("<h2>Each hearing and meeting</h2>"))
+class BodyPageList(unittest.TestCase):
+    def test_each_body_page_lists_its_own_meetings_newest_first(self):
+        """Issue #63: one list per body (it replaced the front page's mixed list)."""
+        for body in bodies.load(REPO):
+            text = (REPO / body["slug"] / "index.html").read_text(encoding="utf-8")
+            mine = sorted(((json.loads((d / "hearing.json").read_text(encoding="utf-8"))["date"], slug, d)
+                           for b, slug, d in bodies.meetings(REPO) if b["slug"] == body["slug"]), reverse=True)
+            others = [slug for b, slug, _ in bodies.meetings(REPO) if b["slug"] != body["slug"]]
+            with self.subTest(body=body["slug"]):
+                self.assertGreaterEqual(len(mine), 2)
+                linked = re.findall(r'<a href="([^"/]+)/index.html">Speakers and downloads</a>', text)
+                self.assertEqual(linked, [d.name for _, _, d in mine])
+                for _, slug, d in mine:
+                    self.assertIn(f'href="{bh.repo_blob(bodies.meeting_rel_of(REPO, slug) + "README.md")}"', text)
+                for slug in others:
+                    self.assertNotIn(slug, text)  # no other body's meeting in this list
+        council = (REPO / "council" / "index.html").read_text(encoding="utf-8")
+        self.assertIn(f'href="{SLUG}/panels.html"', council)
+        self.assertIn('href="2026-10-05-committee-of-the-whole-ai/city-qa.html"', council)
 
 
 class WordcloudConfigs(unittest.TestCase):
@@ -430,10 +433,11 @@ class Audits20261019(unittest.TestCase):
     OCT5 = REPO / "council" / "2026-10-05-committee-of-the-whole-ai"
 
     def index(self) -> str:
-        return (REPO / "index.html").read_text(encoding="utf-8")
+        """Every meeting's own page (issue #63: they replaced the front page's cards)."""
+        return "".join((d / "index.html").read_text(encoding="utf-8") for _, _, d in bodies.meetings(REPO))
 
     def card(self, slug: str) -> str:
-        return self.index().split(f'id="h-{slug}"', 1)[1].split("</article>", 1)[0]
+        return (bodies.find(REPO, slug) / "index.html").read_text(encoding="utf-8").split(f'id="h-{slug}"', 1)[1].split("</article>", 1)[0]
 
     def test_human_dur_never_shows_zero_minutes(self):  # D5
         self.assertEqual(bh.human_dur(10.48), "10s")

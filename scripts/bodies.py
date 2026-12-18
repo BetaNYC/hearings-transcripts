@@ -11,7 +11,7 @@ RABRC meeting `2021-01-27-rabrc` lives in `rabrc/2021-01-27/` and the Council he
 metadata's `body_kind` (absent means Council).
 
 Adding a body is a new row here, its meetings' folders and their metadata: no code change. The
-builders (build_hearing.py, build_panels.py, build_wordclouds.py, build_qa.py, build_rabrc.py) find
+builders (build_hearing.py, build_bodies.py, build_panels.py, build_wordclouds.py, build_qa.py) find
 meetings through this module.
 
 moved.json at the root lists meeting folders that moved (old path -> new path). write_forwards()
@@ -185,9 +185,9 @@ def meeting_rel_of(repo: Path, slug: str) -> str:
 
 
 def meeting_page(repo: Path, slug: str) -> str:
-    """Where a meeting's speakers and downloads are, as an href from the site root: its card on the
-    front page."""
-    return f"index.html#h-{slug}"
+    """A meeting's own page (its speakers, downloads and documents), as an href from the site root:
+    <body>/<meeting>/index.html."""
+    return meeting_rel_of(repo, slug) + "index.html"
 
 
 # ---- forwarding pages for moved folders ---------------------------------------------------------

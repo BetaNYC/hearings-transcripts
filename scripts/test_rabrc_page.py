@@ -1,4 +1,5 @@
-"""The RABRC page (rabrc/index.html, built by scripts/build_rabrc.py). Issue #48.
+"""The RABRC page (rabrc/index.html, built by scripts/build_bodies.py with the RABRC's sections from
+scripts/body_rabrc.py). Issues #48 and #63.
 
 Checks that the page is up to date, that every link on it goes to a file in the repository or to an
 https URL, that every PDF in rabrc/documents/ is in a valid manifest and listed under a meeting, that
@@ -23,10 +24,12 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bodies  # noqa: E402
 import build_hearing as bh  # noqa: E402
-import build_rabrc as br  # noqa: E402
+import body_rabrc as br  # noqa: E402
+import build_bodies as bb  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 PAGE = REPO / "rabrc" / "index.html"
+BODY = bodies.by_slug(REPO, "rabrc")
 RABRC_SLUGS = sorted(slug for b, slug, _ in bodies.meetings(REPO) if b["kind"] == "RABRC")
 
 
@@ -56,8 +59,8 @@ def parse() -> Links:
 
 class RabrcPage(unittest.TestCase):
     def test_page_is_up_to_date(self):
-        self.assertEqual(br.build_page(), PAGE.read_text(encoding="utf-8"),
-                         "rabrc/index.html is stale: run python3 scripts/build_rabrc.py")
+        self.assertEqual(bb.build_page(BODY), PAGE.read_text(encoding="utf-8"),
+                         "rabrc/index.html is stale: run python3 scripts/build_hearing.py --index-only")
 
     def test_every_link_is_local_and_exists_or_https(self):
         p = parse()
@@ -82,7 +85,7 @@ class RabrcPage(unittest.TestCase):
         listed = {d["filename"] for d in docs if d["hosted"] == "yes"}
         on_disk = {f.name for f in (out / "documents").glob("*.pdf")}
         self.assertEqual(listed, on_disk)
-        named = {f for m in br.read_config()["meetings"] for f in m["documents"]}
+        named = {f for m in bb.read_config(BODY)["meetings"] for f in m["documents"]}
         self.assertEqual(named, listed)
         html_text = PAGE.read_text(encoding="utf-8")
         for f in listed:
@@ -94,7 +97,7 @@ class RabrcPage(unittest.TestCase):
                     self.assertIn(f'href="{slug[:10]}/documents/{d["filename"]}"', html_text, d["filename"])
 
     def test_every_meeting_newest_first(self):
-        cfg = br.read_config()
+        cfg = bb.read_config(BODY)
         expected = sorted([s[:10] for s in RABRC_SLUGS] + [m["date"] for m in cfg["meetings"]], reverse=True)
         meetings = [i.removeprefix("m-") for i in parse().h3 if i.startswith("m-")]
         self.assertEqual(meetings, expected)
@@ -106,7 +109,7 @@ class RabrcPage(unittest.TestCase):
             h = json.loads((bodies.find(REPO, slug) / "hearing.json").read_text(encoding="utf-8"))
             with self.subTest(slug=slug):
                 self.assertIn(f'href="{slug[:10]}/transcript/transcript-clean.txt"', text)
-                self.assertIn(f'href="../index.html#h-{slug}"', text)
+                self.assertIn(f'href="{slug[:10]}/index.html">Speakers and downloads</a>', text)
                 self.assertIn(f'href="{bh.esc(h["video"]["source_url"])}"', text)
 
     def test_says_what_is_ai_made_and_not_reviewed(self):
@@ -138,28 +141,33 @@ class RabrcPage(unittest.TestCase):
             for fname in (s.strip() for s in r["source_pdf"].split(";")):
                 self.assertRegex(text, rf'href="[^"]*/{re.escape(fname)}">{re.escape(fname)}</a>', fname)
 
-    def test_every_rabrc_meeting_links_to_the_page(self):
-        index = (REPO / "index.html").read_text(encoding="utf-8")
-        cards = index.split('<article class="card"')
-        for slug in RABRC_SLUGS:
+    def test_every_meeting_page_links_to_its_own_body_page(self):
+        """Issue #63: each meeting's page links its body's page; a Council hearing's never links the RABRC's."""
+        for body, slug, d in bodies.meetings(REPO):
+            text = (d / "index.html").read_text(encoding="utf-8")
             with self.subTest(slug=slug):
-                card = next(c for c in cards if f'id="h-{slug}"' in c)
-                self.assertIn('href="rabrc/index.html"', card)
-                readme = (bodies.find(REPO, slug) / "README.md").read_text(encoding="utf-8")
-                self.assertIn("(https://betanyc.github.io/hearings-transcripts/rabrc/)", readme)
-        council = [c for c in cards[1:] if not any(f'id="h-{s}"' in c for s in RABRC_SLUGS)]
-        self.assertTrue(council)
-        for c in council:
-            self.assertNotIn('href="rabrc/index.html"', c)
+                self.assertIn(f'href="../../{body["slug"]}/index.html">{bh.esc(body["all_link"])}</a>', text)
+                if body["slug"] != "rabrc":
+                    self.assertNotIn('href="../../rabrc/index.html">All RABRC', text)
+        for slug in RABRC_SLUGS:
+            readme = (bodies.find(REPO, slug) / "README.md").read_text(encoding="utf-8")
+            self.assertIn("(https://betanyc.github.io/hearings-transcripts/rabrc/)", readme)
+
+    def test_one_meetings_section(self):
+        """Issue #63: the RABRC page has one list of meetings, transcribed or not."""
+        text = PAGE.read_text(encoding="utf-8")
+        self.assertEqual(text.count("<h2 id=\"meetings\">"), 1)
+        self.assertEqual(text.count('id="meeting-list"'), 1)
+        self.assertNotIn("Speakers and downloads</a>", text.split('id="meeting-list"')[0])
 
     def test_refuses_a_document_under_no_meeting_or_missing(self):
         docs = bh.read_documents(REPO / "rabrc")
-        cfg = br.read_config()
+        cfg = bb.read_config(BODY)
         with mock.patch.object(bh, "log"), self.assertRaises(SystemExit):
-            br.other_meetings({"meetings": cfg["meetings"][1:]}, docs)  # the Sept 2022 files: no meeting
+            bb.other_meetings(BODY, {"meetings": cfg["meetings"][1:]}, docs)  # the Sept 2022 files: no meeting
         bad = {"meetings": [{**cfg["meetings"][0], "documents": ["no-such.pdf"]}]}
         with mock.patch.object(bh, "log"), self.assertRaises(SystemExit):
-            br.other_meetings(bad, docs)
+            bb.other_meetings(BODY, bad, docs)
 
 
     def test_lede_counts_and_wording(self):
@@ -167,7 +175,7 @@ class RabrcPage(unittest.TestCase):
         meetings whose recordings the City posted (10 were recorded, 9 posted); records posted, not
         produced, by Operations, with testimony credited to its authors. Counts come from the data."""
         text = re.sub(r"\s+", " ", PAGE.read_text(encoding="utf-8"))
-        cfg = br.read_config()
+        cfg = bb.read_config(BODY)
         n = len(cfg["meetings"]) + len(RABRC_SLUGS)
         years = sorted([m["date"][:4] for m in cfg["meetings"]] + [s[:4] for s in RABRC_SLUGS])
         self.assertIn("Every past public meeting of the City&rsquo;s Report and Advisory Board Review Commission", text)
@@ -199,10 +207,10 @@ class RabrcPage(unittest.TestCase):
 
     def test_meeting_without_source_video_gets_no_empty_link(self):
         """QA code N5."""
-        m = {"date": "2099-01-01", "title": "T", "slug": "2099-01-01-rabrc", "base": "2099-01-01/",
-             "readme": "https://github.com/x", "page": "../index.html#h-2099-01-01-rabrc", "when": "w", "duration": "00:01:00",
+        m = {"date": "2099-01-01", "title": "T", "slug": "2099-01-01-rabrc", "base": "2099-01-01/", "anchor": "m-2099-01-01",
+             "readme": "https://github.com/x", "page": "2099-01-01/index.html", "when": "w", "duration": "00:01:00",
              "recording_url": "", "documents": [], "disclosure": ""}
-        card = br.meeting_html(m)
+        card = bb.meeting_html(m)
         self.assertNotIn('href=""', card)
         self.assertNotIn("Watch the City", card)
         self.assertIn("Read the transcript", card)
@@ -211,7 +219,7 @@ class RabrcPage(unittest.TestCase):
         """QA code N4: not every hosted file need be a PDF."""
         d = {"kind": "minutes", "title": "Minutes", "source_url": "https://www.nyc.gov/m.docx", "filename": "m.docx",
              "bytes": "2048", "hosted": "yes", "note": ""}
-        self.assertIn("Minutes, DOCX, ", br.doc_item("documents/m.docx", d))
+        self.assertIn("Minutes, DOCX, ", bb.doc_item("documents/m.docx", d))
 
     def test_missing_one_camera_meeting_says_so(self):
         """QA code N3: a renamed or missing meeting stops the build with a message, not StopIteration."""
