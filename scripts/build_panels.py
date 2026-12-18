@@ -43,7 +43,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_hearing import recording_of  # noqa: E402
+from build_hearing import is_council, recording_of  # noqa: E402
 from feedback import repo_blob  # noqa: E402
 from site_menu import TO_TOP_CSS, site_footer, site_head, site_header, to_top  # noqa: E402
 
@@ -75,6 +75,18 @@ SIDES = [("Board members", {"board-member"}), ("Council Members", {"council"}),
 DISCLOSURE = ("Names were assigned by AI agents working from these sources, at BetaNYC's direction. "
               "Elected officials were checked against Legistar and NYS Open Legislation. "
               "Other names were not individually verified by a person.")
+
+# A City board meeting's names were assigned by AI assistants and are not checked against Legistar.
+BOARD_DISCLOSURE = ("Names were assigned by AI assistants working from these sources and the meeting's documents. "
+                    "They have not been reviewed by BetaNYC staff.")
+
+
+def who_note(hearing: dict) -> str:
+    """What each side counts. Only a Council hearing has Council Members and witnesses."""
+    if is_council(hearing):
+        return "Council Members includes the Speaker and the chair; witnesses includes everyone who testified."
+    return "Board members are the commission's members; witnesses includes everyone else who spoke."
+
 
 # Timeline geometry (SVG user units).
 W, LABEL_W, RIGHT_PAD = 1100, 250, 16
@@ -453,7 +465,7 @@ def render(hearing: dict, panels: list[dict], turns: list[dict]) -> str:
 {to_top()}
 
 <h2 id="pn-h">Each part: who spoke, and for how long</h2>
-<p class="note">Talk time is the sum of each speaker's turns in that part, from the turn start and end times, in minutes and seconds. Bars compare speakers within one part. Council Members includes the Speaker and the chair; witnesses includes everyone who testified.</p>
+<p class="note">Talk time is the sum of each speaker's turns in that part, from the turn start and end times, in minutes and seconds. Bars compare speakers within one part. {who_note(hearing)}</p>
 <div class="panels">
 {sections}
 </div>
@@ -464,7 +476,7 @@ def render(hearing: dict, panels: list[dict], turns: list[dict]) -> str:
 <h2 id="how-h">How this was made</h2>
 <div class="how">
 <p>Speaker turns come from the Deepgram transcript, merged by voice and gap as described in the repository README; the parts of the hearing and who sat on each are in <a href="panels.json"><code>panels.json</code></a>. Times are seconds from the start of {recording_of(hearing)}, not the clock time of the hearing.</p>
-<p>Speaker names come from self-introductions, the chair calling on people, and voice clusters. {esc(DISCLOSURE)}</p>
+<p>Speaker names come from self-introductions, the chair calling on people, and voice clusters. {esc(DISCLOSURE if is_council(hearing) else BOARD_DISCLOSURE)}</p>
 <p>Talk time is approximate. {esc(mixed_txt)}: a question and the start of its answer, for example, where the diarization did not split them. Those turns count toward the person named on the turn.</p>
 <p>Built by <code>scripts/build_panels.py</code> from <code>panels.json</code>, <code>transcript/turns.csv</code> and <code>speakers.csv</code>. This is a machine transcript, not an official record; check the video before quoting anyone.</p>
 </div>

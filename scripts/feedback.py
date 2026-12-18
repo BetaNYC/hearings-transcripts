@@ -76,7 +76,7 @@ def email_url(page_rel: str, hearing: dict | None) -> str:
     parameters). The subject names the hearing when there is one; the body asks for the
     timestamp and what is wrong."""
     subject = (f"Correction: {hearing['title']} ({hearing['date']})" if hearing
-               else "Correction: hearing transcripts")
+               else "Correction: hearing and meeting transcripts")
     body = (f"Page: {SITE + page_rel}\n" + (f"Hearing: {hearing_label(hearing)}\n" if hearing else "Hearing: \n")
             + "Time in the video (for example 01:23:45): \nWhat is wrong, and what it should say: \n")
     return (f"mailto:{CORRECTIONS_EMAIL}?"

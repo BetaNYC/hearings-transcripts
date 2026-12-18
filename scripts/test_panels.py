@@ -392,7 +392,7 @@ class IndexToc(unittest.TestCase):
             self.assertIn(f'href="{bh.repo_blob(f"hearings/{slug}/README.md")}"', toc)
         self.assertIn(f'href="hearings/{SLUG}/panels.html"', toc)
         self.assertIn('href="hearings/2026-10-05-committee-of-the-whole-ai/city-qa.html"', toc)
-        self.assertLess(text.index('id="toc-h"'), text.index("<h2>Each hearing</h2>"))
+        self.assertLess(text.index('id="toc-h"'), text.index("<h2>Each hearing and meeting</h2>"))
 
 
 class WordcloudConfigs(unittest.TestCase):

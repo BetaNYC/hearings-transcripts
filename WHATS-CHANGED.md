@@ -7,6 +7,12 @@ This page lists the changes to BetaNYC's NYC Council hearing transcripts that a 
 
 These are machine transcripts, not an official record of the Council. To report a wrong name, a wrong word or a missing document, email [lab@beta.nyc](mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20transcripts) (no account needed) or, if you have a GitHub account, [open an issue](https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml). Both ways are on the [About page](https://betanyc.github.io/hearings-transcripts/about.html#corrections).
 
+## 2026-12-18: Filter by body, and wording for board meetings as well as Council hearings
+
+- **Tags:** Site
+- **What changed:** The front page has a new Body filter beside the search box: All, NYC Council or RABRC, each with its count. It works together with the search, and a filtered link such as `index.html?body=RABRC` can be shared. The list's Committee column is now Body: a Council hearing shows "NYC Council" above its committee, and a RABRC meeting shows "RABRC". The site is now called "NYC Council hearings and City board meetings", and the menu's first link is "Transcripts". The front page, the About page and the footer of every page now cover board meetings as well as Council hearings. The About page has a known-limits note for board meetings: their recordings come from the NYC Mayor's Office of Operations, their speaker names were assigned by AI assistants and have not been reviewed by BetaNYC staff, and the City has posted no official transcript of them. On a RABRC meeting's card, the main button now reads "Watch the City's recording", and its links say "Meeting README" and "Meeting metadata". The introduction at the top of this page and older entries still say "NYC Council hearing transcripts", because text already on this page is never rewritten.
+- **More detail:** [The front page](https://betanyc.github.io/hearings-transcripts/?body=RABRC) · [Issue](https://github.com/BetaNYC/hearings-transcripts/issues/49)
+
 ## 2026-12-18: A page for the Report and Advisory Board Review Commission
 
 - **Tags:** Data, Site

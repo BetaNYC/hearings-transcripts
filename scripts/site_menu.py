@@ -27,7 +27,10 @@ from feedback import (
 ABOUT_PAGE = "about.html"
 RABRC_PAGE = "rabrc/index.html"  # built by scripts/build_rabrc.py
 TEMPLATE = "assets/template/"
-SITE_NAME = "NYC Council hearing transcripts"
+# Who owns the video, audio and documents, on every page (footer) and in the license block.
+PUBLIC_RECORDS = ("The video, audio and documents are public records produced by the New York City Council or, "
+                  "for a City board meeting, the City office that posted them; our license does not cover them.")
+SITE_NAME = "NYC Council hearings and City board meetings"
 
 
 def site_head(root: str) -> str:
@@ -41,7 +44,7 @@ def site_head(root: str) -> str:
 def site_header(root: str, current: str = "") -> str:
     """Skip link and the template's top bar. `current` is the menu href (relative to the root) of
     this page, marked aria-current."""
-    items = [("index.html", "Hearings"), (RABRC_PAGE, "RABRC"), (ABOUT_PAGE, "About"), (ABOUT_PAGE + "#dictionary", "Dictionary"),
+    items = [("index.html", "Transcripts"), (RABRC_PAGE, "RABRC"), (ABOUT_PAGE, "About"), (ABOUT_PAGE + "#dictionary", "Dictionary"),
              (WHATS_CHANGED_PAGE, "What&rsquo;s changed"), (CORRECTIONS_PAGE, "Report a correction")]
     here = ' aria-current="page"'
     links = "".join(f'<li><a href="{root}{href}"{here if href == current else ""}>{label}</a></li>'
@@ -61,17 +64,16 @@ def site_header(root: str, current: str = "") -> str:
 def site_footer(root: str, page_rel: str, hearing: dict | None = None) -> str:
     """The template's footer, with the report-a-mistake link for this page (scripts/feedback.py)
     and the license line."""
-    hearings = "" if page_rel == "index.html" else f'<a href="{root}index.html">All hearing transcripts</a> · '
+    hearings = "" if page_rel == "index.html" else f'<a href="{root}index.html">All transcripts</a> · '
     return (f'<footer><div class="wrap"><img class="wordmark" src="{root}{TEMPLATE}betanyc-wordmark-blue.svg" '
             f'alt="BetaNYC" width="90" height="30">{feedback_html(page_rel, hearing)}'
-            f'<p><strong>{SITE_NAME}</strong> is built by <a href="https://beta.nyc/">BetaNYC</a>, a project of the '
+            f'<p>This site, <strong>{SITE_NAME}</strong>, is built by <a href="https://beta.nyc/">BetaNYC</a>, a project of the '
             f'Fund for the City of New York. <a href="{GITHUB_REPO}">Source code on GitHub</a>.</p>'
             f'<p>{hearings}<a href="{ABOUT_URL}">About this repository</a> · '
             f'<a href="{root}{CORRECTIONS_PAGE}">How to report a correction</a> · {whats_changed_link(root)}</p>'
             f'<p class="small">BetaNYC&rsquo;s transcripts, speaker labels and exports are licensed '
-            f'<a href="{root}LICENSE-DATA">CC BY 4.0</a>; the code is <a href="{root}LICENSE">MIT</a>. The video, audio '
-            f'and Legistar documents are public records produced by the New York City Council; our license does not '
-            f'cover them.</p></div></footer>')
+            f'<a href="{root}LICENSE-DATA">CC BY 4.0</a>; the code is <a href="{root}LICENSE">MIT</a>. {PUBLIC_RECORDS}'
+            f'</p></div></footer>')
 
 
 # "Back to top" at the end of each section. The target is the top bar (id="top", tabindex="-1"),

@@ -68,3 +68,9 @@ jobs:
 
       - name: RABRC page (up to date, links resolve, every hosted PDF in a manifest)
         run: python3 -m unittest scripts/test_rabrc_page.py -v
+
+      - name: Build tests (2026-10-05 exports, menu and frame on every page, search box and Body filter)
+        run: python3 -m unittest scripts/test_build.py -v
+
+      - name: Panel page tests (build_panels.py and the built panel pages)
+        run: python3 -m unittest scripts/test_panels.py -v
