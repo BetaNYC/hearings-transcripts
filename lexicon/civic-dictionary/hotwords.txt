@@ -320,6 +320,7 @@ Coney Island-Sea Gate
 Conflicts of Interest Board
 Convention Center Development Corporation
 Convention Center Operating Corporation (Javits)
+COPIC
 Cordell Cleare
 CORE
 Corey D. Johnson
@@ -1057,6 +1058,7 @@ Mike Spano
 Miller Field
 Miriam Friedlander
 Miscellaneous
+MMR
 MOAW
 MOCEJ
 MOCJ
@@ -1213,6 +1215,7 @@ Oakland Gardens-Hollis Hills
 Oakwood-Richmondtown
 OATA
 OATH
+OCA
 OCB
 OCCECE
 Ocean Hill
@@ -1610,6 +1613,7 @@ Trust for Cultural Resources
 Trust for Governors Island
 TSASC
 Ty Hankerson
+ULURP
 Una Clarke
 UNDC
 United Nations

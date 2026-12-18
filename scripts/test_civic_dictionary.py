@@ -104,6 +104,32 @@ class RabrcSourceTest(unittest.TestCase):
             self.assertEqual(terms["RABRC"]["expansions"], {"Report and Advisory Board Review Commission"})
             self.assertIn("RABRC", hot)
 
+    def test_counts_in_prose_match_the_files(self):
+        """The README and What's changed say how many names; keep them true (QA 2026-12-18)."""
+        rows = self.rows()
+        kinds = [r["kind"] for r in rows]
+        unchecked = list(csv.DictReader(io.StringIO((self.D / "misheard-unchecked.csv").read_text())))
+        entry = (ROOT / "WHATS-CHANGED.md").read_text().split("names in the civic dictionary", 1)[1].split("\n## ", 1)[0]
+        self.assertIn(f"spells {len(rows)} names from the records", entry)
+        self.assertIn(f"{kinds.count('report')} report names and {kinds.count('advisory-board')} advisory-board names",
+                      entry)
+        self.assertIn(f"lists {len(unchecked)} words", entry)
+        readme = (self.D / "README.md").read_text()
+        self.assertIn(f"{kinds.count('report')} report names and {kinds.count('advisory-board')} advisory-board names",
+                      readme)
+
+    def test_acronyms_from_the_pdfs(self):
+        """Added after the 2026-12-18 QA, each spelled and expanded as its PDF prints it."""
+        got = {r["term"]: (r["kind"], r["expansion"]) for r in self.rows()}
+        want = {"ULURP": ("acronym", "Uniform Land Use Review Procedure"),
+                "OCA": ("acronym", "Office of Court Administration"),
+                "COPIC": ("acronym", "Commission on Public Information and Communication"),
+                "MMR": ("acronym", "Mayor's Management Report"),
+                "PASSPort Public": ("program", "MOCS data transparency portal"),
+                "Notify NYC": ("program", "")}
+        for term, kind_exp in want.items():
+            self.assertEqual(got.get(term), kind_exp, term)
+
 
 class MisheardFilesTest(unittest.TestCase):
     """misheard.csv holds only rows a person checked against the recording. Rows an AI
@@ -121,6 +147,11 @@ class MisheardFilesTest(unittest.TestCase):
         for r in rows:
             self.assertIn("not against the recording", r["added_by"], r)
             self.assertTrue(r["heard"] and r["correct"] and r["heard"] != r["correct"], r)
+
+    def test_no_vulgar_strings(self):
+        """A public file people will quote: the "DICK" mishearing of BIC was dropped (QA 2026-12-18)."""
+        text = (self.D / "misheard-unchecked.csv").read_text().lower()
+        self.assertNotIn("dick,", text)
 
     def test_checked_file_has_no_ai_rows(self):
         for r in csv.DictReader(io.StringIO((self.D / "misheard.csv").read_text())):

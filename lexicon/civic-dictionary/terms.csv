@@ -1180,6 +1180,7 @@ Controller,title,,greenbook
 Convention Center Development Corporation,agency,,agencies
 Convention Center Operating Corporation (Javits),agency,,agencies
 COO Administration,division,,greenbook
+COPIC,acronym,Commission on Public Information and Communication,rabrc
 Cordell Cleare,state-senator,,nys
 CORE,acronym,Commission on Racial Equity,agencies;greenbook
 Corey D. Johnson,council-member,,council
@@ -2895,6 +2896,7 @@ Minority Leader,title,,council;greenbook
 Minority Whip,title,,council;greenbook
 Miriam Friedlander,council-member,,council
 Miscellaneous,agency,,checkbook
+MMR,acronym,Mayor's Management Report,rabrc
 MOAW,acronym,Mayor's Office of Animal Welfare,agencies
 MOCEJ,acronym,Mayor's Office of Climate and Environmental Justice,agencies
 MOCJ,acronym,Mayor's Office of Criminal Justice,agencies
@@ -3028,6 +3030,7 @@ Nonprofit Advisory Council,agency,,agencies
 North & South Brother Islands,neighborhood,,neighborhoods
 North Corona,neighborhood,,neighborhoods
 Norwood,neighborhood,,neighborhoods
+Notify NYC,program,,rabrc
 NPCC,acronym,New York City Panel on Climate Change,agencies
 Nunez Compliance Unit,division,,greenbook
 Nursing,division,,greenbook
@@ -3097,6 +3100,7 @@ Oakland Gardens-Hollis Hills,neighborhood,,neighborhoods
 Oakwood-Richmondtown,neighborhood,,neighborhoods
 OATA,acronym,Office of Administrative Tax Appeals,agencies;greenbook
 OATH,acronym,Office of Administrative Trials and Hearings,agencies;greenbook
+OCA,acronym,Office of Court Administration,rabrc
 OCB,acronym,Office of Collective Bargaining,agencies;greenbook
 OCCECE,acronym,Mayor's Office for Childcare and Early Childhood Education,agencies
 Ocean Hill,neighborhood,,neighborhoods
@@ -3253,6 +3257,7 @@ Parkchester,neighborhood,,neighborhoods
 Parking Operations,division,,greenbook
 Parks,acronym-former,Department of Parks and Recreation,agencies
 PASSPort,program,MOCS procurement system,rabrc
+PASSPort Public,program,MOCS data transparency portal,rabrc
 Patricia Canzoneri-Fitzpatrick,state-senator,,nys
 Patricia Eddington,state-assembly-member,,nys
 Patricia Fahy,state-assembly-member;state-senator,,nys
@@ -3981,6 +3986,7 @@ Trust for Governors Island,agency,,agencies
 TSASC,acronym,Tobacco Settlement Asset Securitization Corporation,agencies
 Ty Hankerson,council-member,,council
 Ultra Low Sulfur Diesel Fuel for Ferries Report,report,,rabrc
+ULURP,acronym,Uniform Land Use Review Procedure,rabrc
 Una Clarke,council-member,,council
 UNDC,acronym,United Nations Development Corporation,agencies;greenbook
 Uniformed Services Bureau,division,,greenbook

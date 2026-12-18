@@ -6256,6 +6256,7 @@ coped
 copeland
 copes
 copia
+copic
 copied
 copier
 copiers
@@ -17873,6 +17874,7 @@ mltcs
 mm
 mmbtu
 mmd
+mmr
 mn
 mnemonic
 mnl
@@ -19310,6 +19312,7 @@ obtrusive
 obviate
 obvious
 obviously
+oca
 ocana
 ocb
 occasion
