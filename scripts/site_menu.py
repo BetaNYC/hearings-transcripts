@@ -50,10 +50,10 @@ NYSDS_THEME = "assets/nysds-betanyc.css"
 SEARCH_PAGE = "search.html"
 SEARCH_PARAM = "q"
 SEARCH_CSS = "assets/search.css"
-# Whose the video, audio and documents are, on every page (footer) and in the license block.
+# Whose the video, audio and documents are, on every page (footer).
 PUBLIC_RECORDS = ("The video, audio and documents are public records, made or posted by the City body that held the "
                   "hearing or meeting (testimony belongs to its authors). Our license does not cover them.")
-# SITE_NAME (feedback.py) is the site's one name. The short citation, on the front and About pages:
+# SITE_NAME (feedback.py) is the site's one name. The short citation, in every page's footer (issue #78):
 SHORT_CITATION = f"BetaNYC (2026). <em>{SITE_NAME}</em>. {GITHUB_REPO}"
 
 
@@ -125,7 +125,7 @@ def site_header(root: str, current: str = "") -> str:
 
 def site_footer(root: str, page_rel: str, hearing: dict | None = None) -> str:
     """The template's footer, with the report-a-mistake link for this page (scripts/feedback.py)
-    and the license line."""
+    and the license and citation line (the one place they appear, issue #78)."""
     hearings = "" if page_rel == "index.html" else f'<a href="{root}index.html">All transcripts</a> · '
     return (f'<footer><div class="wrap"><img class="wordmark" src="{root}{TEMPLATE}betanyc-wordmark-blue.svg" '
             f'alt="BetaNYC" width="90" height="30">{feedback_html(page_rel, hearing)}'
@@ -133,8 +133,9 @@ def site_footer(root: str, page_rel: str, hearing: dict | None = None) -> str:
             f'Fund for the City of New York. <a href="{GITHUB_REPO}">Source code on GitHub</a>.</p>'
             f'<p>{hearings}<a href="{ABOUT_URL}">About this repository</a> · '
             f'<a href="{root}{CORRECTIONS_PAGE}">How to report a correction</a> · {whats_changed_link(root)}</p>'
-            f'<p class="small">BetaNYC&rsquo;s transcripts, speaker labels and exports are licensed '
-            f'<a href="{root}LICENSE-DATA">CC BY 4.0</a>; the code is <a href="{root}LICENSE">MIT</a>. {PUBLIC_RECORDS}'
+            f'<p class="small">BetaNYC&rsquo;s transcripts, speaker labels, exports and the text of this site are licensed '
+            f'<a href="{root}LICENSE-DATA">CC BY 4.0</a>; the code is <a href="{root}LICENSE">MIT</a>. {PUBLIC_RECORDS} '
+            f'To cite, see <a href="{root}CITATION.cff">CITATION.cff</a>, or: {SHORT_CITATION}'
             f'</p></div></footer>')
 
 
