@@ -7,6 +7,12 @@ This page lists the changes to BetaNYC's transcripts of NYC hearings and meeting
 
 These are machine transcripts, not an official record of the Council or of any other City body. To report a wrong name, a wrong word or a missing document, email [lab@beta.nyc](mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20and%20meeting%20transcripts) (no account needed) or, if you have a GitHub account, [open an issue](https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml). Both ways are on the [About page](https://betanyc.github.io/hearings-transcripts/about.html#corrections).
 
+## 2026-12-18: A list of the PDFs that need scanning
+
+- **Tags:** Site
+- **What changed:** A new list, `docs/SCAN-QUEUE.md` with `docs/SCAN-QUEUE.csv`, names every hosted PDF and the pages in it that have no text to search: 18 of the 141 files, 95 different pages. Among them are two RABRC waiver determinations, Reinvent Albany's 2018 testimony, scanned testimony in two Council hearing packets and four infographic exhibits. It gives the order to scan them in. Handwritten appearance cards come last, because they carry personal details. No file has been scanned yet. A check now fails when a new PDF is not on the list.
+- **More detail:** [The list](https://github.com/BetaNYC/hearings-transcripts/blob/main/docs/SCAN-QUEUE.md) · [Issue](https://github.com/BetaNYC/hearings-transcripts/issues/65)
+
 ## 2026-12-18: The AI disclosure in the October 5 and October 16 hearings' clean transcripts
 
 - **Tags:** Data

@@ -181,6 +181,9 @@ employee testifying on their own (for example Devin Kim, formerly of xAI) is `wi
 - Unless a hearing's or meeting's README says otherwise, witness names are spelled as the transcription heard them and have not been checked against a witness list or written testimony. Some are likely misspelled; corrections are welcome as GitHub issues.
 - Word timings in `words.json` and `captions.vtt` come from the unedited transcript. The
   clean edit has no word timings of its own.
+- Some hosted PDFs are scans, or have pages that are images, with no text to search.
+  [`docs/SCAN-QUEUE.md`](docs/SCAN-QUEUE.md) lists them page by page (18 of the 141 files) and the
+  order to scan them in; `python3 scripts/scan_queue.py check` keeps the list in step with the files.
 - Each hearing's README lists its own gaps.
 
 ## Corrections
@@ -248,7 +251,9 @@ correction form's example (`.github/ISSUE_TEMPLATE/correction.yml`) need a line 
 4. **Rebuild the site's pages** with `python3 scripts/build_hearing.py --index-only`. It writes each
    meeting's page, the front page (one section per body) and each body's page
    (`scripts/build_bodies.py`). Then run
-   `python3 -m unittest discover -s scripts -p 'test_*.py'` and `python3 scripts/check_links.py`.
+   `python3 -m unittest discover -s scripts -p 'test_*.py'` and `python3 scripts/check_links.py`. A
+   meeting with PDFs also needs their rows in [`docs/SCAN-QUEUE.csv`](docs/SCAN-QUEUE.csv)
+   (`python3 scripts/scan_queue.py check` names any that are missing).
 5. **Add a `WHATS-CHANGED.md` entry** (below).
 
 If a published folder ever moves, add an `"old/": "new/"` row to [`moved.json`](moved.json) and never
