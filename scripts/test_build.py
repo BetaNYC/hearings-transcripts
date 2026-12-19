@@ -439,7 +439,7 @@ BODY_PAGES = [f"{b['slug']}/index.html" for b in bodies.load(REPO)]
 
 
 def site_pages() -> list[Path]:
-    return [REPO / "index.html", REPO / "about.html", REPO / "whats-changed.html",
+    return [REPO / "index.html", REPO / "about.html", REPO / "whats-changed.html", REPO / "search.html",
             *[REPO / b["slug"] / "index.html" for b in bodies.load(REPO)],
             *sorted(p for _, _, d in bodies.meetings(REPO) for p in d.rglob("*.html"))]
 
@@ -538,20 +538,40 @@ class AboutAndMenuTests(unittest.TestCase):
                 self.assertIn("hidden", btn[0])
                 for img in [a for a in p.find("img") if "assets/template/" in a.get("src", "")]:
                     self.assertTrue((page.parent / img["src"]).resolve().is_file(), img["src"])
-                # Search lives on the body pages only (issue #63), each over its own meetings.
-                self.assertEqual(bool(p.find("input", id="site-q")), rel in BODY_PAGES)
+                # One search box, in the top bar, on every page (issue #73); the per-body boxes are gone.
+                forms = p.find("form", role="search")
+                self.assertEqual(len(forms), 1)
+                self.assertEqual(forms[0].get("action"), root + "search.html")
+                self.assertFalse(p.find("input", id="site-q"))
                 self.assertEqual(len(p.ids), len(set(p.ids)), "duplicate id")
 
-    def test_search_on_body_pages(self):
-        for rel in BODY_PAGES:
+    def test_one_search_box_in_the_bar(self):
+        """Issue #73: a real label, a search landmark, a GET form that works without JavaScript, inside
+        the top bar, after the menu; the search page has the index's files and the no-script list."""
+        for page in site_pages():
+            rel = page.relative_to(REPO).as_posix()
             with self.subTest(page=rel):
-                p = parse_menu(REPO / rel)
-                self.assertTrue(p.find("form", role="search", action="index.html", method="get"))
-                self.assertTrue(p.find("label", **{"for": "site-q"}))
-                self.assertTrue(p.find("input", id="site-q", name="q", type="search"))
-                self.assertTrue(p.find("p", id="site-q-status", role="status", **{"aria-live": "polite"}))
-                text = (REPO / rel).read_text(encoding="utf-8")
-                self.assertLess(text.index('id="site-q"'), text.index('id="meeting-list"'), "search box is above the list")
+                text = page.read_text(encoding="utf-8")
+                bar = text.split('<header class="site-bar"', 1)[1].split("</header>", 1)[0]
+                self.assertIn('<form class="site-search" role="search" action="', bar)
+                self.assertIn('method="get">', bar)
+                self.assertIn('<label class="vh" for="site-search-q">Search this site</label>', bar)
+                self.assertIn('<input type="search" id="site-search-q" name="q"', bar)
+                self.assertLess(bar.index("</nav>"), bar.index('class="site-search"'))
+                self.assertIn('assets/search.css">', text.split("</head>", 1)[0])
+        page = (REPO / "search.html").read_text(encoding="utf-8")
+        self.assertIn('<p id="search-status" role="status" aria-live="polite"></p>', page)
+        self.assertIn('<script src="assets/search.js" defer></script>', page)
+        noscript = page.split("<noscript>", 1)[1].split("</noscript>", 1)[0]
+        for b in bodies.load(REPO):
+            self.assertIn(f'<a href="{b["slug"]}/index.html">', noscript)
+        for _, slug, d in bodies.meetings(REPO):
+            self.assertIn(f'href="{d.relative_to(REPO).as_posix()}/index.html"', noscript)
+        for f in ("search.css", "search.js"):
+            self.assertTrue((REPO / "assets" / f).is_file())
+        for b in bodies.load(REPO):  # one index per body
+            self.assertTrue((REPO / "pagefind" / b["slug"] / "pagefind.js").is_file())
+            self.assertTrue((REPO / "pagefind" / b["slug"] / "pagefind-entry.json").is_file())
 
     def test_front_door_has_one_section_per_body_and_no_filter(self):
         """Issue #63: the front page has one section per body in bodies.json, in its order, linking the
@@ -628,58 +648,74 @@ def headless_browser() -> str | None:
     return None
 
 
-# Appended to a copy of a body page: runs after the page's own DOMContentLoaded handler and writes what
-# a person would see into the DOM, which --dump-dom prints.
-PROBE = """<script>document.addEventListener('DOMContentLoaded',()=>{
-const cards=[...document.querySelectorAll('#meeting-list > article')];
-const o=document.createElement('pre');o.id='probe';o.textContent=JSON.stringify({
- status:document.getElementById('site-q-status').textContent,shown:cards.filter(c=>!c.hidden).map(c=>c.querySelector('h3').id),
- total:cards.length,q:document.getElementById('site-q').value,url:location.search+location.hash});document.body.append(o)})</script>"""
+# Appended to search.html: once the status line stops saying "Searching", writes what a person would see
+# into the DOM, which --dump-dom prints.
+PROBE = """<script>(function(){const st=document.getElementById('search-status');let n=0;
+function done(){const o=document.createElement('pre');o.id='probe';o.textContent=JSON.stringify({
+ status:st.textContent,groups:[...document.querySelectorAll('.search-group h2')].map(h=>h.id),
+ first:[...document.querySelectorAll('ol.results li')].slice(0,3).map(li=>({href:li.querySelector('.rt a').getAttribute('href'),
+  meta:li.querySelector('.rmeta').textContent,excerpt:(li.querySelector('.excerpt')||{}).innerHTML||''})),
+ q:document.getElementById('site-search-q').value});document.body.append(o)}
+(function wait(){if(st.textContent&&!/Searching/.test(st.textContent)||++n>200)done();else setTimeout(wait,50)})()})()</script>"""
 
 
 @unittest.skipUnless(headless_browser(), "no headless Chromium on this machine (set CHROME_BIN to run)")
 class SearchInABrowser(unittest.TestCase):
-    """QA code N2, issue #63: a body page's search box, run by a real browser, not read as source text."""
+    """Issue #73: the site search, run by a real browser against the committed index, served over HTTP
+    (Pagefind fetches its files, which file:// does not allow)."""
 
     @classmethod
     def setUpClass(cls):
         cls.tmp = tempfile.TemporaryDirectory()
-        cls.page = Path(cls.tmp.name) / "council" / "index.html"
-        cls.page.parent.mkdir()
-        cls.page.write_text((REPO / "council" / "index.html").read_text(encoding="utf-8").replace("</body>", PROBE + "</body>"),
-                            encoding="utf-8")
-        cls.n = sum(1 for b, _, _ in bodies.meetings(REPO) if b["slug"] == "council")
+        cls.page = "search-probe.html"
+        (REPO / "assets").exists()
+        text = (REPO / "search.html").read_text(encoding="utf-8").replace("</body>", PROBE + "</body>")
+        cls.site = Path(cls.tmp.name) / "site"
+        cls.site.mkdir()
+        for name in ("pagefind", "assets"):
+            os.symlink(REPO / name, cls.site / name)
+        (cls.site / cls.page).write_text(text, encoding="utf-8")
+        handler = functools.partial(QuietHandler, directory=str(cls.site))
+        cls.srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+        threading.Thread(target=cls.srv.serve_forever, daemon=True).start()
+        cls.base = f"http://127.0.0.1:{cls.srv.server_address[1]}/"
 
     @classmethod
     def tearDownClass(cls):
+        cls.srv.shutdown()
+        cls.srv.server_close()
         cls.tmp.cleanup()
 
     def run_page(self, query: str) -> dict:
         profile = Path(self.tmp.name) / "profile"
         cmd = [headless_browser(), "--headless", "--disable-gpu", "--no-sandbox", f"--user-data-dir={profile}",
-               "--virtual-time-budget=5000", "--dump-dom", self.page.as_uri() + query]
-        out = subprocess.run(cmd, capture_output=True, text=True, timeout=60, check=False).stdout
+               "--virtual-time-budget=15000", "--dump-dom", self.base + self.page + query]
+        out = subprocess.run(cmd, capture_output=True, text=True, timeout=90, check=False).stdout
         m = re.search(r'<pre id="probe">(.*?)</pre>', out, re.DOTALL)
         self.assertIsNotNone(m, f"the page did not run: {out[:300]!r}")
         return json.loads(html.unescape(m.group(1)))
 
-    def test_no_search_shows_every_hearing_and_only_the_councils(self):
+    def test_no_query_says_what_to_do(self):
         r = self.run_page("")
-        self.assertEqual(r["total"], self.n)
-        self.assertEqual(len(r["shown"]), self.n)
-        self.assertEqual(r["status"], "")
-        self.assertFalse([i for i in r["shown"] if i.endswith("-rabrc") or i.startswith("m-20") and len(i) == 12])
+        self.assertEqual(r["status"], "Type a word or phrase in the search box at the top of the page.")
+        self.assertEqual(r["groups"], [])
 
-    def test_search_from_the_url(self):
+    def test_a_query_from_the_address_finds_transcripts_grouped_by_body(self):
         r = self.run_page("?q=311")
-        self.assertEqual(r["shown"], ["m-2026-09-30-technology-311"])
         self.assertEqual(r["q"], "311")
-        self.assertEqual(r["status"], f"Showing 1 of {self.n} hearings.")
-        self.assertEqual(self.run_page("?q=xyzzy")["shown"], [])
+        self.assertRegex(r["status"], r"^\d+ results for \u201c311\u201d: \d+ in NYC Council")
+        self.assertEqual(r["groups"][0], "r-council")
+        self.assertTrue(any("<mark>311</mark>" in x["excerpt"] for x in r["first"]), r["first"])
 
-    def test_fragment_survives(self):
-        r = self.run_page("?q=ai#m-2026-10-16-technology-ai")
-        self.assertEqual(r["url"], "?q=ai#m-2026-10-16-technology-ai")
+    def test_a_phrase_spoken_at_a_meeting_names_the_speaker_and_time(self):
+        r = self.run_page("?q=" + urllib.parse.quote("Bell Tower Park in Riverdale"))
+        hit = next(x for x in r["first"] if x["meta"].startswith("Transcript"))
+        self.assertEqual(hit["href"], "council/2026-09-30-technology-311/index.html")
+        self.assertIn("Eric Dinowitz (Council Member), at 00:04:16 in the recording", hit["meta"])
+
+    def test_nothing_found(self):
+        self.assertEqual(self.run_page("?q=qqqzzzv")["status"],
+                         "No results for \u201cqqqzzzv\u201d. Try fewer or different words.")
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):

@@ -7,6 +7,12 @@ This page lists the changes to BetaNYC's transcripts of NYC hearings and meeting
 
 These are machine transcripts, not an official record of the Council or of any other City body. To report a wrong name, a wrong word or a missing document, email [lab@beta.nyc](mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20and%20meeting%20transcripts) (no account needed) or, if you have a GitHub account, [open an issue](https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml). Both ways are on the [About page](https://betanyc.github.io/hearings-transcripts/about.html#corrections).
 
+## 2026-12-18: One search box for the whole site
+
+- **Tags:** Site
+- **What changed:** Every page now has a search box in the blue top bar. It searches the whole site: the names, dates and places of every hearing and meeting, the names of their documents, the RABRC's table of reports the commission reviewed, and the words spoken in every transcript. Results are on a new Search page, grouped by body (NYC Council, then RABRC). A transcript result names the speaker and the time in the recording, and opens the meeting's page; the pages cannot yet jump to a single moment, so look for that time in the recording or the transcript. The search boxes on the NYC Council and RABRC pages, which only filtered their own list of meetings, are gone. Without JavaScript, the Search page lists every hearing and meeting instead.
+- **More detail:** [Search for 311](https://betanyc.github.io/hearings-transcripts/search.html?q=311) · [Issue](https://github.com/BetaNYC/hearings-transcripts/issues/73)
+
 ## 2026-12-18: Bigger text on the front page
 
 - **Tags:** Site

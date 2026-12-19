@@ -19,8 +19,10 @@ Reads, for each body in bodies.json:
   page_extras (optional, a module in scripts/)   body-specific sections. Each of these functions is
                                      optional and gets the page's context (a dict): lede(ctx),
                                      intro(ctx), meetings_note(ctx), documents(ctx), after(ctx),
-                                     description(ctx) (the page's meta description); and
-                                     TITLE, DESCRIPTION, STYLE strings. The RABRC's is body_rabrc.py.
+                                     description(ctx) (the page's meta description),
+                                     search_records(ctx) (extra records for the site search,
+                                     scripts/build_search.py); and TITLE, DESCRIPTION, STYLE strings.
+                                     The RABRC's is body_rabrc.py.
 
 A body with only a registry row and its meetings' folders gets a complete page with no extras.
 Fails, writing nothing, when a manifest row is wrong, a file in <body>/documents/ is not in the
@@ -188,35 +190,6 @@ def meeting_html(m: dict, noun: str = "meeting") -> str:
 </article>"""
 
 
-# The search box above the list of meetings: it hides the meetings that do not match as you type, and
-# <body>/index.html?q=... applies a search on load. Without JavaScript the box submits ?q= and every
-# meeting shows. Plain substring match on each meeting's text, no ranking.
-SEARCH_FORM = """<form class="search" role="search" action="index.html" method="get">
-<label for="site-q">Search these {nouns}</label>
-<input type="search" id="site-q" name="q" autocomplete="off" aria-describedby="site-q-hint">
-<button type="submit" class="button">Search</button>
-<p id="site-q-hint" class="meta">By title, date, place or document.</p>
-<p id="site-q-status" role="status" aria-live="polite"></p>
-</form>"""
-SEARCH_JS = """<script>
-document.addEventListener('DOMContentLoaded',()=>{const q=document.getElementById('site-q'),st=document.getElementById('site-q-status');
-const items=[...document.querySelectorAll('#meeting-list > article')].map(c=>({c,text:c.textContent.toLowerCase()}));
-function apply(){const terms=q.value.toLowerCase().split(/\\s+/).filter(Boolean);let n=0;
- items.forEach(it=>{const ok=terms.every(t=>it.text.includes(t));it.c.hidden=!ok;if(ok)n++});
- st.textContent=terms.length?`Showing ${n} of ${items.length} NOUNS.`:'';
- history.replaceState(null,'',(q.value?'?q='+encodeURIComponent(q.value):location.pathname)+location.hash)}
-q.addEventListener('input',apply);q.form.addEventListener('submit',e=>{e.preventDefault();apply()});
-const v=new URLSearchParams(location.search).get('q');if(v){q.value=v;apply()}});
-</script>"""
-SEARCH_CSS = """
-form.search { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin:16px 0 0; max-width:750px; }
-form.search label { flex-basis:100%; font-family:Roboto, sans-serif; font-weight:700; color:#000; }
-form.search input { font:inherit; min-height:44px; padding:0 10px; border:1px solid var(--border); flex:1 1 14em; min-width:0; }
-form.search .button { margin:0; min-height:44px; }
-form.search .meta { flex-basis:100%; margin:0; }
-form.search [role=status] { flex-basis:100%; margin:0; font-weight:700; }
-form.search [role=status]:empty { display:none; }
-"""
 STYLE = """
 .card .actions { margin:8px 0; }
 .card .actions .button { margin-bottom:6px; }
@@ -226,26 +199,32 @@ ul.links li { margin:4px 0; }
 """
 
 
+def page_context(body: dict):
+    """The body's page_extras module (or None) and the context its functions get: the body, its
+    page_config, every meeting on its page and its documents. build_search.py reads the same context."""
+    extras = importlib.import_module(body["page_extras"]) if body.get("page_extras") else None
+    config = read_config(body)
+    docs = body_documents(body)
+    meetings = all_meetings(body, config, docs)
+    return extras, {"body": body, "config": config, "meetings": meetings, "documents": docs, "root": ROOT}
+
+
 def build_page(body: dict) -> str:
     """The body's page, as text."""
-    extras = importlib.import_module(body["page_extras"]) if body.get("page_extras") else None
+    extras, ctx = page_context(body)
 
     def extra(name: str, ctx: dict) -> str:
         fn = getattr(extras, name, None)
         return fn(ctx) if fn else ""
 
-    config = read_config(body)
-    docs = body_documents(body)
-    meetings = all_meetings(body, config, docs)
+    meetings = ctx["meetings"]
     noun, nouns = body["meeting_noun"], body["meeting_noun"] + "s"
-    ctx = {"body": body, "config": config, "meetings": meetings, "documents": docs, "root": ROOT}
     lede = extra("lede", ctx) or (f'<p class="lede">{esc(body["description"])} Source: '
                                   f'<a href="{esc(body["source"])}">{esc(body["source_name"])}</a>.</p>')
     note = extra("meetings_note", ctx) or (
         f'<p class="lede">Each {noun} links to its transcript and to its own page, with its speakers, '
         f'downloads and documents.</p>')
     listing = "\n".join(meeting_html(m, noun) for m in meetings) or f'<p class="meta">No {nouns} yet.</p>'
-    search = SEARCH_FORM.format(nouns=nouns) + "\n" + SEARCH_JS.replace("NOUNS", nouns) if meetings else ""
     intro = extra("intro", ctx)
     page_body = f"""<h1>{esc(body['name'])}</h1>
 {lede}
@@ -253,7 +232,6 @@ def build_page(body: dict) -> str:
 
 <h2 id="meetings">Every {noun} on this site, newest first</h2>
 {note}
-{search}
 <div id="meeting-list">
 {listing}
 </div>
@@ -265,7 +243,7 @@ def build_page(body: dict) -> str:
     desc = extra("description", ctx) or getattr(extras, "DESCRIPTION", "") or esc(body["description"])
     return bh.site_page(file=page, title=f"{title} · {bh.SITE_NAME} · BetaNYC", description=desc,
                         body=page_body, current=page,
-                        extra_style=SEARCH_CSS + STYLE + getattr(extras, "STYLE", ""))
+                        extra_style=STYLE + getattr(extras, "STYLE", ""))
 
 
 def build(body: dict) -> Path:

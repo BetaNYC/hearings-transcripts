@@ -227,6 +227,23 @@ def documents(ctx: dict) -> str:
 {to_top()}"""
 
 
+def search_records(ctx: dict) -> list[dict]:
+    """One site-search record per row of the reports table (scripts/build_search.py). Each links to the
+    table on this page; the result says which meeting's group the row is under."""
+    slug = ctx["body"]["slug"]
+    titles = {m["date"]: m["name"] for m in ctx["meetings"]}
+    out = []
+    for n, r in enumerate(read_reports()):
+        label = titles.get(r["meeting_date"]) or long_date(r["meeting_date"])
+        detail = f"Report the commission reviewed, under {label}: {r['proposal']}" + (f"; {r['outcome']}" if r["outcome"] else "")
+        words = " ".join(x for x in (r["report"], r["legal_citation"], r["agency"], r["proposal"], r["outcome"],
+                                      label, r["meeting_date"]) if x)
+        out.append({"type": "report", "url": f"{slug}/index.html#reports-{n}", "href": f"{slug}/index.html#reports",
+                    "title": r["report"], "content": words, "detail": detail, "label": "Report reviewed",
+                    "date": r["meeting_date"]})
+    return out
+
+
 def after(ctx: dict) -> str:
     return f"""
 {caveats_html(ctx["meetings"])}

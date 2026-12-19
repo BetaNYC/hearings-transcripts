@@ -11,6 +11,10 @@ the relative path from the page to the site root: "" for index.html, "../../" fo
 
 Below 782px wide the template's nav.js shows a Menu button and folds the links behind it. Without
 JavaScript the button stays hidden and the links wrap under the site name.
+
+The bar also holds the site's one search box (issue #73): a GET form to search.html (?q=), which
+scripts/build_search.py builds with its index. It stays visible at every width, on its own row on a
+phone. Its styles, and the search page's script, are in assets/search.css and assets/search.js.
 """
 
 from __future__ import annotations
@@ -33,6 +37,9 @@ ABOUT_PAGE = "about.html"
 # site in a temporary folder can point this at it.
 MENU_REPO = bodies.REAL_REPO
 TEMPLATE = "assets/template/"
+SEARCH_PAGE = "search.html"
+SEARCH_PARAM = "q"
+SEARCH_CSS = "assets/search.css"
 # Whose the video, audio and documents are, on every page (footer) and in the license block.
 PUBLIC_RECORDS = ("The video, audio and documents are public records, made or posted by the City body that held the "
                   "hearing or meeting (testimony belongs to its authors). Our license does not cover them.")
@@ -45,7 +52,18 @@ def site_head(root: str) -> str:
     so page-specific rules win."""
     return (f'<link rel="icon" href="{root}{TEMPLATE}favicon.svg" type="image/svg+xml">\n'
             f'<link rel="stylesheet" href="{root}{TEMPLATE}site.css">\n'
+            f'<link rel="stylesheet" href="{root}{SEARCH_CSS}">\n'
             f'<script src="{root}{TEMPLATE}nav.js" defer></script>')
+
+
+def search_form(root: str) -> str:
+    """The search box in the top bar. A real (visually hidden) label, a search landmark, and a plain GET
+    form, so it leads to search.html?q=... with or without JavaScript."""
+    return (f'<form class="site-search" role="search" action="{root}{SEARCH_PAGE}" method="get">'
+            f'<label class="vh" for="site-search-q">Search this site</label>'
+            f'<input type="search" id="site-search-q" name="{SEARCH_PARAM}" autocomplete="off" enterkeyhint="search" '
+            f'placeholder="Search transcripts">'
+            f'<button type="submit">Search</button></form>')
 
 
 def site_header(root: str, current: str = "") -> str:
@@ -66,6 +84,7 @@ def site_header(root: str, current: str = "") -> str:
     <nav id="site-menu" aria-label="Site">
       <ul>{links}</ul>
     </nav>
+    {search_form(root)}
   </div>
 </header>"""
 

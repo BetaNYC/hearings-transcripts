@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/template/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/template/site.css">
+<link rel="stylesheet" href="assets/search.css">
 <script src="assets/template/nav.js" defer></script>
 <!-- The list between the whats-changed markers is generated from WHATS-CHANGED.md; do not
      edit it by hand. Rebuild it with:
@@ -86,6 +87,7 @@ th { background:none; color:inherit; }
     <nav id="site-menu" aria-label="Site">
       <ul><li><a href="index.html">Transcripts</a></li><li><a href="council/index.html">NYC Council</a></li><li><a href="rabrc/index.html">RABRC</a></li><li><a href="about.html">About</a></li><li><a href="about.html#dictionary">Dictionary</a></li><li><a href="whats-changed.html" aria-current="page">What&rsquo;s changed</a></li><li><a href="about.html#corrections">Report a correction</a></li></ul>
     </nav>
+    <form class="site-search" role="search" action="search.html" method="get"><label class="vh" for="site-search-q">Search this site</label><input type="search" id="site-search-q" name="q" autocomplete="off" enterkeyhint="search" placeholder="Search transcripts"><button type="submit">Search</button></form>
   </div>
 </header>
 <main id="main" class="wrap">
@@ -125,7 +127,15 @@ th { background:none; color:inherit; }
 <label class="wc-option"><input type="checkbox" name="wc-tag" value="Data" checked> Data</label>
 </fieldset>
 </div>
-<p class="wc-status" role="status" aria-live="polite" aria-atomic="true">Showing all 33 changes.</p>
+<p class="wc-status" role="status" aria-live="polite" aria-atomic="true">Showing all 34 changes.</p>
+<article class="wc-entry" id="2026-12-18-one-search-box-for-the-whole-site" data-tags="Site" aria-labelledby="2026-12-18-one-search-box-for-the-whole-site-title">
+<h2 id="2026-12-18-one-search-box-for-the-whole-site-title">One search box for the whole site</h2>
+<p class="wc-meta"><time datetime="2026-12-18">December 18, 2026</time></p>
+<p class="wc-tags"><span class="wc-visually-hidden">Tags: </span><span class="wc-tag">Site</span></p>
+<p>Every page now has a search box in the blue top bar. It searches the whole site: the names, dates and places of every hearing and meeting, the names of their documents, the RABRC&#x27;s table of reports the commission reviewed, and the words spoken in every transcript. Results are on a new Search page, grouped by body (NYC Council, then RABRC). A transcript result names the speaker and the time in the recording, and opens the meeting&#x27;s page; the pages cannot yet jump to a single moment, so look for that time in the recording or the transcript. The search boxes on the NYC Council and RABRC pages, which only filtered their own list of meetings, are gone. Without JavaScript, the Search page lists every hearing and meeting instead.</p>
+<p><strong>More detail:</strong> <a href="https://betanyc.github.io/hearings-transcripts/search.html?q=311">Search for 311</a> · <a href="https://github.com/BetaNYC/hearings-transcripts/issues/73">Issue</a></p>
+<p class="wc-permalink"><a href="#2026-12-18-one-search-box-for-the-whole-site">Link to this change<span class="wc-visually-hidden">: One search box for the whole site</span></a></p>
+</article>
 <article class="wc-entry" id="2026-12-18-bigger-text-on-the-front-page" data-tags="Site" aria-labelledby="2026-12-18-bigger-text-on-the-front-page-title">
 <h2 id="2026-12-18-bigger-text-on-the-front-page-title">Bigger text on the front page</h2>
 <p class="wc-meta"><time datetime="2026-12-18">December 18, 2026</time></p>

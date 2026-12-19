@@ -515,6 +515,37 @@ Archimedean spiral with bounding-box collision, measured with the page font afte
 shrinking all words together until every phrase fits). Re-running rewrites every output and
 produces identical files.
 
+## build_search.py and pagefind_index.mjs: the site search
+
+Issue #73. Python 3.11 to 3.14, standard library only, plus Node.js and Pagefind 1.3.0 (pinned
+exactly in `package.json` and `package-lock.json`; `node_modules/` is not committed) for the index.
+
+```sh
+npm ci --prefix scripts                       # once per machine
+python3 scripts/build_search.py               # search.html and pagefind/<body>/
+python3 scripts/build_search.py --check       # CI: fails when either is stale or missing
+python3 scripts/build_search.py --page-only   # search.html only, no Node
+python3 scripts/build_search.py --records     # print the records as JSON
+```
+
+It writes records from the same data the pages are built from (`build_bodies.page_context()`), one
+per meeting (name, date, time, place, committee, document names), per document (`documents/` and
+`legistar/` manifests; links to our copy or the City's), per speaker turn (`transcript/turns.csv`,
+`text_clean`, with the speaker, role, time and a low-confidence flag) and whatever a body's
+`page_extras` module adds with `search_records(ctx)` (the RABRC's: one per row of
+`rabrc/reports-reviewed.csv`). `pagefind_index.mjs` hands them to Pagefind's Node API as custom
+records. Each body gets its own index, `pagefind/<body slug>/`: Pagefind 1.3.0 writes filter files
+in a different order on each run, so one index with a body filter could not be checked for
+staleness, while an index without filters is the same bytes every time. Only the files the search
+page reads are kept (not Pagefind's ready-made UI).
+
+`search.html` (also written by `build_hearing.py --index-only`) runs `assets/search.js`: it reads
+`?q=`, searches each body's index, and shows ten results per body in `bodies.json` order, with a
+button for ten more, and the counts in a `role="status"` region. A transcript result names the
+meeting, the speaker and the time, and links to the meeting's page: the pages have no anchor for
+one turn. Without JavaScript the page lists every body and meeting. `test_search.py` covers the
+records (with a fake third body) and `--check`.
+
 ## whats_changed.py
 
 A copy of BetaNYC's shared What's changed checker and renderer (canonical in the BetaNYC AI workspace, `scripts/whats_changed.py`; never edit this copy). It checks `WHATS-CHANGED.md` and writes the list on `whats-changed.html` between the `whats-changed` markers; `build_hearing.py --index-only` writes the rest of that page (head, menu, footer) around that list. Every builder's footer links to the page through `feedback.whats_changed_link()`.
@@ -532,9 +563,9 @@ python3 -m unittest discover -s scripts -p 'test_*.py' -v
 ```
 
 CI (`.github/workflows/whats-changed.yml`) runs exactly this, on Python 3.11 and 3.14, after the two
-`whats_changed.py` checks. `test_build.py`'s `SearchInABrowser` runs the Council page's search box
-in a headless Chromium (`--dump-dom`, with a probe script that records what is shown and
-the URL): GitHub's runners have `google-chrome`; on a Mac it finds Playwright's cached headless
+`whats_changed.py` checks. `test_build.py`'s `SearchInABrowser` serves the site over HTTP and runs
+real searches on `search.html` against the committed index in a headless Chromium (`--dump-dom`,
+with a probe script that records the status line and the first results): GitHub's runners have `google-chrome`; on a Mac it finds Playwright's cached headless
 shell, or set `CHROME_BIN`. It skips when there is none. Nothing is installed for it.
 
 `test_wordclouds.py` checks, for the 2026-10-05 hearing, that the six groups are non-empty and disjoint, that the council group
@@ -611,7 +642,7 @@ link states, the top-two talk-time note, mixed-turn notes on word-cloud pages, s
 
 ## site_menu.py
 
-The page frame on every page, from BetaNYC's Pages template ([BetaNYC/betanyc-pages-template](https://github.com/BetaNYC/betanyc-pages-template)): `site_head(root)` links the template's `site.css`, `nav.js` and favicon, `site_header(root)` writes the blue top bar with the site menu (Transcripts, RABRC, About, Dictionary, What's changed, Report a correction; the last goes to the corrections section of `about.html`), `site_footer(root, page_rel, hearing)` writes the footer with the correction links and license line, and `to_top()` writes the "Back to top" link that ends each section (its target is the top bar, `id="top"`). The template's files are copied unchanged into `assets/template/` (its README gives the commit and hashes; never edit them). Page-specific styles stay in each builder's own `<style>`. Below 782px the template's `nav.js` folds the links behind a Menu button. The search box is on `index.html` only, above the list of hearings and meetings: it filters the list and cards as you type. Beside it, the Body filter (All, NYC Council, RABRC, with counts; from `body_kind()`, see `BODY_SHORT`) narrows the same list, and both apply at once. `index.html?q=…&body=RABRC` applies both on load, and changing either updates the URL. Without JavaScript the filter stays hidden and every hearing and meeting shows. `test_build.py` checks the frame on every page, the search box, the Body filter (one radio per body, counts, every row and card carrying its `data-body`, the Body column), and the template files' hashes.
+The page frame on every page, from BetaNYC's Pages template ([BetaNYC/betanyc-pages-template](https://github.com/BetaNYC/betanyc-pages-template)): `site_head(root)` links the template's `site.css`, `nav.js` and favicon, `site_header(root)` writes the blue top bar with the site menu (Transcripts, RABRC, About, Dictionary, What's changed, Report a correction; the last goes to the corrections section of `about.html`), `site_footer(root, page_rel, hearing)` writes the footer with the correction links and license line, and `to_top()` writes the "Back to top" link that ends each section (its target is the top bar, `id="top"`). The template's files are copied unchanged into `assets/template/` (its README gives the commit and hashes; never edit them). Page-specific styles stay in each builder's own `<style>`. Below 782px the template's `nav.js` folds the links behind a Menu button. `search_form(root)` puts the site's one search box at the end of the top bar (issue #73): a visually hidden label, `role="search"`, and a GET form to `search.html?q=…`, so it works without JavaScript too. It stays visible at every width; below 782px it takes its own row. `site_head()` links its styles, `assets/search.css`. See build_search.py. `test_build.py` checks the frame and the search box on every page, the template files' hashes, and (where a headless Chromium is found) real searches on `search.html`.
 
 `test_feedback.py` checks the report-a-mistake footer links on every generated page (an email to
 lab@beta.nyc with the page and hearing filled in, and the GitHub issue) against the

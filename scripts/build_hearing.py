@@ -1975,6 +1975,8 @@ def build_index() -> None:
     build_whats_changed_shell()
     import build_bodies  # noqa: PLC0415 (it imports this module)
     build_bodies.build_all()
+    import build_search  # noqa: PLC0415 (it imports this module)
+    build_search.write_page()  # the page only; its index needs Node: python3 scripts/build_search.py
 
 
 def build_forwards() -> None:
