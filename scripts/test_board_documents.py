@@ -80,7 +80,26 @@ class BoardDocumentsBuild(SiteCase):
         self.assertEqual(h["stats"]["documents"], 1)
         self.assertNotIn("legistar_documents", h["stats"])
         self.assertEqual(h["license"]["public_records"], "Video, audio and documents are public records "
-                         "produced by the NYC Mayor's Office of Operations.")
+                         "posted by the NYC Mayor's Office of Operations.")
+
+    def test_testimony_is_credited_to_its_authors(self):
+        """QA S2: a City office posted the testimony; it did not write it."""
+        rows = good_rows() + [{**good_rows()[0], "kind": "testimony", "title": "Testimony", "filename": "t.pdf"}]
+        line = bh.public_records_line(board_meta(), rows)
+        self.assertEqual(line, "Video, audio and documents are public records posted by the NYC Mayor's Office of "
+                               "Operations; the testimony was written by the agencies and organizations named on it.")
+        self.assertNotIn("produced", line)
+
+    def test_index_only_refuses_a_bad_manifest(self):
+        """QA code N6: --index-only reads every manifest; a bad one stops it with a message naming the
+        folder, not a ValueError traceback."""
+        bh.hearing_card(SLUG)
+        rows = good_rows()
+        rows[0]["bytes"] = ""
+        write_documents(self.h, rows)
+        with mock.patch.object(bh, "log"), self.assertRaises(SystemExit) as cm:
+            bh.hearing_card(SLUG)
+        self.assertEqual(cm.exception.code, 1)
 
     def test_readme_lists_the_documents_folder(self):
         readme = (self.h / "README.md").read_text(encoding="utf-8")
@@ -126,7 +145,9 @@ class DocumentErrors(SiteCase):
             ({"retrieved": ""}, "retrieved"),
             ({"bytes": "12 KB"}, "whole number"),
             ({"hosted": "maybe"}, "hosted must be yes or no"),
-            ({"filename": "../x.pdf"}, "plain filename"),
+            ({"filename": "../x.pdf"}, "plain file name"),
+            ({"filename": "../x.pdf", "hosted": "no", "note": "kept at the source"}, "plain file name"),
+            ({"filename": "", "hosted": "yes"}, "a hosted document needs a plain filename"),
         ]
         for change, expected in cases:
             rows = good_rows()
@@ -166,7 +187,8 @@ class CouncilHearingsUnchanged(unittest.TestCase):
         while adding documents once changed it)."""
         for slug in bh.hearing_slugs():
             h = json.loads((bh.REPO / "hearings" / slug / "hearing.json").read_text(encoding="utf-8"))
-            self.assertEqual(bh.public_records_line(h), h["license"]["public_records"], slug)
+            docs = bh.read_documents(bh.REPO / "hearings" / slug)
+            self.assertEqual(bh.public_records_line(h, docs), h["license"]["public_records"], slug)
             if slug in council_slugs():
                 self.assertIn("Legistar documents", h["license"]["public_records"], slug)
 

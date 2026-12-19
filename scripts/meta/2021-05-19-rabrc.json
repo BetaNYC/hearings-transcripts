@@ -43,7 +43,16 @@
   "naming_sources": "the Zoom active-speaker label read from video frames, who was addressed by name, and voice clusters (there were no introductions and no documents were posted for this meeting)",
   "naming_check": "Speaker names have not been reviewed by BetaNYC staff.",
   "witness_spelling": "Name spellings follow on-screen name tiles and the City's meeting documents where the transcription heard a name differently. Where those sources disagree, the label follows one of them. Corrections are welcome as GitHub issues.",
+  "role_fixes": [
+    {
+      "name": "Pauline Toole",
+      "role": "RABRC member",
+      "fixed_role": "RABRC advisory member, DORIS",
+      "why": "Other meetings' documents list her as DORIS Commissioner, an advisory member (June 2023 deck p. 7; 2018 minutes), and the other meetings label her so. In this recording the agenda slide (00:02:26) names a DORIS recommendation, which she presents for her agency."
+    }
+  ],
   "known_gaps": [
-    "Nobody in this recording states their agency, so John Russell, Brad Reid and Pauline Toole are labeled `RABRC member` without the appointing office. Other meetings' documents list Reid and Russell for the City Council and Toole as DORIS Commissioner (an advisory member)."
+    "Nobody in this recording states their agency, so John Russell and Brad Reid are labeled `RABRC member` without the appointing office. Other meetings' documents list them for the City Council.",
+    "Pauline Toole is labeled `RABRC advisory member, DORIS`, as other meetings' documents list her (DORIS Commissioner, an advisory member). In this recording the agenda slide (00:02:26) names a DORIS recommendation, which she presents for her agency."
   ]
 }

@@ -98,8 +98,8 @@ with the administration's answers from the transcript. Built by
 - The clean verbatim copy edit was AI-assisted: fillers, stutters and false starts removed; punctuation, spelling and number formatting fixed; and words the transcription clearly misheard, including names, corrected. Speaker labels and timestamps are unchanged. The build checks that every turn's
   timestamp and speaker label match the unedited transcript, which is kept alongside in every
   export.
-- Talk time is approximate: 50 turns contain two voices. It runs from each turn's start to its end, so it
-  includes short pauses (under 5 seconds) inside a turn. They are marked `mixed` in `turns.csv`; check the video before quoting one of them.
+- Talk time is approximate because 50 turns contain two voices. It runs from each turn's start to its end, so it
+  includes short pauses (under 5 seconds) inside a turn. They are marked `mixed` in `turns.csv` and `[more than one voice]` after the name in the transcripts; check the video before quoting one of them.
 - Speaker names, panels and the clean verbatim edit are AI drafts that passed the automatic checks (scripts/hearing_drafts.py, on the open pull request #26). A person has not yet reviewed every name and every meaning-changing edit against the video (docs/PIPELINE.md stage 8).
 - Turn 270 (02:55:09) is labeled "Unidentified Witness": the official transcript gives these words ("Thank you") to a member of the public, but Deepgram puts them in the chair's voice cluster, so the name is not published for this turn.
 - Turn 140 (Nina Lashkajian, "Okay") is low confidence: the official transcript gives her these words, but Deepgram groups the turn with the previous witness's voice.

@@ -117,7 +117,9 @@ class RabrcPage(unittest.TestCase):
                       "reviewed by BetaNYC staff.", text)
         self.assertIn("23 of its 44 turns are low confidence and 10 are Unidentified", text)
         self.assertIn("May 19, 2021", text)
-        self.assertIn("section 1113 of the New York City Charter", text)
+        # The link is the Charter's root (no § 1113 deep link in our sources), so it is on the Charter's name.
+        self.assertIn("created by section 1113 of the <a href=", text)
+        self.assertIn(">New York City Charter</a>", text)
         self.assertIn("NYC Charter § 1113", text)
         self.assertIn("BetaNYC, which built these pages, submitted written testimony for this hearing.", text)
 
@@ -159,6 +161,75 @@ class RabrcPage(unittest.TestCase):
         with mock.patch.object(bh, "log"), self.assertRaises(SystemExit):
             br.other_meetings(bad, docs)
 
+
+    def test_lede_counts_and_wording(self):
+        """QA content S1, S2, S6: past meetings only, with the one not added yet named; transcripts of the
+        meetings whose recordings the City posted (10 were recorded, 9 posted); records posted, not
+        produced, by Operations, with testimony credited to its authors. Counts come from the data."""
+        text = re.sub(r"\s+", " ", PAGE.read_text(encoding="utf-8"))
+        cfg = br.read_config()
+        n = len(cfg["meetings"]) + len(RABRC_SLUGS)
+        years = sorted([m["date"][:4] for m in cfg["meetings"]] + [s[:4] for s in RABRC_SLUGS])
+        self.assertIn("Every past public meeting of the City&rsquo;s Report and Advisory Board Review Commission", text)
+        self.assertIn(f": {n} meetings from {years[0]} to {years[-1]}, with the City&rsquo;s recordings, our transcripts "
+                      f"of the {len(RABRC_SLUGS)} whose recordings the City posted,", text)
+        self.assertIn("public records posted by the NYC Mayor&rsquo;s Office of Operations; the testimony was written "
+                      "by the agencies and organizations named on it.", text)
+        self.assertIn(bh.esc(cfg["not_yet_added"]), text)
+        self.assertNotIn("produced by", text.split("<footer>")[0])
+        self.assertNotIn("the 9 that were recorded", text)
+        self.assertIn("chaired by the director of the Mayor&rsquo;s Office of Operations", text)
+
+    def test_charter_summary_wording(self):
+        """QA content NITs 1 and 3: the Charter requires a yearly public hearing, not public meetings;
+        an override takes two-thirds of all Council Members."""
+        text = re.sub(r"\s+", " ", PAGE.read_text(encoding="utf-8"))
+        self.assertNotIn("It meets in public.", text)
+        self.assertIn("<strong>It meets regularly.</strong> It must hold at least one public hearing a year.", text)
+        self.assertIn("by a two-thirds vote of all Council Members within 15 days", text)
+
+    def test_2021_waivers_note_keeps_the_decks_apart(self):
+        """QA content S5: the March 2022 deck names the two disapprovals of a pending resolution; later
+        decks only say 4 of 6 were approved."""
+        text = re.sub(r"\s+", " ", PAGE.read_text(encoding="utf-8"))
+        self.assertIn("the March 2022 deck says a Council resolution, then pending, would approve 4 of the 6 and "
+                      "disapprove 2", text)
+        self.assertIn("Later decks say the Council approved 4 of the 6 in an April 2022 vote.", text)
+        self.assertNotIn("in April 2022 and disapproved 2", text)
+
+    def test_meeting_without_source_video_gets_no_empty_link(self):
+        """QA code N5."""
+        m = {"date": "2099-01-01", "title": "T", "slug": "2099-01-01-rabrc", "when": "w", "duration": "00:01:00",
+             "recording_url": "", "documents": [], "disclosure": ""}
+        card = br.meeting_html(m)
+        self.assertNotIn('href=""', card)
+        self.assertNotIn("Watch the City", card)
+        self.assertIn("Read the transcript", card)
+
+    def test_document_type_comes_from_the_file(self):
+        """QA code N4: not every hosted file need be a PDF."""
+        d = {"kind": "minutes", "title": "Minutes", "source_url": "https://www.nyc.gov/m.docx", "filename": "m.docx",
+             "bytes": "2048", "hosted": "yes", "note": ""}
+        self.assertIn("Minutes, DOCX, ", br.doc_item("documents/m.docx", d))
+
+    def test_missing_one_camera_meeting_says_so(self):
+        """QA code N3: a renamed or missing meeting stops the build with a message, not StopIteration."""
+        with mock.patch.object(bh, "log"), self.assertRaises(SystemExit):
+            br.caveats_html([])
+
+    def test_compiles_on_the_oldest_supported_python(self):
+        """QA code S2: no PEP 701 nested same-quote f-strings (Python 3.12+) in a 3.11-to-3.14 script.
+        ast's feature_version does not catch them, so this compiles with a real 3.11 when there is one;
+        CI also runs the whole suite on 3.11."""
+        import shutil
+        import subprocess
+        py311 = sys.executable if sys.version_info[:2] == (3, 11) else shutil.which("python3.11")
+        if not py311:
+            self.skipTest("no python3.11 on this machine")
+        scripts = sorted(str(p) for p in (REPO / "scripts").glob("*.py"))
+        r = subprocess.run([py311, "-c", "import sys,ast\nfor f in sys.argv[1:]: compile(open(f,encoding='utf-8').read(),f,'exec')",
+                            *scripts], capture_output=True, text=True, check=False)
+        self.assertEqual(r.returncode, 0, r.stderr[-500:])
 
 if __name__ == "__main__":
     unittest.main()

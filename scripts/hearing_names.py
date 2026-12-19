@@ -137,9 +137,10 @@ def fix_transcript(text: str, turns: list[dict], pairs: dict[str, str], words_to
             raise ValueError("transcript has more turns than turns.json")
         t = turns[k]
         k += 1
-        old = bh.display_name(t["speaker_name"], t["speaker_role"], t["confidence"]) + ": "
+        mixed = t.get(bh.MIXED_FIELD) is True  # the published transcripts mark mixed turns
+        old = bh.display_name(t["speaker_name"], t["speaker_role"], t["confidence"], mixed) + ": "
         new = bh.display_name(fix_label(t["speaker_name"], pairs),
-                              replace_words(t["speaker_role"], list(pairs.items())), t["confidence"]) + ": "
+                              replace_words(t["speaker_role"], list(pairs.items())), t["confidence"], mixed) + ": "
         if old == new:
             body = block[m.end():]
         else:  # the name, or a role naming someone ("counsel to ..."), changed
@@ -252,7 +253,8 @@ def validate(work: Path, slug: str) -> list[str]:
             errors.append(f"{which}: {len(parsed)} turns, turns.json has {len(turns)}")
             continue
         for (hms, rest), t in zip(parsed, turns):
-            prefix = bh.display_name(t["speaker_name"], t["speaker_role"], t["confidence"]) + ": "
+            prefix = bh.display_name(t["speaker_name"], t["speaker_role"], t["confidence"],
+                                     t.get(bh.MIXED_FIELD) is True) + ": "
             if hms != t["start_hms"]:
                 errors.append(f"{which} turn {t['turn_id']}: prefix {hms} != {t['start_hms']}")
             elif not rest.startswith(prefix):

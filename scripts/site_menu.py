@@ -27,9 +27,10 @@ from feedback import (
 ABOUT_PAGE = "about.html"
 RABRC_PAGE = "rabrc/index.html"  # built by scripts/build_rabrc.py
 TEMPLATE = "assets/template/"
-# Who owns the video, audio and documents, on every page (footer) and in the license block.
-PUBLIC_RECORDS = ("The video, audio and documents are public records produced by the New York City Council or, "
-                  "for a City board meeting, the City office that posted them; our license does not cover them.")
+# Whose the video, audio and documents are, on every page (footer) and in the license block.
+PUBLIC_RECORDS = ("The video, audio and documents are public records, produced by the New York City Council or, "
+                  "for a City board meeting, posted by a City office (testimony belongs to its authors). Our "
+                  "license does not cover them.")
 SITE_NAME = "NYC Council hearings and City board meetings"
 
 

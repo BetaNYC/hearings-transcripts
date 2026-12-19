@@ -8,6 +8,7 @@ Run from the repository root:  python3 -m unittest scripts/test_rabrc_meetings.p
 
 from __future__ import annotations
 
+import csv
 import json
 import re
 import sys
@@ -106,8 +107,42 @@ class RabrcMeetings(unittest.TestCase):
             low = sum(t["confidence"] == "low" for t in turns)
             for name in ("transcript.txt", "transcript-clean.txt"):
                 text = (out / "transcript" / name).read_text(encoding="utf-8")
-                self.assertEqual(len(re.findall(r"^\[\d\d:\d\d:\d\d\] [^\n]*? \[\?\]: ", text, re.MULTILINE)), low,
-                                 f"{slug}/{name}")
+                self.assertEqual(len(re.findall(r"^\[\d\d:\d\d:\d\d\] [^\n]*? \[\?\](?: \[more than one voice\])?: ",
+                                                text, re.MULTILINE)), low, f"{slug}/{name}")
+
+    def test_mixed_turns_carry_the_mark(self):
+        """A turn with more than one voice says so in the transcripts, not only in turns.csv (QA S7), and
+        the header explains the mark."""
+        for slug in SLUGS:
+            out = REPO / "hearings" / slug
+            turns = json.loads((out / "transcript" / "turns.json").read_text(encoding="utf-8"))
+            meta = json.loads((out / "hearing.json").read_text(encoding="utf-8"))
+            mixed = sum(t["mixed"] for t in turns)
+            self.assertEqual(mixed, meta["mixed_turns"], slug)
+            for name in ("transcript.txt", "transcript-clean.txt"):
+                text = (out / "transcript" / name).read_text(encoding="utf-8")
+                marked = re.findall(r"^\[(\d\d:\d\d:\d\d)\] [^\n]*? \[more than one voice\]: ", text, re.MULTILINE)
+                self.assertEqual(marked, [t["start_hms"] for t in turns if t["mixed"]], f"{slug}/{name}")
+                self.assertEqual(text.count(bh.MIXED_LEGEND), 1 if mixed else 0, f"{slug}/{name}")
+
+    def test_header_names_this_meetings_sources(self):
+        """Each transcript header says where this meeting's names came from (QA NIT 4), not a line
+        shared by all nine."""
+        for slug in SLUGS:
+            out = REPO / "hearings" / slug
+            meta = json.loads((out / "hearing.json").read_text(encoding="utf-8"))
+            for name in ("transcript.txt", "transcript-clean.txt"):
+                head = (out / "transcript" / name).read_text(encoding="utf-8").split("\n[00:", 1)[0]
+                self.assertIn(f"Speaker names assigned by AI assistants from {meta['naming_sources']}; "
+                              "not reviewed by staff.", head, f"{slug}/{name}")
+
+    def test_toole_is_an_advisory_member_everywhere(self):
+        """QA S8: at 2021-05-19 she was labeled a full member; every meeting now agrees."""
+        for slug in SLUGS:
+            with open(REPO / "hearings" / slug / "speakers.csv", encoding="utf-8", newline="") as f:
+                for r in csv.DictReader(f):
+                    if r["speaker_name"] == "Pauline Toole":
+                        self.assertEqual(r["speaker_role"], "RABRC advisory member, DORIS", slug)
 
     def test_no_audio_no_big_files_no_local_paths(self):
         for slug in SLUGS:

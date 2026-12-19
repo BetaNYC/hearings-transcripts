@@ -318,6 +318,9 @@ What it checks before writing, and refuses to continue if any fails:
   (whole seconds, truncated);
 - every turn's speaker string in both transcripts equals the one derived from its label
   (`Speaker <name>`, `CM <name>`, `<name> (<organization>)`, plus ` [?]` for low confidence);
+- a `documents/manifest.csv`, when there is one, passes every check, and `--legistar-*` options come
+  with a `legistar` event in the meta. These checks, the panels check and the Opus size check all run
+  before the first file is written, so a refused build leaves the folder as it was;
 - every confidence is `high`, `medium` or `low`; every role has a category rule;
 - no output file is 100 MB or larger (GitHub's per-file limit).
 
@@ -335,16 +338,28 @@ then gains `hosted` (`yes`/`no`) and `note` columns, `bytes` is the size of the 
 `index.html` and the hearing README link to its `legistar_url` instead. A name not in the download
 stops the build, and so does a kept `legistar/` folder that still holds a file the meta names.
 
+The published transcripts are the raw ones with three changes, made by `render_transcript()`:
+each turn the labels mark `MIXED:` (when the meta counts `mixed_turns`) gets
+` [more than one voice]` after the speaker, and the header gains one line explaining it; a role
+in the meta's `role_fixes` replaces the labeled one; and a board meeting's
+"Speaker names assigned by AI assistants from ..." header line names the meeting's own
+`naming_sources`. `role_fixes` is a list of `{name, role, fixed_role, why}`: the build replaces
+that speaker's role in every file (use it to correct a label without editing the raw folder), and
+refuses a fix that matches no label. Rebuilding from the published transcripts gives the same
+bytes.
+
 Re-running is safe: every output is rewritten in full, and the Opus file is copied only when
 missing or a different size.
 
 ### City board meetings: the RABRC
 
 A City board meeting has no Legistar event. Its meta names the page the City posted it on
-(`source`), the body's short name (`body_kind`, `RABRC`), who produced the records
-(`public_record_by`), the City's copy of the video (`video.source_url`) and how the names were
+(`source`), the body's short name (`body_kind`, `RABRC`), the City office that posted the records
+(`public_record_by`; hearing.json says "posted by", and credits testimony to its authors when the
+documents include any), the City's copy of the video (`video.source_url`) and how the names were
 checked (`naming_check`); `check_meta()` refuses a board meta without `source`, or with
-`oversight_topic` or `legistar_not_hosted`. The nine Report and Advisory Board Review Commission
+`oversight_topic` or `legistar_not_hosted`, and a Council meta (or one with no `body_kind`) without
+`legistar`. The nine Report and Advisory Board Review Commission
 meetings (issue #51) are built this way:
 
 - **Slug** `<YYYY-MM-DD>-rabrc`, the same as the raw folder. The meeting page calls some meetings
@@ -391,6 +406,13 @@ python3 scripts/build_rabrc.py
   `rabrc/documents/` with a `manifest.csv` in the same columns as a meeting's (`DOCUMENT_FIELDS`).
   The build fails when a manifest row is wrong, a file is not in the manifest, a meeting names a
   document the manifest lacks, or a document is listed under no meeting.
+- **Page facts** in the same file: `source` and `source_copied` (the City's page and the day it was
+  copied), `charter_url` (the Charter's root on American Legal: no § 1113 deep link was found, so
+  the page links the words "New York City Charter", not "section 1113"), and an optional
+  `not_yet_added`, printed after the first paragraph, for a meeting the City lists that is not
+  here yet (remove it when the meeting is added). The meeting count and the span of years are
+  counted from the meetings. `ONE_CAMERA_MEETING` names the meeting whose numbers the known-limits
+  note quotes; the build stops with a message if it is missing.
 - **Reports reviewed** are `rabrc/reports-reviewed.csv`, one row per report per meeting:
   `meeting_date, report, legal_citation, agency, proposal, outcome, source_pdf, source_page,
   video_timestamp`. AI assistants compiled it from the meetings' documents and transcripts, and
@@ -499,8 +521,14 @@ python3 scripts/whats_changed.py render WHATS-CHANGED.md --format fragment --int
 ## Tests
 
 ```sh
-python3 -m unittest discover -s scripts -v
+python3 -m unittest discover -s scripts -p 'test_*.py' -v
 ```
+
+CI (`.github/workflows/whats-changed.yml`) runs exactly this, on Python 3.11 and 3.14, after the two
+`whats_changed.py` checks. `test_build.py`'s `FilterInABrowser` runs the front page's search box and
+Body filter in a headless Chromium (`--dump-dom`, with a probe script that records what is shown and
+the URL): GitHub's runners have `google-chrome`; on a Mac it finds Playwright's cached headless
+shell, or set `CHROME_BIN`. It skips when there is none. Nothing is installed for it.
 
 `test_wordclouds.py` checks, for the 2026-10-05 hearing, that the six groups are non-empty and disjoint, that the council group
 excludes the two chairs, that each group's and person's top 45 phrases equal the fixtures in
@@ -555,13 +583,18 @@ temporary folder: the source page instead of Legistar, the `board-member` catego
 `test_rabrc_meetings.py` reads the nine published RABRC meetings: every required file, `body_kind`
 `RABRC` and no Legistar keys, a valid `documents/manifest.csv` with the recording listed but not
 hosted, the "assigned by AI assistants, not reviewed by BetaNYC staff" wording on the README,
-captions and card, `[?]` on every low-confidence turn, no audio, no file of 10 MB or more and no
-local paths, and no panel, word-cloud or Q&A pages.
+captions and card, `[?]` on every low-confidence turn and `[more than one voice]` on every mixed
+one, a transcript header naming the meeting's own sources, Pauline Toole labeled an advisory member
+at every meeting, no audio, no file of 10 MB or more and no local paths, and no panel, word-cloud
+or Q&A pages.
 
 `test_rabrc_page.py` checks the RABRC page: it matches a fresh build, every link on it goes to a
 file in the repository or an https URL, every PDF in `rabrc/documents/` is in a valid manifest and
-under a meeting, all 17 meetings are there newest first, the AI-made parts say they are not
-staff-reviewed, each RABRC card and README links to it, and it makes no claim about 311.
+under a meeting, every meeting is there newest first, the lede's counts and wording (past
+meetings, the one not added yet, records posted by Operations, testimony credited), the Charter
+summary's wording, the AI-made parts say they are not staff-reviewed, each RABRC card and README
+links to it, and it makes no claim about 311. It also compiles every script with Python 3.11 when
+one is installed.
 
 `test_panels.py` checks `build_panels.py` (talk-time sums, row order, band labels, every turn drawn
 once in time order and keyboard-reachable, bars inside the plot, no external resources, links and

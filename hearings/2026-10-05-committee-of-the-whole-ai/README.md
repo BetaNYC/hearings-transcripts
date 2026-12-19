@@ -92,5 +92,5 @@ with the administration's answers from the transcript. Built by
 - The clean verbatim copy edit was AI-assisted: fillers, stutters and false starts removed; punctuation, spelling and number formatting fixed; and words the transcription clearly misheard, including names, corrected. Speaker labels and timestamps are unchanged. The build checks that every turn's
   timestamp and speaker label match the unedited transcript, which is kept alongside in every
   export.
-- Talk time is approximate: some turns contain two voices (this hearing's labels do not mark or count them). It runs from each turn's start to its end, so it
+- Talk time is approximate because some turns contain two voices (this hearing's labels do not mark or count them). It runs from each turn's start to its end, so it
   includes short pauses (under 5 seconds) inside a turn.

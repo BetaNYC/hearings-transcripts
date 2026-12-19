@@ -40,8 +40,9 @@ meetings' documents, and have not been reviewed by BetaNYC staff. Their folders 
 word-cloud or "What the City said" pages, and their audio is not published yet.
 
 The commission's own page, [`rabrc/index.html`](https://betanyc.github.io/hearings-transcripts/rabrc/),
-explains what it does under Charter § 1113 and lists all 17 of its meetings on the City's page,
-2012 to 2024, with their recordings, transcripts and documents. The documents of the meetings
+explains what it does under Charter § 1113 and lists all 17 past meetings on the City's page,
+2012 to 2024, with their recordings, transcripts and documents. The City's page also lists Public
+Meeting #16 on December 18, 2026, which is not here yet. The documents of the meetings
 that have no recording are in `rabrc/documents/` (with a `manifest.csv` in the same
 columns as a meeting's `documents/manifest.csv`). `rabrc/reports-reviewed.csv` lists the reports
 the commission reviewed, one row per report per meeting; AI assistants compiled it from the
@@ -62,7 +63,7 @@ documents, but no transcripts.
 
 | File | Format | Contents |
 |---|---|---|
-| `hearing.json` | JSON | Title, date, body, video links, duration, counts. A Council hearing adds its Legistar event id and URL (`legistar`), the oversight topic and the bills heard (file number, subject, lead sponsor). A City board meeting has no Legistar event: it has `source` (the https URL of the page the City posted the meeting on), `body_kind` (the body's short name, for example `RABRC`), `public_record_by` (who produced the video and documents) and, when the City posted the video, `video.source_url`. `body_kind` is absent for Council hearings and means `Council` |
+| `hearing.json` | JSON | Title, date, body, video links, duration, counts. A Council hearing adds its Legistar event id and URL (`legistar`), the oversight topic and the bills heard (file number, subject, lead sponsor). A City board meeting has no Legistar event: it has `source` (the https URL of the page the City posted the meeting on), `body_kind` (the body's short name, for example `RABRC`), `public_record_by` (the City office that posted the video and documents) and, when the City posted the video, `video.source_url`. `body_kind` is absent for Council hearings and means `Council` |
 | `transcript/transcript.txt` | text | Unedited machine transcript, `[HH:MM:SS] Name: text`, one turn per paragraph |
 | `transcript/transcript-clean.txt` | text | Clean verbatim edit of the same turns |
 | `transcript/turns.csv`, `turns.json` | CSV, JSON | One row per speaker turn: `turn_id, start_sec, end_sec, start_hms, end_hms, speaker_name, speaker_role, confidence, deepgram_cluster, text_clean, text_unedited`, plus `mixed` (`true`/`false`) for 2026-09-30, 2026-10-16 and the 2026 Committee on Technology hearings added on 2026-12-03: the turn holds more than one voice and is credited to the person named on it |
@@ -153,7 +154,9 @@ employee testifying on their own (for example Devin Kim, formerly of xAI) is `wi
 - Diarization occasionally puts two voices in one turn, typically a question and the first
   words of the answer. The whole turn, and its talk time and words, are credited to the person
   named on it, so talk time and the word clouds are approximate. Where a hearing records them
-  (2026-09-30 and 2026-10-16), `turns.csv` marks these turns `mixed`; check the video before quoting one.
+  (2026-09-30, 2026-10-16, the other 2026 Committee on Technology hearings and every RABRC meeting),
+  `turns.csv` marks these turns `mixed` and the transcripts print `[more than one voice]` after the
+  name; check the video before quoting one, above all a roll call or vote.
   The 2026-10-05 labels do not mark them, so how many there are is not known.
 - Talk time is a turn's end minus its start, so it includes short pauses (under 5 seconds)
   inside a turn, not only speech.
@@ -188,8 +191,9 @@ request for any misspelling. A person reviews and merges it.
 - **Code** (`scripts/`): [MIT](LICENSE).
 - **Council and City material is not ours.** The hearing video and audio and the Legistar
   documents are public records produced by the New York City Council. A City board meeting's
-  recording and documents are public records produced by the City office that posted them (for
-  the RABRC, the NYC Mayor's Office of Operations). They are reproduced here for convenience;
+  recording and documents are public records posted by a City office (for the RABRC, the NYC
+  Mayor's Office of Operations); the testimony among them was written by the agencies and
+  organizations named on it. They are reproduced here for convenience;
   BetaNYC's licenses cover only BetaNYC's work.
 
 ## How to cite
