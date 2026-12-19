@@ -103,6 +103,12 @@ These are machine transcripts, not an official record of the Council or of any o
 - **What changed:** Transcripts of nine recorded public meetings of the Report and Advisory Board Review Commission (RABRC), from January 2021 to December 2024. Set up by NYC Charter § 1113, the commission reviews the reports and advisory boards that City law requires and can waive the ones it finds outdated. Each meeting has transcripts, speaker data and the documents the Mayor's Office of Operations posted with it: meeting decks, testimony, waiver determinations and resolutions. These are the first meetings here that are not Council hearings. AI assistants assigned the speaker names from roll calls, on-screen name labels and the meeting documents. BetaNYC staff have not reviewed them, and each meeting's page says so. Names we are unsure of show [?]. The audio is not published yet.
 - **More detail:** [The meetings](https://betanyc.github.io/hearings-transcripts/) · [Issue](https://github.com/BetaNYC/hearings-transcripts/issues/51)
 
+## 2026-12-18: Report and Advisory Board Review Commission names in the civic dictionary
+
+- **Tags:** Data
+- **What changed:** The NYC civic dictionary now spells 128 names from the records of the Report and Advisory Board Review Commission (RABRC), the City board that reviews the reports and advisory boards City law requires and can waive them; the City Council can disapprove a waiver. The names are the commission's own name, Charter §1113, 102 report names and 11 advisory-board names from its records since 2012 (some reports appear under more than one name), and acronyms and City systems named in its records, such as ULURP, the MMR, PASSPort Public and Checkbook NYC, as printed in its meeting decks, waiver determinations and testimony. Each name links the PDF it came from. No City staff names are included. A new file, `misheard-unchecked.csv`, lists 34 words the transcription tool misheard at RABRC meetings, such as "Rambrooke" for RABRC. An AI assistant checked each one against the meeting's documents, but no person has checked them against the recordings yet, so treat them as leads.
+- **More detail:** [The dictionary](lexicon/civic-dictionary/README.md) · [Issue](https://github.com/BetaNYC/hearings-transcripts/issues/52)
+
 ## 2026-12-11: The March 18 budget hearing video now plays on the Internet Archive
 
 - **Tags:** Site

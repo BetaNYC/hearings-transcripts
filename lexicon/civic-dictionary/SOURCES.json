@@ -68,5 +68,14 @@
     "publisher": "BetaNYC",
     "url": "https://github.com/BetaNYC/nyc-public-data-directory-1993",
     "words": 94
+  },
+  "rabrc": {
+    "compiled": "2026-12-18",
+    "documents": "meeting decks, waiver determinations and testimony, 2012-2024, as PDFs on nyc.gov; each row of sources/rabrc.csv links its PDF",
+    "name": "Report and Advisory Board Review Commission (RABRC) meeting records",
+    "note": "curated by hand: the commission's name, Charter \u00a71113, the advisory boards and reports it reviewed; no staff names; each term checked against the PDF text",
+    "publisher": "NYC Mayor's Office of Operations",
+    "rows": 128,
+    "url": "https://www.nyc.gov/site/operations/programs/rabrc.page"
   }
 }
