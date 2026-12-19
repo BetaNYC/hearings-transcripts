@@ -322,9 +322,9 @@ def panel_section(k: int, p: dict, st: dict) -> str:
 <h3 id="{pid}">{k + 1}. {esc(p['title'])}</h3>
 <p class="note">{esc(p['start_hms'])} to {esc(p['end_hms'])} · {len(p['turn_ids'])} turns · {clock(st['total'])} of talk</p>
 <p class="split"><strong>Who had the floor:</strong> {esc(split) if split else 'no turns'}</p>
-<div class="scroll" tabindex="0" role="region" aria-label="Talk time by speaker, {esc(p['title'])}"><table class="talk"><caption class="vh">Talk time by speaker, {esc(p['title'])}</caption>
+<div class="scroll" tabindex="0" role="region" aria-label="Talk time by speaker, {esc(p['title'])}"><nys-table bordered><table class="talk"><caption class="vh">Talk time by speaker, {esc(p['title'])}</caption>
 <thead><tr><th scope="col">Speaker</th><th scope="col">Role</th><th scope="col" class="num">Turns</th><th scope="col">Talk time</th><th scope="col" class="num">Seconds</th></tr></thead>
-<tbody>{''.join(rows)}</tbody></table></div>
+<tbody>{''.join(rows)}</tbody></table></nys-table></div>
 {unheard}
 </section>"""
 
@@ -336,14 +336,14 @@ def turns_table(turns: list[dict], panels: list[dict]) -> str:
         f'<td class="num">{t["end"] - t["start"]:.0f}</td><td>{esc(t["name"])}</td><td>{esc(t["role"])}</td>'
         f'<td>{(pof[t["i"]] + 1) if t["i"] in pof else ""}</td></tr>' for t in turns)
     return (f'<details id="all-turns"><summary>Every turn as a table ({len(turns)} rows)</summary>'
-            f'<div class="scroll" tabindex="0" role="region" aria-label="Every turn"><table><caption>Every speaker turn in time order. Part numbers match the bands and the sections below.</caption>'
+            f'<div class="scroll" tabindex="0" role="region" aria-label="Every turn"><nys-table bordered><table><caption>Every speaker turn in time order. Part numbers match the bands and the sections below.</caption>'
             f'<thead><tr><th scope="col" class="num">Turn</th><th scope="col">Start</th><th scope="col">End</th>'
             f'<th scope="col" class="num">Seconds</th><th scope="col">Speaker</th><th scope="col">Role</th>'
-            f'<th scope="col">Part</th></tr></thead><tbody>{rows}</tbody></table></div></details>')
+            f'<th scope="col">Part</th></tr></thead><tbody>{rows}</tbody></table></nys-table></div></details>')
 
 
 STYLE = """
-:root { --blue:#2359a8; --text:#414141; --muted:#595959; --border:#949494; --grid:#e6e6e6; --bg-blue:#EEF4FF; }
+:root { --blue:var(--nys-color-theme); --text:var(--nys-color-text); --muted:#595959; --border:var(--nys-color-neutral-400); --grid:#e6e6e6; --bg-blue:var(--nys-color-theme-faint); }
 body { margin:0; font-family:Poppins, "Helvetica Neue", Arial, sans-serif; font-size:17px; line-height:30px; color:var(--text); background:#fff; }
 .wrap { max-width:1230px; margin:0 auto; padding:0 max(1.25rem, 5vw); }
 h1 { font-family:Poppins, "Helvetica Neue", Arial, sans-serif; font-weight:700; font-size:clamp(30px, 4.5vw, 44px); line-height:1.3; color:#000; margin:24px 0 8px; }

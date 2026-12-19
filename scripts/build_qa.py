@@ -133,13 +133,13 @@ def build(cfg_path: Path) -> Path:
     if cfg["positions"]:
         pos_intro = cfg.get("positions_intro", "Our short summary of the opening statement. Read the statement itself below.")
         pos_body = (f'<p class="note">{esc(pos_intro)}</p>\n'
-                    '<table><thead><tr><th scope="col">Bill</th><th scope="col">What it does</th>'
-                    f'<th scope="col">The City\'s position</th></tr></thead><tbody>{pos_rows}</tbody></table>')
+                    '<nys-table bordered><table><thead><tr><th scope="col">Bill</th><th scope="col">What it does</th>'
+                    f'<th scope="col">The City\'s position</th></tr></thead><tbody>{pos_rows}</tbody></table></nys-table>')
     else:
         pos_body = f'<p>{esc(cfg["positions_note"])}</p>'
     if cfg["followups"]:
-        fu_body = ('<table><thead><tr><th scope="col">Who promised</th><th scope="col">To</th>'
-                   f'<th scope="col">What</th><th scope="col">Turn</th></tr></thead><tbody>{fu_rows}</tbody></table>')
+        fu_body = ('<nys-table bordered><table><thead><tr><th scope="col">Who promised</th><th scope="col">To</th>'
+                   f'<th scope="col">What</th><th scope="col">Turn</th></tr></thead><tbody>{fu_rows}</tbody></table></nys-table>')
     else:
         fu_body = "<p>We did not find any promise to follow up in this panel.</p>"
     p = cfg["panel"]
@@ -171,7 +171,7 @@ def build(cfg_path: Path) -> Path:
 
 <section class="card" aria-labelledby="panel-h">
 <h2 id="panel-h">Who spoke for the City</h2>
-<table><thead><tr><th scope="col">Name</th><th scope="col">Title</th></tr></thead><tbody>{who_rows}</tbody></table>
+<nys-table bordered><table><thead><tr><th scope="col">Name</th><th scope="col">Title</th></tr></thead><tbody>{who_rows}</tbody></table></nys-table>
 <p class="note">{esc(cfg['titles_note'])}</p>
 {to_top()}
 </section>

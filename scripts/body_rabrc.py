@@ -97,9 +97,9 @@ def reports_html(reports: list[dict], titles: dict[str, str], links: dict[str, s
         label = titles.get(day) or long_date(day)
         parts.append(f"""<details>
   <summary>{esc(label)} ({len(rows)} report{'' if len(rows) == 1 else 's'})</summary>
-  <div class="tablewrap"><table class="reports"><caption class="vh">Reports reviewed: {esc(label)}</caption>
+  <div class="tablewrap"><nys-table bordered><table class="reports"><caption class="vh">Reports reviewed: {esc(label)}</caption>
   <thead><tr><th scope="col">Report</th><th scope="col">Legal citation</th><th scope="col">Agency</th><th scope="col">Proposal</th><th scope="col">Outcome</th><th scope="col">Source (PDF page)</th><th scope="col">In the recording</th></tr></thead>
-  <tbody>{''.join(body)}</tbody></table></div>
+  <tbody>{''.join(body)}</tbody></table></nys-table></div>
 </details>""")
     return "\n".join(parts)
 

@@ -5,6 +5,8 @@
   "license": "MIT",
   "type": "module",
   "devDependencies": {
-    "pagefind": "1.3.0"
+    "axe-core": "4.14.1",
+    "pagefind": "1.3.0",
+    "puppeteer-core": "25.19.0"
   }
 }

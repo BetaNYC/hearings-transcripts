@@ -1512,9 +1512,9 @@ def hearing_card(slug: str) -> str:
   <p class="meta">Talk time is approximate because {esc(mixed_turns_phrase(meta))}.</p>
   <details>
     <summary>Chart data as a table</summary>
-    <table><caption>{top_phrase(speakers)} by talk time</caption>
+    <nys-table bordered><table><caption>{top_phrase(speakers)} by talk time</caption>
       <thead><tr><th scope="col">Speaker</th><th scope="col">Role</th><th scope="col">Category</th><th scope="col">Turns</th><th scope="col">Talk time</th></tr></thead>
-      <tbody>{table}</tbody></table>
+      <tbody>{table}</tbody></table></nys-table>
   </details>
   {to_top()}
 </article>"""
@@ -1618,7 +1618,8 @@ def old_anchor_script(slugs: list[str]) -> str:
 
 
 PAGE_STYLE = """
-:root { --blue:#2359a8; --text:#414141; --border:#949494; --bg-blue:#EEF4FF; --bg-light:#F9FAFF; }
+/* Colors come from NYSDS's tokens, themed in BetaNYC Blue (assets/nysds-betanyc.css). */
+:root { --blue:var(--nys-color-theme); --text:var(--nys-color-text); --border:var(--nys-color-neutral-400); --bg-blue:var(--nys-color-theme-faint); --bg-light:var(--nys-color-theme-faint); }
 body { margin:0; font-family:Poppins, sans-serif; font-size:17px; line-height:30px; color:var(--text); background:#fff; }
 .wrap { max-width:1230px; margin:0 auto; padding:0 max(1.25rem, 5vw); }
 h1 { font-family:Poppins, sans-serif; font-weight:700; font-size:clamp(32px, 5vw, 51px); line-height:1.4; color:#000; margin:36px 0 16px; }
@@ -1628,9 +1629,7 @@ h3 { font-size:22px; line-height:30px; margin:0 0 11px; }
 h4 { font-size:20px; line-height:30px; margin:24px 0 8px; }
 .lede { max-width:750px; }
 .card { border:1px solid var(--border); border-radius:0; padding:24px; margin:24px 0; background:#fff; }
-.button { display:inline-block; background:var(--blue); color:#fff; text-decoration:none; padding:8px 30px; line-height:29px; margin-right:11px; }
-.button:hover { background:#1b467f; }
-.button:focus-visible { outline:3px solid #000; }
+.button { margin:0 11px 8px 0; } /* NYSDS's filled button (assets/nysds-betanyc.css) */
 .meta { color:#595959; font-size:15px; }
 ul.files { list-style:none; padding:0; margin:0; columns:2 340px; }
 ul.files li { break-inside:avoid; padding:2px 0; }

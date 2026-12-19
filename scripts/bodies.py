@@ -26,6 +26,7 @@ from __future__ import annotations
 import html
 import json
 import re
+import urllib.parse
 from pathlib import Path
 
 from feedback import SITE_NAME
@@ -254,6 +255,7 @@ NOT_FOUND = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Page not found · {site_name} · BetaNYC</title>
+{nysds}
 <style>body {{ font-family:Poppins, sans-serif; color:#414141; max-width:750px; margin:40px auto; padding:0 20px; line-height:1.6; }} a {{ color:#2359a8; }}</style>
 <script>
 // Folders that moved (moved.json): send an old link, a file inside a moved folder included, to its new address.
@@ -282,7 +284,11 @@ const MOVED = {moved};
 
 
 def not_found_html(repo: Path) -> str:
-    return NOT_FOUND.format(moved=json.dumps(moved(repo), ensure_ascii=False, sort_keys=True), site=html.escape(SITE), site_name=html.escape(SITE_NAME))
+    # NYSDS (issue #76) by its path from the domain root: GitHub Pages serves this page at any depth.
+    from site_menu import NYSDS_THEME, nysds_head  # noqa: PLC0415 (site_menu imports this module)
+    root = urllib.parse.urlsplit(SITE).path
+    nysds = nysds_head(root) + f'\n<link rel="stylesheet" href="{html.escape(root + NYSDS_THEME)}">'
+    return NOT_FOUND.format(nysds=nysds, moved=json.dumps(moved(repo), ensure_ascii=False, sort_keys=True), site=html.escape(SITE), site_name=html.escape(SITE_NAME))
 
 
 def write_forwards(repo: Path, folder_page, write) -> int:

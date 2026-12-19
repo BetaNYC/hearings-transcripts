@@ -9,6 +9,11 @@ Browse and download: **https://betanyc.github.io/hearings-transcripts/** (or ope
 
 How the transcripts are made, their known limits, the transcription dictionary and BetaNYC's related tools: the [About page](https://betanyc.github.io/hearings-transcripts/about.html) (`about.html`). Every page has BetaNYC's blue top bar and footer, from [BetaNYC's Pages template](https://github.com/BetaNYC/betanyc-pages-template) (copied unchanged into `assets/template/`). The front page has one section per body (one per row in [`bodies.json`](bodies.json)). Each body has its own page, with one list of its meetings, then its documents, and each meeting has its own page with its speakers, downloads and documents. One search box in the top bar of every page searches the whole site, the words spoken in every transcript included, on [`search.html`](search.html) (see [Rebuilding the search index](#rebuilding-the-search-index)).
 
+**Every page uses the New York State Design System and must pass the accessibility check.** Before
+committing any change to the pages, run `python3 scripts/check_nysds.py` and
+`node scripts/a11y_check.mjs` (after `npm ci --prefix scripts`); both run on every pull request. See
+[Design system and accessibility](#design-system-and-accessibility).
+
 What's changed: every change a reader would notice, newest first, is in [`WHATS-CHANGED.md`](WHATS-CHANGED.md) and on the site at https://betanyc.github.io/hearings-transcripts/whats-changed.html, linked from the bottom of every page.
 
 ## Where things are
@@ -223,6 +228,52 @@ See [`CITATION.cff`](CITATION.cff). Short form:
 
 > BetaNYC (2026). *NYC hearing and meeting transcripts*. https://github.com/BetaNYC/hearings-transcripts.
 > Machine transcripts; not an official record of any City body.
+
+## Design system and accessibility
+
+Since December 18, 2026 (issue #76), every page is built on the
+[New York State Design System](https://designsystem.ny.gov/) (NYSDS) and checked for accessibility
+on every pull request. **Anyone rebuilding or changing these pages, person or AI assistant, follows
+this rule: every page uses NYSDS and passes the accessibility check.** Run both before committing:
+
+```sh
+npm ci --prefix scripts            # once per machine: axe-core, puppeteer-core and Pagefind, exact versions
+python3 scripts/check_nysds.py     # every page loads NYSDS and BetaNYC's theme; vendored files unchanged
+node scripts/a11y_check.mjs        # axe-core, WCAG 2.0 and 2.1 A and AA, every page at 1280 and 360 px wide
+```
+
+`a11y_check.mjs` drives an installed Google Chrome or Chromium (set `CHROME_PATH` if it is not found)
+and fails on any violation; it also lists what axe could not decide on its own ("needs review"), which
+a person looks at. CI (`.github/workflows/design-system.yml`) runs both on Linux and keeps the full
+report.
+
+**What the site uses.** NYSDS 1.24.0, served from this repository (`assets/nysds/`, copied unchanged
+from the npm packages, with their license; no CDN). Every page loads NYSDS's stylesheet and components,
+then BetaNYC's theme for them, `assets/nysds-betanyc.css`, which sets NYSDS's theme and link tokens to
+BetaNYC Blue (#2359a8) and its font tokens to BetaNYC's fonts. From NYSDS:
+
+- tokens and base styles everywhere (color, type, spacing, radius, focus);
+- `<nys-skipnav>`, the skip link, with a plain link inside for readers without JavaScript;
+- `<nys-table bordered>` around every table (it enhances the table in place, so a table reads the
+  same without JavaScript);
+- the look of NYSDS's buttons (filled and outline) on link buttons, the Menu button and the search
+  button, and of its text input on the search box, written as plain HTML with NYSDS tokens.
+
+**What it does not use, and why.** BetaNYC is not a New York State agency, and the pages must read
+and navigate without JavaScript.
+
+- No universal header or footer (`nys-unavheader`, `nys-unavfooter`), no State logo, no agency
+  theme: they say the page is an official State site.
+- No agency header or footer (`nys-globalheader`, `nys-globalfooter`): NYSDS describes them as the
+  header and footer of an agency site; they show nothing without JavaScript and cannot hold the
+  BetaNYC wordmark. The top bar, its Menu button and the footer stay BetaNYC's own HTML, restyled with
+  NYSDS tokens.
+- No `<nys-textinput>` or `<nys-button>` in the search box: they draw nothing without JavaScript,
+  and the search box is a plain form that works without it.
+- No `<nys-alert>` for the pages' notes: NYSDS reserves alerts for time-sensitive messages and makes
+  them live regions that screen readers announce. The notes keep NYSDS's alert colors instead.
+
+The BetaNYC wordmark and every "not an official record" line stay as they were.
 
 ## Rebuilding the search index
 
