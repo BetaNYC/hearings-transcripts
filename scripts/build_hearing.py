@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
-"""Build the public exports for one NYC Council hearing, then rebuild index.html.
+"""Build the public exports for one NYC Council hearing or City board meeting, then rebuild index.html.
 
 Pure standard library. Tested range: Python 3.11 to 3.14.
+
+A Council hearing's meta names its Legistar event ("legistar"). A City board meeting has no
+Legistar event: its meta names the page the City posted it on ("source", an https URL) and the
+body's short name ("body_kind", for example "RABRC"). See check_meta().
 
 Inputs (all local files):
   --meta            hand-written hearing metadata (scripts/meta/<slug>.json)
@@ -47,6 +51,7 @@ import re
 import shutil
 import sys
 import time
+import urllib.parse
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -196,6 +201,54 @@ ARCHIVE_PENDING_NOTE = ("The Internet Archive copy is still being processed and 
                         "until it does, watch the Council's video.")
 RELEASE_PENDING_NOTE = "The GitHub Release may not exist yet."
 OPUS_PENDING_NOTE = "The small Opus audio file has not been published yet."
+BOARD_ARCHIVE_PENDING_NOTE = ("The Internet Archive copy is still being processed and may not play yet; "
+                              "until it does, watch the source video.")
+
+# ---- which body: a Council hearing (Legistar) or a City board meeting (source page) ------------
+COUNCIL_BODY_KIND = "Council"  # body_kind when the meta has none: every hearing built before 2026-12-18
+COUNCIL_RECORD_BY = "the New York City Council"
+
+
+def body_kind(meta: dict) -> str:
+    """Short name of the body, for grouping and filtering: "Council", or a board's, e.g. "RABRC"."""
+    return meta.get("body_kind") or COUNCIL_BODY_KIND
+
+
+def is_council(meta: dict) -> bool:
+    return body_kind(meta) == COUNCIL_BODY_KIND
+
+
+def public_record_by(meta: dict) -> str:
+    """Who produced the video, audio and documents, as in "public records produced by ..."."""
+    return meta.get("public_record_by") or COUNCIL_RECORD_BY
+
+
+def host(url: str) -> str:
+    return urllib.parse.urlsplit(url).netloc
+
+
+def video_source_url(meta: dict) -> str:
+    """The body's own copy of the video: the Council's (video.council_source_url) or, for a board
+    meeting, wherever the City posted it (video.source_url). Empty when there is none."""
+    v = meta["video"]
+    return v.get("council_source_url") or v.get("source_url") or ""
+
+
+def check_meta(meta: dict) -> None:
+    """Fail before writing anything when the meta names neither a Legistar event nor a source page,
+    or names a board without the page it came from."""
+    leg = meta.get("legistar")
+    if leg is not None and not (isinstance(leg, dict) and leg.get("event_id") and leg.get("url")):
+        die("meta legistar must have event_id and url")
+    src = meta.get("source")
+    if src is not None and not (isinstance(src, str) and src.startswith("https://")):
+        die(f"meta source must be an https URL, got {src!r}")
+    if not leg and not src:
+        die("meta needs legistar (a Council hearing) or source (a City board meeting's page)")
+    if not is_council(meta) and not src:
+        die(f"meta body_kind is {body_kind(meta)!r}: a board meeting needs source")
+    if not leg and (meta.get("oversight_topic") or meta.get("legistar_not_hosted")):
+        die("meta oversight_topic and legistar_not_hosted need a legistar event")
 
 
 def opus_published(meta: dict) -> bool:
@@ -206,7 +259,9 @@ def opus_published(meta: dict) -> bool:
 
 def archive_note(meta: dict) -> str:
     """Caveat shown until meta video.archive_playable is set true."""
-    return "" if meta["video"].get("archive_playable") else ARCHIVE_PENDING_NOTE
+    if meta["video"].get("archive_playable"):
+        return ""
+    return ARCHIVE_PENDING_NOTE if is_council(meta) else BOARD_ARCHIVE_PENDING_NOTE
 
 
 def release_note(meta: dict) -> str:
@@ -501,8 +556,12 @@ def build_legistar(meta: dict, out: Path, pre_readme: Path | None, pre_dir: Path
     Each download is either a scripts/fetch_legistar.py folder (its manifest.csv is read) or the
     2026-10-05 hand-made format (a README attachment table for the pre-hearing download, a JSON list
     of [matter, attachment, last_modified_utc, url, filename, bytes] for the post-hearing one)."""
-    titles = {b["file"]: b["name"] for b in meta["bills"]}
-    titles[meta["oversight_topic"]["file"]] = meta["oversight_topic"]["name"]
+    if not meta.get("legistar"):
+        die("--legistar-* options need a legistar event in the meta")
+    titles = {b["file"]: b["name"] for b in meta.get("bills", [])}
+    topic = meta.get("oversight_topic") or {}
+    if topic:
+        titles[topic["file"]] = topic["name"]
     titles["Meeting"] = f"Meeting agenda, Legistar event {meta['legistar']['event_id']}"
     rows: dict[tuple[str, str], dict] = {}
     if pre_readme:
@@ -546,7 +605,7 @@ def build_legistar(meta: dict, out: Path, pre_readme: Path | None, pre_dir: Path
         if fname not in not_hosted:
             shutil.copy2(src, dest / fname)
     manifest = []
-    for r in sorted(rows.values(), key=lambda r: (r["matter_file"] != meta["oversight_topic"]["file"],
+    for r in sorted(rows.values(), key=lambda r: (r["matter_file"] != topic.get("file"),
                                                    r["matter_file"], r["attachment_name"])):
         if r["matter_file"] not in titles:
             die(f"no title for matter {r['matter_file']!r}")
@@ -586,9 +645,65 @@ def read_manifest(out: Path) -> list[dict]:
 
 
 # ---- per-hearing READMEs -----------------------------------------------------------------
+def where_md(meta: dict) -> str:
+    """The README's first lines after the date: the Legistar event, or a board meeting's source page."""
+    leg = meta.get("legistar")
+    if leg:
+        return f"Legistar event\n[{leg['event_id']}]({leg['url']})."
+    return f"Meeting page:\n[{host(meta['source'])}]({meta['source']})."
+
+
+def video_source_md(meta: dict) -> str:
+    url = video_source_url(meta)
+    if not url:
+        return ""
+    if meta["video"].get("council_source_url"):
+        return f"- Council's own video: [councilnyc.viebit.com]({url})\n"
+    return f"- Source video: [{host(url)}]({url})\n"
+
+
+def recording_of(meta: dict) -> str:
+    return "the Council's recording" if is_council(meta) else "the recording"
+
+
+def bills_md(meta: dict) -> str:
+    """The "Bills and topics heard" section: Council hearings only (a board meeting has neither)."""
+    topic, bill_list = meta.get("oversight_topic"), meta.get("bills", [])
+    if not topic and not bill_list:
+        return ""
+    bills = "\n".join(f"| {b['file']} | {b['name']} | {b['lead_sponsor']} |" for b in bill_list)
+    table = (('| File | Subject | Lead sponsor |' + chr(10) + '|---|---|---|' + chr(10) + bills) if bills
+             else 'No bills were on the agenda; this was an oversight hearing only.')
+    head = f"Oversight topic: {topic['file']}, {topic['name']}.\n\n" if topic else ""
+    return f"## Bills and topics heard\n\n{head}{table}\n\n"
+
+
+def default_naming_sources(meta: dict) -> str:
+    if is_council(meta):
+        return 'self-introductions, the chair calling on people, the on-screen name\n  banner (shown only for the Speaker), and voice clusters'
+    return "self-introductions, the chair calling on people, and voice clusters"
+
+
+COUNCIL_NAMING_CHECK = ("Elected officials were checked against Legistar and NYS Open Legislation. "
+                        "Other names were not individually verified by a person.")
+
+
+def naming_check(meta: dict) -> str:
+    """How names were checked. Council hearings: elected officials against Legistar and NYS Open
+    Legislation. A board meeting says so in its meta ("naming_check"), or that no one checked them."""
+    if meta.get("naming_check"):
+        return meta["naming_check"]
+    return COUNCIL_NAMING_CHECK if is_council(meta) else "Names were not individually verified by a person."
+
+
+def hearing_json_row(meta: dict) -> str:
+    if meta.get("legistar"):
+        return "Machine-readable metadata: body, date, Legistar ids, video links, bills heard, counts"
+    return "Machine-readable metadata: body, date, source page, video links, counts"
+
+
 def hearing_readme(meta: dict, stats: dict, speakers: list[dict], manifest: list[dict]) -> str:
     conf = stats["confidence_counts"]
-    bills = "\n".join(f"| {b['file']} | {b['name']} | {b['lead_sponsor']} |" for b in meta["bills"])
     cats = {}
     for s in speakers:
         cats[s["category"]] = cats.get(s["category"], 0) + 1
@@ -607,18 +722,18 @@ def hearing_readme(meta: dict, stats: dict, speakers: list[dict], manifest: list
              else "The full-quality MP3 has not been published as a GitHub Release yet.",
              "" if opus_published(meta) else OPUS_PENDING_NOTE]
     pending = "".join(f"- {n}\n" for n in notes if n)
+    legistar_row = (f"| `legistar/` | {docs} documents from Legistar plus `manifest.csv` with each document's Legistar "
+                    f"URL and last-modified time{linked_note} |\n") if meta.get("legistar") else ""
     unid = stats["unidentified_turns"]
     unid_line = ("No turn is labeled Unidentified." if unid == 0 else
                  f"{unid} turns are labeled Unidentified: short interjections, audience\n"
                  "  remarks, off-mic presiding remarks, and a few witnesses whose names were not audible.")
     return f"""# {meta['body']}: {meta['title']}
 
-**{meta['date']}, {meta['start_time_local']}, {meta['location']}.** Legistar event
-[{meta['legistar']['event_id']}]({meta['legistar']['url']}). Video length {meta['video']['duration_hms']}.
+**{meta['date']}, {meta['start_time_local']}, {meta['location']}.** {where_md(meta)} Video length {meta['video']['duration_hms']}.
 
 {archive_md(meta)}
-- Council's own video: [councilnyc.viebit.com]({meta['video']['council_source_url']})
-
+{video_source_md(meta)}
 This is a machine transcript with speaker names added by BetaNYC. **It is not an official
 record.** Check the video before quoting anyone.
 {(chr(10) + meta['disclosure'] + chr(10)) if meta.get('disclosure') else ''}
@@ -626,26 +741,19 @@ record.** Check the video before quoting anyone.
 
 | File | What it is |
 |---|---|
-| `hearing.json` | Machine-readable metadata: body, date, Legistar ids, video links, bills heard, counts |
+| `hearing.json` | {hearing_json_row(meta)} |
 | `transcript/transcript.txt` | Unedited transcript, one turn per paragraph: `[HH:MM:SS] Name: text` |
 | `transcript/transcript-clean.txt` | Clean verbatim: fillers, stutters and false starts removed; punctuation, spelling and number formatting fixed; and words the transcription clearly misheard, including names, corrected. Speaker labels and timestamps are unchanged. |
 | `transcript/turns.csv`, `turns.json` | One row per speaker turn: `{', '.join(turn_fields(meta))}`{mixed_field_note(meta)} |
 | `transcript/words.json` | Every word with its start and end time in seconds and its `turn_id` (unedited words) |
 | `transcript/captions.vtt` | WebVTT captions, speaker in a `<v>` tag, cues of 7 seconds or less |
 | `speakers.csv` | One row per speaker: `{', '.join(SPEAKER_FIELDS)}` |
-| `legistar/` | {docs} documents from Legistar plus `manifest.csv` with each document's Legistar URL and last-modified time{linked_note} |
-| `media/` | {'16 kbps Opus audio, and pointers' if opus_published(meta) else 'Pointers'} to the video and the full-quality MP3{'' if opus_published(meta) else ' (the 16 kbps Opus audio is not published yet)'} |
+{legistar_row}| `media/` | {'16 kbps Opus audio, and pointers' if opus_published(meta) else 'Pointers'} to the video and the full-quality MP3{'' if opus_published(meta) else ' (the 16 kbps Opus audio is not published yet)'} |
 {panels_file_rows(meta['slug'])}
-Times are seconds from the start of the Council's recording (00:00:00 is the first frame,
+Times are seconds from the start of {recording_of(meta)} (00:00:00 is the first frame,
 not {clock_12h(meta['start_time_local'])}).
 
-## Bills and topics heard
-
-Oversight topic: {meta['oversight_topic']['file']}, {meta['oversight_topic']['name']}.
-
-{('| File | Subject | Lead sponsor |' + chr(10) + '|---|---|---|' + chr(10) + bills) if bills else 'No bills were on the agenda; this was an oversight hearing only.'}
-
-{context_md(meta)}## Counts
+{bills_md(meta)}{context_md(meta)}## Counts
 
 - Turns: {stats['turns']}; speakers (name and role pairs): {stats['speakers']}; words (unedited Deepgram transcript): {stats['words']}
 - Speaker-name confidence by turn: high {conf['high']}, medium {conf['medium']}, low {conf['low']}
@@ -663,7 +771,7 @@ Speaker categories (derived from the role, see the repository README for the rul
   transcripts and `low` in `turns.csv`. Some turns contain two voices (for example a question
   and the start of an answer) because the diarization did not split them.
 - {unid_line}
-- Speaker names come from {meta.get('naming_sources') or 'self-introductions, the chair calling on people, the on-screen name' + chr(10) + '  banner (shown only for the Speaker), and voice clusters'}. Names were assigned by AI agents working from these sources, at BetaNYC's direction. Elected officials were checked against Legistar and NYS Open Legislation. Other names were not individually verified by a person.
+- Speaker names come from {meta.get('naming_sources') or default_naming_sources(meta)}. Names were assigned by AI agents working from these sources, at BetaNYC's direction. {naming_check(meta)}
 - {meta.get('witness_spelling') or DEFAULT_WITNESS_SPELLING}
 - The clean verbatim copy edit was AI-assisted: fillers, stutters and false starts removed; punctuation, spelling and number formatting fixed; and words the transcription clearly misheard, including names, corrected. Speaker labels and timestamps are unchanged. The build checks that every turn's
   timestamp and speaker label match the unedited transcript, which is kept alongside in every
@@ -676,16 +784,19 @@ Speaker categories (derived from the role, see the repository README for the rul
 def media_readme(meta: dict) -> str:
     mp3 = meta["media"]["audio_mp3"]
     opus = meta["media"]["audio_opus"]
+    if meta["video"].get("council_source_url"):
+        video_row = f"| Video (Council source) | {meta['video']['council_source_url']} |\n"
+    else:
+        video_row = f"| Video (source) | {video_source_url(meta)} |\n" if video_source_url(meta) else ""
     return f"""# Media: {meta['title']} ({meta['date']})
 
-The video and audio are a public record produced by the New York City Council. BetaNYC's
+The video and audio are a public record produced by {public_record_by(meta)}. BetaNYC's
 license does not cover them.
 
 | What | Where |
 |---|---|
 | Video (Internet Archive copy) | {(meta['video']['internet_archive_url'] + ' ' + archive_note(meta)) if meta['video']['internet_archive_url'] else 'Not uploaded yet.'} |
-| Video (Council source) | {meta['video']['council_source_url']} |
-| Audio, small | {('`' + Path(opus['path']).name + '` in this folder. ' + opus['format']) if opus_published(meta) else opus['format'] + ': not published yet.'} |
+{video_row}| Audio, small | {('`' + Path(opus['path']).name + '` in this folder. ' + opus['format']) if opus_published(meta) else opus['format'] + ': not published yet.'} |
 | Audio, full quality | GitHub Release `{mp3['release_tag']}`, asset `{mp3['asset_name']}` ({human_bytes(mp3['bytes'])}, {mp3['format']}): {(mp3['release_url'] + ' ' + release_note(meta)) if mp3['release_url'] else 'not published yet.'} |
 
 The MP3 is the file that was transcribed. MP3s are never committed: git holds only the small
@@ -919,8 +1030,9 @@ def hearing_card(slug: str) -> str:
         ("transcript/captions.vtt", "Captions", "WebVTT"),
         ("speakers.csv", "Speakers and talk time", "CSV"),
         ("hearing.json", "Hearing metadata", "JSON"),
-        ("legistar/manifest.csv", "Legistar document list", "CSV"),
     ]
+    if meta.get("legistar"):
+        files.append(("legistar/manifest.csv", "Legistar document list", "CSV"))
     opus = meta["media"]["audio_opus"]
     if opus_published(meta):
         files.append((opus["path"], "Audio, small", opus["format"]))
@@ -956,20 +1068,41 @@ def hearing_card(slug: str) -> str:
     table = "".join(f"<tr><td>{esc(s['speaker_name'])}</td><td>{esc(s['speaker_role'])}</td>"
                     f"<td>{esc(CATEGORIES[s['category']][0])}</td><td>{s['turns']}</td>"
                     f"<td>{human_dur(s['talk_seconds'])}</td></tr>" for s in speakers[:25])
+    bill_list = meta.get("bills", [])
     bills = "".join(f"<li>{esc(b['file'])}: {esc(b['name'])} <span class=\"meta\">(lead sponsor "
-                    f"{esc(b['lead_sponsor'])})</span></li>" for b in meta["bills"])
+                    f"{esc(b['lead_sponsor'])})</span></li>" for b in bill_list)
     ia = meta["video"].get("internet_archive_url")
-    council = esc(meta["video"]["council_source_url"])
+    council = esc(video_source_url(meta))
+    # A Council hearing links "the Council's video"; a board meeting links the copy the City posted.
+    own_video, own_source = (("the Council\'s video", "Council video source") if meta["video"].get("council_source_url")
+                             else ("the source video", "Source video"))
     if ia and not archive_note(meta):
         watch = (f'<a class="button" href="{esc(ia)}">Watch on the Internet Archive</a>\n    '
-                 f'<a href="{council}">Council video source</a> ·')
-    elif ia:  # uploaded but not playable yet: the Council's video stays the main way to watch
-        watch = (f'<a class="button" href="{council}">Watch the Council\'s video</a>\n    '
+                 + (f'<a href="{council}">{own_source}</a> ·' if council else ''))
+    elif ia and council:  # uploaded but not playable yet: the source video stays the main way to watch
+        watch = (f'<a class="button" href="{council}">Watch {own_video}</a>\n    '
                  f'<a href="{esc(ia)}">Internet Archive copy</a> ·')
+    elif council:
+        watch = f'<a class="button" href="{council}">Watch {own_video}</a>'
+    elif ia:
+        watch = f'<a class="button" href="{esc(ia)}">Internet Archive copy</a> ·'
     else:
-        watch = f'<a class="button" href="{council}">Watch the Council\'s video</a>'
-    bills_block = (f"<summary>Bills heard ({len(meta['bills'])}) and oversight topic</summary>" if meta["bills"]
+        watch = ""
+    leg = meta.get("legistar")
+    where = (f'<a href="{esc(leg["url"])}">Legistar event {leg["event_id"]}</a> ·' if leg
+             else f'<a href="{esc(meta["source"])}">Meeting page on {esc(host(meta["source"]))}</a> ·')
+    topic = meta.get("oversight_topic")
+    bills_block = (f"<summary>Bills heard ({len(bill_list)}) and oversight topic</summary>" if bill_list
                    else "<summary>Oversight topic</summary>")
+    bills_details = f"""<details>
+    {bills_block}
+    {('<p>Oversight topic ' + esc(topic['file']) + ': ' + esc(topic['name']) + '.</p>') if topic else ''}
+    {('<ul>' + bills + '</ul>') if bills else ''}
+  </details>""" if topic or bill_list else ""
+    docs_details = f"""<details>
+    <summary>Legistar documents ({docs_summary})</summary>
+    <ul class="files">{''.join(doc_items)}</ul>
+  </details>""" if leg else ""
     st = meta["stats"]
     return f"""
 <article class="card" aria-labelledby="h-{slug}">
@@ -978,7 +1111,7 @@ def hearing_card(slug: str) -> str:
     Duration {esc(meta['video']['duration_hms'])}. {st['turns']} speaker turns, {st['speakers']} speakers.</p>
   <p class="actions">
     {watch}
-    <a href="{esc(meta['legistar']['url'])}">Legistar event {meta['legistar']['event_id']}</a> ·
+    {where}
     <a href="{esc(repo_blob(p + 'README.md'))}">Hearing README</a>
   </p>
   {('<p class="meta">' + esc(archive_note(meta)) + '</p>') if archive_note(meta) and ia else ''}
@@ -987,15 +1120,8 @@ def hearing_card(slug: str) -> str:
   <ul class="files">
 {file_items}
   </ul>
-  <details>
-    <summary>Legistar documents ({docs_summary})</summary>
-    <ul class="files">{''.join(doc_items)}</ul>
-  </details>
-  <details>
-    {bills_block}
-    <p>Oversight topic {esc(meta['oversight_topic']['file'])}: {esc(meta['oversight_topic']['name'])}.</p>
-    {('<ul>' + bills + '</ul>') if bills else ''}
-  </details>
+  {docs_details}
+  {bills_details}
   {panels_card_section(slug)}
   {wordclouds_card_section(slug)}
   {qa_card_section(slug)}
@@ -1351,6 +1477,7 @@ def build_hearing(a: argparse.Namespace) -> None:
         if not p or not Path(p).is_file():
             die(f"required input missing: {p}")
     meta = read_json(Path(a.meta))
+    check_meta(meta)
     out = REPO / "hearings" / meta["slug"]
     dg = read_json(Path(a.deepgram))
     labels = read_json(Path(a.labels))
@@ -1412,12 +1539,15 @@ def build_hearing(a: argparse.Namespace) -> None:
     stats = {"turns": len(turns), "speakers": len(speakers), "words": len(words),
              "duration_sec": dg.get("duration_sec"), "confidence_counts": conf,
              "unidentified_turns": sum(categorize(t["speaker_name"], t["speaker_role"]) == "unidentified"
-                                       for t in turns),
-             "legistar_documents": len({m["filename"] for m in manifest if is_hosted(m)})}
+                                       for t in turns)}
+    if meta.get("legistar"):
+        stats["legistar_documents"] = len({m["filename"] for m in manifest if is_hosted(m)})
+        records = "Video, audio and Legistar documents are public records produced by the New York City Council."
+    else:
+        records = f"Video, audio and documents are public records produced by {public_record_by(meta)}."
     hearing = {**meta, "stats": stats,
                "license": {"data": "CC-BY-4.0 (BetaNYC's transcripts, labels and exports)",
-                           "public_records": "Video, audio and Legistar documents are public records "
-                                             "produced by the New York City Council."}}
+                           "public_records": records}}
     write_text(out / "hearing.json", json.dumps(hearing, ensure_ascii=False, indent=2) + "\n")
     write_text(out / "README.md", hearing_readme(meta, stats, speakers, manifest))
 

@@ -145,6 +145,13 @@ class UnitTests(unittest.TestCase):
             self.assertEqual(bh.hearing_readme(meta, meta["stats"], speakers, bh.read_manifest(h)),
                              (h / "README.md").read_text(encoding="utf-8"), slug)
 
+    def test_cards_rebuild_unchanged(self):
+        """Every hearing's card in index.html is exactly what hearing_card() writes now (issue #46:
+        making the Legistar fields optional must not change a Council hearing's card)."""
+        index = (REPO / "index.html").read_text(encoding="utf-8")
+        for slug in bh.hearing_slugs():
+            self.assertIn(bh.hearing_card(slug), index, slug)
+
     def test_pending_caveats_toggle(self):
         meta = {"video": {"archive_playable": False}, "media": {"audio_mp3": {"release_published": False}}}
         self.assertTrue(bh.archive_note(meta) and bh.release_note(meta))

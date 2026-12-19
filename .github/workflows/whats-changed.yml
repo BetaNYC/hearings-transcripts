@@ -56,3 +56,6 @@ jobs:
 
       - name: AI drafts checks (labels, names, panels, clean edit)
         run: python3 -m unittest scripts/test_hearing_drafts.py -v
+
+      - name: City board meetings (builds from a source page, no Legistar event)
+        run: python3 -m unittest scripts/test_board_meeting.py -v
