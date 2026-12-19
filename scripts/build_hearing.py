@@ -355,9 +355,12 @@ def check_meta(meta: dict) -> None:
     hfix = meta.get("header_fixes", [])
     hkeys = ("old", "new", "why")
     if not isinstance(hfix, list) or not all(
-            isinstance(f, dict) and set(f) == set(hkeys) and all(isinstance(f[k], str) and f[k].strip() for k in hkeys)
+            isinstance(f, dict) and set(hkeys) <= set(f) <= {*hkeys, "only"}
+            and all(isinstance(f[k], str) and f[k].strip() for k in hkeys)
+            and f.get("only", TRANSCRIPT_FILES[0]) in TRANSCRIPT_FILES
             for f in hfix):
-        die(f"meta header_fixes must be a list of {{{', '.join(hkeys)}}} with every value filled in")
+        die(f"meta header_fixes must be a list of {{{', '.join(hkeys)}}} with every value filled in, plus "
+            f"optionally only: one of {', '.join(TRANSCRIPT_FILES)}")
 
 
 def opus_published(meta: dict) -> bool:
@@ -597,12 +600,18 @@ def build_turns(dg: dict, labels: list[dict], t_unedited: Path, t_clean: Path,
     return turns
 
 
-def fix_header(head: str, meta: dict) -> str:
-    """meta header_fixes ({old, new, why}): replace text in a transcript's header lines (never a turn), for
-    example to add the AI disclosure to a header written before the wording was settled. Each fix must
-    match the header exactly once, unless the header already carries its new text (a rebuild from the
-    published transcript)."""
+TRANSCRIPT_FILES = ("transcript.txt", "transcript-clean.txt")
+
+
+def fix_header(head: str, meta: dict, name: str = "") -> str:
+    """meta header_fixes ({old, new, why}, optional only): replace text in a transcript's header lines
+    (never a turn), for example to add the AI disclosure to a header written before the wording was
+    settled. `only` limits a fix to one file (`name`, transcript.txt or transcript-clean.txt), for a line
+    that only one header has. Each fix must match the header exactly once, unless the header already
+    carries its new text (a rebuild from the published transcript)."""
     for f in meta.get("header_fixes", []):
+        if f.get("only") and f["only"] != name:
+            continue
         if f["new"] in head:
             continue
         if head.count(f["old"]) != 1:
@@ -612,10 +621,11 @@ def fix_header(head: str, meta: dict) -> str:
     return head
 
 
-def render_transcript(text: str, turns: list[dict], meta: dict) -> str:
+def render_transcript(text: str, turns: list[dict], meta: dict, name: str = "") -> str:
     """The published copy of a raw transcript: each turn's prefix is rewritten from its turn (fixed role,
     MIXED_TAG when the meta counts mixed turns), and the header gains MIXED_LEGEND when a turn is mixed.
-    A board meeting's header names this meeting's own naming sources; meta header_fixes edit the header.
+    A board meeting's header names this meeting's own naming sources; meta header_fixes edit the header
+    (`name` is the published file's name, for a fix limited to one file).
     Spacing is kept; running it on its own output changes nothing."""
     marks = MIXED_FIELD in turn_fields(meta)
     blocks = re.split(r"(\n\s*\n)", text)
@@ -635,7 +645,7 @@ def render_transcript(text: str, turns: list[dict], meta: dict) -> str:
     out = "".join(blocks)
     first = TURN_LINE_ANY.search(out)
     head, rest = (out[:first.start()], out[first.start():]) if first else (out, "")
-    head = fix_header(head, meta)
+    head = fix_header(head, meta, name)
     if not is_council(meta) and meta.get("naming_sources"):
         head = BOARD_NAMES_LINE.sub(lambda _: f"Speaker names assigned by AI assistants from {meta['naming_sources']}; "
                                               "not reviewed by staff.", head, count=1)
@@ -1968,8 +1978,8 @@ def build_hearing(a: argparse.Namespace) -> None:
     dg = read_json(Path(a.deepgram))
     labels = read_json(Path(a.labels))
     turns = build_turns(dg, labels, Path(a.transcript), Path(a.transcript_clean), role_fixes(meta))
-    t_unedited = render_transcript(Path(a.transcript).read_text(encoding="utf-8"), turns, meta)
-    t_clean = render_transcript(Path(a.transcript_clean).read_text(encoding="utf-8"), turns, meta)
+    t_unedited = render_transcript(Path(a.transcript).read_text(encoding="utf-8"), turns, meta, TRANSCRIPT_FILES[0])
+    t_clean = render_transcript(Path(a.transcript_clean).read_text(encoding="utf-8"), turns, meta, TRANSCRIPT_FILES[1])
     panels = read_json(Path(a.panels)) if a.panels else None
     if panels is not None:
         check_panels(panels, len(turns))

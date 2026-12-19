@@ -2,7 +2,7 @@ NYC Council, Committee on Technology: Oversight - Continuing Discussion about th
 Hearing date: 2026-10-16, 10:00 AM, Council Chambers, City Hall. Legistar event 22795.
 Video: https://councilnyc.viebit.com/vod/?s=true&v=NYCC-PV-CH-CHA_261016-101016.mp4 (1:57:28)
 Transcript: Deepgram Nova-3, generated 2026-10-19. Timestamps are video time (00:00:00 = start of recording).
-Speaker names: assigned from self-introductions, chair call-outs, Zoom name labels, Council captions, and voice clusters; Council Members checked against Legistar.
+Speaker names: AI drafts from self-introductions, chair call-outs, Zoom name labels, Council captions, and voice clusters; Council Members checked against Legistar.
   [?] = low confidence. Machine transcript: not an official record; check against the video before quoting.
 [more than one voice] = the turn holds more than one person's words under one label (mixed = true in turns.csv). Check the video before quoting it, above all a roll call or vote.
 

@@ -85,6 +85,14 @@
     "Devin Kim is labeled \"former xAI employee\". Titles and accounts of how he left xAI appear only as he or Council Members said them in the transcript; BetaNYC has not verified them.",
     "The word lists for this hearing's word clouds were not reviewed by hand. They reuse the stopwords made for the 2026-10-05 hearing, so some filler (for example \"obviously\", \"asked\") remains."
   ],
+  "header_fixes": [
+    {
+      "old": "Speaker names: assigned from ",
+      "new": "Speaker names: AI drafts from ",
+      "only": "transcript.txt",
+      "why": "AI assistants drafted these speaker names. The header now says so, as BetaNYC always discloses AI use (2026-12-18, issue #64). The clean transcript's header has no speaker-names line."
+    }
+  ],
   "stats": {
     "turns": 248,
     "speakers": 17,
