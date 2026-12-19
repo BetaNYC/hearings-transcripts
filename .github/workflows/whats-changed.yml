@@ -65,3 +65,6 @@ jobs:
 
       - name: RABRC meetings (complete folders, valid manifests, AI-assigned names said on every page)
         run: python3 -m unittest scripts/test_rabrc_meetings.py -v
+
+      - name: RABRC page (up to date, links resolve, every hosted PDF in a manifest)
+        run: python3 -m unittest scripts/test_rabrc_page.py -v

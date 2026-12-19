@@ -27,7 +27,7 @@ LINK = re.compile(r'<footer><div class="wrap">(?:<img class="wordmark"[^>]*>)?<p
 def generated_pages() -> list[Path]:
     """Every HTML page the builds write: index.html, and each hearing's panels, word cloud and
     City Q&A pages."""
-    pages = [REPO / "index.html"]
+    pages = [REPO / "index.html", REPO / "rabrc" / "index.html"]
     for h in sorted((REPO / "hearings").glob("*/hearing.json")):
         pages += sorted(h.parent.rglob("*.html"))
     return pages
@@ -57,7 +57,7 @@ class FeedbackLink(unittest.TestCase):
             self.assertEqual(q["page"], fb.SITE + rel, rel)
             self.assertIn(rel, q["title"], rel)
             self.assertNotIn("labels", q, rel)
-            if rel == "index.html":
+            if not rel.startswith("hearings/"):  # index.html and the RABRC page cover many meetings
                 self.assertNotIn("hearing", q)
             else:
                 slug = rel.split("/")[1]
@@ -72,7 +72,7 @@ class FeedbackLink(unittest.TestCase):
             self.assertEqual(to, "mailto:lab@beta.nyc", rel)
             q = {k: v[0] for k, v in urllib.parse.parse_qs(query).items()}
             self.assertIn(fb.SITE + rel, q["body"], rel)
-            if rel == "index.html":
+            if not rel.startswith("hearings/"):  # index.html and the RABRC page cover many meetings
                 self.assertEqual(q["subject"], "Correction: hearing transcripts")
             else:
                 h = json.loads((REPO / "hearings" / rel.split("/")[1] / "hearing.json").read_text(encoding="utf-8"))

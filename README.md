@@ -38,6 +38,15 @@ speaker names were assigned by AI assistants from roll calls, on-screen name lab
 meetings' documents, and have not been reviewed by BetaNYC staff. Their folders have no panel,
 word-cloud or "What the City said" pages, and their audio is not published yet.
 
+The commission's own page, [`rabrc/index.html`](https://betanyc.github.io/hearings-transcripts/rabrc/),
+explains what it does under Charter § 1113 and lists all 17 of its meetings on the City's page,
+2012 to 2024, with their recordings, transcripts and documents. The documents of the meetings
+that have no recording are in `rabrc/documents/` (with a `manifest.csv` in the same
+columns as a meeting's `documents/manifest.csv`). `rabrc/reports-reviewed.csv` lists the reports
+the commission reviewed, one row per report per meeting; AI assistants compiled it from the
+meetings' documents and transcripts, and BetaNYC staff have not reviewed it.
+BetaNYC submitted written testimony to the commission's 2018 public hearing; the page says so.
+
 BetaNYC's executive director, Noel Hidalgo, testified at the 2026-10-05 hearing; his testimony is transcribed and labeled the same way as everyone else's.
 
 ## Why
