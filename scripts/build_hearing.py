@@ -517,6 +517,14 @@ def build_cues(turns: list[dict]) -> list[dict]:
     return cues
 
 
+def vtt_names_line(meta: dict) -> str:
+    """Who assigned the speaker names, for the captions' NOTE. A board meeting's names were assigned by
+    AI assistants and no one at BetaNYC has reviewed them, so its captions say so."""
+    if is_council(meta):
+        return "Speaker names assigned by BetaNYC"
+    return "Speaker names assigned by AI assistants, not reviewed by BetaNYC staff"
+
+
 def render_vtt(cues: list[dict], meta: dict) -> str:
     def esc(s: str) -> str:
         return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
@@ -524,7 +532,7 @@ def render_vtt(cues: list[dict], meta: dict) -> str:
            "NOTE",
            f"{meta['body']}: {meta['title']}, {meta['date']}.",
            "Machine transcript (Deepgram Nova-3), unedited words with their real timings.",
-           "Speaker names assigned by BetaNYC; [?] = low confidence. Not an official record.",
+           f"{vtt_names_line(meta)}; [?] = low confidence. Not an official record.",
            "Transcript data CC BY 4.0, BetaNYC. https://github.com/BetaNYC/hearings-transcripts", ""]
     for n, c in enumerate(cues, 1):
         out += [str(n), f"{vtt_ts(c['start'])} --> {vtt_ts(c['end'])}",
@@ -806,6 +814,21 @@ def documents_row(documents: list[dict]) -> str:
             f"the day BetaNYC copied it{more} |\n")
 
 
+BOARD_NAMES_NOTE = ("Speaker names were assigned by AI assistants and have not been reviewed by BetaNYC "
+                    "staff.")
+
+
+def intro_md(meta: dict) -> str:
+    """The README's warning under the links. A board meeting's names were assigned by AI assistants from
+    roll calls, name tiles and the meeting's documents, and no one at BetaNYC has reviewed them."""
+    if is_council(meta):
+        return ("This is a machine transcript with speaker names added by BetaNYC. **It is not an official\n"
+                "record.** Check the video before quoting anyone.")
+    return ("This is a machine transcript. **Speaker names were assigned by AI assistants and have not\n"
+            "been reviewed by BetaNYC staff.** **It is not an official record.** Check the video before\n"
+            "quoting anyone.")
+
+
 def hearing_readme(meta: dict, stats: dict, speakers: list[dict], manifest: list[dict],
                    documents: list[dict] | None = None) -> str:
     conf = stats["confidence_counts"]
@@ -831,17 +854,21 @@ def hearing_readme(meta: dict, stats: dict, speakers: list[dict], manifest: list
                     f"URL and last-modified time{linked_note} |\n") if meta.get("legistar") else ""
     legistar_row += documents_row(documents or [])
     unid = stats["unidentified_turns"]
-    unid_line = ("No turn is labeled Unidentified." if unid == 0 else
-                 f"{unid} turns are labeled Unidentified: short interjections, audience\n"
-                 "  remarks, off-mic presiding remarks, and a few witnesses whose names were not audible.")
+    if unid == 0:
+        unid_line = "No turn is labeled Unidentified."
+    elif is_council(meta):
+        unid_line = (f"{unid} turns are labeled Unidentified: short interjections, audience\n"
+                     "  remarks, off-mic presiding remarks, and a few witnesses whose names were not audible.")
+    else:  # a board meeting
+        unid_line = (f"{unid} turn{' is' if unid == 1 else 's are'} labeled Unidentified: remarks whose speaker\n"
+                     "  neither the recording nor the meeting's documents show.")
     return f"""# {meta['body']}: {meta['title']}
 
 **{meta['date']}, {meta['start_time_local']}, {meta['location']}.** {where_md(meta)} Video length {meta['video']['duration_hms']}.
 
 {archive_md(meta)}
 {video_source_md(meta)}
-This is a machine transcript with speaker names added by BetaNYC. **It is not an official
-record.** Check the video before quoting anyone.
+{intro_md(meta)}
 {(chr(10) + meta['disclosure'] + chr(10)) if meta.get('disclosure') else ''}
 ## Files
 
@@ -855,7 +882,7 @@ record.** Check the video before quoting anyone.
 | `transcript/captions.vtt` | WebVTT captions, speaker in a `<v>` tag, cues of 7 seconds or less |
 | `speakers.csv` | One row per speaker: `{', '.join(SPEAKER_FIELDS)}` |
 {legistar_row}| `media/` | {'16 kbps Opus audio, and pointers' if opus_published(meta) else 'Pointers'} to the video and the full-quality MP3{'' if opus_published(meta) else ' (the 16 kbps Opus audio is not published yet)'} |
-{panels_file_rows(meta['slug'])}
+{panels_file_rows(meta['slug'])}{lexicon_file_row(meta['slug'])}
 Times are seconds from the start of {recording_of(meta)} (00:00:00 is the first frame,
 not {clock_12h(meta['start_time_local'])}).
 
@@ -1002,9 +1029,14 @@ def panels_file_rows(slug: str) -> str:
             "turn_ids, members:[{name, role, org}]}]`. `turn_ids` are `turn_id`s in `turns.csv`; each turn is "
             "in at most one panel |\n"
             "| `panels.html` | Who spoke, panel by panel: a timeline of every turn and talk time per panel "
-            "(built by `scripts/build_panels.py`) |\n"
-            + ("| `lexicon.txt` | The keyterms sent to Deepgram for this hearing, with their sources |\n"
-               if (REPO / "hearings" / slug / "lexicon.txt").is_file() else ""))
+            "(built by `scripts/build_panels.py`) |\n")
+
+
+def lexicon_file_row(slug: str) -> str:
+    """The README's lexicon.txt row, when the hearing has one (with or without panels)."""
+    if not (REPO / "hearings" / slug / "lexicon.txt").is_file():
+        return ""
+    return "| `lexicon.txt` | The keyterms sent to Deepgram for this hearing, with their sources |\n"
 
 
 def panels_readme_section(slug: str) -> str:
@@ -1226,7 +1258,7 @@ def hearing_card(slug: str) -> str:
     <a href="{esc(repo_blob(p + 'README.md'))}">Hearing README</a>
   </p>
   {('<p class="meta">' + esc(archive_note(meta)) + '</p>') if archive_note(meta) and ia else ''}
-  {('<p>' + esc(meta['disclosure']) + '</p>') if meta.get('disclosure') else ''}
+  {('<p>' + esc(meta['disclosure']) + '</p>') if meta.get('disclosure') else ''}{'' if is_council(meta) else '<p class="meta">' + esc(BOARD_NAMES_NOTE) + ' Check the video before quoting anyone.</p>'}
   <h4>Downloads</h4>
   <ul class="files">
 {file_items}

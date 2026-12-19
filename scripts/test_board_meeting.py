@@ -141,7 +141,8 @@ class CheckMeta(unittest.TestCase):
             meta = json.loads(p.read_text(encoding="utf-8"))
             if "video" in meta:  # a hearing's meta, not a word cloud or Q&A config
                 bh.check_meta(meta)
-                self.assertEqual(bh.body_kind(meta), "Council", p.name)
+                # The RABRC meetings (issue #51) are the only board meetings; every other meta is a Council hearing.
+                self.assertEqual(bh.body_kind(meta), "RABRC" if p.stem.endswith("-rabrc") else "Council", p.name)
 
     def test_refusals(self):
         no_source = board_meta()

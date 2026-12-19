@@ -43,6 +43,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_hearing import recording_of  # noqa: E402
 from feedback import repo_blob  # noqa: E402
 from site_menu import TO_TOP_CSS, site_footer, site_head, site_header, to_top  # noqa: E402
 
@@ -462,7 +463,7 @@ def render(hearing: dict, panels: list[dict], turns: list[dict]) -> str:
 
 <h2 id="how-h">How this was made</h2>
 <div class="how">
-<p>Speaker turns come from the Deepgram transcript, merged by voice and gap as described in the repository README; the parts of the hearing and who sat on each are in <a href="panels.json"><code>panels.json</code></a>. Times are seconds from the start of the Council's recording, not the clock time of the hearing.</p>
+<p>Speaker turns come from the Deepgram transcript, merged by voice and gap as described in the repository README; the parts of the hearing and who sat on each are in <a href="panels.json"><code>panels.json</code></a>. Times are seconds from the start of {recording_of(hearing)}, not the clock time of the hearing.</p>
 <p>Speaker names come from self-introductions, the chair calling on people, and voice clusters. {esc(DISCLOSURE)}</p>
 <p>Talk time is approximate. {esc(mixed_txt)}: a question and the start of its answer, for example, where the diarization did not split them. Those turns count toward the person named on the turn.</p>
 <p>Built by <code>scripts/build_panels.py</code> from <code>panels.json</code>, <code>transcript/turns.csv</code> and <code>speakers.csv</code>. This is a machine transcript, not an official record; check the video before quoting anyone.</p>

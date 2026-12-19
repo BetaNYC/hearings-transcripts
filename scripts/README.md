@@ -338,6 +338,39 @@ stops the build, and so does a kept `legistar/` folder that still holds a file t
 Re-running is safe: every output is rewritten in full, and the Opus file is copied only when
 missing or a different size.
 
+### City board meetings: the RABRC
+
+A City board meeting has no Legistar event. Its meta names the page the City posted it on
+(`source`), the body's short name (`body_kind`, `RABRC`), who produced the records
+(`public_record_by`), the City's copy of the video (`video.source_url`) and how the names were
+checked (`naming_check`); `check_meta()` refuses a board meta without `source`, or with
+`oversight_topic` or `legistar_not_hosted`. The nine Report and Advisory Board Review Commission
+meetings (issue #51) are built this way:
+
+- **Slug** `<YYYY-MM-DD>-rabrc`, the same as the raw folder. The meeting page calls some meetings
+  "Public Meeting #N" and two "Public Hearing", so the slug names neither; the title carries it.
+- **Inputs** are the same as a Council hearing's: `deepgram-intermediate.json`,
+  `speaker-labels.json`, `<slug>-transcript.txt` and `<slug>-transcript-clean.txt`. No
+  `--legistar-*`, `--panels` or `--audio-opus`.
+- **Documents** are copied by hand into `hearings/<slug>/documents/` with a hand-written
+  `manifest.csv` (see `DOCUMENT_FIELDS`), from the copy of the RABRC page made on 2026-12-17. The
+  recording is listed with `hosted` = `no`. A testimony PDF that shows a member of the public's
+  personal contact details is listed with `hosted` = `no` and a note, as for the Council.
+- **`lexicon.txt`** is the meeting's keyterm list, copied into the folder by hand.
+- **Skipped:** panels, word clouds (`build_wordclouds.py` skips a board meeting unless it has its
+  own `scripts/meta/<slug>-wordclouds.json`) and "What the City said" pages. The audio is not
+  published yet.
+- **Names** were assigned by AI assistants and have not been reviewed by BetaNYC staff. The
+  README, the captions' NOTE and the front-page card say so.
+
+```sh
+D=<raw folder>/2022-03-31-rabrc
+python3 scripts/build_hearing.py --meta scripts/meta/2022-03-31-rabrc.json \
+  --deepgram "$D/deepgram-intermediate.json" --labels "$D/speaker-labels.json" \
+  --transcript "$D/2022-03-31-rabrc-transcript.txt" \
+  --transcript-clean "$D/2022-03-31-rabrc-transcript-clean.txt"
+```
+
 ## validate_clean.py
 
 Python 3.11 to 3.14, standard library only. No network access. Run after the clean verbatim
@@ -395,7 +428,7 @@ Python 3.11 to 3.14, standard library only. No network access. Reads
 - `index.html`, a gallery with each group's and person's top phrases.
 
 ```sh
-python3 scripts/build_wordclouds.py            # every hearing with a turns.csv
+python3 scripts/build_wordclouds.py            # every hearing with a turns.csv (a board meeting only with its own config)
 python3 scripts/build_hearing.py --index-only  # adds the gallery link to index.html and the hearing README
 ```
 
@@ -485,6 +518,16 @@ merging in the raw text, and files listed but not hosted (`legistar_not_hosted`)
 
 `test_validate_clean.py` checks the clean-transcript validator: header skipping, prefix and turn-count
 failures, shrink warnings and the `--names` report.
+
+`test_board_meeting.py` and `test_board_documents.py` build a synthetic City board meeting in a
+temporary folder: the source page instead of Legistar, the `board-member` category, and every
+`documents/manifest.csv` check.
+
+`test_rabrc_meetings.py` reads the nine published RABRC meetings: every required file, `body_kind`
+`RABRC` and no Legistar keys, a valid `documents/manifest.csv` with the recording listed but not
+hosted, the "assigned by AI assistants, not reviewed by BetaNYC staff" wording on the README,
+captions and card, `[?]` on every low-confidence turn, no audio, no file of 10 MB or more and no
+local paths, and no panel, word-cloud or Q&A pages.
 
 `test_panels.py` checks `build_panels.py` (talk-time sums, row order, band labels, every turn drawn
 once in time order and keyboard-reachable, bars inside the plot, no external resources, links and

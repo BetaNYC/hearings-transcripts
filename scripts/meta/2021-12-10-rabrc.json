@@ -1,0 +1,50 @@
+{
+  "slug": "2021-12-10-rabrc",
+  "title": "2021 Public Hearing",
+  "body": "Report and Advisory Board Review Commission",
+  "body_kind": "RABRC",
+  "source": "https://www.nyc.gov/site/operations/programs/rabrc.page",
+  "public_record_by": "the NYC Mayor's Office of Operations",
+  "date": "2021-12-10",
+  "start_time_local": "13:00",
+  "timezone": "America/New_York",
+  "location": "an online video call",
+  "video": {
+    "duration_hms": "00:32:47",
+    "source_url": "https://s-media.nyc.gov/agencies/operations/rabrc/Dec-10-2021-Recording.mp4",
+    "internet_archive_url": "",
+    "archive_playable": false
+  },
+  "media": {
+    "audio_opus": {
+      "path": "media/hearing-audio-16k.opus",
+      "format": "Opus audio, 16 kbps mono"
+    },
+    "audio_mp3": {
+      "release_tag": "2021-12-10-rabrc",
+      "release_url": "",
+      "asset_name": "hearing-audio-64k.mp3",
+      "bytes": 15740676,
+      "format": "MP3 audio, 64 kbps mono, 16 kHz",
+      "release_published": false
+    }
+  },
+  "transcription": {
+    "engine": "Deepgram",
+    "model": "nova-3",
+    "diarized": true,
+    "generated": "2026-12-17",
+    "keyterms": "hearings/2021-12-10-rabrc/lexicon.txt (27 terms, sources in the file); BetaNYC's organization list not used.",
+    "turn_merge_rule": "Consecutive Deepgram segments merged into one turn when they share a speaker cluster and the gap between them is under 5 seconds.",
+    "runs": "One run (2026-12-17), with the meeting's own keyterm list."
+  },
+  "disclosure": "",
+  "mixed_turns": 25,
+  "naming_sources": "self-introductions, roll calls, Zoom name labels read from video frames, the waiver determination posted for this meeting, and voice clusters",
+  "naming_check": "Speaker names have not been reviewed by BetaNYC staff.",
+  "witness_spelling": "Name spellings follow on-screen name tiles and the City's meeting documents where the transcription heard a name differently. Where those sources disagree, the label follows one of them. Corrections are welcome as GitHub issues.",
+  "known_gaps": [
+    "The one-word votes rest on roll-call order, backed by the Zoom label or the voice cluster; the clusters were unreliable for them.",
+    "Two members are labeled `Bradley Reid` and `Zachary Pyle` here, as this meeting's waiver determination names them; the other meetings' labels say `Brad Reid` and `Zach Pyle`."
+  ]
+}

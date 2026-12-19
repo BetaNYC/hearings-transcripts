@@ -135,14 +135,14 @@ class UnitTests(unittest.TestCase):
 
     def test_readmes_rebuild_unchanged(self):
         """Every published hearing's README is exactly what hearing_readme() writes from its
-        hearing.json, speakers.csv and legistar/manifest.csv, so a change to the build that alters
-        a Council hearing's README fails here."""
+        hearing.json, speakers.csv, legistar/manifest.csv and documents/manifest.csv, so a change to
+        the build that alters a Council hearing's or a board meeting's README fails here."""
         for slug in bh.hearing_slugs():
             h = REPO / "hearings" / slug
             meta = json.loads((h / "hearing.json").read_text(encoding="utf-8"))
             with open(h / "speakers.csv", encoding="utf-8", newline="") as f:
                 speakers = list(csv.DictReader(f))
-            self.assertEqual(bh.hearing_readme(meta, meta["stats"], speakers, bh.read_manifest(h)),
+            self.assertEqual(bh.hearing_readme(meta, meta["stats"], speakers, bh.read_manifest(h), bh.read_documents(h)),
                              (h / "README.md").read_text(encoding="utf-8"), slug)
 
     def test_cards_rebuild_unchanged(self):

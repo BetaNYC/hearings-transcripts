@@ -1,0 +1,47 @@
+{
+  "slug": "2023-01-11-rabrc",
+  "title": "Public Meeting #13",
+  "body": "Report and Advisory Board Review Commission",
+  "body_kind": "RABRC",
+  "source": "https://www.nyc.gov/site/operations/programs/rabrc.page",
+  "public_record_by": "the NYC Mayor's Office of Operations",
+  "date": "2023-01-11",
+  "start_time_local": "13:00",
+  "timezone": "America/New_York",
+  "location": "an online video call",
+  "video": {
+    "duration_hms": "00:25:07",
+    "source_url": "https://s-media.nyc.gov/agencies/operations/rabrc/Jan-11-2023-Recording.mp4",
+    "internet_archive_url": "",
+    "archive_playable": false
+  },
+  "media": {
+    "audio_opus": {
+      "path": "media/hearing-audio-16k.opus",
+      "format": "Opus audio, 16 kbps mono"
+    },
+    "audio_mp3": {
+      "release_tag": "2023-01-11-rabrc",
+      "release_url": "",
+      "asset_name": "hearing-audio-64k.mp3",
+      "bytes": 12060988,
+      "format": "MP3 audio, 64 kbps mono, 16 kHz",
+      "release_published": false
+    }
+  },
+  "transcription": {
+    "engine": "Deepgram",
+    "model": "nova-3",
+    "diarized": true,
+    "generated": "2026-12-17",
+    "keyterms": "hearings/2023-01-11-rabrc/lexicon.txt (31 terms, sources in the file); BetaNYC's organization list not used.",
+    "turn_merge_rule": "Consecutive Deepgram segments merged into one turn when they share a speaker cluster and the gap between them is under 5 seconds.",
+    "runs": "One run (2026-12-17), with the meeting's own keyterm list."
+  },
+  "disclosure": "",
+  "mixed_turns": 23,
+  "naming_sources": "roll calls, people calling on each other, Zoom name labels read from video frames, the meeting deck, testimony and waiver determination posted for this meeting, and voice clusters",
+  "naming_check": "Speaker names have not been reviewed by BetaNYC staff.",
+  "witness_spelling": "Name spellings follow on-screen name tiles and the City's meeting documents where the transcription heard a name differently. Where those sources disagree, the label follows one of them. Corrections are welcome as GitHub issues.",
+  "known_gaps": []
+}
