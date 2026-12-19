@@ -73,7 +73,7 @@ WITNESS_CATS = {"ai-company", "witness", "city-official", "state-or-other-electe
 SIDES = [("Board members", {"board-member"}), ("Council Members", {"council"}),
          ("Council staff", {"council-staff"}), ("Witnesses", WITNESS_CATS), ("Unidentified", {"unidentified"})]
 
-DISCLOSURE = ("Names were assigned by AI agents working from these sources, at BetaNYC's direction. "
+DISCLOSURE = ("Names were assigned by AI assistants working from these sources, at BetaNYC's direction. "
               "Elected officials were checked against Legistar and NYS Open Legislation. "
               "Other names were not individually verified by a person.")
 
@@ -251,7 +251,7 @@ def timeline_svg(hearing: dict, panels: list[dict], turns: list[dict]) -> tuple[
              f'aria-labelledby="tl-t tl-d" xmlns="http://www.w3.org/2000/svg">',
              '<title id="tl-t">Timeline of every speaker turn</title>',
              f'<desc id="tl-d">{len(turns)} turns over {esc(hms(duration))}, one row per speaker, grouped by '
-             f'category, with the {len(panels)} parts of the hearing as bands across the top. '
+             f'category, with the {len(panels)} parts of the {bodies.body_of(REPO, hearing)["meeting_noun"]} as bands across the top. '
              f'Every turn is also listed in the table below.</desc>']
     # Panel bands and guides.
     for k, p in enumerate(panels):
@@ -439,30 +439,31 @@ def render(hearing: dict, panels: list[dict], turns: list[dict]) -> str:
                    for p in panels)
     root, slug = "../../", hearing["slug"]
     rel = bodies.meeting_rel_of(REPO, slug)
+    noun = bodies.body_of(REPO, hearing)["meeting_noun"]  # "hearing" or "meeting", from bodies.json
     return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Who spoke, panel by panel · {esc(name)} · BetaNYC</title>
-<meta name="description" content="Every speaker turn at the {esc(name)} hearing on a timeline, and talk time for each panel.">
+<meta name="description" content="Every speaker turn at the {esc(name)} {noun} on a timeline, and talk time for each panel.">
 {site_head(root)}
 <style>{STYLE}{TO_TOP_CSS}</style>
 </head>
 <body>
 {site_header(root)}
 <main id="main" class="wrap">
-<p class="crumbs"><a href="{root}{esc(bodies.meeting_page(REPO, slug))}">{esc(name)}</a> › <a href="{repo_blob(rel + 'README.md')}">Hearing README</a></p>
+<p class="crumbs"><a href="{root}{esc(bodies.meeting_page(REPO, slug))}">{esc(name)}</a> › <a href="{repo_blob(rel + 'README.md')}">{noun.capitalize()} README</a></p>
 <h1>Who spoke, panel by panel</h1>
 <p class="sub">{esc(hearing['title'])}. {esc(name)}, {esc(hearing['video']['duration_hms'])} of video, {len(turns)} speaker turns in {len(panels)} parts.</p>
 
-<h2 id="tl-h">The whole hearing</h2>
-<p class="note">Each bar is one turn, placed at its time in the recording and as long as it lasted. Bands across the top are the parts of the hearing. Hover or tab to a bar for the speaker and first words; click it, or press Enter, to read the turn below. Arrow keys move between turns in time order. <a href="#all-turns">Skip to the table of every turn</a>.</p>
+<h2 id="tl-h">The whole {noun}</h2>
+<p class="note">Each bar is one turn, placed at its time in the recording and as long as it lasted. Bands across the top are the parts of the {noun}. Hover or tab to a bar for the speaker and first words; click it, or press Enter, to read the turn below. Arrow keys move between turns in time order. <a href="#all-turns">Skip to the table of every turn</a>.</p>
 {legend(turns)}
 <div class="scroll">
 {svg}
 </div>
-<ol class="note" aria-label="Parts of the hearing">{keys}</ol>
+<ol class="note" aria-label="Parts of the {noun}">{keys}</ol>
 <section id="reader" class="reader" aria-live="polite" aria-label="Selected turn"><p class="note">Select a turn to read it here.</p></section>
 {to_top()}
 
@@ -477,10 +478,10 @@ def render(hearing: dict, panels: list[dict], turns: list[dict]) -> str:
 
 <h2 id="how-h">How this was made</h2>
 <div class="how">
-<p>Speaker turns come from the Deepgram transcript, merged by voice and gap as described in the repository README; the parts of the hearing and who sat on each are in <a href="panels.json"><code>panels.json</code></a>. Times are seconds from the start of {recording_of(hearing)}, not the clock time of the hearing.</p>
-<p>Speaker names come from self-introductions, the chair calling on people, and voice clusters. {esc(DISCLOSURE if is_council(hearing) else BOARD_DISCLOSURE)}</p>
+<p>Speaker turns come from the Deepgram transcript, merged by voice and gap as described in the repository README; the parts of the {noun} and who sat on each are in <a href="panels.json"><code>panels.json</code></a>. Times count from the start of {recording_of(hearing)}, not the clock time of the {noun}.</p>
+<p>Speaker names come from the sources listed in the transcript&rsquo;s first lines. {esc(DISCLOSURE if is_council(hearing) else BOARD_DISCLOSURE)}</p>
 <p>Talk time is approximate. {esc(mixed_txt)}: a question and the start of its answer, for example, where the diarization did not split them. Those turns count toward the person named on the turn.</p>
-<p>Built by <code>scripts/build_panels.py</code> from <code>panels.json</code>, <code>transcript/turns.csv</code> and <code>speakers.csv</code>. This is a machine transcript, not an official record; check the video before quoting anyone.</p>
+<p>Built by <code>scripts/build_panels.py</code> from <code>panels.json</code>, <code>transcript/turns.csv</code> and <code>speakers.csv</code>. This is a machine transcript, not an official record; check the {"video" if is_council(hearing) else "recording"} before quoting anyone.</p>
 </div>
 {to_top()}
 </main>

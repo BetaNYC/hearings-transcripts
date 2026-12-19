@@ -186,10 +186,11 @@ class PanelsPage(unittest.TestCase):
         text = PAGE.read_text(encoding="utf-8")
         self.assertIn(bp.esc(bp.DISCLOSURE), text)
         readme = (REPO / "README.md").read_text(encoding="utf-8")
-        self.assertIn("Names were assigned by AI agents working from these sources, at BetaNYC's direction.", readme)
+        self.assertIn("Names were assigned by AI assistants working from these sources, at BetaNYC's direction.", readme)
         mixed = json.loads((H / "hearing.json").read_text(encoding="utf-8"))["mixed_turns"]
         self.assertIn(f"{mixed} of the 248 turns hold two speakers", text)
-        self.assertIn("Times are seconds from the start of the Council's recording", text)
+        self.assertIn("Times count from the start of the Council's recording, not the clock time of the hearing", text)
+        self.assertIn("Speaker names come from the sources listed in the transcript&rsquo;s first lines.", text)
 
     def test_linked_from_index_and_readme(self):
         self.assertIn('href="panels.html"', (H / "index.html").read_text(encoding="utf-8"))
@@ -532,7 +533,7 @@ class Audits20261019(unittest.TestCase):
         self.assertIn("Zoom name labels on 2026-10-16 and 2026-09-30, read from video frames", text)
         self.assertIn("the Council&#x27;s captions", text)
         self.assertNotIn("Some turns are labeled Unidentified", text)
-        self.assertIn("each hearing&#x27;s README gives the count", text)
+        self.assertIn("each one&#x27;s README gives the count", text)
         self.assertIn("includes short pauses inside a turn", text)
 
     def test_oct5_archive_copy_is_playable(self):  # M4

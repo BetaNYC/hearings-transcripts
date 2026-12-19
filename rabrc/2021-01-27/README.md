@@ -1,6 +1,6 @@
 # Report and Advisory Board Review Commission: 2020 Public Hearing
 
-**2021-01-27, 11:30, an online video call.** Meeting page:
+**January 27, 2021**, 11:30 am, an online video call. Meeting page:
 [www.nyc.gov](https://www.nyc.gov/site/operations/programs/rabrc.page). Video length 00:27:56.
 
 - Watch: the Internet Archive copy has not been uploaded yet.
@@ -8,7 +8,7 @@
 - All RABRC meetings and documents, and the reports the commission reviewed: [betanyc.github.io/hearings-transcripts/rabrc/](https://betanyc.github.io/hearings-transcripts/rabrc/)
 
 This is a machine transcript. **Speaker names were assigned by AI assistants and have not
-been reviewed by BetaNYC staff.** **It is not an official record.** Check the video before
+been reviewed by BetaNYC staff.** **It is not an official record.** Check the recording before
 quoting anyone.
 
 ## Files
@@ -17,7 +17,7 @@ quoting anyone.
 |---|---|
 | `hearing.json` | Machine-readable metadata: body, date, source page, video links, counts |
 | `transcript/transcript.txt` | Unedited transcript, one turn per paragraph: `[HH:MM:SS] Name: text` |
-| `transcript/transcript-clean.txt` | Clean verbatim: fillers, stutters and false starts removed; punctuation, spelling and number formatting fixed; and words the transcription clearly misheard, including names, corrected. Speaker labels and timestamps are unchanged. |
+| `transcript/transcript-clean.txt` | Clean verbatim, an AI-assisted edit: fillers, stutters and false starts removed; punctuation, spelling and number formatting fixed; and words the transcription clearly misheard, including names, corrected. Speaker labels and timestamps are unchanged. |
 | `transcript/turns.csv`, `turns.json` | One row per speaker turn: `turn_id, start_sec, end_sec, start_hms, end_hms, speaker_name, speaker_role, confidence, deepgram_cluster, text_clean, text_unedited, mixed`. `mixed` is `true` when the speaker labels record more than one voice in the turn; the turn is credited to the person named on it |
 | `transcript/words.json` | Every word with its start and end time in seconds and its `turn_id` (unedited words) |
 | `transcript/captions.vtt` | WebVTT captions, speaker in a `<v>` tag, cues of 7 seconds or less |
@@ -48,7 +48,7 @@ Speaker categories (derived from the role, see the repository README for the rul
   transcripts and `low` in `turns.csv`. Some turns contain two voices (for example a question
   and the start of an answer) because the diarization did not split them.
 - No turn is labeled Unidentified.
-- Speaker names come from self-introductions, the chair calling on people, the agenda shown on screen, Zoom name labels read from video frames, and voice clusters. Names were assigned by AI agents working from these sources, at BetaNYC's direction. Speaker names have not been reviewed by BetaNYC staff.
+- Speaker names come from self-introductions, the chair calling on people, the agenda shown on screen, Zoom name labels read from video frames, and voice clusters. Names were assigned by AI assistants working from these sources, at BetaNYC's direction. Speaker names have not been reviewed by BetaNYC staff.
 - Name spellings follow on-screen name tiles and the City's meeting documents where the transcription heard a name differently. Where those sources disagree, the label follows one of them. Corrections are welcome as GitHub issues.
 - The clean verbatim copy edit was AI-assisted: fillers, stutters and false starts removed; punctuation, spelling and number formatting fixed; and words the transcription clearly misheard, including names, corrected. Speaker labels and timestamps are unchanged. The build checks that every turn's
   timestamp and speaker label match the unedited transcript, which is kept alongside in every

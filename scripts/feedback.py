@@ -21,6 +21,10 @@ import html
 import urllib.parse
 
 GITHUB_REPO = "https://github.com/BetaNYC/hearings-transcripts"
+# The site's one name: header, page titles, footer, forwarding and not-found pages, and the short
+# citation (site_menu.py). README.md's heading and CITATION.cff's title must match it
+# (scripts/test_bodies.py checks).
+SITE_NAME = "NYC hearing and meeting transcripts"
 ISSUES_NEW = GITHUB_REPO + "/issues/new"
 SITE = "https://betanyc.github.io/hearings-transcripts/"
 TEMPLATE = "correction.yml"  # .github/ISSUE_TEMPLATE/correction.yml; field ids below must match it
@@ -77,7 +81,8 @@ def email_url(page_rel: str, hearing: dict | None) -> str:
     timestamp and what is wrong."""
     subject = (f"Correction: {hearing['title']} ({hearing['date']})" if hearing
                else "Correction: hearing and meeting transcripts")
-    body = (f"Page: {SITE + page_rel}\n" + (f"Hearing: {hearing_label(hearing)}\n" if hearing else "Hearing: \n")
+    body = (f"Page: {SITE + page_rel}\n"
+            + (f"Hearing or meeting: {hearing_label(hearing)}\n" if hearing else "Hearing or meeting: \n")
             + "Time in the video (for example 01:23:45): \nWhat is wrong, and what it should say: \n")
     return (f"mailto:{CORRECTIONS_EMAIL}?"
             + urllib.parse.urlencode({"subject": subject, "body": body}, quote_via=urllib.parse.quote))

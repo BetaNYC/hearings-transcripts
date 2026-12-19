@@ -1,6 +1,6 @@
 # NYC Council Committee of the Whole: Oversight - Examining the Risks Posed by Artificial Intelligence
 
-**2026-10-05, 11:00, City Hall, New York, NY.** Legistar event
+**October 5, 2026**, 11:00 am, City Hall, New York, NY. Legistar event
 [22752](https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22752&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3). Video length 10:08:12.
 
 - Watch: [Internet Archive](https://archive.org/details/nyc-council-committee-of-the-whole-ai-2026-10-05)
@@ -17,7 +17,7 @@ BetaNYC's executive director, Noel Hidalgo, testified at this hearing; his testi
 |---|---|
 | `hearing.json` | Machine-readable metadata: body, date, Legistar ids, video links, bills heard, counts |
 | `transcript/transcript.txt` | Unedited transcript, one turn per paragraph: `[HH:MM:SS] Name: text` |
-| `transcript/transcript-clean.txt` | Clean verbatim: fillers, stutters and false starts removed; punctuation, spelling and number formatting fixed; and words the transcription clearly misheard, including names, corrected. Speaker labels and timestamps are unchanged. |
+| `transcript/transcript-clean.txt` | Clean verbatim, an AI-assisted edit: fillers, stutters and false starts removed; punctuation, spelling and number formatting fixed; and words the transcription clearly misheard, including names, corrected. Speaker labels and timestamps are unchanged. |
 | `transcript/turns.csv`, `turns.json` | One row per speaker turn: `turn_id, start_sec, end_sec, start_hms, end_hms, speaker_name, speaker_role, confidence, deepgram_cluster, text_clean, text_unedited` |
 | `transcript/words.json` | Every word with its start and end time in seconds and its `turn_id` (unedited words) |
 | `transcript/captions.vtt` | WebVTT captions, speaker in a `<v>` tag, cues of 7 seconds or less |
@@ -87,7 +87,7 @@ with the administration's answers from the transcript. Built by
 - 19 turns are labeled Unidentified: short interjections, audience
   remarks, off-mic presiding remarks, and a few witnesses whose names were not audible.
 - Speaker names come from self-introductions, the chair calling on people, the on-screen name
-  banner (shown only for the Speaker), and voice clusters. Names were assigned by AI agents working from these sources, at BetaNYC's direction. Elected officials were checked against Legistar and NYS Open Legislation. Other names were not individually verified by a person.
+  banner (shown only for the Speaker), and voice clusters. Names were assigned by AI assistants working from these sources, at BetaNYC's direction. Elected officials were checked against Legistar and NYS Open Legislation. Other names were not individually verified by a person.
 - Witness names are spelled as the transcription heard them and have not been checked against a witness list or written testimony. Some are likely misspelled; corrections are welcome as GitHub issues.
 - The clean verbatim copy edit was AI-assisted: fillers, stutters and false starts removed; punctuation, spelling and number formatting fixed; and words the transcription clearly misheard, including names, corrected. Speaker labels and timestamps are unchanged. The build checks that every turn's
   timestamp and speaker label match the unedited transcript, which is kept alongside in every

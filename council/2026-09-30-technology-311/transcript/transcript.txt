@@ -2,7 +2,7 @@ NYC Council, Committee on Technology: Oversight - New York City's 311 System (T2
 Hearing date: 2026-09-30, 1:00 PM, 250 Broadway, 8th Floor, Hearing Room 3. Legistar event 22733.
 Video: https://councilnyc.viebit.com/vod/?s=true&v=NYCC-250-8-3_260930-131436.mp4 (1:34:30)
 Transcript: Deepgram Nova-3, generated 2026-11-08. Timestamps are video time (00:00:00 = start of recording).
-Speaker names: assigned from self-introductions, chair call-outs, a Zoom name label, the Council's captions and official transcript, and voice clusters; Council Members checked against Legistar.
+Speaker names: AI drafts from self-introductions, chair call-outs, a Zoom name label, the Council's captions and official transcript, and voice clusters; Council Members checked against Legistar.
   [?] = low confidence. Machine transcript: not an official record; check against the video before quoting.
 [more than one voice] = the turn holds more than one person's words under one label (mixed = true in turns.csv). Check the video before quoting it, above all a roll call or vote.
 

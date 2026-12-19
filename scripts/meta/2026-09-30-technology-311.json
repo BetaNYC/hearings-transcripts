@@ -108,5 +108,12 @@
     "The Council's official transcript sometimes runs two speakers together (for example 00:38:32 to 00:39:45, where Council Member Gutiérrez's questions appear under the Deputy Commissioner). Turns follow Deepgram's voice clusters there.",
     "Public Advocate Jumaane Williams submitted written testimony (in the Legistar hearing testimony attachment); he did not speak at the hearing.",
     "The word lists for this hearing's word clouds were not reviewed by hand. They reuse the stopwords made for the 2026-10-05 hearing."
+  ],
+  "header_fixes": [
+    {
+      "old": "Speaker names: assigned from ",
+      "new": "Speaker names: AI drafts from ",
+      "why": "AI assistants drafted these speaker names. The header now says so, in the wording of the Committee on Technology transcripts added on 2026-12-03 (Noel, 2026-12-18, issue #64)."
+    }
   ]
 }

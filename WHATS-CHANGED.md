@@ -1,11 +1,23 @@
 # What's changed
 
-This page lists the changes to BetaNYC's NYC Council hearing transcripts that a reader would notice: new hearings, new pages, and fixes to names or text, plus corrections when we published something wrong. Newest first.
+This page lists the changes to BetaNYC's transcripts of NYC hearings and meetings that a reader would notice: new hearings and meetings, new pages, and fixes to names or text, plus corrections when we published something wrong. Newest first.
 
 - **History begins:** 2026-10-06, the day the first hearing was published. Every change since then is listed.
-- **Data refresh:** none on a schedule. BetaNYC adds a hearing by hand, and a change goes live on the website a few minutes after it is merged on GitHub.
+- **Data refresh:** none on a schedule. BetaNYC adds a hearing or meeting by hand, and a change goes live on the website a few minutes after it is merged on GitHub.
 
-These are machine transcripts, not an official record of the Council. To report a wrong name, a wrong word or a missing document, email [lab@beta.nyc](mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20transcripts) (no account needed) or, if you have a GitHub account, [open an issue](https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml). Both ways are on the [About page](https://betanyc.github.io/hearings-transcripts/about.html#corrections).
+These are machine transcripts, not an official record of the Council or of any other City body. To report a wrong name, a wrong word or a missing document, email [lab@beta.nyc](mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20and%20meeting%20transcripts) (no account needed) or, if you have a GitHub account, [open an issue](https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml). Both ways are on the [About page](https://betanyc.github.io/hearings-transcripts/about.html#corrections).
+
+## 2026-12-18: The AI disclosure in the September 30 hearing's transcript files
+
+- **Tags:** Data
+- **What changed:** The first lines of the September 30, 2026 Committee on Technology hearing's transcripts (`transcript.txt` and `transcript-clean.txt`) said its speaker names were "assigned from" self-introductions and other sources. They now say "AI drafts from", as the transcripts of the Committee on Technology hearings added on December 3 do, because AI assistants drafted those names. No turn's words or speaker names changed. The hearing's `hearing.json` records the change under `header_fixes`.
+- **More detail:** [The hearing](https://betanyc.github.io/hearings-transcripts/council/2026-09-30-technology-311/) · [Issue](https://github.com/BetaNYC/hearings-transcripts/issues/64)
+
+## 2026-12-18: One name for the site, and wording for every body
+
+- **Tags:** Site
+- **What changed:** The site is now called "NYC hearing and meeting transcripts", in the top bar, page titles, the footer, `CITATION.cff` and the short citation. Text that described only the Council, or only "City board meetings", now covers every body: the front page, the About page, the footer, the correction form and email, `CITATION.cff` and the README. The introduction at the top of this page now covers every body too; it is standing text, not an entry, so it was updated, and this entry records the change. Each hearing's and meeting's own page now says it is a machine transcript, not an official record, and who assigned the speaker names. Pages call a body's meetings "hearings" or "meetings" from the body's row in `bodies.json`. Meeting pages and READMEs show dates as "September 30, 2026, 1:00 pm". The RABRC page counts its 35 documents without the 9 recordings it already lists. The "What the City said" pages now say their question headlines, titles, bill-position summary and follow-up list were written for BetaNYC with AI assistants. The copyright lines in `LICENSE`, `LICENSE-DATA` and the README now read "BetaNYC, a project of the Fund for the City of New York"; the licenses did not change.
+- **More detail:** [The front page](https://betanyc.github.io/hearings-transcripts/) · [Issue](https://github.com/BetaNYC/hearings-transcripts/issues/64)
 
 ## 2026-12-18: One section per body, and a page for each meeting
 

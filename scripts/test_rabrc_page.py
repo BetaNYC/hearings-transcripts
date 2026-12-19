@@ -217,9 +217,17 @@ class RabrcPage(unittest.TestCase):
 
     def test_document_type_comes_from_the_file(self):
         """QA code N4: not every hosted file need be a PDF."""
-        d = {"kind": "minutes", "title": "Minutes", "source_url": "https://www.nyc.gov/m.docx", "filename": "m.docx",
-             "bytes": "2048", "hosted": "yes", "note": ""}
+        d = {"kind": "minutes", "title": "Approved record", "source_url": "https://www.nyc.gov/m.docx",
+             "filename": "m.docx", "bytes": "2048", "hosted": "yes", "note": ""}
         self.assertIn("Minutes, DOCX, ", bb.doc_item("documents/m.docx", d))
+
+    def test_kind_not_repeated_after_the_title(self):
+        """Issue #64, nit 26: "December 13, 2024 Recording Recording." read the kind twice."""
+        d = {"kind": "recording", "title": "December 13, 2024 Recording", "source_url": "https://drive.google.com/x",
+             "filename": "", "bytes": "", "hosted": "no", "note": "a video, kept at its source"}
+        item = bb.doc_item("https://drive.google.com/x", d)
+        self.assertIn('December 13, 2024 Recording</a> <span class="meta">On drive.google.com', item)
+        self.assertNotIn("Recording. On", item)
 
     def test_missing_one_camera_meeting_says_so(self):
         """QA code N3: a renamed or missing meeting stops the build with a message, not StopIteration."""

@@ -245,8 +245,13 @@ def long_date(iso: str) -> str:
 
 
 def hours_phrase(hms: str) -> str:
+    """How long the video ran, as an adjective: minutes under two hours ("95-minute" for 1:34:30, not a
+    rounded-up "2-hour"), whole hours from two hours on."""
     h, m, s = (int(x) for x in hms.split(":"))
-    return f"{round(h + m / 60 + s / 3600)}-hour"
+    minutes = h * 60 + m + s / 60
+    if minutes < 120:
+        return f"{int(minutes + 0.5)}-minute"
+    return f"{int(minutes / 60 + 0.5)}-hour"
 
 
 # ---- html -----------------------------------------------------------------------------------
@@ -391,12 +396,12 @@ def how_made(subject_kind: str, min_count: int, csv_name: str, root: str, notes:
     if subject_kind == "person":
         base = ("this speaker said much more often than everyone else at the hearing, including the "
                 "rest of their own group")
-        who_rule = ("Turns are assigned to a speaker by the speaker labels, which were assigned by AI agents "
+        who_rule = ("Turns are assigned to a speaker by the speaker labels, which were assigned by AI assistants "
                     "working from self-introductions, the chair calling on people, and voice clusters, at "
                     "BetaNYC&#x27;s direction. A mislabeled turn counts toward the wrong speaker.")
     else:
         base = "this group said much more often than all other speakers at the hearing"
-        who_rule = ("Speaker groups come from the speaker labels, which were assigned by AI agents working "
+        who_rule = ("Speaker groups come from the speaker labels, which were assigned by AI assistants working "
                     "from self-introductions, the chair calling on people, and voice clusters, at BetaNYC&#x27;s "
                     "direction. Each label&#x27;s role sets its group. A mislabeled turn counts toward the "
                     "wrong group.")

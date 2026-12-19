@@ -1,6 +1,8 @@
-# New-hearing checklist
+# New-hearing and new-meeting checklist
 
-Every stage from a Legistar event id to a published hearing folder. Commands and file formats
+Every stage from a Legistar event id, or the page where the City posted a meeting, to a published
+folder. Legistar steps apply to Council hearings only; a board meeting's documents are copied by hand
+into `documents/` with a `manifest.csv` (see the README, "How to add a body"). Commands and file formats
 for the scripted stages are in [`scripts/README.md`](../scripts/README.md). Stages marked
 **manual** have no script; they are done by a person working with AI assistants.
 
