@@ -13,7 +13,7 @@
 // It drives an installed Chrome or Chromium through puppeteer-core, which downloads no browser:
 // set CHROME_PATH, or it tries the usual places (macOS Google Chrome, /usr/bin/google-chrome on
 // GitHub's Ubuntu runners, chromium). A small server in this script serves the repository at / and
-// at /hearings-transcripts/ (the GitHub Pages path, which 404.html uses), on 127.0.0.1 only.
+// at / (the site root at transcripts.beta.nyc, which 404.html uses), on 127.0.0.1 only.
 // Requests to any other host are blocked and listed: the pages must work from the repository alone
 // (Google Fonts is the one known outside request; the pages fall back to system fonts without it).
 // Each page is checked after the NYSDS components are defined, so the check sees what a reader sees,
@@ -33,7 +33,7 @@ const AXE_VERSION = require("axe-core/package.json").version;
 
 const SCRIPTS_REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 let REPO = SCRIPTS_REPO;
-const SITE_PATH = "/hearings-transcripts/";
+const SITE_PATH = "/";
 export const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
 const TYPES = {
   ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8",

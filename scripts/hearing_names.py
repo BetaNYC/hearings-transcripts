@@ -57,7 +57,7 @@ import bodies  # noqa: E402
 import build_hearing as bh  # noqa: E402
 import hearing_lexicon as hl  # noqa: E402
 
-SITE = "https://betanyc.github.io/hearings-transcripts"
+SITE = "https://transcripts.beta.nyc"
 REPO_URL = "https://github.com/BetaNYC/hearings-transcripts"
 GENERIC = {"committee counsel", "sergeant-at-arms", "speaker", "chair", "moderator", "clerk"}
 SKIP_DIRS = ("legistar", "media")

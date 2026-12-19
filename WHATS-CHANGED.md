@@ -7,6 +7,12 @@ This page lists the changes to BetaNYC's transcripts of NYC hearings and meeting
 
 These are machine transcripts, not an official record of the Council or of any other City body. To report a wrong name, a wrong word or a missing document, email [lab@beta.nyc](mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20and%20meeting%20transcripts) (no account needed) or, if you have a GitHub account, [open an issue](https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml). Both ways are on the [About page](https://betanyc.github.io/hearings-transcripts/about.html#corrections).
 
+## 2026-12-19: The site moves to transcripts.beta.nyc
+
+- **Tags:** Site
+- **What changed:** The site's address is now [transcripts.beta.nyc](https://transcripts.beta.nyc/). It was betanyc.github.io/hearings-transcripts. Old links still work: GitHub sends them to the same page at the new address. The citation file, the READMEs and the links in correction emails and issues now use the new address. Nothing on the pages changed.
+- **More detail:** [The front page](https://transcripts.beta.nyc/) · [Issue](https://github.com/BetaNYC/hearings-transcripts/issues/82)
+
 ## 2026-12-18: The citation moves to the footer; less repeated text
 
 - **Tags:** Site

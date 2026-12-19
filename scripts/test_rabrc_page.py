@@ -152,7 +152,7 @@ class RabrcPage(unittest.TestCase):
                     self.assertNotIn('href="../../rabrc/index.html">All RABRC', text)
         for slug in RABRC_SLUGS:
             readme = (bodies.find(REPO, slug) / "README.md").read_text(encoding="utf-8")
-            self.assertIn("(https://betanyc.github.io/hearings-transcripts/rabrc/)", readme)
+            self.assertIn("(https://transcripts.beta.nyc/rabrc/)", readme)
 
     def test_one_meetings_section(self):
         """Issue #63: the RABRC page has one list of meetings, transcribed or not."""

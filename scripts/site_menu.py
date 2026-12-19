@@ -59,7 +59,7 @@ SHORT_CITATION = f"BetaNYC (2026). <em>{SITE_NAME}</em>. {GITHUB_REPO}"
 
 def nysds_head(root: str) -> str:
     """The NYSDS stylesheet and components script. `root` may also be the site's path from the domain
-    root ("/hearings-transcripts/"), for 404.html. The script is a module, so it runs after parsing,
+    root ("/"), for 404.html. The script is a module, so it runs after parsing,
     like a deferred script."""
     return (f'<link rel="stylesheet" href="{root}{NYSDS_CSS}">\n'
             f'<script type="module" src="{root}{NYSDS_JS}"></script>')

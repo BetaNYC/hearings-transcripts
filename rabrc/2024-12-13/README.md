@@ -5,7 +5,7 @@
 
 - Watch: the Internet Archive copy has not been uploaded yet.
 - Source video: [drive.google.com](https://drive.google.com/file/d/1uE-Xop3PFqns7qxeDQ4ljdGyRfVhGXsz/view)
-- All RABRC meetings and documents, and the reports the commission reviewed: [betanyc.github.io/hearings-transcripts/rabrc/](https://betanyc.github.io/hearings-transcripts/rabrc/)
+- All RABRC meetings and documents, and the reports the commission reviewed: [transcripts.beta.nyc/rabrc/](https://transcripts.beta.nyc/rabrc/)
 
 This is a machine transcript. **Speaker names were assigned by AI assistants and have not
 been reviewed by BetaNYC staff.** **It is not an official record.** Check the recording before

@@ -105,9 +105,9 @@ class Frame(unittest.TestCase):
 
     def test_404_names_nysds_from_the_domain_root(self):
         text = bodies.not_found_html(REPO)
-        self.assertIn('href="/hearings-transcripts/assets/nysds/nysds-full.min.css"', text)
-        self.assertIn('src="/hearings-transcripts/assets/nysds/nysds.js"', text)
-        self.assertIn('href="/hearings-transcripts/assets/nysds-betanyc.css"', text)
+        self.assertIn('href="/assets/nysds/nysds-full.min.css"', text)
+        self.assertIn('src="/assets/nysds/nysds.js"', text)
+        self.assertIn('href="/assets/nysds-betanyc.css"', text)
 
 
 class Checker(unittest.TestCase):
@@ -170,9 +170,9 @@ class Checker(unittest.TestCase):
     def test_resolve(self):
         page = self.tmp / "a" / "b.html"
         self.assertEqual(cn.resolve(self.tmp, page, "../assets/x.css?v=1#y"), "assets/x.css")
-        self.assertEqual(cn.resolve(self.tmp, page, "/hearings-transcripts/assets/x.css"), "assets/x.css")
+        self.assertEqual(cn.resolve(self.tmp, page, "/assets/x.css"), "assets/x.css")
         self.assertIsNone(cn.resolve(self.tmp, page, "https://example.org/x.css"))
-        self.assertIsNone(cn.resolve(self.tmp, page, "/elsewhere/x.css"))
+        self.assertEqual(cn.resolve(self.tmp, page, "/elsewhere/x.css"), "elsewhere/x.css")
 
 
 @unittest.skipUnless(HAS_A11Y, "needs Node.js, npm ci --prefix scripts, and Chrome")
