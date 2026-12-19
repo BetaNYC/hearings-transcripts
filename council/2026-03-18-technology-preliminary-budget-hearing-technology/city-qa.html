@@ -9,11 +9,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
 <link rel="icon" href="../../assets/template/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/nysds/nysds-full.min.css">
 <link rel="stylesheet" href="../../assets/template/site.css">
 <link rel="stylesheet" href="../../assets/search.css">
+<link rel="stylesheet" href="../../assets/nysds-betanyc.css">
+<script type="module" src="../../assets/nysds/nysds.js"></script>
 <script src="../../assets/template/nav.js" defer></script>
 <style>
-:root { --blue:#2359a8; --text:#414141; --muted:#595959; --border:#949494; --grid:#e6e6e6; --bg-blue:#EEF4FF; }
+:root { --blue:var(--nys-color-theme); --text:var(--nys-color-text); --muted:#595959; --border:var(--nys-color-neutral-400); --grid:#e6e6e6; --bg-blue:var(--nys-color-theme-faint); }
 body { margin:0; font-family:Poppins, sans-serif; font-size:17px; line-height:30px; color:var(--text); background:#fff; }
 .wrap { max-width:1230px; margin:0 auto; padding:0 max(1.25rem, 5vw); }
 h1 { font-family:Poppins, sans-serif; font-weight:700; font-size:clamp(30px, 4.5vw, 44px); line-height:1.3; color:#000; margin:24px 0 8px; }
@@ -69,7 +72,7 @@ th { background:none; color:inherit; }
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<nys-skipnav href="#main"><a class="skip" href="#main">Skip to content</a></nys-skipnav>
 <header class="site-bar" id="top" tabindex="-1">
   <div class="wrap">
     <a class="home" href="../../index.html"><img src="../../assets/template/betanyc-wordmark-white.svg" alt="BetaNYC" width="78" height="26"><span>NYC hearing and meeting transcripts</span></a>
@@ -96,7 +99,7 @@ th { background:none; color:inherit; }
 
 <section class="card" aria-labelledby="panel-h">
 <h2 id="panel-h">Who spoke for the City</h2>
-<table><thead><tr><th scope="col">Name</th><th scope="col">Title</th></tr></thead><tbody><tr><td>Lisa Gelobter</td><td>Chief Technology Officer and Commissioner, Office of Technology and Innovation (OTI).</td></tr><tr><td>Edwin Pemberton</td><td>Deputy Commissioner for Management and Budget, OTI.</td></tr><tr><td>Chantal Senatus</td><td>Deputy Commissioner for Legal Matters, OTI.</td></tr><tr><td>Ruby Choi</td><td>Deputy Commissioner for Strategic Initiatives, OTI.</td></tr><tr><td>Joe Morrisroe</td><td>Deputy Commissioner, OTI. He answered the 311 questions.</td></tr><tr><td>Samantha Wright</td><td>OTI. Introduced at the hearing as both Assistant Commissioner and Associate Commissioner.</td></tr></tbody></table>
+<nys-table bordered><table><thead><tr><th scope="col">Name</th><th scope="col">Title</th></tr></thead><tbody><tr><td>Lisa Gelobter</td><td>Chief Technology Officer and Commissioner, Office of Technology and Innovation (OTI).</td></tr><tr><td>Edwin Pemberton</td><td>Deputy Commissioner for Management and Budget, OTI.</td></tr><tr><td>Chantal Senatus</td><td>Deputy Commissioner for Legal Matters, OTI.</td></tr><tr><td>Ruby Choi</td><td>Deputy Commissioner for Strategic Initiatives, OTI.</td></tr><tr><td>Joe Morrisroe</td><td>Deputy Commissioner, OTI. He answered the 311 questions.</td></tr><tr><td>Samantha Wright</td><td>OTI. Introduced at the hearing as both Assistant Commissioner and Associate Commissioner.</td></tr></tbody></table></nys-table>
 <p class="note">Titles as Lisa Gelobter introduced her team in OTI&#x27;s opening statement, or as speakers were addressed at the hearing. The Council&#x27;s official transcript lists each witness as &quot;Office of Technology and Innovation, OTI&quot; with no title. Robert Barbera of OTI was sworn in but did not speak.</p>
 <p class="to-top-wrap"><a href="#top" class="to-top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
 </section>
@@ -105,7 +108,7 @@ th { background:none; color:inherit; }
 
 <section class="card" id="followups" aria-labelledby="fu-h">
 <h2 id="fu-h">What the City said it would follow up on</h2>
-<table><thead><tr><th scope="col">Who promised</th><th scope="col">To</th><th scope="col">What</th><th scope="col">Turn</th></tr></thead><tbody><tr><td>Lisa Gelobter (in a turn the transcript credits to Linda Lee)</td><td>Finance Chair Linda Lee</td><td>Ask OTI&#x27;s team whether there have been any studies of how linking services across agencies could save the City money.</td><td><a href="#t48">00:38:39</a></td></tr><tr><td>Ruby Choi</td><td>Council Member Jennifer Gutiérrez</td><td>Send a list of all the MyCity contracts.</td><td><a href="#t89">01:00:26</a></td></tr><tr><td>Edwin Pemberton (per the Council&#x27;s official transcript)</td><td>Chair Carmen De La Rosa</td><td>Send the CityBridge contracts, when asked what CityBridge will owe in future years. The transcript reads: &quot;We could send you the... Those contracts.&quot;</td><td><a href="#t168">01:23:29</a></td></tr><tr><td>Lisa Gelobter</td><td>Council Member Jennifer Gutiérrez</td><td>Confirm that the NYPD cannot see residents&#x27; internet traffic on Big Apple Connect Wi-Fi.</td><td><a href="#t187">01:31:09</a></td></tr></tbody></table>
+<nys-table bordered><table><thead><tr><th scope="col">Who promised</th><th scope="col">To</th><th scope="col">What</th><th scope="col">Turn</th></tr></thead><tbody><tr><td>Lisa Gelobter (in a turn the transcript credits to Linda Lee)</td><td>Finance Chair Linda Lee</td><td>Ask OTI&#x27;s team whether there have been any studies of how linking services across agencies could save the City money.</td><td><a href="#t48">00:38:39</a></td></tr><tr><td>Ruby Choi</td><td>Council Member Jennifer Gutiérrez</td><td>Send a list of all the MyCity contracts.</td><td><a href="#t89">01:00:26</a></td></tr><tr><td>Edwin Pemberton (per the Council&#x27;s official transcript)</td><td>Chair Carmen De La Rosa</td><td>Send the CityBridge contracts, when asked what CityBridge will owe in future years. The transcript reads: &quot;We could send you the... Those contracts.&quot;</td><td><a href="#t168">01:23:29</a></td></tr><tr><td>Lisa Gelobter</td><td>Council Member Jennifer Gutiérrez</td><td>Confirm that the NYPD cannot see residents&#x27; internet traffic on Big Apple Connect Wi-Fi.</td><td><a href="#t187">01:31:09</a></td></tr></tbody></table></nys-table>
 <p class="to-top-wrap"><a href="#top" class="to-top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
 </section>
 

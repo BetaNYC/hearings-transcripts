@@ -1,5 +1,10 @@
 # Pipeline
 
+**Every page uses the New York State Design System and must pass the accessibility check.** After
+any change to a builder or a page, run `python3 scripts/check_nysds.py` and
+`node scripts/a11y_check.mjs` (after `npm ci --prefix scripts`) before committing. See
+"check_nysds.py and a11y_check.mjs" below.
+
 ```
 Legistar event id
   │  fetch_legistar.py              → legistar/ event.json, README.md, manifest.csv, attachments
@@ -549,6 +554,42 @@ meeting, the speaker and the time, and links to the meeting's page: the pages ha
 one turn. Without JavaScript the page lists every body and meeting. `test_search.py` covers the
 records (with a fake third body) and `--check`.
 
+## check_nysds.py and a11y_check.mjs: the design system and the accessibility check
+
+Issue #76. Every page is built on the New York State Design System (NYSDS 1.24.0, vendored in
+`assets/nysds/`, unchanged, with its license and hashes; see its README) and themed for BetaNYC by
+`assets/nysds-betanyc.css`. `site_menu.site_head()` loads, in this order, NYSDS's stylesheet, the
+template's `site.css`, `assets/search.css`, the BetaNYC theme, then NYSDS's components (a module
+script) and the template's `nav.js`. `site_menu.skip_link()` is NYSDS's `<nys-skipnav>` with a plain
+link inside, and every builder wraps its tables in `<nys-table bordered>`. `404.html`
+(`bodies.not_found_html()`) loads NYSDS by its path from the domain root, `/hearings-transcripts/`.
+
+```sh
+python3 scripts/check_nysds.py           # exit 1 when a page lacks NYSDS or a vendored file changed
+python3 scripts/check_nysds.py --list    # the pages a reader sees (not the forwarding pages)
+npm ci --prefix scripts                  # once per machine: axe-core 4.14.1, puppeteer-core 25.19.0
+node scripts/a11y_check.mjs              # every page, 1280 and 360 px wide; exit 1 on any violation
+node scripts/a11y_check.mjs --page index.html --widths 390 --json /tmp/report.json
+```
+
+`check_nysds.py` (standard library) checks that every page except a forwarding page loads the NYSDS
+stylesheet, the theme after it, and the NYSDS script, each by a path that reaches the vendored file
+(a CDN copy does not count), and that each vendored file matches its sha256 in
+`assets/nysds/nysds.json`.
+
+`a11y_check.mjs` serves the repository on 127.0.0.1 (at `/` and at `/hearings-transcripts/`), opens
+each page in an installed Chrome through puppeteer-core (no browser download; `CHROME_PATH` picks
+one), waits for the NYSDS components to be defined, opens every `<details>`, and runs axe-core's
+WCAG 2.0 and 2.1 A and AA rules. It blocks every request to another host and names them (only Google
+Fonts today). Any violation fails; there is no allow list. "Needs review" items (mostly text over a
+background axe cannot measure) are counted, not failed. `test_nysds.py` covers the checker, the
+frame, and (where Node, the packages and Chrome are installed) a page with a violation and a clean
+one. CI runs both in `.github/workflows/design-system.yml`.
+
+Headless Chrome's own `--screenshot` cannot be narrower than 500 px: at `--window-size=390,…` it lays
+the page out 500 px wide and crops the picture, so the page looks cut off on the right. Take phone
+screenshots with puppeteer's `setViewport` instead (the accessibility check sets the width this way).
+
 ## whats_changed.py
 
 A copy of BetaNYC's shared What's changed checker and renderer (canonical in the BetaNYC AI workspace, `scripts/whats_changed.py`; never edit this copy). It checks `WHATS-CHANGED.md` and writes the list on `whats-changed.html` between the `whats-changed` markers; `build_hearing.py --index-only` writes the rest of that page (head, menu, footer) around that list. Every builder's footer links to the page through `feedback.whats_changed_link()`.
@@ -645,7 +686,7 @@ link states, the top-two talk-time note, mixed-turn notes on word-cloud pages, s
 
 ## site_menu.py
 
-The page frame on every page, from BetaNYC's Pages template ([BetaNYC/betanyc-pages-template](https://github.com/BetaNYC/betanyc-pages-template)): `site_head(root)` links the template's `site.css`, `nav.js` and favicon, `site_header(root)` writes the blue top bar with the site menu (Transcripts, RABRC, About, Dictionary, What's changed, Report a correction; the last goes to the corrections section of `about.html`), `site_footer(root, page_rel, hearing)` writes the footer with the correction links and license line, and `to_top()` writes the "Back to top" link that ends each section (its target is the top bar, `id="top"`). The template's files are copied unchanged into `assets/template/` (its README gives the commit and hashes; never edit them). Page-specific styles stay in each builder's own `<style>`. Below 782px the template's `nav.js` folds the links behind a Menu button. `search_form(root)` puts the site's one search box at the end of the top bar (issue #73): a visually hidden label, `role="search"`, and a GET form to `search.html?q=…`, so it works without JavaScript too. It stays visible at every width; below 782px it takes its own row. `site_head()` links its styles, `assets/search.css`. See build_search.py. `test_build.py` checks the frame and the search box on every page, the template files' hashes, and (where a headless Chromium is found) real searches on `search.html`.
+The page frame on every page, on the New York State Design System (see check_nysds.py above), from BetaNYC's Pages template ([BetaNYC/betanyc-pages-template](https://github.com/BetaNYC/betanyc-pages-template)): `site_head(root)` links the template's `site.css`, `nav.js` and favicon, `site_header(root)` writes the blue top bar with the site menu (Transcripts, RABRC, About, Dictionary, What's changed, Report a correction; the last goes to the corrections section of `about.html`), `site_footer(root, page_rel, hearing)` writes the footer with the correction links and license line, and `to_top()` writes the "Back to top" link that ends each section (its target is the top bar, `id="top"`). The template's files are copied unchanged into `assets/template/` (its README gives the commit and hashes; never edit them). Page-specific styles stay in each builder's own `<style>`. Below 782px the template's `nav.js` folds the links behind a Menu button. `search_form(root)` puts the site's one search box at the end of the top bar (issue #73): a visually hidden label, `role="search"`, and a GET form to `search.html?q=…`, so it works without JavaScript too. It stays visible at every width; below 782px it takes its own row. `site_head()` links its styles, `assets/search.css`. See build_search.py. `test_build.py` checks the frame and the search box on every page, the template files' hashes, and (where a headless Chromium is found) real searches on `search.html`.
 
 `test_feedback.py` checks the report-a-mistake footer links on every generated page (an email to
 lab@beta.nyc with the page and hearing filled in, and the GitHub issue) against the

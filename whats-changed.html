@@ -9,8 +9,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/template/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/nysds/nysds-full.min.css">
 <link rel="stylesheet" href="assets/template/site.css">
 <link rel="stylesheet" href="assets/search.css">
+<link rel="stylesheet" href="assets/nysds-betanyc.css">
+<script type="module" src="assets/nysds/nysds.js"></script>
 <script src="assets/template/nav.js" defer></script>
 <!-- The list between the whats-changed markers is generated from WHATS-CHANGED.md; do not
      edit it by hand. Rebuild it with:
@@ -19,7 +22,8 @@
      scripts/test_whats_changed.py fails when it is stale. Everything outside the markers (head,
      menu, footer) is written by scripts/build_hearing.py. -->
 <style>
-:root { --blue:#2359a8; --text:#414141; --border:#949494; --bg-blue:#EEF4FF; --bg-light:#F9FAFF; }
+/* Colors come from NYSDS's tokens, themed in BetaNYC Blue (assets/nysds-betanyc.css). */
+:root { --blue:var(--nys-color-theme); --text:var(--nys-color-text); --border:var(--nys-color-neutral-400); --bg-blue:var(--nys-color-theme-faint); --bg-light:var(--nys-color-theme-faint); }
 body { margin:0; font-family:Poppins, sans-serif; font-size:17px; line-height:30px; color:var(--text); background:#fff; }
 .wrap { max-width:1230px; margin:0 auto; padding:0 max(1.25rem, 5vw); }
 h1 { font-family:Poppins, sans-serif; font-weight:700; font-size:clamp(32px, 5vw, 51px); line-height:1.4; color:#000; margin:36px 0 16px; }
@@ -29,9 +33,7 @@ h3 { font-size:22px; line-height:30px; margin:0 0 11px; }
 h4 { font-size:20px; line-height:30px; margin:24px 0 8px; }
 .lede { max-width:750px; }
 .card { border:1px solid var(--border); border-radius:0; padding:24px; margin:24px 0; background:#fff; }
-.button { display:inline-block; background:var(--blue); color:#fff; text-decoration:none; padding:8px 30px; line-height:29px; margin-right:11px; }
-.button:hover { background:#1b467f; }
-.button:focus-visible { outline:3px solid #000; }
+.button { margin:0 11px 8px 0; } /* NYSDS's filled button (assets/nysds-betanyc.css) */
 .meta { color:#595959; font-size:15px; }
 ul.files { list-style:none; padding:0; margin:0; columns:2 340px; }
 ul.files li { break-inside:avoid; padding:2px 0; }
@@ -79,7 +81,7 @@ th { background:none; color:inherit; }
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<nys-skipnav href="#main"><a class="skip" href="#main">Skip to content</a></nys-skipnav>
 <header class="site-bar" id="top" tabindex="-1">
   <div class="wrap">
     <a class="home" href="index.html"><img src="assets/template/betanyc-wordmark-white.svg" alt="BetaNYC" width="78" height="26"><span>NYC hearing and meeting transcripts</span></a>
@@ -127,7 +129,15 @@ th { background:none; color:inherit; }
 <label class="wc-option"><input type="checkbox" name="wc-tag" value="Data" checked> Data</label>
 </fieldset>
 </div>
-<p class="wc-status" role="status" aria-live="polite" aria-atomic="true">Showing all 34 changes.</p>
+<p class="wc-status" role="status" aria-live="polite" aria-atomic="true">Showing all 35 changes.</p>
+<article class="wc-entry" id="2026-12-18-every-page-on-the-new-york-state-design-system-with-an-accessibility-check" data-tags="Site" aria-labelledby="2026-12-18-every-page-on-the-new-york-state-design-system-with-an-accessibility-check-title">
+<h2 id="2026-12-18-every-page-on-the-new-york-state-design-system-with-an-accessibility-check-title">Every page on the New York State Design System, with an accessibility check</h2>
+<p class="wc-meta"><time datetime="2026-12-18">December 18, 2026</time></p>
+<p class="wc-tags"><span class="wc-visually-hidden">Tags: </span><span class="wc-tag">Site</span></p>
+<p>Every page is now built on the New York State Design System, the State&#x27;s open-source set of styles and page parts, themed in BetaNYC Blue. BetaNYC is not a State agency, and the pages do not use the State&#x27;s header, logo or anything that would make them look like an official State site; the BetaNYC wordmark and the &quot;not an official record&quot; lines are unchanged. Buttons now have rounded corners, body text is a little darker, notes have a blue edge, tables use the design system&#x27;s table, and the skip link reads &quot;Skip to main content&quot;. Pages still read and work without JavaScript. Every page is now run through an automated accessibility test (the WCAG 2.1 level A and AA rules that software can check) on wide screens and phones before any change is published; it found no failures before or after this change. An automated test cannot catch every barrier, so please tell us about any you find. The words in the word clouds and bar charts, which can be reached with the Tab key, are now announced as images with their counts by more screen readers.</p>
+<p><strong>More detail:</strong> <a href="https://betanyc.github.io/hearings-transcripts/">The front page</a> · <a href="https://designsystem.ny.gov/">New York State Design System</a> · <a href="https://github.com/BetaNYC/hearings-transcripts/issues/76">Issue</a></p>
+<p class="wc-permalink"><a href="#2026-12-18-every-page-on-the-new-york-state-design-system-with-an-accessibility-check">Link to this change<span class="wc-visually-hidden">: Every page on the New York State Design System, with an accessibility check</span></a></p>
+</article>
 <article class="wc-entry" id="2026-12-18-one-search-box-for-the-whole-site" data-tags="Site" aria-labelledby="2026-12-18-one-search-box-for-the-whole-site-title">
 <h2 id="2026-12-18-one-search-box-for-the-whole-site-title">One search box for the whole site</h2>
 <p class="wc-meta"><time datetime="2026-12-18">December 18, 2026</time></p>

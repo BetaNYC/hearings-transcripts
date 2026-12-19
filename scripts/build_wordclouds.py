@@ -256,7 +256,7 @@ def hours_phrase(hms: str) -> str:
 
 # ---- html -----------------------------------------------------------------------------------
 STYLE = """
-:root { --blue:#2359a8; --text:#414141; --muted:#595959; --border:#949494; --grid:#e6e6e6; --bg-blue:#EEF4FF; }
+:root { --blue:var(--nys-color-theme); --text:var(--nys-color-text); --muted:#595959; --border:var(--nys-color-neutral-400); --grid:#e6e6e6; --bg-blue:var(--nys-color-theme-faint); }
 body { margin:0; font-family:Poppins, sans-serif; font-size:17px; line-height:30px; color:var(--text); background:#fff; }
 .wrap { max-width:1230px; margin:0 auto; padding:0 max(1.25rem, 5vw); }
 h1 { font-family:Poppins, sans-serif; font-weight:700; font-size:clamp(30px, 4.5vw, 44px); line-height:1.3; color:#000; margin:24px 0 8px; }
@@ -328,7 +328,7 @@ function cloud(){const svg=document.getElementById('cloud');if(!svg||!PH.length)
  // shrink every word together until all fit (or stop at 60%); the table lists any that still do not
  let k=1,placed=layout(k);while(placed.length<PH.length&&k>0.62){k-=0.06;placed=layout(k)}
  placed.forEach(({x,y,h,s,p,i})=>{
-  const el=mk('text',{x:x+4,y:y+h*0.8,'font-size':s,'font-weight':700,fill:i<HL?'#2359a8':'#414141',tabindex:0,
+  const el=mk('text',{x:x+4,y:y+h*0.8,'font-size':s,'font-weight':700,fill:i<HL?'#2359a8':'#414141',tabindex:0,role:'img',
    'aria-label':`${p.label}: rank ${i+1} of ${PH.length}; ${SUBJECT} ${plural(p.n,'time')}, everyone else ${plural(p.o,'time')}`},svg);
   el.textContent=p.label;wire(el,p)})}
 function bars(){const svg=document.getElementById('bars');if(!svg||!BARS.length)return;
@@ -341,7 +341,7 @@ function bars(){const svg=document.getElementById('bars');if(!svg||!BARS.length)
  for(let v=step;v<=max;v+=step){const gx=L+sx(v);mk('line',{x1:gx,x2:gx,y1:0,y2:H-24,stroke:'#e6e6e6'},svg);
   mk('text',{x:gx,y:H-6,'text-anchor':'middle','font-size':12,fill:'#595959'},svg).textContent=v}
  mk('line',{x1:L,x2:L,y1:0,y2:H-24,stroke:'#949494'},svg);
- BARS.forEach((b,i)=>{const y=i*rowH+5,g=mk('g',{class:'bar',tabindex:0,
+ BARS.forEach((b,i)=>{const y=i*rowH+5,g=mk('g',{class:'bar',tabindex:0,role:'img',
    'aria-label':`${b.label}: ${SUBJECT} ${plural(b.n,'time')}, everyone else ${plural(b.o,'time')}`},svg);
   mk('rect',{x:0,y:y-5,width:W,height:rowH,fill:'transparent'},g);
   mk('text',{class:'lab',x:L-8,y:y+bh-4,'text-anchor':'end','font-size':14,fill:'#414141'},g).textContent=b.label;
@@ -451,9 +451,9 @@ def render_page(*, hearing: dict, groups: list[dict], current_group: str | None,
 <p class="note">The {len(bars)} most distinctive phrases, ordered by how many times {esc(title_who)} said each one in about {stats['minutes']} minutes of talk. The gray number in parentheses is how many times everyone else said it across the rest of the {hours} hearing.</p>
 <svg id="bars" class="bars" viewBox="0 0 980 600" role="group" aria-labelledby="bars-t bars-d" xmlns="http://www.w3.org/2000/svg"><title id="bars-t">Bar chart: times said, with everyone else&#x27;s count</title><desc id="bars-d">{esc("; ".join(f"{x['label']}: {x['group_count']}, everyone else {x['others_count']}" for x in bars))}.</desc></svg>
 <details><summary>Show the data as a table</summary>
-<table><caption>{len(ph)} most distinctive phrases, most distinctive first</caption>
+<nys-table bordered><table><caption>{len(ph)} most distinctive phrases, most distinctive first</caption>
 <thead><tr><th scope="col">Phrase</th><th scope="col" class="num">{subject_col}</th><th scope="col" class="num">Everyone else</th><th scope="col" class="num">Distinctiveness score</th></tr></thead>
-<tbody>{rows}</tbody></table></details>
+<tbody>{rows}</tbody></table></nys-table></details>
 {to_top()}
 </section>"""
     else:

@@ -9,6 +9,11 @@ build_panels.py, build_wordclouds.py, build_qa.py, build_bodies.py), so the fram
 the relative path from the page to the site root: "" for index.html, "../../" for a hearing page,
 "../../../" for a word-cloud page.
 
+Every page is built on the New York State Design System (issue #76): site_head() loads NYSDS's
+stylesheet and components from assets/nysds/ and BetaNYC's theme for it (assets/nysds-betanyc.css);
+the skip link is NYSDS's <nys-skipnav> and tables sit in <nys-table>. The top bar stays plain HTML,
+restyled with NYSDS tokens: NYSDS's header component is the State's agency header.
+
 Below 782px wide the template's nav.js shows a Menu button and folds the links behind it. Without
 JavaScript the button stays hidden and the links wrap under the site name.
 
@@ -37,6 +42,11 @@ ABOUT_PAGE = "about.html"
 # site in a temporary folder can point this at it.
 MENU_REPO = bodies.REAL_REPO
 TEMPLATE = "assets/template/"
+# The New York State Design System (issue #76), served from the repository (assets/nysds/README.md),
+# and BetaNYC's theme for it. scripts/check_nysds.py fails when a page does not load all three.
+NYSDS_CSS = "assets/nysds/nysds-full.min.css"
+NYSDS_JS = "assets/nysds/nysds.js"
+NYSDS_THEME = "assets/nysds-betanyc.css"
 SEARCH_PAGE = "search.html"
 SEARCH_PARAM = "q"
 SEARCH_CSS = "assets/search.css"
@@ -47,13 +57,31 @@ PUBLIC_RECORDS = ("The video, audio and documents are public records, made or po
 SHORT_CITATION = f"BetaNYC (2026). <em>{SITE_NAME}</em>. {GITHUB_REPO}"
 
 
+def nysds_head(root: str) -> str:
+    """The NYSDS stylesheet and components script. `root` may also be the site's path from the domain
+    root ("/hearings-transcripts/"), for 404.html. The script is a module, so it runs after parsing,
+    like a deferred script."""
+    return (f'<link rel="stylesheet" href="{root}{NYSDS_CSS}">\n'
+            f'<script type="module" src="{root}{NYSDS_JS}"></script>')
+
+
 def site_head(root: str) -> str:
-    """Favicon, the template's stylesheet and its menu script. Goes before the page's own <style>,
-    so page-specific rules win."""
+    """Favicon; NYSDS's stylesheet, then the template's, the search box's and BetaNYC's NYSDS theme
+    (in that order, so the theme's tokens win); NYSDS's components and the template's menu script.
+    Goes before the page's own <style>, so page-specific rules win."""
     return (f'<link rel="icon" href="{root}{TEMPLATE}favicon.svg" type="image/svg+xml">\n'
+            f'<link rel="stylesheet" href="{root}{NYSDS_CSS}">\n'
             f'<link rel="stylesheet" href="{root}{TEMPLATE}site.css">\n'
             f'<link rel="stylesheet" href="{root}{SEARCH_CSS}">\n'
+            f'<link rel="stylesheet" href="{root}{NYSDS_THEME}">\n'
+            f'<script type="module" src="{root}{NYSDS_JS}"></script>\n'
             f'<script src="{root}{TEMPLATE}nav.js" defer></script>')
+
+
+def skip_link() -> str:
+    """NYSDS's skip link. The plain link inside is what a reader without JavaScript gets; once the
+    component is defined it draws its own link and the inner one is not shown."""
+    return '<nys-skipnav href="#main"><a class="skip" href="#main">Skip to content</a></nys-skipnav>'
 
 
 def search_form(root: str) -> str:
@@ -82,7 +110,7 @@ def site_header(root: str, current: str = "") -> str:
     here = ' aria-current="page"'
     links = "".join(f'<li><a href="{home_href(root) if href == "index.html" else root + href}"'
                     f'{here if href == current else ""}>{label}</a></li>' for href, label in items)
-    return f"""<a class="skip" href="#main">Skip to content</a>
+    return f"""{skip_link()}
 <header class="site-bar" id="top" tabindex="-1">
   <div class="wrap">
     <a class="home" href="{home_href(root)}"><img src="{root}{TEMPLATE}betanyc-wordmark-white.svg" alt="BetaNYC" width="78" height="26"><span>{SITE_NAME}</span></a>

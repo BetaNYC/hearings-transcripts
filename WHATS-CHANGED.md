@@ -7,6 +7,12 @@ This page lists the changes to BetaNYC's transcripts of NYC hearings and meeting
 
 These are machine transcripts, not an official record of the Council or of any other City body. To report a wrong name, a wrong word or a missing document, email [lab@beta.nyc](mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20and%20meeting%20transcripts) (no account needed) or, if you have a GitHub account, [open an issue](https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml). Both ways are on the [About page](https://betanyc.github.io/hearings-transcripts/about.html#corrections).
 
+## 2026-12-18: Every page on the New York State Design System, with an accessibility check
+
+- **Tags:** Site
+- **What changed:** Every page is now built on the New York State Design System, the State's open-source set of styles and page parts, themed in BetaNYC Blue. BetaNYC is not a State agency, and the pages do not use the State's header, logo or anything that would make them look like an official State site; the BetaNYC wordmark and the "not an official record" lines are unchanged. Buttons now have rounded corners, body text is a little darker, notes have a blue edge, tables use the design system's table, and the skip link reads "Skip to main content". Pages still read and work without JavaScript. Every page is now run through an automated accessibility test (the WCAG 2.1 level A and AA rules that software can check) on wide screens and phones before any change is published; it found no failures before or after this change. An automated test cannot catch every barrier, so please tell us about any you find. The words in the word clouds and bar charts, which can be reached with the Tab key, are now announced as images with their counts by more screen readers.
+- **More detail:** [The front page](https://betanyc.github.io/hearings-transcripts/) · [New York State Design System](https://designsystem.ny.gov/) · [Issue](https://github.com/BetaNYC/hearings-transcripts/issues/76)
+
 ## 2026-12-18: One search box for the whole site
 
 - **Tags:** Site

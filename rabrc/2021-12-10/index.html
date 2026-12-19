@@ -9,11 +9,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
 <link rel="icon" href="../../assets/template/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/nysds/nysds-full.min.css">
 <link rel="stylesheet" href="../../assets/template/site.css">
 <link rel="stylesheet" href="../../assets/search.css">
+<link rel="stylesheet" href="../../assets/nysds-betanyc.css">
+<script type="module" src="../../assets/nysds/nysds.js"></script>
 <script src="../../assets/template/nav.js" defer></script>
 <style>
-:root { --blue:#2359a8; --text:#414141; --border:#949494; --bg-blue:#EEF4FF; --bg-light:#F9FAFF; }
+/* Colors come from NYSDS's tokens, themed in BetaNYC Blue (assets/nysds-betanyc.css). */
+:root { --blue:var(--nys-color-theme); --text:var(--nys-color-text); --border:var(--nys-color-neutral-400); --bg-blue:var(--nys-color-theme-faint); --bg-light:var(--nys-color-theme-faint); }
 body { margin:0; font-family:Poppins, sans-serif; font-size:17px; line-height:30px; color:var(--text); background:#fff; }
 .wrap { max-width:1230px; margin:0 auto; padding:0 max(1.25rem, 5vw); }
 h1 { font-family:Poppins, sans-serif; font-weight:700; font-size:clamp(32px, 5vw, 51px); line-height:1.4; color:#000; margin:36px 0 16px; }
@@ -23,9 +27,7 @@ h3 { font-size:22px; line-height:30px; margin:0 0 11px; }
 h4 { font-size:20px; line-height:30px; margin:24px 0 8px; }
 .lede { max-width:750px; }
 .card { border:1px solid var(--border); border-radius:0; padding:24px; margin:24px 0; background:#fff; }
-.button { display:inline-block; background:var(--blue); color:#fff; text-decoration:none; padding:8px 30px; line-height:29px; margin-right:11px; }
-.button:hover { background:#1b467f; }
-.button:focus-visible { outline:3px solid #000; }
+.button { margin:0 11px 8px 0; } /* NYSDS's filled button (assets/nysds-betanyc.css) */
 .meta { color:#595959; font-size:15px; }
 ul.files { list-style:none; padding:0; margin:0; columns:2 340px; }
 ul.files li { break-inside:avoid; padding:2px 0; }
@@ -78,7 +80,7 @@ th { background:none; color:inherit; }
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<nys-skipnav href="#main"><a class="skip" href="#main">Skip to content</a></nys-skipnav>
 <header class="site-bar" id="top" tabindex="-1">
   <div class="wrap">
     <a class="home" href="../../index.html"><img src="../../assets/template/betanyc-wordmark-white.svg" alt="BetaNYC" width="78" height="26"><span>NYC hearing and meeting transcripts</span></a>
@@ -135,9 +137,9 @@ th { background:none; color:inherit; }
   <p class="meta">Talk time is approximate because 25 turns contain two voices.</p>
   <details>
     <summary>Chart data as a table</summary>
-    <table><caption>All 10 speakers by talk time</caption>
+    <nys-table bordered><table><caption>All 10 speakers by talk time</caption>
       <thead><tr><th scope="col">Speaker</th><th scope="col">Role</th><th scope="col">Category</th><th scope="col">Turns</th><th scope="col">Talk time</th></tr></thead>
-      <tbody><tr><td>Fiona Peach</td><td>Mayor&#x27;s Office of Operations staff</td><td>City official</td><td>43</td><td>16m</td></tr><tr><td>Ryan Joel</td><td>Mayor&#x27;s Office of Operations staff</td><td>City official</td><td>11</td><td>7m</td></tr><tr><td>Dan Steinberg</td><td>RABRC Chair, Mayor&#x27;s Office of Operations</td><td>Board or advisory member</td><td>15</td><td>4m</td></tr><tr><td>Bradley Reid</td><td>RABRC member, City Council</td><td>Board or advisory member</td><td>11</td><td>2m</td></tr><tr><td>Kwame Akosah</td><td>RABRC member, Law Department</td><td>Board or advisory member</td><td>9</td><td>23s</td></tr><tr><td>John Russell</td><td>RABRC member, City Council</td><td>Board or advisory member</td><td>9</td><td>16s</td></tr><tr><td>Zachary Pyle</td><td>RABRC member, OMB</td><td>Board or advisory member</td><td>9</td><td>10s</td></tr><tr><td>Stacy Gardener</td><td>RABRC member, DoITT</td><td>Board or advisory member</td><td>1</td><td>6s</td></tr><tr><td>Rose Martinez</td><td>RABRC member, City Council</td><td>Board or advisory member</td><td>1</td><td>3s</td></tr><tr><td>Unidentified</td><td>Unidentified</td><td>Unidentified</td><td>2</td><td>2s</td></tr></tbody></table>
+      <tbody><tr><td>Fiona Peach</td><td>Mayor&#x27;s Office of Operations staff</td><td>City official</td><td>43</td><td>16m</td></tr><tr><td>Ryan Joel</td><td>Mayor&#x27;s Office of Operations staff</td><td>City official</td><td>11</td><td>7m</td></tr><tr><td>Dan Steinberg</td><td>RABRC Chair, Mayor&#x27;s Office of Operations</td><td>Board or advisory member</td><td>15</td><td>4m</td></tr><tr><td>Bradley Reid</td><td>RABRC member, City Council</td><td>Board or advisory member</td><td>11</td><td>2m</td></tr><tr><td>Kwame Akosah</td><td>RABRC member, Law Department</td><td>Board or advisory member</td><td>9</td><td>23s</td></tr><tr><td>John Russell</td><td>RABRC member, City Council</td><td>Board or advisory member</td><td>9</td><td>16s</td></tr><tr><td>Zachary Pyle</td><td>RABRC member, OMB</td><td>Board or advisory member</td><td>9</td><td>10s</td></tr><tr><td>Stacy Gardener</td><td>RABRC member, DoITT</td><td>Board or advisory member</td><td>1</td><td>6s</td></tr><tr><td>Rose Martinez</td><td>RABRC member, City Council</td><td>Board or advisory member</td><td>1</td><td>3s</td></tr><tr><td>Unidentified</td><td>Unidentified</td><td>Unidentified</td><td>2</td><td>2s</td></tr></tbody></table></nys-table>
   </details>
   <p class="to-top-wrap"><a href="#top" class="to-top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
 </article>

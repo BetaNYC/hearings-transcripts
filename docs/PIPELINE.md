@@ -176,6 +176,12 @@ operator's private workspace.
       `npm ci --prefix scripts` (once per machine), then `python3 scripts/build_search.py`. Commit
       `search.html` and `pagefind/`. CI fails while they are stale (`python3 scripts/build_search.py --check`).
 
+- [ ] **Every page uses the New York State Design System and must pass the accessibility check.**
+      Before committing: `python3 scripts/check_nysds.py` and `node scripts/a11y_check.mjs` (after
+      `npm ci --prefix scripts`). Both run on every pull request. A new builder or page uses
+      `site_menu.site_head()` and `site_header()`, and wraps any table in `<nys-table bordered>`
+      (see the README, "Design system and accessibility").
+
 ## 7. Word clouds (scripted)
 
 - [ ] Write `scripts/meta/$SLUG-wordclouds.json` with `"extends": "wordclouds.json"` and this
@@ -255,6 +261,7 @@ Checklist:
 - [ ] On-screen labels confirmed from a video frame.
 - [ ] Code review and credibility review both say ship.
 - [ ] Every page looked at in a browser.
+- [ ] `python3 scripts/check_nysds.py` and `node scripts/a11y_check.mjs` pass (every page on the NYS Design System, 0 accessibility violations).
 - [ ] `python3 -m unittest discover -s scripts -v` passes.
 
 ## Rebuilding every meeting after a change to the builders
@@ -275,6 +282,8 @@ for c in scripts/meta/*-city-qa.json; do python3 scripts/build_qa.py --config "$
 python3 scripts/whats_changed.py render WHATS-CHANGED.md --format fragment --into whats-changed.html --repo-url https://github.com/BetaNYC/hearings-transcripts
 python3 scripts/build_hearing.py --index-only
 python3 scripts/build_search.py    # the search index (after: npm ci --prefix scripts)
+python3 scripts/check_nysds.py     # every page on the NYS Design System
+node scripts/a11y_check.mjs        # the accessibility check: must report 0 violations
 ```
 
 Without `--legistar-*`, `--panels` or `--audio-opus`, the published `legistar/`, `panels.json` and

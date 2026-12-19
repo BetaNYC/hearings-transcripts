@@ -1,0 +1,77 @@
+# Every page on the New York State Design System, and accessible (issue #76).
+#
+# GitHub Pages serves the main branch as is, so the pages checked here are the committed ones.
+#
+# - nysds: every page a reader sees loads the vendored NYSDS stylesheet and script and BetaNYC's theme
+#   for it, and the vendored files match assets/nysds/nysds.json. Standard library only.
+#     python3 scripts/check_nysds.py
+# - accessibility: axe-core (WCAG 2.0 and 2.1, A and AA) against every page, at 1280 and 360 px wide.
+#   Any violation fails. axe-core and puppeteer-core are pinned exactly in scripts/package-lock.json;
+#   puppeteer-core drives the Google Chrome already on GitHub's Ubuntu runner (it downloads none).
+#     npm ci --prefix scripts && node scripts/a11y_check.mjs
+#   The full report is kept as an artifact for 14 days.
+name: Design system and accessibility
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  nysds:
+    name: Every page loads NYSDS (python3 scripts/check_nysds.py)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Every page loads the vendored NYSDS files and the BetaNYC theme
+        run: python3 scripts/check_nysds.py
+
+  accessibility:
+    name: Accessibility check, axe-core at 1280 and 360 px (node scripts/a11y_check.mjs)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install axe-core and puppeteer-core (npm ci --prefix scripts)
+        run: npm ci --prefix scripts
+
+      - name: Which Chrome
+        run: |
+          CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium)"
+          echo "CHROME_PATH=$CHROME_PATH" >> "$GITHUB_ENV"
+          "$CHROME_PATH" --version
+
+      - name: Every page passes axe-core, WCAG 2.0 and 2.1 A and AA
+        run: node scripts/a11y_check.mjs --json a11y-report.json
+
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: a11y-report
+          path: a11y-report.json
+          retention-days: 14
+          if-no-files-found: ignore
