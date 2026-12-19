@@ -109,6 +109,20 @@ class Records(unittest.TestCase):
             self.assertTrue(all(isinstance(v, str) for v in r["meta"].values()))
             self.assertNotIn(str(REPO), json.dumps(r))  # no machine paths in the published index
 
+    def test_engine_files_compare_unzipped(self):
+        """A Mac and a Linux build of Pagefind 1.3.0 write the same engine with a different gzip header."""
+        import gzip
+        with tempfile.TemporaryDirectory() as tmp:
+            a, b = Path(tmp) / "a" / "wasm.en.pagefind", Path(tmp) / "b" / "wasm.en.pagefind"
+            a.parent.mkdir()
+            b.parent.mkdir()
+            a.write_bytes(gzip.compress(b"engine", mtime=1))
+            b.write_bytes(gzip.compress(b"engine", mtime=2))
+            self.assertNotEqual(a.read_bytes(), b.read_bytes())
+            self.assertEqual(bs.tree_diff(a.parent, b.parent), [])
+            b.write_bytes(gzip.compress(b"other", mtime=2))
+            self.assertEqual(bs.tree_diff(a.parent, b.parent), ["changed: wasm.en.pagefind"])
+
     def test_hrefs_from_the_root(self):
         body = {"slug": "rabrc"}
         self.assertEqual(bs.from_root(body, "2021-01-27/index.html"), "rabrc/2021-01-27/index.html")

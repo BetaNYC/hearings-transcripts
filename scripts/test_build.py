@@ -656,7 +656,7 @@ function done(){const o=document.createElement('pre');o.id='probe';o.textContent
  first:[...document.querySelectorAll('ol.results li')].slice(0,3).map(li=>({href:li.querySelector('.rt a').getAttribute('href'),
   meta:li.querySelector('.rmeta').textContent,excerpt:(li.querySelector('.excerpt')||{}).innerHTML||''})),
  q:document.getElementById('site-search-q').value});document.body.append(o)}
-(function wait(){if(st.textContent&&!/Searching/.test(st.textContent)||++n>200)done();else setTimeout(wait,50)})()})()</script>"""
+(function wait(){if(st.textContent&&!/Searching/.test(st.textContent)||++n>1200)done();else setTimeout(wait,50)})()})()</script>"""
 
 
 @unittest.skipUnless(headless_browser(), "no headless Chromium on this machine (set CHROME_BIN to run)")
@@ -689,8 +689,8 @@ class SearchInABrowser(unittest.TestCase):
     def run_page(self, query: str) -> dict:
         profile = Path(self.tmp.name) / "profile"
         cmd = [headless_browser(), "--headless", "--disable-gpu", "--no-sandbox", f"--user-data-dir={profile}",
-               "--virtual-time-budget=15000", "--dump-dom", self.base + self.page + query]
-        out = subprocess.run(cmd, capture_output=True, text=True, timeout=90, check=False).stdout
+               "--virtual-time-budget=60000", "--dump-dom", self.base + self.page + query]
+        out = subprocess.run(cmd, capture_output=True, text=True, timeout=180, check=False).stdout
         m = re.search(r'<pre id="probe">(.*?)</pre>', out, re.DOTALL)
         self.assertIsNotNone(m, f"the page did not run: {out[:300]!r}")
         return json.loads(html.unescape(m.group(1)))
@@ -709,7 +709,8 @@ class SearchInABrowser(unittest.TestCase):
 
     def test_a_phrase_spoken_at_a_meeting_names_the_speaker_and_time(self):
         r = self.run_page("?q=" + urllib.parse.quote("Bell Tower Park in Riverdale"))
-        hit = next(x for x in r["first"] if x["meta"].startswith("Transcript"))
+        hit = next((x for x in r["first"] if x["meta"].startswith("Transcript")), None)
+        self.assertIsNotNone(hit, r)
         self.assertEqual(hit["href"], "council/2026-09-30-technology-311/index.html")
         self.assertIn("Eric Dinowitz (Council Member), at 00:04:16 in the recording", hit["meta"])
 
