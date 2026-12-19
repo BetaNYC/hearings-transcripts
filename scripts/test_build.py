@@ -453,9 +453,10 @@ class AboutAndMenuTests(unittest.TestCase):
         p = parse_menu(REPO / "about.html")
         self.assertIn("dictionary", p.ids)
         self.assertIn("corrections", p.ids)
-        for h in ("From a hearing or meeting to this website", "How this was made", "Known limits", "Report a correction",
-                  "The transcription dictionary", "Related tools from BetaNYC", "License and citation"):
-            self.assertIn(h, p.h2)
+        # Issue #78: "How this was made" folded into the steps; license and citation only in the footer;
+        # "Report a correction" after the dictionary.
+        self.assertEqual(p.h2, ["From a hearing or meeting to this website", "Known limits", "The transcription dictionary",
+                                "Report a correction", "Related tools from BetaNYC"])
         text = (REPO / "about.html").read_text(encoding="utf-8")
         # The workflow is one ordered list: each step's box and its explanation in the same <li>.
         self.assertFalse([a for a in p.find("svg") if a.get("aria-hidden") != "true"])  # only the Menu icon
@@ -474,19 +475,39 @@ class AboutAndMenuTests(unittest.TestCase):
         self.assertNotIn("hello@", text)
         for f in ("README.md", "terms.csv", "hotwords.txt", "misheard.csv", "words.txt", "SOURCES.json"):
             self.assertIn(f"lexicon/civic-dictionary/{f}", text)
-        self.assertIn("CITATION.cff", text)
+        self.assertNotIn("This site&#x27;s code and data", text)
+        self.assertNotIn('id="how"', text)
+        self.assertNotIn('id="license"', text)
+        # Facts that only "How this was made" had, now in the steps.
+        for fact in ("Speaker's name banner on 2026-10-05", "Zoom name labels on 2026-10-16 and 2026-09-30",
+                     "the Council's official transcript", "Legistar roster, titles and bill sponsors",
+                     "other names were not individually verified by a person", "BetaNYC staff have not reviewed those names",
+                     "every turn's timestamp and speaker label match the unedited copy",
+                     "<code>build_qa.py</code>", "scripts/README.md"):
+            self.assertIn(fact, flow)
 
     def test_how_made_and_limits_moved_off_the_landing_page(self):
         index = parse_menu(REPO / "index.html")
         self.assertNotIn("How this was made", index.h2)
         self.assertNotIn("Known limits", index.h2)
-        self.assertIn("License and citation", index.h2)
+        self.assertNotIn("License and citation", index.h2)
         about = (REPO / "about.html").read_text(encoding="utf-8")
         landing = (REPO / "index.html").read_text(encoding="utf-8")
-        self.assertIn(bh.LICENSE_HTML, about)
-        self.assertIn(bh.LICENSE_HTML, landing)
+        self.assertNotIn("Published by <a", landing)
+        self.assertIn('href="about.html#workflow">how they were made</a>', landing)
         self.assertIn(bh.KNOWN_LIMITS_HTML, about)
         self.assertNotIn(bh.KNOWN_LIMITS_HTML, landing)
+
+    def test_citation_only_in_the_footer(self):
+        """Issue #78: the license and citation are in every page's footer, once, and nowhere else."""
+        for page in site_pages():
+            text = page.read_text(encoding="utf-8")
+            with self.subTest(page=str(page.relative_to(REPO))):
+                self.assertEqual(len(re.findall(r"href=\"[^\"]*CITATION\.cff\"", text)), 1)
+                footer = text.split("<footer", 1)[1]
+                self.assertIn("CITATION.cff", footer)
+                self.assertIn("BetaNYC (2026). <em>NYC hearing and meeting transcripts</em>.", footer)
+                self.assertNotIn(">License and citation</h2>", text)
 
     def test_dictionary_count_matches_terms_csv(self):
         with open(REPO / "lexicon/civic-dictionary/terms.csv", encoding="utf-8", newline="") as f:
@@ -622,7 +643,7 @@ class AboutAndMenuTests(unittest.TestCase):
                 elif len(p.h2) >= 2:
                     self.assertGreaterEqual(len(tops), len(p.h2))
         index = parse_menu(REPO / "index.html")
-        self.assertEqual(len(index.find("a", href="#top", **{"class": "to-top"})), len(bodies.load(REPO)) + 1)  # bodies, license
+        self.assertEqual(len(index.find("a", href="#top", **{"class": "to-top"})), len(bodies.load(REPO)))  # one per body (the license section went to the footer, #78)
 
     def test_template_copies_are_unchanged(self):
         import hashlib

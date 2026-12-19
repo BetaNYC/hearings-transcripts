@@ -7,6 +7,12 @@ This page lists the changes to BetaNYC's transcripts of NYC hearings and meeting
 
 These are machine transcripts, not an official record of the Council or of any other City body. To report a wrong name, a wrong word or a missing document, email [lab@beta.nyc](mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20and%20meeting%20transcripts) (no account needed) or, if you have a GitHub account, [open an issue](https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml). Both ways are on the [About page](https://betanyc.github.io/hearings-transcripts/about.html#corrections).
 
+## 2026-12-18: The citation moves to the footer; less repeated text
+
+- **Tags:** Site
+- **What changed:** How to cite these transcripts (a link to `CITATION.cff` and a short citation) is now in the small print at the bottom of every page, next to the license. The big "License and citation" sections on the front page and the About page are gone, and so is the front page's line about who publishes the site and where its code is, which the bottom of every page already says. On the About page, "How this was made" is gone: what only it said, such as which on-screen labels named speakers at which Council hearings and which scripts build the pages, is now in the steps of "From a hearing or meeting to this website". "Report a correction" now comes after "The transcription dictionary". The "not an official record" lines and the note that AI assistants named the speakers and made the clean edit are unchanged.
+- **More detail:** [The About page](https://betanyc.github.io/hearings-transcripts/about.html) · [Issue](https://github.com/BetaNYC/hearings-transcripts/issues/78)
+
 ## 2026-12-18: Every page on the New York State Design System, with an accessibility check
 
 - **Tags:** Site

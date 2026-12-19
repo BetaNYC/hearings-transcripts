@@ -72,8 +72,6 @@ from feedback import (  # noqa: E402
 )
 from site_menu import (  # noqa: E402
     ABOUT_PAGE,
-    PUBLIC_RECORDS,
-    SHORT_CITATION,
     SITE_NAME,
     TO_TOP_CSS,
     site_footer,
@@ -1714,19 +1712,6 @@ def root_page(*, file: str, title: str, description: str, body: str, extra_style
                      head_note=head_note, current=current, head_extra=head_extra)
 
 
-# Moved from index.html to about.html on 2026-12-09 (issue #30), wording unchanged.
-def how_made_html() -> str:
-    return f"""<h2 id="how">How this was made</h2>
-<ol class="lede">
-<li>The published video (the Council's, or for another body the recording the City posted) was converted to audio with ffmpeg.</li>
-<li>The audio was transcribed by Deepgram's Nova-3 model with speaker diarization, which groups speech by voice but does not know names.</li>
-<li>At Council hearings, names were assigned from self-introductions, the chair calling on people, on-screen labels (the Speaker&#x27;s name banner on 2026-10-05; Zoom name labels on 2026-10-16 and 2026-09-30, read from video frames), the Council&#x27;s captions (and, for 2026-09-30, the Council&#x27;s official transcript), and voice clusters, and cross-checked against the Legistar roster, titles and bill sponsors and NYS Open Legislation member and sponsor records. Names were assigned by AI assistants working from these sources, at BetaNYC&#x27;s direction. Elected officials were checked against Legistar and NYS Open Legislation. Other names were not individually verified by a person.</li>
-<li>At RABRC meetings, names were assigned by AI assistants from roll calls, people calling on each other, on-screen name labels and the meeting&#x27;s documents. BetaNYC staff have not reviewed them.</li>
-<li>A clean verbatim copy was produced with AI assistance: fillers, stutters and false starts removed; punctuation, spelling and number formatting fixed; and words the transcription clearly misheard, including names, corrected. Speaker labels and timestamps are unchanged. The build script checks that every turn's timestamp and speaker label match the unedited copy.</li>
-<li><code>scripts/build_hearing.py</code> wrote the transcripts, CSV and JSON exports, captions and this page; <code>build_panels.py</code>, <code>build_wordclouds.py</code> and <code>build_qa.py</code> wrote the panel, word-cloud and Q&amp;A pages. See <a href="{esc(repo_blob('scripts/README.md'))}">scripts/README.md</a>.</li>
-</ol>"""
-
-
 KNOWN_LIMITS_HTML = """<h2 id="limits">Known limits</h2>
 <div class="note">
 <p><strong>This is a machine transcript, not an official record of the Council or of any other City body.</strong> Words can be wrong, and a speaker name can be wrong.</p>
@@ -1739,9 +1724,6 @@ KNOWN_LIMITS_HTML = """<h2 id="limits">Known limits</h2>
 <li><strong><a href="rabrc/index.html">RABRC meetings</a></strong>: the recordings are video calls and in-person meetings that the NYC Mayor&#x27;s Office of Operations posted. Speaker names were assigned by AI assistants and have not been reviewed by BetaNYC staff. The City has posted no official transcript of these meetings, so there is none to check ours against. <a href="rabrc/index.html#limits">More on these meetings&#x27; limits</a>.</li>
 </ul>
 </div>"""
-
-LICENSE_HTML = f"""<h2 id="license">License and citation</h2>
-<p class="lede">BetaNYC's work here (transcripts, speaker labels, exports, and this page's text) is licensed <a href="LICENSE-DATA">CC BY 4.0</a>. The code is <a href="LICENSE">MIT</a>. {PUBLIC_RECORDS} To cite, see <a href="CITATION.cff">CITATION.cff</a>, or: {SHORT_CITATION}</p>"""
 
 # BetaNYC's public tools (each checked PUBLIC with `gh repo view` on 2026-12-09).
 TOOLS = [
@@ -1807,9 +1789,9 @@ def build_about() -> None:
         ("Audio", "The video is converted to audio with ffmpeg."),
         ("Names to listen for", "A short list of the people, organizations and terms at each hearing or meeting, for the transcription tool to listen for, taken from its own documents and captions. The NYC civic dictionary supplies the City's spellings (see below)."),
         ("Transcription", "Deepgram's Nova-3 model turns speech into text, with speaker diarization: it groups speech by voice but does not know names."),
-        ("Speaker names", "AI assistants, working at BetaNYC's direction, name each speaker from introductions, the chair calling on people, on-screen labels and the Council's captions, checked against Legistar and NYS Open Legislation. At RABRC meetings they work from roll calls, on-screen labels and the meeting's documents, and BetaNYC staff have not reviewed those names."),
-        ("Clean verbatim copy", "An AI-assisted copy edit removes fillers and false starts and fixes misheard words. The build checks that every timestamp and speaker label still matches the unedited copy."),
-        ("Exports and pages", "The build scripts write the transcripts, CSV and JSON exports, captions, the panel-by-panel pages, the word clouds and the &ldquo;What the City said&rdquo; Q&amp;A pages."),
+        ("Speaker names", "AI assistants, working at BetaNYC's direction, name each speaker. At Council hearings they work from self-introductions, the chair calling on people, on-screen labels (the Speaker's name banner on 2026-10-05; Zoom name labels on 2026-10-16 and 2026-09-30, read from video frames), the Council's captions (and, for 2026-09-30, the Council's official transcript) and voice clusters, cross-checked against the Legistar roster, titles and bill sponsors and NYS Open Legislation member and sponsor records. Elected officials were checked against Legistar and NYS Open Legislation; other names were not individually verified by a person. At RABRC meetings they work from roll calls, people calling on each other, on-screen name labels and the meeting's documents, and BetaNYC staff have not reviewed those names."),
+        ("Clean verbatim copy", "An AI-assisted copy edit removes fillers, stutters and false starts; fixes punctuation, spelling and number formatting; and corrects words the transcription clearly misheard, including names. Speaker labels and timestamps are unchanged: the build script checks that every turn's timestamp and speaker label match the unedited copy."),
+        ("Exports and pages", f"<code>scripts/build_hearing.py</code> writes the transcripts, CSV and JSON exports, captions and this page; <code>build_panels.py</code>, <code>build_wordclouds.py</code> and <code>build_qa.py</code> write the panel-by-panel pages, the word clouds and the &ldquo;What the City said&rdquo; Q&amp;A pages. See <a href=\"{esc(repo_blob('scripts/README.md'))}\">scripts/README.md</a>."),
         ("This website", "Everything is published here and on GitHub, free to read, download and reuse."),
     ))
     tools = "".join(f'<li><a href="{esc(u)}">{esc(n)}</a>: {esc(d)}</li>' for u, n, d in TOOLS)
@@ -1825,19 +1807,7 @@ def build_about() -> None:
 <p class="lede">Step by step, with every command: <a href="{esc(repo_blob('docs/PIPELINE.md'))}">docs/PIPELINE.md</a>.</p>
 {to_top()}
 
-{how_made_html()}
-{to_top()}
-
 {KNOWN_LIMITS_HTML}
-{to_top()}
-
-<h2 id="corrections">Report a correction</h2>
-<p class="lede">See a wrong word, a wrong name or a missing document? Tell us in either of two ways. Say which hearing or meeting, the time in the video, and what is wrong.</p>
-<ul class="lede links">
-<li><strong>Email, no account needed.</strong> <a href="{esc(email_url(ABOUT_PAGE, None))}">Email {CORRECTIONS_EMAIL}</a>. You don&#x27;t need an account.</li>
-<li><strong>GitHub, if you have an account.</strong> <a href="{esc(ISSUES_NEW + '?template=' + TEMPLATE)}">Open a correction issue on GitHub</a>. This needs a GitHub account.</li>
-</ul>
-<p class="lede">Every page also has both links at the bottom, with the page and, on a hearing or meeting page, its name filled in. BetaNYC staff check each report against the recording and the posted records. Fixes are listed on <a href="{WHATS_CHANGED_PAGE}">What&rsquo;s changed</a>.</p>
 {to_top()}
 
 <h2 id="dictionary">The transcription dictionary</h2>
@@ -1853,13 +1823,18 @@ def build_about() -> None:
 </ul>
 {to_top()}
 
+<h2 id="corrections">Report a correction</h2>
+<p class="lede">See a wrong word, a wrong name or a missing document? Tell us in either of two ways. Say which hearing or meeting, the time in the video, and what is wrong.</p>
+<ul class="lede links">
+<li><strong>Email, no account needed.</strong> <a href="{esc(email_url(ABOUT_PAGE, None))}">Email {CORRECTIONS_EMAIL}</a>. You don&#x27;t need an account.</li>
+<li><strong>GitHub, if you have an account.</strong> <a href="{esc(ISSUES_NEW + '?template=' + TEMPLATE)}">Open a correction issue on GitHub</a>. This needs a GitHub account.</li>
+</ul>
+<p class="lede">Every page also has both links at the bottom, with the page and, on a hearing or meeting page, its name filled in. BetaNYC staff check each report against the recording and the posted records. Fixes are listed on <a href="{WHATS_CHANGED_PAGE}">What&rsquo;s changed</a>.</p>
+{to_top()}
+
 <h2 id="tools">Related tools from BetaNYC</h2>
 <p class="lede">These let AI assistants look up New York City and State public records. The source code for each is on GitHub.</p>
 <ul class="lede links">{tools}</ul>
-<p class="lede">This site&#x27;s code and data: <a href="https://github.com/BetaNYC/hearings-transcripts">github.com/BetaNYC/hearings-transcripts</a>.</p>
-{to_top()}
-
-{LICENSE_HTML}
 {to_top()}"""
     page = root_page(file=ABOUT_PAGE, title=f"About · {SITE_NAME} · BetaNYC",
                      description="How BetaNYC makes its transcripts of hearings and meetings of New York City bodies, "
@@ -1956,13 +1931,9 @@ def build_index() -> None:
 <p class="lede">Searchable transcripts, speaker data, captions and documents for public hearings and meetings of New York City bodies, free to download and reuse.</p>
 <p class="lede">Each body has its own section below. Each hearing or meeting has a plain-text transcript, a table of every speaker turn with timestamps, word-level timings, captions, a speaker list, and the documents that were before the body or posted with the recording.</p>
 <p class="lede">Use them to read, quote (after checking the video), search, or chart who said what.</p>
-<p class="lede">Published by <a href="https://beta.nyc/">BetaNYC</a>. Source code and full history: <a href="https://github.com/BetaNYC/hearings-transcripts">github.com/BetaNYC/hearings-transcripts</a>.</p>
-<p class="lede">These are machine transcripts, not an official record of the Council or of any other City body. AI assistants assigned the speaker names and made the clean edit. See <a href="about.html#how">how they were made</a> and their <a href="about.html#limits">known limits</a>.</p>
+<p class="lede">These are machine transcripts, not an official record of the Council or of any other City body. AI assistants assigned the speaker names and made the clean edit. See <a href="about.html#workflow">how they were made</a> and their <a href="about.html#limits">known limits</a>.</p>
 
-{sections}
-
-{LICENSE_HTML}
-{to_top()}"""
+{sections}"""
     page = root_page(file="index.html", title=f"{SITE_NAME} · BetaNYC",
                      description="Open transcripts, speaker data and documents for public hearings and meetings of New York "
                                  "City bodies, from BetaNYC.",
