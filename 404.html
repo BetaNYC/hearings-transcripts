@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page not found</title>
+<style>body { font-family:Poppins, sans-serif; color:#414141; max-width:750px; margin:40px auto; padding:0 20px; line-height:1.6; } a { color:#2359a8; }</style>
+<script>
+// Folders that moved (moved.json): send an old link, a file inside a moved folder included, to its new address.
+const MOVED = {"hearings/2021-01-27-rabrc/": "rabrc/2021-01-27/", "hearings/2021-05-19-rabrc/": "rabrc/2021-05-19/", "hearings/2021-07-28-rabrc/": "rabrc/2021-07-28/", "hearings/2021-12-10-rabrc/": "rabrc/2021-12-10/", "hearings/2022-03-31-rabrc/": "rabrc/2022-03-31/", "hearings/2022-07-13-rabrc/": "rabrc/2022-07-13/", "hearings/2023-01-11-rabrc/": "rabrc/2023-01-11/", "hearings/2023-06-15-rabrc/": "rabrc/2023-06-15/", "hearings/2024-12-13-rabrc/": "rabrc/2024-12-13/", "hearings/2026-03-02-technology-facial-recognition-technology-collection/": "council/2026-03-02-technology-facial-recognition-technology-collection/", "hearings/2026-03-18-technology-preliminary-budget-hearing-technology/": "council/2026-03-18-technology-preliminary-budget-hearing-technology/", "hearings/2026-04-29-technology-protections-against-harassment-digital/": "council/2026-04-29-technology-protections-against-harassment-digital/", "hearings/2026-06-24-technology-artificial-intelligence-student-data/": "council/2026-06-24-technology-artificial-intelligence-student-data/", "hearings/2026-09-09-technology-911-emergency-system-outage/": "council/2026-09-09-technology-911-emergency-system-outage/", "hearings/2026-09-30-technology-311/": "council/2026-09-30-technology-311/", "hearings/2026-10-05-committee-of-the-whole-ai/": "council/2026-10-05-committee-of-the-whole-ai/", "hearings/2026-10-16-technology-ai/": "council/2026-10-16-technology-ai/"};
+(() => {
+  const p = location.pathname;
+  for (const [o, n] of Object.entries(MOVED)) {
+    const key = '/' + o, bare = key.slice(0, -1);
+    let i = p.indexOf(key), rest = '';
+    if (i >= 0) rest = p.slice(i + key.length);
+    else if (p.endsWith(bare)) i = p.length - bare.length;
+    else continue;
+    location.replace(p.slice(0, i + 1) + n + rest + location.search + location.hash);
+    return;
+  }
+})();
+</script>
+</head>
+<body>
+<h1>Page not found</h1>
+<p>There is no page at this address. The hearing and meeting folders moved on December 18, 2026: Council hearings are now under <code>council/</code> and RABRC meetings under <code>rabrc/</code>.</p>
+<p><a href="https://betanyc.github.io/hearings-transcripts/">Go to the front page</a> to find a hearing or meeting.</p>
+</body>
+</html>

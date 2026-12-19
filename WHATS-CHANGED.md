@@ -7,6 +7,12 @@ This page lists the changes to BetaNYC's NYC Council hearing transcripts that a 
 
 These are machine transcripts, not an official record of the Council. To report a wrong name, a wrong word or a missing document, email [lab@beta.nyc](mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20transcripts) (no account needed) or, if you have a GitHub account, [open an issue](https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml). Both ways are on the [About page](https://betanyc.github.io/hearings-transcripts/about.html#corrections).
 
+## 2026-12-18: Each body's meetings have their own folder
+
+- **Tags:** Site
+- **What changed:** Council hearings moved from `hearings/<slug>/` to `council/<slug>/`, and RABRC meetings to `rabrc/<date>/` (for example `rabrc/2021-01-27/`), so each body's meetings, transcripts and documents sit together under one folder. Old links still work: every old page address, such as a hearing's panel or word-cloud page, now forwards to its new address, and a link to an old file, such as a transcript or a PDF, forwards from the site's "page not found" page. A new file, `bodies.json`, lists the bodies the site covers. The transcripts and speaker data did not change; the only change inside a meeting's files is that `hearing.json` now gives the new path of its `lexicon.txt`.
+- **More detail:** [The front page](https://betanyc.github.io/hearings-transcripts/) · [Issue](https://github.com/BetaNYC/hearings-transcripts/issues/62)
+
 ## 2026-12-18: Turns with more than one voice are marked in the transcripts
 
 - **Tags:** Data, Site

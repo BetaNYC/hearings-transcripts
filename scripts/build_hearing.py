@@ -59,6 +59,7 @@ import urllib.parse
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bodies  # noqa: E402
 from feedback import (  # noqa: E402
     CORRECTIONS_EMAIL,
     ISSUES_NEW,
@@ -231,13 +232,44 @@ def is_council(meta: dict) -> bool:
     return body_kind(meta) == COUNCIL_BODY_KIND
 
 
-# A board's own page on this site (scripts/build_rabrc.py for RABRC), linked from each of its meetings.
-BOARD_PAGES = {"RABRC": (RABRC_PAGE, "All RABRC meetings and documents")}
+def body(meta: dict) -> dict:
+    """The meeting's row in the body registry (bodies.json)."""
+    try:
+        return bodies.body_of(REPO, meta)
+    except bodies.RegistryError as e:
+        die(str(e))
+        raise
+
+
+def meeting_dir(meeting: str | dict) -> Path:
+    """A meeting's folder, `<body slug>/<meeting folder>/` (scripts/bodies.py), from its slug or its meta.
+    A slug that is not built yet is placed by its scripts/meta/<slug>.json."""
+    try:
+        if isinstance(meeting, dict):
+            return bodies.meeting_dir(REPO, meeting)
+        return bodies.find_or_plan(REPO, meeting)
+    except bodies.RegistryError as e:
+        die(str(e))
+        raise
+
+
+def meeting_rel(meeting: str | dict) -> str:
+    """A meeting's folder relative to the site root, with a trailing slash (an href from index.html)."""
+    return meeting_dir(meeting).relative_to(REPO).as_posix() + "/"
+
+
+def meeting_page(slug: str) -> str:
+    """Where a meeting's speakers and downloads are, as an href from the site root."""
+    return bodies.meeting_page(REPO, slug)
 
 
 def board_page(meta: dict) -> tuple[str, str] | None:
-    """(href from the site root, link text) of the meeting's board page, or None (Council hearings)."""
-    return BOARD_PAGES.get(body_kind(meta))
+    """(href from the site root, link text) of a board's own page on this site (scripts/build_rabrc.py
+    for RABRC), linked from each of its meetings, or None (Council hearings)."""
+    if is_council(meta):
+        return None
+    b = body(meta)
+    return f"{b['slug']}/index.html", b["all_link"]
 
 
 def board_page_md(meta: dict) -> str:
@@ -246,7 +278,8 @@ def board_page_md(meta: dict) -> str:
     if not page:
         return ""
     url = SITE + page[0].removesuffix("index.html")
-    return f"- {page[1]}, and the reports the commission reviewed: [{url.removeprefix('https://')}]({url})\n"
+    text = body(meta).get("readme_link") or page[1]
+    return f"- {text}: [{url.removeprefix('https://')}]({url})\n"
 
 
 def public_record_by(meta: dict) -> str:
@@ -320,7 +353,7 @@ def check_meta(meta: dict) -> None:
 def opus_published(meta: dict) -> bool:
     """True when the hearing's Opus file is in the repository. A hearing can be built before its
     audio is published (PIPELINE.md stage 9); the pages then say so instead of linking it."""
-    return (REPO / "hearings" / meta["slug"] / meta["media"]["audio_opus"]["path"]).is_file()
+    return (meeting_dir(meta) / meta["media"]["audio_opus"]["path"]).is_file()
 
 
 def archive_note(meta: dict) -> str:
@@ -1102,20 +1135,20 @@ WC_START, WC_END = "<!-- wordclouds:start -->", "<!-- wordclouds:end -->"
 
 def wordclouds_card_section(slug: str) -> str:
     """Landing-page link to the word cloud gallery, if build_wordclouds.py has made one."""
-    if not (REPO / "hearings" / slug / "wordclouds" / "index.html").is_file():
+    if not (meeting_dir(slug) / "wordclouds" / "index.html").is_file():
         return ""
     return (f'<h4>What each group talked about</h4>\n  <p>For each group of speakers, and for some '
             f'individual speakers, the phrases they used far more than everyone else at the hearing. '
-            f'<a href="hearings/{esc(slug)}/wordclouds/index.html">See what each group talked about</a>.</p>')
+            f'<a href="{esc(meeting_rel(slug))}wordclouds/index.html">See what each group talked about</a>.</p>')
 
 
 def qa_card_section(slug: str) -> str:
     """Landing-page link to the City Q&A page, if build_qa.py has made one."""
-    if not (REPO / "hearings" / slug / "city-qa.html").is_file():
+    if not (meeting_dir(slug) / "city-qa.html").is_file():
         return ""
     return (f'<h4>What the City said</h4>\n  <p>Every question Council Members asked the City\'s panel, '
             f'and the administration\'s answers, from the transcript. '
-            f'<a href="hearings/{esc(slug)}/city-qa.html">Read the questions and answers</a>.</p>')
+            f'<a href="{esc(meeting_rel(slug))}city-qa.html">Read the questions and answers</a>.</p>')
 
 
 def wordclouds_config_md(slug: str) -> str:
@@ -1127,7 +1160,7 @@ def wordclouds_config_md(slug: str) -> str:
 
 def wordclouds_readme_section(slug: str) -> str:
     """Hearing README section (between markers), if the word cloud gallery exists."""
-    if not (REPO / "hearings" / slug / "wordclouds" / "index.html").is_file():
+    if not (meeting_dir(slug) / "wordclouds" / "index.html").is_file():
         return ""
     return (f"{WC_START}\n## What each group talked about\n\n"
             "[`wordclouds/index.html`](wordclouds/index.html) shows, for each speaker group and for some\n"
@@ -1140,7 +1173,7 @@ def wordclouds_readme_section(slug: str) -> str:
                "with the administration's answers from the transcript. Built by\n"
                "`scripts/build_qa.py`; question headlines and follow-ups are in\n"
                f"`scripts/meta/{slug}-city-qa.json`.\n"
-               if (REPO / "hearings" / slug / "city-qa.html").is_file() else "")
+               if (meeting_dir(slug) / "city-qa.html").is_file() else "")
             + f"{WC_END}\n\n")
 
 
@@ -1148,7 +1181,7 @@ PN_START, PN_END = "<!-- panels:start -->", "<!-- panels:end -->"
 
 
 def panels_file_rows(slug: str) -> str:
-    if not (REPO / "hearings" / slug / "panels.json").is_file():
+    if not (meeting_dir(slug) / "panels.json").is_file():
         return ""
     return ("| `panels.json` | The hearing's parts in order: `[{panel_id, title, start_hms, end_hms, "
             "turn_ids, members:[{name, role, org}]}]`. `turn_ids` are `turn_id`s in `turns.csv`; each turn is "
@@ -1159,14 +1192,14 @@ def panels_file_rows(slug: str) -> str:
 
 def lexicon_file_row(slug: str, meta: dict | None = None) -> str:
     """The README's lexicon.txt row, when the hearing has one (with or without panels)."""
-    if not (REPO / "hearings" / slug / "lexicon.txt").is_file():
+    if not (meeting_dir(slug) / "lexicon.txt").is_file():
         return ""
     what = "hearing" if meta is None or is_council(meta) else "meeting"
     return f"| `lexicon.txt` | The keyterms sent to Deepgram for this {what}, with their sources |\n"
 
 
 def panels_readme_section(slug: str) -> str:
-    if not (REPO / "hearings" / slug / "panels.html").is_file():
+    if not (meeting_dir(slug) / "panels.html").is_file():
         return ""
     return (f"{PN_START}\n## Who spoke, panel by panel\n\n"
             "[`panels.html`](panels.html) shows every speaker turn on a timeline of the hearing, with the\n"
@@ -1176,10 +1209,10 @@ def panels_readme_section(slug: str) -> str:
 
 
 def panels_card_section(slug: str) -> str:
-    if not (REPO / "hearings" / slug / "panels.html").is_file():
+    if not (meeting_dir(slug) / "panels.html").is_file():
         return ""
     return (f'<h4>Who spoke, panel by panel</h4>\n  <p>Every speaker turn on a timeline of the hearing, and '
-            f'talk time for each panel. <a href="hearings/{esc(slug)}/panels.html">See who spoke, panel by panel</a>.</p>')
+            f'talk time for each panel. <a href="{esc(meeting_rel(slug))}panels.html">See who spoke, panel by panel</a>.</p>')
 
 
 def mixed_field_note(meta: dict) -> str:
@@ -1197,7 +1230,7 @@ def mixed_turns_phrase(meta: dict) -> str:
 
 def sync_readme_section(slug: str, start: str, end: str, section: str) -> None:
     """Insert or refresh a marked section in an existing hearing README, before Known gaps."""
-    path = REPO / "hearings" / slug / "README.md"
+    path = meeting_dir(slug) / "README.md"
     if not path.is_file():
         return
     text = path.read_text(encoding="utf-8")
@@ -1216,7 +1249,7 @@ def sync_readme_section(slug: str, start: str, end: str, section: str) -> None:
 
 def sync_readme_wordclouds(slug: str) -> None:
     """Insert or refresh the word cloud section in an existing hearing README. Idempotent."""
-    path = REPO / "hearings" / slug / "README.md"
+    path = meeting_dir(slug) / "README.md"
     if not path.is_file():
         return
     text = path.read_text(encoding="utf-8")
@@ -1277,14 +1310,14 @@ def top_two_note(hdir: Path, speakers: list[dict]) -> str:
 
 
 def hearing_card(slug: str) -> str:
-    hdir = REPO / "hearings" / slug
+    hdir = meeting_dir(slug)
     meta = read_json(hdir / "hearing.json")
     with open(hdir / "speakers.csv", encoding="utf-8", newline="") as f:
         speakers = [{**r, "talk_seconds": float(r["talk_seconds"]), "turns": int(r["turns"])}
                     for r in csv.DictReader(f)]
     speakers.sort(key=lambda r: -r["talk_seconds"])
     manifest = read_manifest(hdir)
-    p = f"hearings/{slug}/"
+    p = meeting_rel(slug)
     files = [
         ("transcript/transcript-clean.txt", "Transcript, clean verbatim", "Plain text"),
         ("transcript/transcript.txt", "Transcript, unedited", "Plain text"),
@@ -1437,12 +1470,16 @@ def documents_details(p: str, documents: list[dict]) -> str:
 
 def hearing_slugs() -> list[str]:
     """Every built hearing, newest first by its hearing.json date (slug breaks ties)."""
-    found = [(read_json(p)["date"], p.parent.name) for p in (REPO / "hearings").glob("*/hearing.json")]
+    try:
+        found = [(read_json(d / "hearing.json")["date"], slug) for _, slug, d in bodies.meetings(REPO)]
+    except bodies.RegistryError as e:
+        die(str(e))
     return [slug for _, slug in sorted(found, reverse=True)]
 
 
-# The front page's Body filter and Body column: each body's short name, in filter order.
-BODY_SHORT = {COUNCIL_BODY_KIND: "NYC Council", "RABRC": "RABRC"}
+def body_short() -> dict[str, str]:
+    """The front page's Body filter and Body column: each body's short name, in registry order."""
+    return {b["kind"]: b["short_name"] for b in bodies.load(REPO)}
 
 
 def body_cell(h: dict) -> str:
@@ -1452,15 +1489,16 @@ def body_cell(h: dict) -> str:
     if kind == COUNCIL_BODY_KIND:
         return (f'<span class="body-name">NYC Council</span> '
                 f'<span class="meta">{esc(h["body"].removeprefix("NYC Council "))}</span>')
-    return f'<span class="body-name"><abbr title="{esc(h["body"])}">{esc(BODY_SHORT.get(kind, kind))}</abbr></span>'
+    return f'<span class="body-name"><abbr title="{esc(h["body"])}">{esc(body_short().get(kind, kind))}</abbr></span>'
 
 
 def body_filter(slugs: list[str]) -> str:
     """Radio buttons for the Body filter, with counts. Hidden until the script shows them: without
     JavaScript every hearing and meeting shows."""
-    kinds = [body_kind(read_json(REPO / "hearings" / s / "hearing.json")) for s in slugs]
-    order = [k for k in BODY_SHORT if k in kinds] + sorted(set(kinds) - set(BODY_SHORT))
-    opts = [("", f"All ({len(kinds)})")] + [(k, f"{BODY_SHORT.get(k, k)} ({kinds.count(k)})") for k in order]
+    kinds = [body_kind(read_json(meeting_dir(s) / "hearing.json")) for s in slugs]
+    short = body_short()
+    order = [k for k in short if k in kinds]
+    opts = [("", f"All ({len(kinds)})")] + [(k, f"{short[k]} ({kinds.count(k)})") for k in order]
     radios = "".join(f'<label><input type="radio" name="body" value="{esc(v)}"{" checked" if not v else ""}> {esc(lab)}</label>'
                      for v, lab in opts)
     return f'<fieldset class="body-filter" id="site-body" hidden><legend>Body</legend>{radios}</fieldset>'
@@ -1471,13 +1509,13 @@ def hearings_toc(slugs: list[str]) -> str:
     link to its section below and to each of its pages that exists."""
     rows = []
     for slug in slugs:
-        h = read_json(REPO / "hearings" / slug / "hearing.json")
-        base = f"hearings/{slug}/"
+        h = read_json(meeting_dir(slug) / "hearing.json")
+        base = meeting_rel(slug)
         pages = [(repo_blob(base + "README.md"), "README"), (base + "transcript/transcript-clean.txt", "Transcript")]
         for rel, label in (("panels.html", "Who spoke, panel by panel"),
                            ("wordclouds/index.html", "What each group talked about"),
                            ("city-qa.html", "What the City said")):
-            if (REPO / "hearings" / slug / rel).is_file():
+            if (meeting_dir(slug) / rel).is_file():
                 pages.append((base + rel, label))
         links = " · ".join(f'<a href="{esc(href)}">{esc(label)}</a>' for href, label in pages)
         rows.append(f'<tr data-body="{esc(body_kind(h))}"><td class="nowrap">{esc(h["date"])}</td><td>{body_cell(h)}</td>'
@@ -1837,8 +1875,21 @@ def build_index() -> None:
                      body=body, extra_style=SEARCH_CSS)
     write_text(REPO / "index.html", page)
     log("index_written", hearings=len(slugs))
+    build_forwards()
     build_about()
     build_whats_changed_shell()
+
+
+def build_forwards() -> None:
+    """A forwarding page at every old address of a moved meeting folder (moved.json), and 404.html.
+    The old folder itself goes to the meeting's speakers and downloads (meeting_page)."""
+    def folder_page(new_rel: str) -> str:
+        return meeting_page(read_json(REPO / new_rel / "hearing.json")["slug"])
+    try:
+        n = bodies.write_forwards(REPO, folder_page, write_text)
+    except bodies.RegistryError as e:
+        die(str(e))
+    log("forwards_written", pages=n)
 
 
 # ---- main -----------------------------------------------------------------------------------
@@ -1848,7 +1899,7 @@ def build_hearing(a: argparse.Namespace) -> None:
             die(f"required input missing: {p}")
     meta = read_json(Path(a.meta))
     check_meta(meta)
-    out = REPO / "hearings" / meta["slug"]
+    out = meeting_dir(meta)
     leg = (a.legistar_pre_readme, a.legistar_pre_dir, a.legistar_post_json, a.legistar_post_dir)
     # Everything that can refuse the build does so here, before the first file is written.
     pre_readme, pre_dir, post_json, post_dir = (Path(x) if x else None for x in leg)

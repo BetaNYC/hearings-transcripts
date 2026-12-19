@@ -1,7 +1,7 @@
 """The nine published RABRC meetings: each folder is complete, says it is a board meeting, and lists
 its documents in a valid documents/manifest.csv. Issue #51.
 
-Reads the published folders under hearings/ and scripts/meta/; writes nothing. Standard library only.
+Reads the published folders under rabrc/ and scripts/meta/; writes nothing. Standard library only.
 
 Run from the repository root:  python3 -m unittest scripts/test_rabrc_meetings.py -v
 """
@@ -33,20 +33,25 @@ LOCAL_PATH = re.compile(r"/(?:Volumes|Users|home)/|~/")
 TEXT_SUFFIXES = {".json", ".md", ".csv", ".txt", ".vtt"}
 
 
+def meeting(slug: str) -> Path:
+    """A RABRC meeting's folder: rabrc/<date>/ (the slug without "-rabrc", bodies.json)."""
+    return REPO / "rabrc" / slug.removesuffix("-rabrc")
+
+
 def hearing(slug: str) -> dict:
-    return json.loads((REPO / "hearings" / slug / "hearing.json").read_text(encoding="utf-8"))
+    return json.loads((meeting(slug) / "hearing.json").read_text(encoding="utf-8"))
 
 
 class RabrcMeetings(unittest.TestCase):
     def test_exactly_these_nine_board_meetings(self):
-        boards = sorted(p.parent.name for p in (REPO / "hearings").glob("*/hearing.json")
+        boards = sorted(json.loads(p.read_text(encoding="utf-8"))["slug"] for p in REPO.glob("*/*/hearing.json")
                         if bh.body_kind(json.loads(p.read_text(encoding="utf-8"))) != "Council")
         self.assertEqual(boards, SLUGS)
 
     def test_required_files(self):
         for slug in SLUGS:
             for rel in REQUIRED:
-                self.assertTrue((REPO / "hearings" / slug / rel).is_file(), f"{slug}/{rel}")
+                self.assertTrue((meeting(slug) / rel).is_file(), f"{slug}/{rel}")
 
     def test_hearing_json_is_a_board_meeting(self):
         for slug in SLUGS:
@@ -72,7 +77,7 @@ class RabrcMeetings(unittest.TestCase):
 
     def test_documents_manifest_is_valid(self):
         for slug in SLUGS:
-            out = REPO / "hearings" / slug
+            out = meeting(slug)
             docs = bh.read_documents(out)
             with self.subTest(slug=slug):
                 self.assertEqual(bh.document_errors(out, docs), [])
@@ -86,7 +91,7 @@ class RabrcMeetings(unittest.TestCase):
 
     def test_pages_say_names_are_ai_assigned_and_not_reviewed(self):
         for slug in SLUGS:
-            out = REPO / "hearings" / slug
+            out = meeting(slug)
             readme = (out / "README.md").read_text(encoding="utf-8")
             with self.subTest(slug=slug):
                 self.assertIn("**Speaker names were assigned by AI assistants and have not\nbeen reviewed by BetaNYC "
@@ -102,7 +107,7 @@ class RabrcMeetings(unittest.TestCase):
 
     def test_low_confidence_names_carry_the_mark(self):
         for slug in SLUGS:
-            out = REPO / "hearings" / slug
+            out = meeting(slug)
             turns = json.loads((out / "transcript" / "turns.json").read_text(encoding="utf-8"))
             low = sum(t["confidence"] == "low" for t in turns)
             for name in ("transcript.txt", "transcript-clean.txt"):
@@ -114,7 +119,7 @@ class RabrcMeetings(unittest.TestCase):
         """A turn with more than one voice says so in the transcripts, not only in turns.csv (QA S7), and
         the header explains the mark."""
         for slug in SLUGS:
-            out = REPO / "hearings" / slug
+            out = meeting(slug)
             turns = json.loads((out / "transcript" / "turns.json").read_text(encoding="utf-8"))
             meta = json.loads((out / "hearing.json").read_text(encoding="utf-8"))
             mixed = sum(t["mixed"] for t in turns)
@@ -129,7 +134,7 @@ class RabrcMeetings(unittest.TestCase):
         """Each transcript header says where this meeting's names came from (QA NIT 4), not a line
         shared by all nine."""
         for slug in SLUGS:
-            out = REPO / "hearings" / slug
+            out = meeting(slug)
             meta = json.loads((out / "hearing.json").read_text(encoding="utf-8"))
             for name in ("transcript.txt", "transcript-clean.txt"):
                 head = (out / "transcript" / name).read_text(encoding="utf-8").split("\n[00:", 1)[0]
@@ -139,14 +144,14 @@ class RabrcMeetings(unittest.TestCase):
     def test_toole_is_an_advisory_member_everywhere(self):
         """QA S8: at 2021-05-19 she was labeled a full member; every meeting now agrees."""
         for slug in SLUGS:
-            with open(REPO / "hearings" / slug / "speakers.csv", encoding="utf-8", newline="") as f:
+            with open(meeting(slug) / "speakers.csv", encoding="utf-8", newline="") as f:
                 for r in csv.DictReader(f):
                     if r["speaker_name"] == "Pauline Toole":
                         self.assertEqual(r["speaker_role"], "RABRC advisory member, DORIS", slug)
 
     def test_no_audio_no_big_files_no_local_paths(self):
         for slug in SLUGS:
-            for f in (REPO / "hearings" / slug).rglob("*"):
+            for f in (meeting(slug)).rglob("*"):
                 if not f.is_file():
                     continue
                 rel = f.relative_to(REPO)
@@ -159,14 +164,14 @@ class RabrcMeetings(unittest.TestCase):
 
     def test_media_readme_says_audio_is_not_published(self):
         for slug in SLUGS:
-            media = (REPO / "hearings" / slug / "media" / "README.md").read_text(encoding="utf-8")
+            media = (meeting(slug) / "media" / "README.md").read_text(encoding="utf-8")
             self.assertIn("Opus audio, 16 kbps mono: not published yet.", media)
             self.assertIn("not published yet.", media.split("Audio, full quality", 1)[1])
 
     def test_no_council_only_pages(self):
         for slug in SLUGS:
             for rel in ("panels.json", "panels.html", "city-qa.html", "wordclouds"):
-                self.assertFalse((REPO / "hearings" / slug / rel).exists(), f"{slug}/{rel}")
+                self.assertFalse((meeting(slug) / rel).exists(), f"{slug}/{rel}")
             self.assertTrue(bw.skipped_by_default(slug))
         self.assertFalse(bw.skipped_by_default("2026-09-30-technology-311"))
 
@@ -175,7 +180,7 @@ class RabrcMeetings(unittest.TestCase):
         readme = (REPO / "README.md").read_text(encoding="utf-8")
         for slug in SLUGS:
             self.assertIn(f'id="h-{slug}"', index)
-            self.assertIn(f"(hearings/{slug}/)", readme)
+            self.assertIn(f"({meeting(slug).relative_to(REPO).as_posix()}/)", readme)
 
 
 if __name__ == "__main__":

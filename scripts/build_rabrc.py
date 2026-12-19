@@ -7,7 +7,7 @@ Python 3.11 to 3.14, standard library only. No network access.
     python3 scripts/build_rabrc.py
 
 Reads:
-  hearings/*/hearing.json and documents/manifest.csv   the transcribed meetings (body_kind "RABRC")
+  rabrc/*/hearing.json and documents/manifest.csv      the transcribed meetings (body_kind "RABRC")
   scripts/meta/rabrc-page.json                          the meetings with no transcript, and the
                                                         documents each one lists
   rabrc/documents/manifest.csv                          those meetings' documents (the same columns
@@ -67,19 +67,26 @@ def clock(hhmm: str) -> str:
     return bh.clock_12h(hhmm).replace("AM", "am").replace("PM", "pm")
 
 
+def from_page(rel: str) -> str:
+    """An href from rabrc/index.html to a path relative to the site root."""
+    return rel.removeprefix("rabrc/") if rel.startswith("rabrc/") else ROOT + rel
+
+
 def transcribed_meetings() -> list[dict]:
     """Every published RABRC meeting, as a meeting row for the page."""
     rows = []
     for slug in bh.hearing_slugs():
-        h = bh.read_json(REPO / "hearings" / slug / "hearing.json")
+        h = bh.read_json(bh.meeting_dir(slug) / "hearing.json")
         if bh.body_kind(h) != "RABRC":
             continue
-        base = f"hearings/{slug}/"
-        docs = [d for d in bh.check_documents(REPO / "hearings" / slug) if bh.is_hosted(d)]
-        rows.append({"date": h["date"], "title": h["title"], "slug": slug,
+        base = from_page(bh.meeting_rel(slug))
+        docs = [d for d in bh.check_documents(bh.meeting_dir(slug)) if bh.is_hosted(d)]
+        rows.append({"date": h["date"], "title": h["title"], "slug": slug, "base": base,
+                     "readme": repo_blob(bh.meeting_rel(slug) + "README.md"),
+                     "page": from_page(bh.meeting_page(slug)),
                      "when": f"{long_date(h['date'])}, {clock(h['start_time_local'])}, {h['location']}",
                      "duration": h["video"]["duration_hms"], "recording_url": bh.video_source_url(h),
-                     "documents": [(ROOT + base + "documents/" + d["filename"], d) for d in docs],
+                     "documents": [(base + "documents/" + d["filename"], d) for d in docs],
                      "disclosure": h.get("disclosure", ""), "stats": h["stats"]})
     return rows
 
@@ -141,14 +148,13 @@ def meeting_html(m: dict) -> str:
     anchor = f"m-{m['date']}"
     if m.get("slug"):
         slug = m["slug"]
-        base = f"{ROOT}hearings/{slug}/"
-        readme = repo_blob(f"hearings/{slug}/README.md")
+        base, readme = m["base"], m["readme"]
         # No link with an empty href when a meeting has no source video.
         watch = (f'<a href="{esc(m["recording_url"])}">Watch the City&rsquo;s recording</a> ({esc(m["duration"])}) · '
                  if m["recording_url"] else "")
         links = (f'<a class="button" href="{esc(base)}transcript/transcript-clean.txt">Read the transcript</a>\n'
                  f'  {watch}'
-                 f'<a href="{ROOT}index.html#h-{esc(slug)}">Speakers and downloads</a> · '
+                 f'<a href="{esc(m["page"])}">Speakers and downloads</a> · '
                  f'<a href="{esc(readme)}">Meeting README</a>')
         recording = f'<p class="actions">\n  {links}\n</p>'
     else:

@@ -1,0 +1,66 @@
+{
+  "slug": "2021-07-28-rabrc",
+  "title": "Public Meeting #9",
+  "body": "Report and Advisory Board Review Commission",
+  "body_kind": "RABRC",
+  "source": "https://www.nyc.gov/site/operations/programs/rabrc.page",
+  "public_record_by": "the NYC Mayor's Office of Operations",
+  "date": "2021-07-28",
+  "start_time_local": "14:00",
+  "timezone": "America/New_York",
+  "location": "an in-person meeting (the meeting page gives no address)",
+  "video": {
+    "duration_hms": "00:28:03",
+    "source_url": "https://s-media.nyc.gov/agencies/operations/rabrc/July-28-2021-Recording.mp4",
+    "internet_archive_url": "",
+    "archive_playable": false
+  },
+  "media": {
+    "audio_opus": {
+      "path": "media/hearing-audio-16k.opus",
+      "format": "Opus audio, 16 kbps mono"
+    },
+    "audio_mp3": {
+      "release_tag": "2021-07-28-rabrc",
+      "release_url": "",
+      "asset_name": "hearing-audio-64k.mp3",
+      "bytes": 13471612,
+      "format": "MP3 audio, 64 kbps mono, 16 kHz",
+      "release_published": false
+    }
+  },
+  "transcription": {
+    "engine": "Deepgram",
+    "model": "nova-3",
+    "diarized": true,
+    "generated": "2026-12-17",
+    "keyterms": "rabrc/2021-07-28/lexicon.txt (22 terms, sources in the file); BetaNYC's organization list not used.",
+    "turn_merge_rule": "Consecutive Deepgram segments merged into one turn when they share a speaker cluster and the gap between them is under 5 seconds.",
+    "runs": "One run (2026-12-17), with the meeting's own keyterm list."
+  },
+  "disclosure": "",
+  "mixed_turns": 6,
+  "naming_sources": "the roll call, the presiding officer's self-introduction, people calling on each other, the seating order seen on one wide camera, and voice clusters",
+  "naming_check": "Speaker names have not been reviewed by BetaNYC staff.",
+  "witness_spelling": "Name spellings follow on-screen name tiles and the City's meeting documents where the transcription heard a name differently. Where those sources disagree, the label follows one of them. Corrections are welcome as GitHub issues.",
+  "known_gaps": [
+    "An in-person meeting filmed by one wide camera with no name labels, so most names rest on the roll call and the seating order: 23 of the 44 turns are low confidence and 10 are Unidentified."
+  ],
+  "stats": {
+    "turns": 44,
+    "speakers": 8,
+    "words": 3610,
+    "duration_sec": 1683.9,
+    "confidence_counts": {
+      "high": 5,
+      "medium": 16,
+      "low": 23
+    },
+    "unidentified_turns": 10,
+    "documents": 1
+  },
+  "license": {
+    "data": "CC-BY-4.0 (BetaNYC's transcripts, labels and exports)",
+    "public_records": "Video, audio and documents are public records posted by the NYC Mayor's Office of Operations."
+  }
+}

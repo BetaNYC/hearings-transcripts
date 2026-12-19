@@ -25,11 +25,12 @@ from pathlib import Path
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bodies  # noqa: E402
 import build_hearing as bh
 
 REPO = Path(__file__).resolve().parent.parent
 SLUG = "2026-10-05-committee-of-the-whole-ai"
-H = REPO / "hearings" / SLUG
+H = REPO / "council" / SLUG
 T = H / "transcript"
 EXPECTED_TURNS = 830
 EPS = 0.002
@@ -144,7 +145,7 @@ class UnitTests(unittest.TestCase):
         hearing.json, speakers.csv, legistar/manifest.csv and documents/manifest.csv, so a change to
         the build that alters a Council hearing's or a board meeting's README fails here."""
         for slug in bh.hearing_slugs():
-            h = REPO / "hearings" / slug
+            h = bh.meeting_dir(slug)
             meta = json.loads((h / "hearing.json").read_text(encoding="utf-8"))
             with open(h / "speakers.csv", encoding="utf-8", newline="") as f:
                 speakers = list(csv.DictReader(f))
@@ -303,7 +304,7 @@ class NotHostedTests(unittest.TestCase):
     SLUG = "2026-09-30-technology-311"
 
     def setUp(self):
-        self.h = REPO / "hearings" / self.SLUG
+        self.h = REPO / "council" / self.SLUG
         self.meta = json.loads((REPO / "scripts" / "meta" / f"{self.SLUG}.json").read_text(encoding="utf-8"))
         self.manifest = bh.read_manifest(self.h)
 
@@ -336,7 +337,7 @@ class NotHostedTests(unittest.TestCase):
 
     def test_other_hearings_have_no_not_hosted_columns(self):
         for slug in ("2026-10-05-committee-of-the-whole-ai", "2026-10-16-technology-ai"):
-            p = REPO / "hearings" / slug / "legistar" / "manifest.csv"
+            p = REPO / "council" / slug / "legistar" / "manifest.csv"
             if p.exists():
                 header = p.read_text(encoding="utf-8").splitlines()[0]
                 self.assertEqual(header, ",".join(bh.MANIFEST_FIELDS), slug)
@@ -349,7 +350,7 @@ class UnpublishedAudioTests(unittest.TestCase):
     def test_pages_say_audio_not_published(self):
         index = (REPO / "index.html").read_text(encoding="utf-8")
         found = 0
-        for hdir in sorted((REPO / "hearings").iterdir()):
+        for _, _, hdir in bodies.meetings(REPO):
             meta = json.loads((hdir / "hearing.json").read_text(encoding="utf-8"))
             rel = meta["media"]["audio_opus"]["path"]
             readme = (hdir / "README.md").read_text(encoding="utf-8")
@@ -360,7 +361,7 @@ class UnpublishedAudioTests(unittest.TestCase):
                 continue
             found += 1
             self.assertFalse(bh.opus_published(meta), hdir.name)
-            self.assertNotIn(f"hearings/{hdir.name}/{rel}", index)
+            self.assertNotIn(f"{hdir.relative_to(REPO).as_posix()}/{rel}", index)
             self.assertIn(bh.OPUS_PENDING_NOTE, readme)
             self.assertIn("not published yet", media)
         if found:
@@ -437,7 +438,7 @@ def parse_menu(page: Path) -> MenuParser:
 
 def site_pages() -> list[Path]:
     return [REPO / "index.html", REPO / "about.html", REPO / "whats-changed.html", REPO / "rabrc" / "index.html",
-            *sorted((REPO / "hearings").rglob("*.html"))]
+            *sorted(p for _, _, d in bodies.meetings(REPO) for p in d.rglob("*.html"))]
 
 
 class AboutAndMenuTests(unittest.TestCase):
@@ -558,7 +559,7 @@ class AboutAndMenuTests(unittest.TestCase):
         self.assertIn("hidden", fs[0])  # shown by the script; without it every row shows
         radios = [a for a in p.find("input") if a.get("name") == "body"]
         slugs = bh.hearing_slugs()
-        kinds = [bh.body_kind(json.loads((REPO / "hearings" / s / "hearing.json").read_text(encoding="utf-8")))
+        kinds = [bh.body_kind(json.loads((bh.meeting_dir(s) / "hearing.json").read_text(encoding="utf-8")))
                  for s in slugs]
         self.assertEqual([r["value"] for r in radios], ["", "Council", "RABRC"])
         self.assertIn("checked", radios[0])
@@ -650,7 +651,7 @@ class FilterInABrowser(unittest.TestCase):
         cls.page = Path(cls.tmp.name) / "index.html"
         cls.page.write_text((REPO / "index.html").read_text(encoding="utf-8").replace("</body>", PROBE + "</body>"),
                             encoding="utf-8")
-        cls.kinds = [bh.body_kind(json.loads((REPO / "hearings" / s / "hearing.json").read_text(encoding="utf-8")))
+        cls.kinds = [bh.body_kind(json.loads((bh.meeting_dir(s) / "hearing.json").read_text(encoding="utf-8")))
                      for s in bh.hearing_slugs()]
 
     @classmethod

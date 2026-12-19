@@ -41,7 +41,7 @@
     "model": "nova-3",
     "diarized": true,
     "generated": "2026-10-19",
-    "keyterms": "hearings/2026-10-16-technology-ai/lexicon.txt (14 terms, sources in the file); BetaNYC's organization list not used.",
+    "keyterms": "council/2026-10-16-technology-ai/lexicon.txt (14 terms, sources in the file); BetaNYC's organization list not used.",
     "turn_merge_rule": "Consecutive Deepgram segments merged into one turn when they share a speaker cluster and the gap between them is under 5 seconds.",
     "runs": "Run 2 is published. Run 1 (2026-10-19) used BetaNYC's organization list, which put a staff name in place of the SpaceX witness's self-introduction; its files are kept outside the repo as *-run1-core-lexicon.*"
   },

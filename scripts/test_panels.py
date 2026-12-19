@@ -16,13 +16,14 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bodies  # noqa: E402
 import build_hearing as bh  # noqa: E402
 import build_panels as bp  # noqa: E402
 import build_wordclouds as bw  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 SLUG = "2026-10-16-technology-ai"
-H = REPO / "hearings" / SLUG
+H = REPO / "council" / SLUG
 PAGE = H / "panels.html"
 EPS = 0.01
 
@@ -191,7 +192,7 @@ class PanelsPage(unittest.TestCase):
         self.assertIn("Times are seconds from the start of the Council's recording", text)
 
     def test_linked_from_index_and_readme(self):
-        self.assertIn(f'href="hearings/{SLUG}/panels.html"', (REPO / "index.html").read_text(encoding="utf-8"))
+        self.assertIn(f'href="council/{SLUG}/panels.html"', (REPO / "index.html").read_text(encoding="utf-8"))
         self.assertIn("[`panels.html`](panels.html)", (H / "README.md").read_text(encoding="utf-8"))
 
     def test_build_is_idempotent(self):
@@ -263,7 +264,7 @@ class Hearing20260930(unittest.TestCase):
     """The 2026-09-30 Committee on Technology 311 hearing (built 2026-11-08)."""
 
     S = "2026-09-30-technology-311"
-    D = REPO / "hearings" / S
+    D = REPO / "council" / S
 
     def rows(self):
         with open(self.D / "transcript" / "turns.csv", encoding="utf-8", newline="") as f:
@@ -380,8 +381,8 @@ class IndexToc(unittest.TestCase):
     def test_index_lists_every_hearing_newest_first(self):
         text = (REPO / "index.html").read_text(encoding="utf-8")
         toc = text.split('<nav aria-labelledby="toc-h"', 1)[1].split("</nav>", 1)[0]
-        hearings = sorted(((json.loads(p.read_text(encoding="utf-8"))["date"], p.parent.name)
-                           for p in (REPO / "hearings").glob("*/hearing.json")), reverse=True)
+        hearings = sorted(((json.loads((d / "hearing.json").read_text(encoding="utf-8"))["date"], slug)
+                           for _, slug, d in bodies.meetings(REPO)), reverse=True)
         self.assertGreaterEqual(len(hearings), 2)
         linked = re.findall(r'<th scope="row"><a href="#h-([^"]+)">', toc)
         self.assertEqual(linked, [slug for _, slug in hearings])
@@ -389,9 +390,9 @@ class IndexToc(unittest.TestCase):
         self.assertEqual(dates, [d for d, _ in hearings])
         for _, slug in hearings:
             self.assertIn(f'id="h-{slug}"', text)
-            self.assertIn(f'href="{bh.repo_blob(f"hearings/{slug}/README.md")}"', toc)
-        self.assertIn(f'href="hearings/{SLUG}/panels.html"', toc)
-        self.assertIn('href="hearings/2026-10-05-committee-of-the-whole-ai/city-qa.html"', toc)
+            self.assertIn(f'href="{bh.repo_blob(bodies.meeting_rel_of(REPO, slug) + "README.md")}"', toc)
+        self.assertIn(f'href="council/{SLUG}/panels.html"', toc)
+        self.assertIn('href="council/2026-10-05-committee-of-the-whole-ai/city-qa.html"', toc)
         self.assertLess(text.index('id="toc-h"'), text.index("<h2>Each hearing and meeting</h2>"))
 
 
@@ -426,7 +427,7 @@ class WordcloudConfigs(unittest.TestCase):
 class Audits20261019(unittest.TestCase):
     """Regression checks for the 2026-10-19 docs audit (M3, M4) and numbers audit (D1-D6)."""
 
-    OCT5 = REPO / "hearings" / "2026-10-05-committee-of-the-whole-ai"
+    OCT5 = REPO / "council" / "2026-10-05-committee-of-the-whole-ai"
 
     def index(self) -> str:
         return (REPO / "index.html").read_text(encoding="utf-8")
