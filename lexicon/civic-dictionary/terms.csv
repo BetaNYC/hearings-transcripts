@@ -85,15 +85,18 @@ Acting Inspector General,title,,greenbook
 Acting President,title,,greenbook
 Acting Vice President of Finance and Administration,title,,greenbook
 "Acting, Deputy Chancellor",title,,greenbook
+Ad Code,legal-citation,,rabrc
 Adam Bradley,state-assembly-member,,nys
 Adam Clayton Powell IV,council-member;state-assembly-member,,council;nys
 Addie Jenne,state-assembly-member,,nys
 Adjudications,division,,greenbook
+Admin Code,legal-citation,,rabrc
 Administration,division,,greenbook
 Administration & Finance,division,,greenbook
 Administration & Planning,division,,greenbook
 Administration and Employee Development,division,,greenbook
 Administration for Children's Services,agency,,agencies;checkbook
+Administrative Code,legal-citation,,rabrc
 Administrative Judge,title,,greenbook
 Administrative Justice Coordinator,title,,agencies
 Administrative Law and Regulatory Litigation,division,,greenbook
@@ -547,6 +550,7 @@ Borough Offices & Borough Chiefs,division,,greenbook
 Borough Offices of the City Clerk,division,,greenbook
 Borough Operations,division,,greenbook
 Borough Park,neighborhood,,neighborhoods
+Borough Pedestrian Safety Action Plans,report,,rabrc
 Borough President - Bronx,agency,,checkbook
 Borough President - Brooklyn,agency,,checkbook
 Borough President - Manhattan,agency,,checkbook
@@ -1020,6 +1024,7 @@ Christopher Marte,council-member,,council
 Christopher Ryan,state-senator,,nys
 CIDI,acronym,Center for Innovation through Data Intelligence,agencies
 CIRS,acronym,Cultural Institutions Retirement System,agencies
+Citizens Union,organization,,rabrc
 City Clerk,agency;title,,checkbook;greenbook
 City Clerk and Clerk of the Council,title,,agencies;greenbook
 City Commission on Human Rights,agency,,agencies
@@ -1168,6 +1173,7 @@ Community Boards,agency,,agencies
 Community Colleges,division,,greenbook
 Community Outreach,division,,greenbook
 Community Preparedness Bureau,division,,greenbook
+Community Services Block Grant,program,,rabrc
 Community Services Block Grant (CSBG) Report,report,,rabrc
 Community Services Board,agency,,agencies
 Compliance,division,,greenbook
@@ -1234,6 +1240,7 @@ Crown Heights (South),neighborhood,,neighborhoods
 Crystal Hudson,council-member,,council
 Crystal Peoples-Stokes,state-assembly-member,,nys
 CSB,acronym,Community Services Board,agencies
+CSBG,acronym,Community Services Block Grant,rabrc
 CSC,acronym,Civil Service Commission,agencies
 CUCF,acronym,City University Construction Fund,agencies
 Cultural Affairs Advisory Commission,agency,,agencies
@@ -2988,6 +2995,7 @@ New York Aquarium,division,,greenbook
 New York Botanical Garden,agency;division,,agencies;greenbook
 New York City Ballet,agency;division,,agencies;greenbook
 New York City Center,agency;division,,agencies;greenbook
+New York City Charter,legal-citation,,rabrc
 New York City Children's Cabinet,agency,,agencies
 New York City College of Technology/CityTech,division,,greenbook
 New York City Comprehensive Wetlands Study and Protection Strategy,report,,rabrc
@@ -3012,6 +3020,7 @@ New York City Public Housing Preservation Trust,agency,,agencies
 New York City Public Schools,agency,,agencies
 "New York City School Bus Umbrella Services, Inc.",agency,,agencies
 New York City School Support Services,agency,,agencies
+New York City Sports Commission,agency,,rabrc
 New York City Sports Commission Report,report,,rabrc
 New York City Summons Part,division,,greenbook
 New York City Tax Appeals Tribunal,division,,greenbook
@@ -3756,6 +3765,7 @@ South Richmond Hill,neighborhood,,neighborhoods
 South Williamsburg,neighborhood,,neighborhoods
 Speaker,title,,agencies;council;greenbook
 Speaker of City Council,title,,greenbook
+Speaker of the City Council,title,,rabrc
 Special Advisor for Agency Projects & Accountability,title,,greenbook
 Special Advisor for Strategic Coordination and Operations to the First Deputy Mayor,title,,greenbook
 Special Advisor to the CEO,title,,greenbook
@@ -4175,6 +4185,8 @@ Vincent J. Gentile,council-member,,council
 Vincent L. Leibell,state-senator,,nys
 Violations Officer,title,,greenbook
 Virginia Maloney,council-member,,council
+Vision Zero,program,,rabrc
+Vision Zero View,program,,rabrc
 Vito Fossella,council-member,,council
 Vito Lopez,state-assembly-member,,nys
 Vivian Cook,state-assembly-member,,nys
