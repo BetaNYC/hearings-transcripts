@@ -103,6 +103,48 @@ class UnitTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             c("Someone", "Mayor")
 
+    def test_categorize_board_roles(self):
+        """Issue #45: City board meetings (RABRC first). Every role form in the RABRC speaker labels."""
+        c = bh.categorize
+        for role in ("RABRC Chair, Mayor's Office of Operations", "RABRC member, City Council",
+                     "RABRC member, Law Department", "RABRC member, OMB", "RABRC member, DoITT",
+                     "RABRC member, OTI", "RABRC member", "RABRC advisory member, DORIS",
+                     "RABRC advisory member, Chief Efficiency Officer"):
+            self.assertEqual(c("A Person", role), "board-member", role)
+        # The City Council's seat on a board is not a Council Member.
+        self.assertNotEqual(c("A Person", "RABRC member, City Council"), "council")
+        self.assertEqual(c("A Person", "Mayor's Office of Operations staff"), "city-official")
+        self.assertEqual(c("A Person", "Witness — Reinvent Albany"), "witness")
+        self.assertEqual(c("Unidentified", "Unidentified"), "unidentified")
+        for role in ("RABRC", "RABRC observer", "RABRC member,", "XYZ member, OMB", "rabrc member, OMB",
+                     "Mayor's Office of Operations"):
+            with self.assertRaises(ValueError, msg=role):
+                c("A Person", role)
+
+    def test_board_member_category_listed_only_when_present(self):
+        """A Council hearing's README category table is unchanged by the board-member category; a
+        board meeting's table lists it with its count."""
+        meta = json.loads((H / "hearing.json").read_text(encoding="utf-8"))
+        with open(H / "speakers.csv", encoding="utf-8", newline="") as f:
+            speakers = list(csv.DictReader(f))
+        manifest = bh.read_manifest(H)
+        council = bh.hearing_readme(meta, meta["stats"], speakers, manifest)
+        self.assertNotIn("`board-member`", council)
+        board = bh.hearing_readme(meta, meta["stats"], speakers + [{"category": "board-member"}], manifest)
+        self.assertIn("| `board-member` | Board member | 1 |", board)
+
+    def test_readmes_rebuild_unchanged(self):
+        """Every published hearing's README is exactly what hearing_readme() writes from its
+        hearing.json, speakers.csv and legistar/manifest.csv, so a change to the build that alters
+        a Council hearing's README fails here."""
+        for slug in bh.hearing_slugs():
+            h = REPO / "hearings" / slug
+            meta = json.loads((h / "hearing.json").read_text(encoding="utf-8"))
+            with open(h / "speakers.csv", encoding="utf-8", newline="") as f:
+                speakers = list(csv.DictReader(f))
+            self.assertEqual(bh.hearing_readme(meta, meta["stats"], speakers, bh.read_manifest(h)),
+                             (h / "README.md").read_text(encoding="utf-8"), slug)
+
     def test_pending_caveats_toggle(self):
         meta = {"video": {"archive_playable": False}, "media": {"audio_mp3": {"release_published": False}}}
         self.assertTrue(bh.archive_note(meta) and bh.release_note(meta))

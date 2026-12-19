@@ -53,6 +53,9 @@ SCRIPT = "build_panels"
 # this adjacent order on a white surface (all checks pass; #1baf7a and #eda100 are under 3:1
 # against white, so every bar has a written row label and every value is in a table).
 CATEGORY_STYLE = [
+    # City board meetings only (never with "council" on one page). Not part of the validated five;
+    # 4.8:1 against white.
+    ("board-member", "Board members", "#c43c84"),
     ("council", "Council Members and the Speaker", "#2359a8"),
     ("ai-company", "AI company", "#eb6834"),
     ("witness", "Other witnesses", "#1baf7a"),
@@ -64,8 +67,9 @@ CATEGORY_STYLE = [
 CAT_LABEL = {k: lab for k, lab, _ in CATEGORY_STYLE}
 CAT_COLOR = {k: col for k, _, col in CATEGORY_STYLE}
 WITNESS_CATS = {"ai-company", "witness", "city-official", "state-or-other-elected"}
-SIDES = [("Council Members", {"council"}), ("Council staff", {"council-staff"}),
-         ("Witnesses", WITNESS_CATS), ("Unidentified", {"unidentified"})]
+# A side with no talk time in a part is not shown, so "Board members" appears only at board meetings.
+SIDES = [("Board members", {"board-member"}), ("Council Members", {"council"}),
+         ("Council staff", {"council-staff"}), ("Witnesses", WITNESS_CATS), ("Unidentified", {"unidentified"})]
 
 DISCLOSURE = ("Names were assigned by AI agents working from these sources, at BetaNYC's direction. "
               "Elected officials were checked against Legistar and NYS Open Legislation. "

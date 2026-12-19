@@ -67,7 +67,7 @@ class PureFunctions(unittest.TestCase):
         st = bp.panel_stats(panel, self.TURNS)
         self.assertEqual([(p["name"], p["turns"], p["seconds"]) for p in st["people"]],
                          [("B", 1, 30.0), ("A", 2, 12.5), ("C", 1, 1.0)])
-        self.assertEqual(st["sides"], {"Council Members": 12.5, "Council staff": 1.0, "Witnesses": 30.0,
+        self.assertEqual(st["sides"], {"Board members": 0.0, "Council Members": 12.5, "Council staff": 1.0, "Witnesses": 30.0,
                                        "Unidentified": 0.0})
         self.assertEqual(st["total"], 43.5)
         self.assertEqual([m["name"] for m in st["unheard"]], ["D"])
@@ -97,6 +97,20 @@ class PureFunctions(unittest.TestCase):
 
     def test_every_build_hearing_category_has_a_color(self):
         self.assertEqual(set(bh.CATEGORIES), set(bp.CAT_COLOR))
+
+    def test_board_members_side_only_at_board_meetings(self):
+        """Issue #45: board members get their own side; a part with none does not show it."""
+        turns = {0: {"i": 0, "start": 0.0, "end": 10.0, "name": "A", "role": "RABRC member, OMB",
+                     "cat": "board-member", "text": "w"},
+                 1: {"i": 1, "start": 11.0, "end": 15.0, "name": "B", "role": "Mayor's Office of Operations staff",
+                     "cat": "city-official", "text": "w"}}
+        panel = {"panel_id": "a", "title": "A", "start_hms": "00:00:00", "end_hms": "00:00:15",
+                 "turn_ids": [0, 1], "members": []}
+        st = bp.panel_stats(panel, turns)
+        self.assertEqual(st["sides"]["Board members"], 10.0)
+        self.assertIn("Board members 0:10", bp.panel_section(0, panel, st))
+        st = bp.panel_stats({**panel, "turn_ids": [1]}, turns)
+        self.assertNotIn("Board members", bp.panel_section(0, {**panel, "turn_ids": [1]}, st))
 
     def test_check_panels_rejects_bad_files(self):
         ok = [{"panel_id": "a", "title": "A", "start_hms": "00:00:00", "end_hms": "00:01:00", "turn_ids": [0, 1],
