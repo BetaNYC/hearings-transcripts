@@ -109,19 +109,22 @@ class Records(unittest.TestCase):
             self.assertTrue(all(isinstance(v, str) for v in r["meta"].values()))
             self.assertNotIn(str(REPO), json.dumps(r))  # no machine paths in the published index
 
-    def test_engine_files_compare_unzipped(self):
-        """A Mac and a Linux build of Pagefind 1.3.0 write the same engine with a different gzip header."""
-        import gzip
+    def test_engine_files_need_only_exist(self):
+        """Pagefind's Mac and Linux binaries ship different bytes for the same version's engine
+        (wasm.*.pagefind), so the check asks only that both sides have it; every other file must match."""
         with tempfile.TemporaryDirectory() as tmp:
-            a, b = Path(tmp) / "a" / "wasm.en.pagefind", Path(tmp) / "b" / "wasm.en.pagefind"
-            a.parent.mkdir()
-            b.parent.mkdir()
-            a.write_bytes(gzip.compress(b"engine", mtime=1))
-            b.write_bytes(gzip.compress(b"engine", mtime=2))
-            self.assertNotEqual(a.read_bytes(), b.read_bytes())
-            self.assertEqual(bs.tree_diff(a.parent, b.parent), [])
-            b.write_bytes(gzip.compress(b"other", mtime=2))
-            self.assertEqual(bs.tree_diff(a.parent, b.parent), ["changed: wasm.en.pagefind"])
+            a, b = Path(tmp) / "a", Path(tmp) / "b"
+            a.mkdir()
+            b.mkdir()
+            (a / "wasm.en.pagefind").write_bytes(b"mac engine")
+            (b / "wasm.en.pagefind").write_bytes(b"linux engine")
+            (a / "pagefind-entry.json").write_text("{}")
+            (b / "pagefind-entry.json").write_text("{}")
+            self.assertEqual(bs.tree_diff(a, b), [])
+            (b / "pagefind-entry.json").write_text('{"x":1}')
+            self.assertEqual(bs.tree_diff(a, b), ["changed: pagefind-entry.json"])
+            (b / "wasm.en.pagefind").unlink()
+            self.assertIn("wasm.en.pagefind", " ".join(bs.tree_diff(a, b)))
 
     def test_hrefs_from_the_root(self):
         body = {"slug": "rabrc"}

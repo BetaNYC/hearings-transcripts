@@ -536,9 +536,10 @@ per meeting (name, date, time, place, committee, document names), per document (
 `rabrc/reports-reviewed.csv`). `pagefind_index.mjs` hands them to Pagefind's Node API as custom
 records. Each body gets its own index, `pagefind/<body slug>/`: Pagefind 1.3.0 writes filter files
 in a different order on each run, so one index with a body filter could not be checked for
-staleness, while an index without filters is the same bytes every time. `--check` compares Pagefind's engine files
-(`wasm.*.pagefind`) unzipped: each platform's Pagefind binary gzips the same engine with its own
-build time in the header, so a Mac build and CI's Linux build differ only there. Only the files the search
+staleness, while an index without filters is the same bytes every time. `--check` compares every file byte for byte
+except Pagefind's engine files (`wasm.*.pagefind`), which it only requires to exist: each platform's
+Pagefind binary (Mac, CI's Linux) ships its own build of the same version's engine, and the bytes
+differ even unzipped. The pinned version in `scripts/package.json` decides the engine. Only the files the search
 page reads are kept (not Pagefind's ready-made UI).
 
 `search.html` (also written by `build_hearing.py --index-only`) runs `assets/search.js`: it reads

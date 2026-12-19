@@ -38,7 +38,6 @@ from __future__ import annotations
 import argparse
 import csv
 import filecmp
-import gzip
 import html
 import json
 import shutil
@@ -296,17 +295,13 @@ def tree_diff(a: Path, b: Path) -> list[str]:
 
 
 def same_file(a: Path, b: Path) -> bool:
-    """Same bytes; for Pagefind's engine files (wasm.*.pagefind), the same bytes once unzipped. Each
-    platform's Pagefind binary carries its own gzip copy of the engine, whose header holds that
-    binary's build time, so a Mac and a Linux build of the same version differ only there."""
+    """Same bytes, except for Pagefind's engine files (wasm.*.pagefind). Those are the search engine
+    itself, not our data: each platform's Pagefind binary (Mac, Linux) ships its own build of the same
+    version's engine, and even unzipped the bytes differ. The pinned version in scripts/package.json
+    decides the engine, so for those files it is enough that both sides have them."""
     if filecmp.cmp(a, b, shallow=False):
         return True
-    if a.suffix == ".pagefind" and a.name.startswith("wasm."):
-        try:
-            return gzip.decompress(a.read_bytes()) == gzip.decompress(b.read_bytes())
-        except OSError:
-            return False
-    return False
+    return a.suffix == ".pagefind" and a.name.startswith("wasm.")
 
 
 def index_size(d: Path) -> tuple[int, int]:

@@ -690,10 +690,17 @@ class SearchInABrowser(unittest.TestCase):
         profile = Path(self.tmp.name) / "profile"
         cmd = [headless_browser(), "--headless", "--disable-gpu", "--no-sandbox", f"--user-data-dir={profile}",
                "--virtual-time-budget=60000", "--dump-dom", self.base + self.page + query]
-        out = subprocess.run(cmd, capture_output=True, text=True, timeout=180, check=False).stdout
-        m = re.search(r'<pre id="probe">(.*?)</pre>', out, re.DOTALL)
-        self.assertIsNotNone(m, f"the page did not run: {out[:300]!r}")
-        return json.loads(html.unescape(m.group(1)))
+        # Chrome's virtual time can run out while the search engine is still compiling on a slow CI
+        # machine, leaving the page at "Searching…". Try up to three times before failing.
+        r: dict = {}
+        for _ in range(3):
+            out = subprocess.run(cmd, capture_output=True, text=True, timeout=180, check=False).stdout
+            m = re.search(r'<pre id="probe">(.*?)</pre>', out, re.DOTALL)
+            self.assertIsNotNone(m, f"the page did not run: {out[:300]!r}")
+            r = json.loads(html.unescape(m.group(1)))
+            if not r.get("status", "").startswith("Searching"):
+                break
+        return r
 
     def test_no_query_says_what_to_do(self):
         r = self.run_page("")
