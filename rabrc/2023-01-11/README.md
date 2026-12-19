@@ -1,6 +1,6 @@
-# Report and Advisory Board Review Commission: Public Meeting #13
+# Report and Advisory Board Review Commission, January 11, 2023: Public Meeting #13
 
-**January 11, 2023**, 1:00 pm, an online video call. Meeting page:
+**January 11, 2023**, 1:00 pm to 2:00 pm, an online video call. Meeting page:
 [www.nyc.gov](https://www.nyc.gov/site/operations/programs/rabrc.page). Video length 00:25:07.
 
 - Watch: the Internet Archive copy has not been uploaded yet.
@@ -27,7 +27,7 @@ quoting anyone.
 | `lexicon.txt` | The keyterms sent to Deepgram for this meeting, with their sources |
 
 Times are seconds from the start of the recording (00:00:00 is the first frame,
-not 1:00 PM).
+not 1:00 pm).
 
 ## Counts
 

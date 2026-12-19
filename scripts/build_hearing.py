@@ -60,6 +60,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bodies  # noqa: E402
+import names  # noqa: E402
 from feedback import (  # noqa: E402
     CORRECTIONS_EMAIL,
     ISSUES_NEW,
@@ -427,9 +428,22 @@ def clock_12h(hhmm: str) -> str:
     return f"{(h % 12) or 12}:{m:02d} {'AM' if h < 12 else 'PM'}"
 
 
-def clock(hhmm: str) -> str:
-    """'14:00' -> '2:00 pm' (BetaNYC's style on the pages: lower case, no periods)."""
-    return clock_12h(hhmm).replace("AM", "am").replace("PM", "pm")
+clock = names.clock  # '14:00' -> '2:00 pm', the pages' style
+meeting_name = names.meeting_name_of  # how the pages name a meeting (scripts/names.py)
+
+
+def time_place(meta: dict) -> str:
+    """'1:00 pm to 2:00 pm, an online video call': the start, the scheduled end when the meta has one
+    (end_time_local, from the City's page), and the place."""
+    return names.when("", meta["start_time_local"], meta.get("end_time_local", ""), meta["location"])
+
+
+def readme_heading(meta: dict) -> str:
+    """A meeting README's title: "<body>: <Legistar title>" for a Council hearing, "<body>, <name>" for
+    another body (the name starts with the date)."""
+    if is_council(meta):
+        return f"{meta['body']}: {meta['title']}"
+    return f"{meta['body']}, {meeting_name(meta)}"
 
 
 def context_md(meta: dict) -> str:
@@ -1077,9 +1091,9 @@ def hearing_readme(meta: dict, stats: dict, speakers: list[dict], manifest: list
     else:  # a board meeting
         unid_line = (f"{unid} turn{' is' if unid == 1 else 's are'} labeled Unidentified: remarks whose speaker\n"
                      "  neither the recording nor the meeting's documents show.")
-    return f"""# {meta['body']}: {meta['title']}
+    return f"""# {readme_heading(meta)}
 
-**{long_date(meta['date'])}**, {clock(meta['start_time_local'])}, {meta['location']}. {where_md(meta)} Video length {meta['video']['duration_hms']}.
+**{long_date(meta['date'])}**, {time_place(meta)}. {where_md(meta)} Video length {meta['video']['duration_hms']}.
 
 {archive_md(meta)}
 {video_source_md(meta)}{board_page_md(meta)}
@@ -1099,7 +1113,7 @@ def hearing_readme(meta: dict, stats: dict, speakers: list[dict], manifest: list
 {legistar_row}| `media/` | {'16 kbps Opus audio, and pointers' if opus_published(meta) else 'Pointers'} to the video and the full-quality MP3{'' if opus_published(meta) else ' (the 16 kbps Opus audio is not published yet)'} |
 {panels_file_rows(meta['slug'])}{lexicon_file_row(meta['slug'], meta)}
 Times are seconds from the start of {recording_of(meta)} (00:00:00 is the first frame,
-not {clock_12h(meta['start_time_local'])}).
+not {clock(meta['start_time_local'])}).
 
 {bills_md(meta)}{context_md(meta)}## Counts
 
@@ -1136,7 +1150,7 @@ def media_readme(meta: dict) -> str:
         video_row = f"| Video (Council source) | {meta['video']['council_source_url']} |\n"
     else:
         video_row = f"| Video (source) | {video_source_url(meta)} |\n" if video_source_url(meta) else ""
-    return f"""# Media: {meta['title']} ({meta['date']})
+    return f"""# Media: {meta['title'] + ' (' + meta['date'] + ')' if is_council(meta) else meeting_name(meta)}
 
 The video and audio are a public record {record_verb(meta)} by {public_record_by(meta)}. BetaNYC's
 license does not cover them.
@@ -1470,9 +1484,9 @@ def hearing_card(slug: str) -> str:
     return f"""
 <article class="meeting" aria-labelledby="h-{slug}">
   <p class="crumbs"><a href="{root}index.html">Home</a> › <a href="{esc(root + board_page(meta)[0])}">{esc(body(meta)['short_name'])}</a></p>
-  <h1 id="h-{slug}">{esc(meta['title'])}</h1>
+  <h1 id="h-{slug}">{esc(meeting_name(meta))}</h1>
   <p class="sub">{esc(meta['body'])}</p>
-  <p class="facts"><strong>{esc(long_date(meta['date']))}</strong>, {esc(clock(meta['start_time_local']))}, {esc(meta['location'])}.
+  <p class="facts"><strong>{esc(long_date(meta['date']))}</strong>, {esc(time_place(meta))}.
     Duration {esc(meta['video']['duration_hms'])}. {st['turns']} speaker turns, {st['speakers']} speakers.</p>
   <p class="actions">
     {watch}
@@ -1516,10 +1530,10 @@ def more_pages(slug: str) -> str:
 
 
 def kind_label(d: dict, sep: str) -> str:
-    """A document's kind for its list item ("Deck" + sep), or "" when its title already ends with it
-    ("December 13, 2024 Recording" is not followed by "Recording")."""
+    """A document's kind for its list item ("Deck" + sep), or "" when its title already says it
+    ("December 13, 2024 Recording" is not followed by "Recording", nor "Testimony from DSS" by "Testimony")."""
     kind = d["kind"][:1].upper() + d["kind"][1:]
-    return "" if d["title"].lower().endswith(d["kind"].lower()) else esc(kind) + sep
+    return "" if d["kind"].lower() in d["title"].lower() else esc(kind) + sep
 
 
 def documents_details(p: str, documents: list[dict]) -> str:
@@ -1553,10 +1567,7 @@ def hearing_slugs() -> list[str]:
     return [slug for _, slug in sorted(found, reverse=True)]
 
 
-def long_date(iso: str) -> str:
-    """'2024-12-13' -> 'December 13, 2024'."""
-    d = time.strptime(iso, "%Y-%m-%d")
-    return f"{time.strftime('%B', d)} {d.tm_mday}, {d.tm_year}"
+long_date = names.long_date  # '2024-12-13' -> 'December 13, 2024'
 
 
 def plural(n: int, noun: str) -> str:
@@ -1576,11 +1587,18 @@ def body_section(b: dict, slugs: list[str]) -> str:
         span = (f"from {long_date(dates[0])} to {long_date(dates[-1])}" if len(dates) > 1
                 else f"on {long_date(dates[0])}")
         facts = f"{plural(len(metas), b['meeting_noun'])} transcribed here, {span}."
-        items = "".join(f'<li><a href="{esc(meeting_rel(m["slug"]))}index.html">{esc(m["title"])}</a> '
-                        f'<span class="meta">{esc(long_date(m["date"]))}</span></li>' for m in metas[:LATEST])
-        latest = f'<h3>Newest</h3>\n  <ul class="links">{items}</ul>'
     else:
-        facts, latest = f"No {b['meeting_noun']}s transcribed yet.", ""
+        facts = f"No {b['meeting_noun']}s transcribed yet."
+    # The newest few of every meeting on the body's page, with or without a transcript (a meeting with
+    # none links to its entry on the body's page). A Council title has no date, so the date follows it.
+    import build_bodies  # noqa: PLC0415 (build_bodies imports this module)
+    rows = build_bodies.all_meetings(b)[:LATEST]
+    items = "".join(
+        f'<li><a href="{esc(meeting_rel(m["slug"]) + "index.html" if m.get("slug") else page + "#" + m["anchor"])}">'
+        f'{esc(m["name"])}</a>'
+        + (f' <span class="meta">{esc(long_date(m["date"]))}</span>' if b["kind"] == names.COUNCIL_BODY_KIND else "")
+        + "</li>" for m in rows)
+    latest = f'<h3>Newest</h3>\n  <ul class="links">{items}</ul>' if rows else ""
     return f"""<section class="card body" aria-labelledby="b-{esc(b['slug'])}">
   <h2 id="b-{esc(b['slug'])}"><a href="{esc(page)}">{esc(b['name'])}</a></h2>
   <p>{esc(b['description'])}</p>
@@ -1893,15 +1911,28 @@ section.body h3 { font-size:18px; margin:16px 0 4px; }
 """
 
 
+def page_title(meta: dict) -> str:
+    """A meeting page's <title>. A Council hearing's Legistar title has no date, so the date follows it;
+    another body's name starts with its date."""
+    if is_council(meta):
+        return f"{esc(meta['title'])} · {esc(long_date(meta['date']))} · {esc(body(meta)['short_name'])} · BetaNYC"
+    return f"{esc(meeting_name(meta))} · {esc(body(meta)['short_name'])} · BetaNYC"
+
+
+def page_description(meta: dict) -> str:
+    if is_council(meta):
+        return (f"Transcript, speaker data and documents for the {esc(long_date(meta['date']))} "
+                f"{esc(meta['body'])} {noun(meta)}: {esc(meta['title'])}.")
+    return f"Transcript, speaker data and documents for the {esc(meta['body'])} {noun(meta)} of {esc(meeting_name(meta))}."
+
+
 def build_meeting_page(slug: str) -> None:
     """A meeting's own page, <body>/<meeting>/index.html: its speakers, downloads and documents."""
     hdir = meeting_dir(slug)
     meta = read_json(hdir / "hearing.json")
     rel = meeting_rel(slug)
     page = site_page(file=rel + "index.html",
-                     title=f"{esc(meta['title'])} · {esc(long_date(meta['date']))} · {esc(body(meta)['short_name'])} · BetaNYC",
-                     description=f"Transcript, speaker data and documents for the {esc(long_date(meta['date']))} "
-                                 f"{esc(meta['body'])} {noun(meta)}: {esc(meta['title'])}.",
+                     title=page_title(meta), description=page_description(meta),
                      body=hearing_card(slug), extra_style=MEETING_CSS, hearing=meta)
     write_text(hdir / "index.html", page)
 

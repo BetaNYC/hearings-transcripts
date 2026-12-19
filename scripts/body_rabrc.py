@@ -6,8 +6,8 @@ the page and its one list of meetings, and calls the functions below.
 Python 3.11 to 3.14, standard library only. No network access.
 
 Reads, besides what build_bodies.py reads:
-  scripts/meta/rabrc-page.json   (the RABRC's page_config) source, source_copied, charter_url,
-                                 not_yet_added, and the meetings with no transcript
+  scripts/meta/rabrc-page.json   (the RABRC's page_config) source, source_copied, charter_url, and
+                                 the meetings with no transcript
   rabrc/reports-reviewed.csv     the reports the commission reviewed, one row per report per meeting
 
 The page says plainly that the speaker names on the transcripts and the reports table were made by
@@ -18,11 +18,13 @@ from __future__ import annotations
 
 import csv
 import sys
+import time
 from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_hearing as bh  # noqa: E402
+import names  # noqa: E402
 from site_menu import to_top  # noqa: E402
 
 REPORT_FIELDS = ["meeting_date", "report", "legal_citation", "agency", "proposal", "outcome", "source_pdf",
@@ -32,11 +34,24 @@ esc = bh.esc
 long_date = bh.long_date
 
 TITLE = "Report and Advisory Board Review Commission (RABRC)"
-DESCRIPTION = ("Past public meetings of NYC's Report and Advisory Board Review Commission (Charter § 1113), "
-               "from 2012 to 2024: recordings, transcripts, documents and the reports it reviewed.")
+
+
+def years(meetings: list[dict]) -> tuple[str, str]:
+    ys = sorted(m["date"][:4] for m in meetings)
+    return ys[0], ys[-1]
+
+
+def description(ctx: dict) -> str:
+    first, last = years(ctx["meetings"])
+    return (f"Public meetings of NYC's Report and Advisory Board Review Commission (Charter § 1113), from {first} to "
+            f"{last}: recordings, transcripts, documents and the reports it reviewed.")
+
+
 STYLE = """
 table.reports { min-width:860px; }
 table.reports thead th { background:var(--bg-blue); }
+.latest { max-width:750px; margin:16px 0; }
+.latest h2 { margin-top:0; }
 """
 
 
@@ -79,10 +94,10 @@ def reports_html(reports: list[dict], titles: dict[str, str], links: dict[str, s
                         f"<td>{esc(r['proposal'])}</td><td>{esc(r['outcome'])}</td>"
                         f"<td>{'; '.join(sources)} <span class=\"meta\">(p. {esc(r['source_page'])})</span></td>"
                         f"<td class=\"nowrap\">{esc(r['video_timestamp'])}</td></tr>")
-        label = f"{long_date(day)}, {titles.get(day, 'meeting')}"
+        label = titles.get(day) or long_date(day)
         parts.append(f"""<details>
   <summary>{esc(label)} ({len(rows)} report{'' if len(rows) == 1 else 's'})</summary>
-  <div class="tablewrap"><table class="reports"><caption class="vh">Reports reviewed at the {esc(label)}</caption>
+  <div class="tablewrap"><table class="reports"><caption class="vh">Reports reviewed: {esc(label)}</caption>
   <thead><tr><th scope="col">Report</th><th scope="col">Legal citation</th><th scope="col">Agency</th><th scope="col">Proposal</th><th scope="col">Outcome</th><th scope="col">Source (PDF page)</th><th scope="col">In the recording</th></tr></thead>
   <tbody>{''.join(body)}</tbody></table></div>
 </details>""")
@@ -129,7 +144,7 @@ REPORT_CAVEATS = [
     "Each row is one report named in a meeting&rsquo;s documents, so a report taken up at more than one meeting has more than one row.",
     "<strong>Proposal</strong> is what the documents propose for the report: <code>waive</code>, <code>keep</code>, <code>modify</code> (change it, for example to report less often), or <code>other</code> (named for discussion or as an example). <strong>Outcome</strong> says whether the commission voted on it at that meeting, and the vote when the documents give one.",
     "Page numbers are pages of the PDF. <strong>In the recording</strong> is the first time the meeting&rsquo;s recording takes up the report. AI assistants found these times in the transcript, and no one has checked them.",
-    "The June 6 and November 15, 2018 meetings, the 2018 and 2019 public hearings, the January 27, 2021 hearing, and the May 19, 2021 and June 15, 2023 meetings have no rows: their documents name no report, or none were posted.",
+    "The June 6 and November 15, 2018 meetings, the 2018 and 2019 public hearings, the January 27, 2021 hearing, the May 19, 2021 and June 15, 2023 meetings, and Public Meeting #16 (December 18, 2026) have no rows: their documents name no report, or none were posted.",
     "In August and September 2018 the commission listed reports &ldquo;for discussion&rdquo;. Only the Department of Education class-size item proposes a change, so it is <code>modify</code>; the rest are <code>other</code>. Two August 2018 rows are examples of a score card, not reports under review.",
     "The August 2018 deck contradicts itself on the local law behind three Sports Commission reports. The table follows the deck&rsquo;s table.",
     "March 2022 rows: every agency submission is <code>waive</code>, because the agency asked for a waiver. The deck lists 56 candidates and says 9 more were not recommended without naming them; the July 2022 deck says 62 candidates.",
@@ -145,17 +160,38 @@ REPORT_CAVEATS = [
 def lede(ctx: dict) -> str:
     config, meetings = ctx["config"], ctx["meetings"]
     n_transcribed = sum(bool(m.get("slug")) for m in meetings)
+    first, last = years(meetings)
     # Recordings are counted once, above; "documents" are the rest (agendas, decks, minutes...).
     n_docs = sum(d["kind"] != "recording" for m in meetings for _, d in m["documents"])
-    years = sorted(m["date"][:4] for m in meetings)
-    not_yet = f" {esc(config['not_yet_added'])}" if config.get("not_yet_added") else ""
     source = esc(config["source"])
-    return f"""<p class="lede">Every past public meeting of the City&rsquo;s Report and Advisory Board Review Commission (RABRC) listed on <a href="{source}">its page on nyc.gov</a> (copied on {long_date(config['source_copied'])}): {len(meetings)} meetings from {years[0]} to {years[-1]}, with the City&rsquo;s recordings, our transcripts of the {n_transcribed} whose recordings the City posted, and {n_docs} documents. The recordings and documents are public records posted by the NYC Mayor&rsquo;s Office of Operations; the testimony was written by the agencies and organizations named on it.{not_yet}</p>
+    return f"""<p class="lede">Every public meeting of the City&rsquo;s Report and Advisory Board Review Commission (RABRC) listed on <a href="{source}">its page on nyc.gov</a> (copied on {long_date(config['source_copied'])}): {len(meetings)} meetings from {first} to {last}, with the City&rsquo;s recordings, our transcripts of the {n_transcribed} whose recordings the City posted, and {n_docs} documents. The recordings and documents are public records posted by the NYC Mayor&rsquo;s Office of Operations; the testimony was written by the agencies and organizations named on it.</p>
 <p class="lede">The commission is a City body chaired by the director of the Mayor&rsquo;s Office of Operations. It is not a Council committee, though the Council has seats on it.</p>"""
 
 
+def latest_box(m: dict) -> str:
+    """The newest meeting, near the top of the page: its name, then its date and time and its place on
+    lines of their own. "Latest", not "upcoming": a static page would go stale the day after."""
+    day = time.strptime(m["date"], "%Y-%m-%d") if len(m["date"]) == 10 else None
+    date_line = (time.strftime("%A", day) + ", " if day else "") + names.when(
+        m.get("date_label") or names.long_date(m["date"]), m.get("time", ""), m.get("end", ""))
+    place = m.get("place_lines") or [p for p in (m.get("place"),) if p]
+    lines = "<br>".join(esc(x) for x in [date_line, *place])
+    status = (f'<p><a href="{esc(m["page"])}">Transcript, speakers and documents</a></p>' if m.get("slug")
+              else f'<p class="meta">{esc(m["recording"])}</p>')
+    disclosure = f'<p>{esc(m["disclosure"])}</p>' if m.get("disclosure") else ""
+    return f"""<section class="card latest" aria-labelledby="latest-h">
+<h2 id="latest-h">Latest meeting</h2>
+<p><strong><a href="#{esc(m['anchor'])}">{esc(m['name'])}</a></strong></p>
+<p>{lines}</p>
+{status}
+{disclosure}
+{to_top()}
+</section>"""
+
+
 def intro(ctx: dict) -> str:
-    return f"""<ul class="lede links">
+    return f"""{latest_box(ctx["meetings"][0])}
+<ul class="lede links">
 <li><a href="#what">What the commission does</a></li>
 <li><a href="#meetings">Every meeting on this site, newest first</a></li>
 <li><a href="#reports">Reports the commission reviewed</a></li>
@@ -174,7 +210,7 @@ def meetings_note(ctx: dict) -> str:
 def documents(ctx: dict) -> str:
     meetings = ctx["meetings"]
     reports = read_reports()
-    titles = {m["date"]: m["title"] for m in meetings}
+    titles = {m["date"]: m["name"] for m in meetings}
     missing = sorted({r["meeting_date"] for r in reports} - set(titles))
     if missing:
         bh.die(f"{reports_path().name} has rows for {', '.join(missing)}, which is no meeting on the page")

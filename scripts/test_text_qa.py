@@ -86,11 +86,14 @@ class MeetingPages(unittest.TestCase):
         """Should-fix 17 and nit 22."""
         for meta, page in meeting_pages():
             text = page.read_text(encoding="utf-8")
-            when = f"<strong>{bh.long_date(meta['date'])}</strong>, {bh.clock(meta['start_time_local'])}, "
+            end = f" to {bh.clock(meta['end_time_local'])}" if meta.get("end_time_local") else ""
+            when = f"<strong>{bh.long_date(meta['date'])}</strong>, {bh.clock(meta['start_time_local'])}{end}, "
             self.assertIn(when, text, meta["slug"])
-            self.assertIn(f" · {bh.long_date(meta['date'])} · ", text.split("</title>")[0], meta["slug"])
+            # A Council title has no date, so the date follows it; another body's name starts with it (#70).
+            self.assertIn(f"{bh.long_date(meta['date'])} · " if bh.is_council(meta) else f"<title>{bh.long_date(meta['date'])}: ",
+                          text.split("</title>")[0], meta["slug"])
             readme = (page.parent / "README.md").read_text(encoding="utf-8")
-            self.assertIn(f"**{bh.long_date(meta['date'])}**, {bh.clock(meta['start_time_local'])}, ", readme)
+            self.assertIn(f"**{bh.long_date(meta['date'])}**, {bh.clock(meta['start_time_local'])}{end}, ", readme)
         self.assertEqual(bh.clock("13:00"), "1:00 pm")
         self.assertEqual(bh.clock("09:00"), "9:00 am")
 
@@ -195,7 +198,8 @@ class Counts(unittest.TestCase):
         self.assertIsNotNone(m)
         self.assertEqual(int(m.group(2)), n)
         self.assertEqual(n, 35)
-        self.assertIn('content="Past public meetings of NYC', text)
+        self.assertIn('content="Public meetings of NYC\'s Report and Advisory Board Review Commission (Charter § 1113), '
+                      'from 2012 to 2026', text)
 
 
 if __name__ == "__main__":

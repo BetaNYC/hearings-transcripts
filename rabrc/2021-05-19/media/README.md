@@ -1,4 +1,4 @@
-# Media: Public Meeting #8 (2021-05-19)
+# Media: May 19, 2021: Public Meeting #8
 
 The video and audio are a public record posted by the NYC Mayor's Office of Operations. BetaNYC's
 license does not cover them.

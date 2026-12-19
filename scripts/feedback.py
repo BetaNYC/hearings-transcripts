@@ -20,6 +20,8 @@ from __future__ import annotations
 import html
 import urllib.parse
 
+import names
+
 GITHUB_REPO = "https://github.com/BetaNYC/hearings-transcripts"
 # The site's one name: header, page titles, footer, forwarding and not-found pages, and the short
 # citation (site_menu.py). README.md's heading and CITATION.cff's title must match it
@@ -60,7 +62,9 @@ def whats_changed_link(root: str) -> str:
 def hearing_label(hearing: dict | None) -> str:
     if not hearing:
         return ""
-    return f"{hearing['date']}, {hearing['body']}: {hearing['title']}"
+    if (hearing.get("body_kind") or names.COUNCIL_BODY_KIND) == names.COUNCIL_BODY_KIND:
+        return f"{hearing['date']}, {hearing['body']}: {hearing['title']}"
+    return f"{hearing['body']}, {names.meeting_name_of(hearing)}"  # the name starts with the date
 
 
 def issue_url(page_rel: str, hearing: dict | None) -> str:
@@ -79,8 +83,12 @@ def email_url(page_rel: str, hearing: dict | None) -> str:
     """mailto: link to lab@beta.nyc (RFC 6068: subject and body as percent-encoded query
     parameters). The subject names the hearing when there is one; the body asks for the
     timestamp and what is wrong."""
-    subject = (f"Correction: {hearing['title']} ({hearing['date']})" if hearing
-               else "Correction: hearing and meeting transcripts")
+    if not hearing:
+        subject = "Correction: hearing and meeting transcripts"
+    elif (hearing.get("body_kind") or names.COUNCIL_BODY_KIND) == names.COUNCIL_BODY_KIND:
+        subject = f"Correction: {hearing['title']} ({hearing['date']})"
+    else:
+        subject = f"Correction: {names.meeting_name_of(hearing)} ({hearing['body_kind']})"
     body = (f"Page: {SITE + page_rel}\n"
             + (f"Hearing or meeting: {hearing_label(hearing)}\n" if hearing else "Hearing or meeting: \n")
             + "Time in the video (for example 01:23:45): \nWhat is wrong, and what it should say: \n")

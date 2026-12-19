@@ -33,15 +33,15 @@ link to any other file in an old folder).
 | 2026-04-29 | NYC Council Committee on Women and Gender Equity, jointly with the Committee on Technology | Oversight - Protections against harassment in digital and physical spaces for women and gender expansive people | [`council/2026-04-29-technology-protections-against-harassment-digital/`](council/2026-04-29-technology-protections-against-harassment-digital/) |
 | 2026-03-18 | NYC Council Committee on Technology | Preliminary Budget Hearing - Technology | [`council/2026-03-18-technology-preliminary-budget-hearing-technology/`](council/2026-03-18-technology-preliminary-budget-hearing-technology/) |
 | 2026-03-02 | NYC Council Committee on Technology | Oversight - Facial Recognition Technology and the Collection of Biometric Data | [`council/2026-03-02-technology-facial-recognition-technology-collection/`](council/2026-03-02-technology-facial-recognition-technology-collection/) |
-| 2024-12-13 | Report and Advisory Board Review Commission (RABRC) | Public Meeting #15 | [`rabrc/2024-12-13/`](rabrc/2024-12-13/) |
-| 2023-06-15 | Report and Advisory Board Review Commission (RABRC) | Public Meeting #14 | [`rabrc/2023-06-15/`](rabrc/2023-06-15/) |
-| 2023-01-11 | Report and Advisory Board Review Commission (RABRC) | Public Meeting #13 | [`rabrc/2023-01-11/`](rabrc/2023-01-11/) |
-| 2022-07-13 | Report and Advisory Board Review Commission (RABRC) | Public Meeting #11 | [`rabrc/2022-07-13/`](rabrc/2022-07-13/) |
-| 2022-03-31 | Report and Advisory Board Review Commission (RABRC) | Public Meeting #10 | [`rabrc/2022-03-31/`](rabrc/2022-03-31/) |
-| 2021-12-10 | Report and Advisory Board Review Commission (RABRC) | 2021 Public Hearing | [`rabrc/2021-12-10/`](rabrc/2021-12-10/) |
-| 2021-07-28 | Report and Advisory Board Review Commission (RABRC) | Public Meeting #9 | [`rabrc/2021-07-28/`](rabrc/2021-07-28/) |
-| 2021-05-19 | Report and Advisory Board Review Commission (RABRC) | Public Meeting #8 | [`rabrc/2021-05-19/`](rabrc/2021-05-19/) |
-| 2021-01-27 | Report and Advisory Board Review Commission (RABRC) | 2020 Public Hearing | [`rabrc/2021-01-27/`](rabrc/2021-01-27/) |
+| 2024-12-13 | Report and Advisory Board Review Commission (RABRC) | December 13, 2024: Public Meeting #15 | [`rabrc/2024-12-13/`](rabrc/2024-12-13/) |
+| 2023-06-15 | Report and Advisory Board Review Commission (RABRC) | June 15, 2023: Public Meeting #14 | [`rabrc/2023-06-15/`](rabrc/2023-06-15/) |
+| 2023-01-11 | Report and Advisory Board Review Commission (RABRC) | January 11, 2023: Public Meeting #13 | [`rabrc/2023-01-11/`](rabrc/2023-01-11/) |
+| 2022-07-13 | Report and Advisory Board Review Commission (RABRC) | July 13, 2022: Public Meeting #11 | [`rabrc/2022-07-13/`](rabrc/2022-07-13/) |
+| 2022-03-31 | Report and Advisory Board Review Commission (RABRC) | March 31, 2022: Public Meeting #10 | [`rabrc/2022-03-31/`](rabrc/2022-03-31/) |
+| 2021-12-10 | Report and Advisory Board Review Commission (RABRC) | December 10, 2021: Public Hearing | [`rabrc/2021-12-10/`](rabrc/2021-12-10/) |
+| 2021-07-28 | Report and Advisory Board Review Commission (RABRC) | July 28, 2021: Public Meeting #9 | [`rabrc/2021-07-28/`](rabrc/2021-07-28/) |
+| 2021-05-19 | Report and Advisory Board Review Commission (RABRC) | May 19, 2021: Public Meeting #8 | [`rabrc/2021-05-19/`](rabrc/2021-05-19/) |
+| 2021-01-27 | Report and Advisory Board Review Commission (RABRC) | January 27, 2021: 2020 Public Hearing | [`rabrc/2021-01-27/`](rabrc/2021-01-27/) |
 
 The RABRC rows are public meetings of the City's Report and Advisory Board Review Commission
 (NYC Charter § 1113), from the commission's page on nyc.gov. They are not Council hearings. Their
@@ -50,14 +50,17 @@ meetings' documents, and have not been reviewed by BetaNYC staff. Their folders 
 word-cloud or "What the City said" pages, and their audio is not published yet.
 
 The commission's own page, [`rabrc/index.html`](https://betanyc.github.io/hearings-transcripts/rabrc/),
-explains what it does under Charter § 1113 and lists all 17 past meetings on the City's page,
-2012 to 2024, with their recordings, transcripts and documents. The City's page also lists Public
-Meeting #16 on December 18, 2026, which is not here yet. The documents of the meetings
+explains what it does under Charter § 1113 and lists all 18 meetings on the City's page, 2012 to
+2026, with their recordings, transcripts and documents. A box near the top names the latest one,
+Public Meeting #16 (December 18, 2026, at Tweed Courthouse); the City has not posted a recording or
+documents for it yet. RABRC meetings are named date first, then the City's own name for the meeting
+("December 10, 2021: Public Hearing"); `scripts/names.py` writes every such name. The documents of the meetings
 that have no recording are in `rabrc/documents/` (with a `manifest.csv` in the same
 columns as a meeting's `documents/manifest.csv`). `rabrc/reports-reviewed.csv` lists the reports
 the commission reviewed, one row per report per meeting; AI assistants compiled it from the
 meetings' documents and transcripts, and BetaNYC staff have not reviewed it.
-BetaNYC submitted written testimony to the commission's 2018 public hearing; the page says so.
+BetaNYC submitted written testimony to the commission's 2018 public hearing and testified at Public
+Meeting #16; the page says so.
 
 BetaNYC's executive director, Noel Hidalgo, testified at the 2026-10-05 hearing; his testimony is transcribed and labeled the same way as everyone else's.
 

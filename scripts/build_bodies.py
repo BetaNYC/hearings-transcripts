@@ -18,7 +18,8 @@ Reads, for each body in bodies.json:
                                      (build_hearing.DOCUMENT_FIELDS); optional
   page_extras (optional, a module in scripts/)   body-specific sections. Each of these functions is
                                      optional and gets the page's context (a dict): lede(ctx),
-                                     intro(ctx), meetings_note(ctx), documents(ctx), after(ctx); and
+                                     intro(ctx), meetings_note(ctx), documents(ctx), after(ctx),
+                                     description(ctx) (the page's meta description); and
                                      TITLE, DESCRIPTION, STYLE strings. The RABRC's is body_rabrc.py.
 
 A body with only a registry row and its meetings' folders gets a complete page with no extras.
@@ -37,14 +38,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bodies  # noqa: E402
+import names  # noqa: E402
 import build_hearing as bh  # noqa: E402
 from feedback import repo_blob  # noqa: E402
 
 ROOT = "../"  # a body's page is <body>/index.html
 esc = bh.esc
 
-
-clock = bh.clock  # '14:00' -> '2:00 pm'
 
 
 def from_page(body: dict, rel: str) -> str:
@@ -70,9 +70,12 @@ def transcribed(body: dict) -> list[dict]:
         base = from_page(body, rel)
         docs = bh.check_documents(d)
         legistar = {m["filename"] for m in bh.read_manifest(d)} if h.get("legistar") else set()
-        rows.append({"date": h["date"], "title": h["title"], "slug": slug, "anchor": f"m-{d.name}",
+        rows.append({"date": h["date"], "title": h["title"], "name": names.meeting_name_of(h), "slug": slug,
+                     "anchor": f"m-{d.name}", "time": h["start_time_local"], "end": h.get("end_time_local", ""),
+                     "place": h["location"],
                      "committee": h["body"] if h["body"] != body["name"] else "",
-                     "when": f"{bh.long_date(h['date'])}, {clock(h['start_time_local'])}, {h['location']}",
+                     "when": names.when(bh.long_date(h["date"]), h["start_time_local"], h.get("end_time_local", ""),
+                                        h["location"]),
                      "duration": h["video"]["duration_hms"], "recording_url": bh.video_source_url(h),
                      "council_video": bool(h["video"].get("council_source_url")),
                      "base": base, "page": base + "index.html", "readme": repo_blob(rel + "README.md"),
@@ -116,11 +119,23 @@ def other_meetings(body: dict, config: dict, docs: list[dict]) -> list[dict]:
             used.add(fname)
             d = by_file[fname]
             listed.append(("documents/" + fname if bh.is_hosted(d) else d["source_url"], d))
-        rows.append({**m, "anchor": f"m-{m['date']}", "documents": listed})
+        label = m.get("date_label") or names.long_date(m["date"])
+        when = names.when(label, m.get("time", ""), m.get("end", ""), m.get("place", ""))
+        rows.append({**m, "anchor": f"m-{m['date']}", "documents": listed,
+                     "name": names.meeting_name(m["title"], m["date"], council=body["kind"] == names.COUNCIL_BODY_KIND,
+                                                date_label=m.get("date_label", "")),
+                     "when": when + (f" ({m['when_note']})" if m.get("when_note") else "")})
     unused = sorted(set(by_file) - used)
     if unused:
         bh.die(f"{where} lists {', '.join(unused)} under no meeting in {name}")
     return rows
+
+
+def all_meetings(body: dict, config: dict | None = None, docs: list[dict] | None = None) -> list[dict]:
+    """Every meeting on the body's page, with or without a transcript, newest first."""
+    config = read_config(body) if config is None else config
+    docs = body_documents(body) if docs is None else docs
+    return sorted(transcribed(body) + other_meetings(body, config, docs), key=lambda m: m["date"], reverse=True)
 
 
 # ---- the page -----------------------------------------------------------------------------------
@@ -155,6 +170,8 @@ def meeting_html(m: dict, noun: str = "meeting") -> str:
         recording = f'<p class="meta">{esc(m["recording"])}</p>'
     if m["documents"]:
         docs = "<ul class=\"files\">" + "".join(doc_item(h, d) for h, d in m["documents"]) + "</ul>"
+    elif "documents" in m.get("recording", ""):
+        docs = ""  # the note above already says the City posted no documents
     elif m.get("legistar_documents"):
         docs = (f'<p>{m["legistar_documents"]} documents from Legistar, listed on '
                 f'<a href="{esc(m["page"])}#downloads">the {noun}&rsquo;s page</a>.</p>')
@@ -163,12 +180,11 @@ def meeting_html(m: dict, noun: str = "meeting") -> str:
     disclosure = f'<p>{esc(m["disclosure"])}</p>' if m.get("disclosure") else ""
     committee = f'\n  <p class="meta">{esc(m["committee"])}</p>' if m.get("committee") else ""
     return f"""<article class="card" aria-labelledby="{anchor}">
-  <h3 id="{anchor}">{esc(m['title'])}</h3>{committee}
+  <h3 id="{anchor}">{esc(m.get('name') or m['title'])}</h3>{committee}
   <p class="facts"><strong>{esc(m['when'])}</strong></p>
   {recording}
   {disclosure}
-  <h4>Documents</h4>
-  {docs}
+  {("<h4>Documents</h4>" + chr(10) + "  " + docs) if docs else ""}
 </article>"""
 
 
@@ -220,7 +236,7 @@ def build_page(body: dict) -> str:
 
     config = read_config(body)
     docs = body_documents(body)
-    meetings = sorted(transcribed(body) + other_meetings(body, config, docs), key=lambda m: m["date"], reverse=True)
+    meetings = all_meetings(body, config, docs)
     noun, nouns = body["meeting_noun"], body["meeting_noun"] + "s"
     ctx = {"body": body, "config": config, "meetings": meetings, "documents": docs, "root": ROOT}
     lede = extra("lede", ctx) or (f'<p class="lede">{esc(body["description"])} Source: '
@@ -246,7 +262,7 @@ def build_page(body: dict) -> str:
 {extra("after", ctx)}"""
     page = f"{body['slug']}/index.html"
     title = getattr(extras, "TITLE", "") or f"{esc(body['name'])}"
-    desc = getattr(extras, "DESCRIPTION", "") or esc(body["description"])
+    desc = extra("description", ctx) or getattr(extras, "DESCRIPTION", "") or esc(body["description"])
     return bh.site_page(file=page, title=f"{title} · {bh.SITE_NAME} · BetaNYC", description=desc,
                         body=page_body, current=page,
                         extra_style=SEARCH_CSS + STYLE + getattr(extras, "STYLE", ""))

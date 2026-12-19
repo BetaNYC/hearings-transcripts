@@ -1,68 +1,118 @@
 {
-  "about": "Input for scripts/build_rabrc.py, which writes rabrc/index.html. Meetings without a transcript are listed here; meetings with one come from hearings/*/hearing.json (body_kind RABRC). Each document named here must be a row of rabrc/documents/manifest.csv. charter_url is the Charter's root on American Legal (no section 1113 link was found in our sources), so the page links the words New York City Charter, not section 1113. not_yet_added (optional) is printed after the page's first paragraph: remove it when that meeting is added.",
+  "about": "Input for scripts/body_rabrc.py and scripts/build_bodies.py, which write rabrc/index.html. Meetings without a transcript are listed here; meetings with one come from rabrc/<date>/hearing.json (body_kind RABRC). Each meeting: date (YYYY-MM-DD; YYYY-MM sorts a meeting the City gives no exact date for), title (the City's own name, word for word; scripts/names.py turns it into the page's name), optional date_label (written instead of the date), time and end (HH:MM, 24-hour; optional), place (optional), optional when_note (printed after the time and place), optional place_lines (the place as separate lines, for the latest-meeting box), recording (what the City posted), documents (each must be a row of rabrc/documents/manifest.csv) and optional disclosure. charter_url is the Charter's root on American Legal (no section 1113 link was found in our sources), so the page links the words New York City Charter, not section 1113.",
   "source": "https://www.nyc.gov/site/operations/programs/rabrc.page",
   "source_copied": "2026-12-17",
   "charter_url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-1",
-  "not_yet_added": "The City’s page also lists Public Meeting #16 on December 18, 2026, which is not here yet.",
   "meetings": [
     {
+      "date": "2026-12-18",
+      "title": "Public Meeting #16",
+      "time": "10:00",
+      "place": "Tweed Courthouse, 3rd Floor Conference Room, 52 Chambers Street, New York, NY",
+      "place_lines": [
+        "Tweed Courthouse, 3rd Floor Conference Room",
+        "52 Chambers Street, New York, NY"
+      ],
+      "recording": "The City has not posted a recording or documents for this meeting yet.",
+      "documents": [],
+      "disclosure": "BetaNYC, which built these pages, testified at this meeting."
+    },
+    {
       "date": "2022-09-28",
-      "when": "September 28, 2022, 2:00 to 3:00 pm",
       "title": "Public Meeting #12",
-      "recording": "The City's page names a recording of this meeting but does not link to it.",
-      "documents": ["September-28-2022-Meeting-Deck.pdf", "9-28-Testimony-from-DVS.pdf", "9-28-Testimony-from-HPD-LL-4.pdf",
-                    "9-28-Testimony-from-HPD-LL-40.pdf", "9-28-Testimony-from-MOCJ.pdf", "9-28-Testimony-from-MOCS.pdf",
-                    "9-28-Testimony-from-NYCEM.pdf"]
+      "time": "14:00",
+      "end": "15:00",
+      "recording": "The City’s page names a recording of this meeting but does not link to it.",
+      "documents": [
+        "September-28-2022-Meeting-Deck.pdf",
+        "9-28-Testimony-from-DVS.pdf",
+        "9-28-Testimony-from-HPD-LL-4.pdf",
+        "9-28-Testimony-from-HPD-LL-40.pdf",
+        "9-28-Testimony-from-MOCJ.pdf",
+        "9-28-Testimony-from-MOCS.pdf",
+        "9-28-Testimony-from-NYCEM.pdf"
+      ]
     },
     {
       "date": "2019-12-18",
-      "when": "December 18, 2019, 10:30 am to 12:30 pm, 125 Worth Street",
       "title": "2019 Public Hearing",
-      "recording": "The City's page lists no recording or documents for this hearing.",
+      "time": "10:30",
+      "end": "12:30",
+      "place": "125 Worth Street",
+      "recording": "The City’s page lists no recording or documents for this hearing.",
       "documents": []
     },
     {
       "date": "2018-12",
-      "when": "2018 (the City's page gives no date; Reinvent Albany's testimony is dated December 19, 2018)",
       "title": "2018 Public Hearing",
-      "recording": "The City's page lists no recording of this hearing.",
-      "documents": ["BetaNYC-Testimony.pdf", "Reinvent-Albany-Testimony.pdf"],
+      "date_label": "2018",
+      "when_note": "the City’s page gives no date; Reinvent Albany’s testimony is dated December 19, 2018",
+      "recording": "The City’s page lists no recording of this hearing.",
+      "documents": [
+        "BetaNYC-Testimony.pdf",
+        "Reinvent-Albany-Testimony.pdf"
+      ],
       "disclosure": "BetaNYC, which built these pages, submitted written testimony for this hearing."
     },
     {
       "date": "2018-11-15",
-      "when": "November 15, 2018, 2:00 to 3:00 pm, 100 Gold Street",
       "title": "Public Meeting #4",
-      "recording": "The City's page lists no recording of this meeting.",
-      "documents": ["November-15-2018-Agenda.pdf", "November-15-2018-Meeting-Deck.pdf", "November-15-2018-Minutes.pdf"]
+      "time": "14:00",
+      "end": "15:00",
+      "place": "100 Gold Street",
+      "recording": "The City’s page lists no recording of this meeting.",
+      "documents": [
+        "November-15-2018-Agenda.pdf",
+        "November-15-2018-Meeting-Deck.pdf",
+        "November-15-2018-Minutes.pdf"
+      ]
     },
     {
       "date": "2018-09-26",
-      "when": "September 26, 2018, 2:00 to 3:00 pm, 100 Gold Street",
       "title": "Public Meeting #3",
-      "recording": "The City's page lists no recording of this meeting.",
-      "documents": ["September-26-2018-Agenda.pdf", "September-26-2018-Meeting-Deck.pdf", "September-26-2018-Minutes.pdf"]
+      "time": "14:00",
+      "end": "15:00",
+      "place": "100 Gold Street",
+      "recording": "The City’s page lists no recording of this meeting.",
+      "documents": [
+        "September-26-2018-Agenda.pdf",
+        "September-26-2018-Meeting-Deck.pdf",
+        "September-26-2018-Minutes.pdf"
+      ]
     },
     {
       "date": "2018-08-10",
-      "when": "August 10, 2018, 1:00 to 2:00 pm, 100 Gold Street",
       "title": "Public Meeting #2",
-      "recording": "The City's page lists no recording of this meeting.",
-      "documents": ["August-10-2018-Agenda.pdf", "August-10-2018-Meeting-Deck.pdf", "August-10-2018-Minutes.pdf"]
+      "time": "13:00",
+      "end": "14:00",
+      "place": "100 Gold Street",
+      "recording": "The City’s page lists no recording of this meeting.",
+      "documents": [
+        "August-10-2018-Agenda.pdf",
+        "August-10-2018-Meeting-Deck.pdf",
+        "August-10-2018-Minutes.pdf"
+      ]
     },
     {
       "date": "2018-06-06",
-      "when": "June 6, 2018, 1:00 to 2:00 pm, 253 Broadway",
       "title": "Public Kick-Off Meeting",
-      "recording": "The City's page lists no recording of this meeting.",
-      "documents": ["June-6-2018-Agenda.pdf", "June-6-2018-Meeting-Deck.pdf", "June-6-2018-Minutes.pdf"]
+      "time": "13:00",
+      "end": "14:00",
+      "place": "253 Broadway",
+      "recording": "The City’s page lists no recording of this meeting.",
+      "documents": [
+        "June-6-2018-Agenda.pdf",
+        "June-6-2018-Meeting-Deck.pdf",
+        "June-6-2018-Minutes.pdf"
+      ]
     },
     {
       "date": "2012-11-19",
-      "when": "November 19, 2012",
       "title": "November 19, 2012, Meeting",
-      "recording": "The City's page lists no recording of this meeting.",
-      "documents": ["2012-Waiver-Determination.pdf"]
+      "recording": "The City’s page lists no recording of this meeting.",
+      "documents": [
+        "2012-Waiver-Determination.pdf"
+      ]
     }
   ]
 }

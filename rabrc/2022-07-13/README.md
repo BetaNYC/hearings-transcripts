@@ -1,6 +1,6 @@
-# Report and Advisory Board Review Commission: Public Meeting #11
+# Report and Advisory Board Review Commission, July 13, 2022: Public Meeting #11
 
-**July 13, 2022**, 2:00 pm, an online video call. Meeting page:
+**July 13, 2022**, 2:00 pm to 3:00 pm, an online video call. Meeting page:
 [www.nyc.gov](https://www.nyc.gov/site/operations/programs/rabrc.page). Video length 00:18:48.
 
 - Watch: the Internet Archive copy has not been uploaded yet.
@@ -27,7 +27,7 @@ quoting anyone.
 | `lexicon.txt` | The keyterms sent to Deepgram for this meeting, with their sources |
 
 Times are seconds from the start of the recording (00:00:00 is the first frame,
-not 2:00 PM).
+not 2:00 pm).
 
 ## Counts
 

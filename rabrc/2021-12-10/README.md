@@ -1,6 +1,6 @@
-# Report and Advisory Board Review Commission: 2021 Public Hearing
+# Report and Advisory Board Review Commission, December 10, 2021: Public Hearing
 
-**December 10, 2021**, 1:00 pm, an online video call. Meeting page:
+**December 10, 2021**, 1:00 pm to 3:00 pm, an online video call. Meeting page:
 [www.nyc.gov](https://www.nyc.gov/site/operations/programs/rabrc.page). Video length 00:32:47.
 
 - Watch: the Internet Archive copy has not been uploaded yet.
@@ -27,7 +27,7 @@ quoting anyone.
 | `lexicon.txt` | The keyterms sent to Deepgram for this meeting, with their sources |
 
 Times are seconds from the start of the recording (00:00:00 is the first frame,
-not 1:00 PM).
+not 1:00 pm).
 
 ## Counts
 

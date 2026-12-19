@@ -1,4 +1,4 @@
-# Media: Public Meeting #13 (2023-01-11)
+# Media: January 11, 2023: Public Meeting #13
 
 The video and audio are a public record posted by the NYC Mayor's Office of Operations. BetaNYC's
 license does not cover them.

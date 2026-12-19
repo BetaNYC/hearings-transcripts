@@ -101,7 +101,8 @@ class RabrcPage(unittest.TestCase):
         expected = sorted([s[:10] for s in RABRC_SLUGS] + [m["date"] for m in cfg["meetings"]], reverse=True)
         meetings = [i.removeprefix("m-") for i in parse().h3 if i.startswith("m-")]
         self.assertEqual(meetings, expected)
-        self.assertEqual(len(meetings), 17)  # every past meeting on the City's page (copy of 2026-12-17)
+        self.assertEqual(len(meetings), 18)  # the 17 past meetings on the City's page (copy of 2026-12-17) and #16
+        self.assertEqual(meetings[0], "2026-12-18")  # issue #70: Public Meeting #16 is the latest
 
     def test_transcribed_meetings_link_transcript_recording_and_card(self):
         text = PAGE.read_text(encoding="utf-8")
@@ -164,26 +165,28 @@ class RabrcPage(unittest.TestCase):
         docs = bh.read_documents(REPO / "rabrc")
         cfg = bb.read_config(BODY)
         with mock.patch.object(bh, "log"), self.assertRaises(SystemExit):
-            bb.other_meetings(BODY, {"meetings": cfg["meetings"][1:]}, docs)  # the Sept 2022 files: no meeting
+            bb.other_meetings(BODY, {"meetings": [m for m in cfg["meetings"] if m["date"] != "2022-09-28"]}, docs)  # its files: no meeting
         bad = {"meetings": [{**cfg["meetings"][0], "documents": ["no-such.pdf"]}]}
         with mock.patch.object(bh, "log"), self.assertRaises(SystemExit):
             bb.other_meetings(BODY, bad, docs)
 
 
     def test_lede_counts_and_wording(self):
-        """QA content S1, S2, S6: past meetings only, with the one not added yet named; transcripts of the
+        """QA content S1, S2, S6 (issue #70: every meeting the City's page lists, #16 included); transcripts of the
         meetings whose recordings the City posted (10 were recorded, 9 posted); records posted, not
         produced, by Operations, with testimony credited to its authors. Counts come from the data."""
         text = re.sub(r"\s+", " ", PAGE.read_text(encoding="utf-8"))
         cfg = bb.read_config(BODY)
         n = len(cfg["meetings"]) + len(RABRC_SLUGS)
         years = sorted([m["date"][:4] for m in cfg["meetings"]] + [s[:4] for s in RABRC_SLUGS])
-        self.assertIn("Every past public meeting of the City&rsquo;s Report and Advisory Board Review Commission", text)
+        self.assertIn("Every public meeting of the City&rsquo;s Report and Advisory Board Review Commission", text)
+        self.assertIn(": 18 meetings from 2012 to 2026,", text)
         self.assertIn(f": {n} meetings from {years[0]} to {years[-1]}, with the City&rsquo;s recordings, our transcripts "
                       f"of the {len(RABRC_SLUGS)} whose recordings the City posted,", text)
         self.assertIn("public records posted by the NYC Mayor&rsquo;s Office of Operations; the testimony was written "
                       "by the agencies and organizations named on it.", text)
-        self.assertIn(bh.esc(cfg["not_yet_added"]), text)
+        self.assertNotIn("not here yet", text)
+        self.assertNotIn("pcoming", text)  # "Latest meeting", never "Upcoming": a static page would go stale
         self.assertNotIn("produced by", text.split("<footer>")[0])
         self.assertNotIn("the 9 that were recorded", text)
         self.assertIn("chaired by the director of the Mayor&rsquo;s Office of Operations", text)
