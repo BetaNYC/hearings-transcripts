@@ -105,7 +105,8 @@ class PageTests(unittest.TestCase):
     def test_linked_from_gallery_officials_and_home(self):
         for p, href in ((H / "wordclouds" / "index.html", "../city-qa.html"),
                         (H / "wordclouds" / "city-officials.html", "../city-qa.html"),
-                        (REPO / "index.html", f"council/{SLUG}/city-qa.html")):
+                        (H / "index.html", "city-qa.html"),
+                        (REPO / "council" / "index.html", f"{SLUG}/city-qa.html")):
             self.assertIn(f'href="{href}"', p.read_text(), p)
 
 
@@ -165,7 +166,8 @@ class Page311Tests(unittest.TestCase):
 
     def test_linked_from_gallery_and_home(self):
         for p, href in ((self.h / "wordclouds" / "index.html", "../city-qa.html"),
-                        (REPO / "index.html", f"council/{self.SLUG}/city-qa.html")):
+                        (self.h / "index.html", "city-qa.html"),
+                        (REPO / "council" / "index.html", f"{self.SLUG}/city-qa.html")):
             self.assertIn(f'href="{href}"', p.read_text(), p)
 
     def test_topic_and_opening_summary_used(self):
@@ -277,9 +279,10 @@ class DraftPageTests(unittest.TestCase):
                 self.assertTrue((page.parent / rel).resolve().exists(), (slug, rel))
 
     def test_linked_from_home(self):
-        home = (REPO / "index.html").read_text()
+        home = (REPO / "council" / "index.html").read_text()
         for slug, *_ in self.each():
-            self.assertTrue(f'href="council/{slug}/city-qa.html"' in home, slug)
+            self.assertTrue(f'href="{slug}/city-qa.html"' in home, slug)
+            self.assertIn('href="city-qa.html"', (REPO / "council" / slug / "index.html").read_text(), slug)
 
 
 if __name__ == "__main__":

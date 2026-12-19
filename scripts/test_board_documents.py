@@ -110,11 +110,11 @@ class BoardDocumentsBuild(SiteCase):
     def test_card_lists_documents_from_the_manifest(self):
         card = bh.hearing_card(SLUG)
         self.assertIn("<summary>Documents (1 file, 1 more on www.nyc.gov)</summary>", card)
-        self.assertIn(f'<a href="rabrc/{SLUG}/documents/test-meeting-deck.pdf" download>Test Meeting Deck</a> '
+        self.assertIn(f'<a href="documents/test-meeting-deck.pdf" download>Test Meeting Deck</a> '
                       f'<span class="meta">Deck, PDF, {len(PDF)} B</span>', card)
         self.assertIn(f'<a href="{RECORDING}">Test Recording</a> <span class="meta">Recording. On www.nyc.gov '
                       "(not copied here: a video, kept at its source)</span>", card)
-        self.assertIn(f'<a href="rabrc/{SLUG}/documents/manifest.csv" download>Document list</a>', card)
+        self.assertIn(f'<a href="documents/manifest.csv" download>Document list</a>', card)
         self.assertNotIn("Legistar", card)
 
     def test_build_refuses_a_bad_manifest(self):

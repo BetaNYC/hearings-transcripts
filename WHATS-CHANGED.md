@@ -7,6 +7,12 @@ This page lists the changes to BetaNYC's NYC Council hearing transcripts that a 
 
 These are machine transcripts, not an official record of the Council. To report a wrong name, a wrong word or a missing document, email [lab@beta.nyc](mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20transcripts) (no account needed) or, if you have a GitHub account, [open an issue](https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml). Both ways are on the [About page](https://betanyc.github.io/hearings-transcripts/about.html#corrections).
 
+## 2026-12-18: One section per body, and a page for each meeting
+
+- **Tags:** Site
+- **What changed:** The front page no longer mixes Council hearings and RABRC meetings in one list. It has one section for the NYC Council and one for the RABRC, each with what the body is, how many of its hearings or meetings are here, the newest three and a link to the body's own page. Each body's page has one list of all its hearings or meetings, newest first, with a search box, then its documents. The NYC Council has a page of its own for the first time, and the menu links both. The RABRC page now has a single list of meetings: a transcribed meeting's speakers, downloads and documents are on its own page instead of a card on the front page. Every hearing and meeting now has that page, at its folder's address (for example `council/2026-09-30-technology-311/`). The front page's Body filter is gone, because each body has its own page. Old links to a hearing's card on the front page go to its new page.
+- **More detail:** [The NYC Council page](https://betanyc.github.io/hearings-transcripts/council/) · [The RABRC page](https://betanyc.github.io/hearings-transcripts/rabrc/) · [Issue](https://github.com/BetaNYC/hearings-transcripts/issues/63)
+
 ## 2026-12-18: Each body's meetings have their own folder
 
 - **Tags:** Site

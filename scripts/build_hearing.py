@@ -72,7 +72,6 @@ from feedback import (  # noqa: E402
 from site_menu import (  # noqa: E402
     ABOUT_PAGE,
     PUBLIC_RECORDS,
-    RABRC_PAGE,
     SITE_NAME,
     TO_TOP_CSS,
     site_footer,
@@ -263,22 +262,20 @@ def meeting_page(slug: str) -> str:
     return bodies.meeting_page(REPO, slug)
 
 
-def board_page(meta: dict) -> tuple[str, str] | None:
-    """(href from the site root, link text) of a board's own page on this site (scripts/build_rabrc.py
-    for RABRC), linked from each of its meetings, or None (Council hearings)."""
-    if is_council(meta):
-        return None
+def board_page(meta: dict) -> tuple[str, str]:
+    """(href from the site root, link text) of the meeting's body's own page (scripts/build_bodies.py),
+    linked from each of its meetings."""
     b = body(meta)
     return f"{b['slug']}/index.html", b["all_link"]
 
 
 def board_page_md(meta: dict) -> str:
-    """The README line linking a board meeting to its board's page on the site."""
-    page = board_page(meta)
-    if not page:
+    """The README line linking a meeting to its body's page on the site, for a body whose registry row
+    has readme_link (READMEs are written by full builds only, so a new line waits for a rebuild)."""
+    text = body(meta).get("readme_link")
+    if not text:
         return ""
-    url = SITE + page[0].removesuffix("index.html")
-    text = body(meta).get("readme_link") or page[1]
+    url = SITE + board_page(meta)[0].removesuffix("index.html")
     return f"- {text}: [{url.removeprefix('https://')}]({url})\n"
 
 
@@ -1137,18 +1134,18 @@ def wordclouds_card_section(slug: str) -> str:
     """Landing-page link to the word cloud gallery, if build_wordclouds.py has made one."""
     if not (meeting_dir(slug) / "wordclouds" / "index.html").is_file():
         return ""
-    return (f'<h4>What each group talked about</h4>\n  <p>For each group of speakers, and for some '
+    return (f'<h3>What each group talked about</h3>\n  <p>For each group of speakers, and for some '
             f'individual speakers, the phrases they used far more than everyone else at the hearing. '
-            f'<a href="{esc(meeting_rel(slug))}wordclouds/index.html">See what each group talked about</a>.</p>')
+            f'<a href="wordclouds/index.html">See what each group talked about</a>.</p>')
 
 
 def qa_card_section(slug: str) -> str:
     """Landing-page link to the City Q&A page, if build_qa.py has made one."""
     if not (meeting_dir(slug) / "city-qa.html").is_file():
         return ""
-    return (f'<h4>What the City said</h4>\n  <p>Every question Council Members asked the City\'s panel, '
+    return (f'<h3>What the City said</h3>\n  <p>Every question Council Members asked the City\'s panel, '
             f'and the administration\'s answers, from the transcript. '
-            f'<a href="{esc(meeting_rel(slug))}city-qa.html">Read the questions and answers</a>.</p>')
+            f'<a href="city-qa.html">Read the questions and answers</a>.</p>')
 
 
 def wordclouds_config_md(slug: str) -> str:
@@ -1211,8 +1208,8 @@ def panels_readme_section(slug: str) -> str:
 def panels_card_section(slug: str) -> str:
     if not (meeting_dir(slug) / "panels.html").is_file():
         return ""
-    return (f'<h4>Who spoke, panel by panel</h4>\n  <p>Every speaker turn on a timeline of the hearing, and '
-            f'talk time for each panel. <a href="{esc(meeting_rel(slug))}panels.html">See who spoke, panel by panel</a>.</p>')
+    return (f'<h3>Who spoke, panel by panel</h3>\n  <p>Every speaker turn on a timeline of the hearing, and '
+            f'talk time for each panel. <a href="panels.html">See who spoke, panel by panel</a>.</p>')
 
 
 def mixed_field_note(meta: dict) -> str:
@@ -1310,6 +1307,8 @@ def top_two_note(hdir: Path, speakers: list[dict]) -> str:
 
 
 def hearing_card(slug: str) -> str:
+    """The main content of a meeting's own page (<body>/<meeting>/index.html): links are relative to
+    the meeting's folder; ROOT_FROM_MEETING leads back to the site root."""
     hdir = meeting_dir(slug)
     meta = read_json(hdir / "hearing.json")
     with open(hdir / "speakers.csv", encoding="utf-8", newline="") as f:
@@ -1317,7 +1316,8 @@ def hearing_card(slug: str) -> str:
                     for r in csv.DictReader(f)]
     speakers.sort(key=lambda r: -r["talk_seconds"])
     manifest = read_manifest(hdir)
-    p = meeting_rel(slug)
+    p = ""  # hrefs are relative to the meeting's own page, in its folder
+    root = ROOT_FROM_MEETING
     files = [
         ("transcript/transcript-clean.txt", "Transcript, clean verbatim", "Plain text"),
         ("transcript/transcript.txt", "Transcript, unedited", "Plain text"),
@@ -1336,12 +1336,12 @@ def hearing_card(slug: str) -> str:
     opus = meta["media"]["audio_opus"]
     if opus_published(meta):
         files.append((opus["path"], "Audio, small", opus["format"]))
-    file_items = "\n".join(file_row(REPO, p + rel, label, fmt) for rel, label, fmt in files)
+    file_items = "\n".join(file_row(hdir, rel, label, fmt) for rel, label, fmt in files)
     if not opus_published(meta):
         file_items += f'\n<li>Audio, small (not published yet) <span class="meta">{esc(opus["format"])}</span></li>'
     mp3 = meta["media"]["audio_mp3"]
     if (hdir / "panels.json").is_file():
-        file_items += "\n" + file_row(REPO, p + "panels.json", "Panels and their turns", "JSON")
+        file_items += "\n" + file_row(hdir, "panels.json", "Panels and their turns", "JSON")
     mp3_label = (f'<a href="{esc(mp3["release_url"])}">Audio, full quality (GitHub Release)</a>' if mp3["release_url"]
                  else "Audio, full quality (GitHub Release, not published yet)")
     file_items += (f'\n<li>{mp3_label} '
@@ -1392,7 +1392,7 @@ def hearing_card(slug: str) -> str:
     where = (f'<a href="{esc(leg["url"])}">Legistar event {leg["event_id"]}</a> ·' if leg
              else f'<a href="{esc(meta["source"])}">Meeting page on {esc(host(meta["source"]))}</a> ·')
     if board_page(meta):
-        where += f'\n    <a href="{esc(board_page(meta)[0])}">{esc(board_page(meta)[1])}</a> ·'
+        where += f'\n    <a href="{esc(root + board_page(meta)[0])}">{esc(board_page(meta)[1])}</a> ·'
     topic = meta.get("oversight_topic")
     bills_block = (f"<summary>Bills heard ({len(bill_list)}) and oversight topic</summary>" if bill_list
                    else "<summary>Oversight topic</summary>")
@@ -1409,27 +1409,28 @@ def hearing_card(slug: str) -> str:
         docs_details += ("\n  " if docs_details else "") + documents_details(p, documents)
     st = meta["stats"]
     return f"""
-<article class="card" aria-labelledby="h-{slug}" data-body="{esc(body_kind(meta))}">
-  <h3 id="h-{slug}">{esc(meta['body'])}: {esc(meta['title'])}</h3>
+<article class="meeting" aria-labelledby="h-{slug}">
+  <p class="crumbs"><a href="{root}index.html">Home</a> › <a href="{esc(root + board_page(meta)[0])}">{esc(body(meta)['short_name'])}</a></p>
+  <h1 id="h-{slug}">{esc(meta['title'])}</h1>
+  <p class="sub">{esc(meta['body'])}</p>
   <p class="facts"><strong>{esc(meta['date'])}</strong>, {esc(meta['start_time_local'])} at {esc(meta['location'])}.
     Duration {esc(meta['video']['duration_hms'])}. {st['turns']} speaker turns, {st['speakers']} speakers.</p>
   <p class="actions">
     {watch}
     {where}
-    <a href="{esc(repo_blob(p + 'README.md'))}">{'Hearing' if is_council(meta) else 'Meeting'} README</a>
+    <a href="{esc(repo_blob(meeting_rel(slug) + 'README.md'))}">{'Hearing' if is_council(meta) else 'Meeting'} README</a>
   </p>
   {('<p class="meta">' + esc(archive_note(meta)) + '</p>') if archive_note(meta) and ia else ''}
   {('<p>' + esc(meta['disclosure']) + '</p>') if meta.get('disclosure') else ''}{'' if is_council(meta) else '<p class="meta">' + esc(BOARD_NAMES_NOTE) + ' Check the video before quoting anyone.</p>'}
-  <h4>Downloads</h4>
+  <h2 id="downloads">Downloads</h2>
   <ul class="files">
 {file_items}
   </ul>
   {docs_details}
   {bills_details}
-  {panels_card_section(slug)}
-  {wordclouds_card_section(slug)}
-  {qa_card_section(slug)}
-  <h4>Who spoke the longest</h4>
+  {to_top()}
+  {more_pages(slug)}
+  <h2 id="longest">Who spoke the longest</h2>
   <p>{top_phrase(speakers)} by total talk time. Colors show the speaker category; the role is also written next to each name.</p>
   <ul class="legend" aria-label="Chart legend">{legend}</ul>
   {chart_svg(speakers, slug)}
@@ -1443,6 +1444,15 @@ def hearing_card(slug: str) -> str:
   </details>
   {to_top()}
 </article>"""
+
+
+def more_pages(slug: str) -> str:
+    """The meeting page's section linking its panel, word-cloud and Q&A pages, when any exists."""
+    parts = [s for s in (panels_card_section(slug), wordclouds_card_section(slug), qa_card_section(slug)) if s]
+    if not parts:
+        return ""
+    noun = "hearing" if is_council(read_json(meeting_dir(slug) / "hearing.json")) else "meeting"
+    return f'<h2 id="more">More about this {noun}</h2>\n  ' + "\n  ".join(parts) + f"\n  {to_top()}"
 
 
 def documents_details(p: str, documents: list[dict]) -> str:
@@ -1477,54 +1487,50 @@ def hearing_slugs() -> list[str]:
     return [slug for _, slug in sorted(found, reverse=True)]
 
 
-def body_short() -> dict[str, str]:
-    """The front page's Body filter and Body column: each body's short name, in registry order."""
-    return {b["kind"]: b["short_name"] for b in bodies.load(REPO)}
+def long_date(iso: str) -> str:
+    """'2024-12-13' -> 'December 13, 2024'."""
+    d = time.strptime(iso, "%Y-%m-%d")
+    return f"{time.strftime('%B', d)} {d.tm_mday}, {d.tm_year}"
 
 
-def body_cell(h: dict) -> str:
-    """The Body column: "NYC Council" over the committee for a Council hearing; a board's short name
-    (its full name on hover) for a board meeting."""
-    kind = body_kind(h)
-    if kind == COUNCIL_BODY_KIND:
-        return (f'<span class="body-name">NYC Council</span> '
-                f'<span class="meta">{esc(h["body"].removeprefix("NYC Council "))}</span>')
-    return f'<span class="body-name"><abbr title="{esc(h["body"])}">{esc(body_short().get(kind, kind))}</abbr></span>'
+def plural(n: int, noun: str) -> str:
+    return f"{n} {noun}{'' if n == 1 else 's'}"
 
 
-def body_filter(slugs: list[str]) -> str:
-    """Radio buttons for the Body filter, with counts. Hidden until the script shows them: without
-    JavaScript every hearing and meeting shows."""
-    kinds = [body_kind(read_json(meeting_dir(s) / "hearing.json")) for s in slugs]
-    short = body_short()
-    order = [k for k in short if k in kinds]
-    opts = [("", f"All ({len(kinds)})")] + [(k, f"{short[k]} ({kinds.count(k)})") for k in order]
-    radios = "".join(f'<label><input type="radio" name="body" value="{esc(v)}"{" checked" if not v else ""}> {esc(lab)}</label>'
-                     for v, lab in opts)
-    return f'<fieldset class="body-filter" id="site-body" hidden><legend>Body</legend>{radios}</fieldset>'
+LATEST = 3  # meetings named under each body on the front page
 
 
-def hearings_toc(slugs: list[str]) -> str:
-    """The list of hearings at the top of index.html: one row per hearing, newest first, with a
-    link to its section below and to each of its pages that exists."""
-    rows = []
-    for slug in slugs:
-        h = read_json(meeting_dir(slug) / "hearing.json")
-        base = meeting_rel(slug)
-        pages = [(repo_blob(base + "README.md"), "README"), (base + "transcript/transcript-clean.txt", "Transcript")]
-        for rel, label in (("panels.html", "Who spoke, panel by panel"),
-                           ("wordclouds/index.html", "What each group talked about"),
-                           ("city-qa.html", "What the City said")):
-            if (meeting_dir(slug) / rel).is_file():
-                pages.append((base + rel, label))
-        links = " · ".join(f'<a href="{esc(href)}">{esc(label)}</a>' for href, label in pages)
-        rows.append(f'<tr data-body="{esc(body_kind(h))}"><td class="nowrap">{esc(h["date"])}</td><td>{body_cell(h)}</td>'
-                    f'<th scope="row"><a href="#h-{esc(slug)}">{esc(h["title"])}</a></th>'
-                    f'<td class="pages">{links}</td></tr>')
-    return (f'<nav aria-labelledby="toc-h" class="toc">\n<h2 id="toc-h">All hearings and meetings ({len(slugs)})</h2>\n'
-            '<div class="tablewrap"><table class="toc"><caption class="vh">Every hearing and meeting, newest first</caption>\n'
-            '<thead><tr><th scope="col">Date</th><th scope="col">Body</th><th scope="col">Hearing or meeting</th>'
-            '<th scope="col">Pages</th></tr></thead>\n<tbody>' + "\n".join(rows) + "</tbody></table></div>\n" + to_top() + "\n</nav>")
+def body_section(b: dict, slugs: list[str]) -> str:
+    """One body on the front page, from its registry row: what it is, how many of its meetings are
+    here, its newest few, and the link to its own page (scripts/build_bodies.py)."""
+    page = f"{b['slug']}/index.html"
+    metas = [read_json(meeting_dir(s) / "hearing.json") for s in slugs]
+    if metas:
+        dates = sorted(m["date"] for m in metas)
+        span = (f"from {long_date(dates[0])} to {long_date(dates[-1])}" if len(dates) > 1
+                else f"on {long_date(dates[0])}")
+        facts = f"{plural(len(metas), b['meeting_noun'])} transcribed here, {span}."
+        items = "".join(f'<li><a href="{esc(meeting_rel(m["slug"]))}index.html">{esc(m["title"])}</a> '
+                        f'<span class="meta">{esc(long_date(m["date"]))}</span></li>' for m in metas[:LATEST])
+        latest = f'<h3>Newest</h3>\n  <ul class="links">{items}</ul>'
+    else:
+        facts, latest = f"No {b['meeting_noun']}s transcribed yet.", ""
+    return f"""<section class="card body" aria-labelledby="b-{esc(b['slug'])}">
+  <h2 id="b-{esc(b['slug'])}"><a href="{esc(page)}">{esc(b['name'])}</a></h2>
+  <p>{esc(b['description'])}</p>
+  <p class="facts">{esc(facts)}</p>
+  {latest}
+  <p><a class="button" href="{esc(page)}">{esc(b['all_link'])}</a></p>
+  {to_top()}
+</section>"""
+
+
+def old_anchor_script(slugs: list[str]) -> str:
+    """Before 2026-12-18 each meeting was a card on the front page, index.html#h-<slug>. Send such a
+    link to the meeting's own page."""
+    pages = {s: meeting_rel(s) + "index.html" for s in sorted(slugs)}
+    return ("<script>(()=>{const P=" + json.dumps(pages, ensure_ascii=False, sort_keys=True)
+            + ",m=location.hash.match(/^#h-(.+)$/);if(m&&P[m[1]])location.replace(P[m[1]])})();</script>")
 
 
 PAGE_STYLE = """
@@ -1590,11 +1596,11 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
          '&display=swap" rel="stylesheet">')
 
 
-def root_page(*, file: str, title: str, description: str, body: str, extra_style: str = "",
-              head_note: str = "") -> str:
-    """A page at the site root (index.html, about.html, whats-changed.html): one head, menu and
-    footer for all three."""
-    current = "index.html" if file == "index.html" else (ABOUT_PAGE if file == ABOUT_PAGE else WHATS_CHANGED_PAGE)
+def site_page(*, file: str, title: str, description: str, body: str, extra_style: str = "",
+              head_note: str = "", current: str = "", hearing: dict | None = None, head_extra: str = "") -> str:
+    """Any generated page: one head, menu and footer. `file` is the page's path from the site root,
+    which sets the relative path back to the root; `current` is its menu entry, if it has one."""
+    root = "../" * file.count("/")
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -1603,18 +1609,26 @@ def root_page(*, file: str, title: str, description: str, body: str, extra_style
 <title>{title}</title>
 <meta name="description" content="{description}">
 {FONTS}
-{site_head('')}
+{site_head(root)}
 {head_note}<style>{PAGE_STYLE}{TO_TOP_CSS}{extra_style}</style>
-</head>
+{head_extra}</head>
 <body>
-{site_header("", current)}
+{site_header(root, current)}
 <main id="main" class="wrap">
 {body}
 </main>
-{site_footer("", file)}
+{site_footer(root, file, hearing)}
 </body>
 </html>
 """
+
+
+def root_page(*, file: str, title: str, description: str, body: str, extra_style: str = "",
+              head_note: str = "", head_extra: str = "") -> str:
+    """A page at the site root (index.html, about.html, whats-changed.html)."""
+    current = "index.html" if file == "index.html" else (ABOUT_PAGE if file == ABOUT_PAGE else WHATS_CHANGED_PAGE)
+    return site_page(file=file, title=title, description=description, body=body, extra_style=extra_style,
+                     head_note=head_note, current=current, head_extra=head_extra)
 
 
 # Moved from index.html to about.html on 2026-12-09 (issue #30), wording unchanged.
@@ -1797,56 +1811,33 @@ def build_whats_changed_shell() -> None:
     write_text(path, page)
 
 
-# The search box above the hearings list. It filters the list and the hearing cards as you type,
-# and index.html?q=... applies a search on load. Without JavaScript the box submits ?q= and every
-# hearing shows.
-# ponytail: plain substring match on each hearing's row + card text, no ranking. Enough for a few
-# dozen hearings.
-SEARCH_FORM = """<form class="search" role="search" action="index.html" method="get">
-<label for="site-q">Search hearings and meetings</label>
-<input type="search" id="site-q" name="q" autocomplete="off" aria-describedby="site-q-hint">
-<button type="submit" class="button">Search</button>
-<p id="site-q-hint" class="meta">By title, body, committee, date or speaker.</p>
-{filter}
-<p id="site-q-status" role="status" aria-live="polite"></p>
-</form>"""
-# The Body filter (issue #49) narrows the same list and cards as the search box; both apply at once.
-# index.html?body=RABRC (or Council) and ?q=... apply on load, and changing either updates the URL.
-SEARCH_JS = """<script>
-document.addEventListener('DOMContentLoaded',()=>{const q=document.getElementById('site-q'),st=document.getElementById('site-q-status'),fs=document.getElementById('site-body');
-const radios=[...fs.querySelectorAll('input[name=body]')];fs.hidden=false;
-const items=[...document.querySelectorAll('table.toc tbody tr')].map(r=>{const a=r.querySelector('a[href^="#h-"]'),h=a&&document.getElementById(a.getAttribute('href').slice(1)),c=h&&h.closest('article');
- return{r,c,body:r.dataset.body,text:(r.textContent+' '+(c?c.textContent:'')).toLowerCase()}});
-function body(){const r=radios.find(x=>x.checked);return r?r.value:''}
-function apply(){const terms=q.value.toLowerCase().split(/\\s+/).filter(Boolean),b=body();let n=0;
- items.forEach(it=>{const ok=(!b||it.body===b)&&terms.every(t=>it.text.includes(t));it.r.hidden=!ok;if(it.c)it.c.hidden=!ok;if(ok)n++});
- st.textContent=(terms.length||b)?`Showing ${n} of ${items.length} hearings and meetings.`:'';
- const u=new URLSearchParams();if(q.value)u.set('q',q.value);if(b)u.set('body',b);
- history.replaceState(null,'',(u.toString()?'?'+u:location.pathname)+location.hash)}
-q.addEventListener('input',apply);radios.forEach(r=>r.addEventListener('change',apply));
-q.form.addEventListener('submit',e=>{e.preventDefault();apply()});
-const p=new URLSearchParams(location.search),v=p.get('q'),b=p.get('body');
-if(v)q.value=v;const r=radios.find(x=>x.value===b);if(r)r.checked=true;if(v||r)apply()});
-</script>"""
+ROOT_FROM_MEETING = "../../"  # a meeting's page is <body>/<meeting>/index.html
 
-
-def search_html(slugs: list[str]) -> str:
-    return SEARCH_FORM.format(filter=body_filter(slugs)) + "\n" + SEARCH_JS
-
-SEARCH_CSS = """
-form.search { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin:32px 0 0; max-width:750px; }
-form.search label { flex-basis:100%; font-family:Roboto, sans-serif; font-weight:700; color:#000; }
-form.search input { font:inherit; min-height:44px; padding:0 10px; border:1px solid var(--border); flex:1 1 14em; min-width:0; }
-form.search .button { margin:0; min-height:44px; }
-form.search .meta { flex-basis:100%; margin:0; }
-form.search [role=status] { flex-basis:100%; margin:0; font-weight:700; }
-form.search [role=status]:empty { display:none; }
-form.search fieldset.body-filter { flex-basis:100%; border:0; padding:0; margin:4px 0 0; display:flex; flex-wrap:wrap; gap:4px 20px; align-items:center; }
-form.search fieldset.body-filter[hidden] { display:none; }
-form.search .body-filter legend { float:left; padding:0; margin-right:8px; font-family:Roboto, sans-serif; font-weight:700; color:#000; }
-form.search .body-filter label { display:inline-flex; align-items:center; gap:6px; min-height:44px; cursor:pointer; flex:0 0 auto; font-family:inherit; font-weight:400; color:var(--text); }
-form.search .body-filter input { flex:none; width:20px; height:20px; min-height:0; padding:0; margin:0; border:0; accent-color:var(--blue); }
+MEETING_CSS = """
+.crumbs { margin:24px 0 0; font-size:15px; }
+.meeting h1 { font-size:clamp(28px, 4vw, 40px); margin:8px 0 4px; }
+.meeting .sub { margin:0 0 16px; color:#595959; }
+.meeting h2 { font-size:24px; line-height:32px; margin:36px 0 8px; }
 """
+
+FRONT_CSS = """
+section.body h2 { margin-top:0; }
+section.body h2 a { color:inherit; }
+section.body h3 { font-size:18px; margin:16px 0 4px; }
+"""
+
+
+def build_meeting_page(slug: str) -> None:
+    """A meeting's own page, <body>/<meeting>/index.html: its speakers, downloads and documents."""
+    hdir = meeting_dir(slug)
+    meta = read_json(hdir / "hearing.json")
+    rel = meeting_rel(slug)
+    page = site_page(file=rel + "index.html",
+                     title=f"{esc(meta['title'])} · {esc(meta['date'])} · {esc(body(meta)['short_name'])} · BetaNYC",
+                     description=f"Transcript, speaker data and documents for the {esc(meta['date'])} "
+                                 f"{esc(meta['body'])} {'hearing' if is_council(meta) else 'meeting'}: {esc(meta['title'])}.",
+                     body=hearing_card(slug), extra_style=MEETING_CSS, hearing=meta)
+    write_text(hdir / "index.html", page)
 
 
 def build_index() -> None:
@@ -1854,30 +1845,31 @@ def build_index() -> None:
     for s in slugs:
         sync_readme_section(s, PN_START, PN_END, panels_readme_section(s))
         sync_readme_wordclouds(s)
-    cards = "\n".join(hearing_card(s) for s in slugs)
-    body = f"""<h1>{SITE_NAME}</h1>
+        build_meeting_page(s)
+    by_body = {b["slug"]: [] for b in bodies.load(REPO)}
+    for s in slugs:  # newest first
+        by_body[body(read_json(meeting_dir(s) / "hearing.json"))["slug"]].append(s)
+    sections = "\n".join(body_section(b, by_body[b["slug"]]) for b in bodies.load(REPO))
+    page_body = f"""<h1>{SITE_NAME}</h1>
 <p class="lede">Searchable transcripts, speaker data, captions and documents for New York City Council hearings and City board meetings, free to download and reuse. Each one has a plain-text transcript, a table of every speaker turn with timestamps, word-level timings, captions, a speaker list, and any documents: for a Council hearing, the Legistar documents that were before the Council; for a board meeting, what the City posted with the recording. Use them to read, quote (after checking the video), search, or chart who said what.</p>
-<p class="lede">The board meetings so far are those of the City&rsquo;s <a href="{RABRC_PAGE}">Report and Advisory Board Review Commission (RABRC)</a>, which reviews the reports and advisory boards that City law requires.</p>
 <p class="lede">Published by <a href="https://beta.nyc/">BetaNYC</a>. Source code and full history: <a href="https://github.com/BetaNYC/hearings-transcripts">github.com/BetaNYC/hearings-transcripts</a>.</p>
 <p class="lede">These are machine transcripts, not an official record of the Council or of any City board. See <a href="about.html#how">how they were made</a> and their <a href="about.html#limits">known limits</a>.</p>
 
-{search_html(slugs)}
-{hearings_toc(slugs)}
-
-<h2>Each hearing and meeting</h2>
-{cards}
+{sections}
 
 {LICENSE_HTML}
 {to_top()}"""
     page = root_page(file="index.html", title=f"{SITE_NAME} · BetaNYC",
                      description="Open transcripts, speaker data and documents for NYC Council hearings and City board "
                                  "meetings, from BetaNYC.",
-                     body=body, extra_style=SEARCH_CSS)
+                     body=page_body, extra_style=FRONT_CSS, head_extra=old_anchor_script(slugs) + "\n")
     write_text(REPO / "index.html", page)
     log("index_written", hearings=len(slugs))
     build_forwards()
     build_about()
     build_whats_changed_shell()
+    import build_bodies  # noqa: PLC0415 (it imports this module)
+    build_bodies.build_all()
 
 
 def build_forwards() -> None:

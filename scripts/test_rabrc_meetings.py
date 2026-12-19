@@ -175,11 +175,12 @@ class RabrcMeetings(unittest.TestCase):
             self.assertTrue(bw.skipped_by_default(slug))
         self.assertFalse(bw.skipped_by_default("2026-09-30-technology-311"))
 
-    def test_front_page_lists_every_meeting(self):
-        index = (REPO / "index.html").read_text(encoding="utf-8")
+    def test_rabrc_page_lists_every_meeting(self):
+        page = (REPO / "rabrc" / "index.html").read_text(encoding="utf-8")
         readme = (REPO / "README.md").read_text(encoding="utf-8")
         for slug in SLUGS:
-            self.assertIn(f'id="h-{slug}"', index)
+            self.assertIn(f'href="{slug[:10]}/index.html">Speakers and downloads</a>', page)
+            self.assertIn(f'id="h-{slug}"', (meeting(slug) / "index.html").read_text(encoding="utf-8"))
             self.assertIn(f"({meeting(slug).relative_to(REPO).as_posix()}/)", readme)
 
 

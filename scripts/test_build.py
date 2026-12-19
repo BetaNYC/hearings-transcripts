@@ -153,11 +153,11 @@ class UnitTests(unittest.TestCase):
                              (h / "README.md").read_text(encoding="utf-8"), slug)
 
     def test_cards_rebuild_unchanged(self):
-        """Every hearing's card in index.html is exactly what hearing_card() writes now (issue #46:
-        making the Legistar fields optional must not change a Council hearing's card)."""
-        index = (REPO / "index.html").read_text(encoding="utf-8")
+        """Every meeting's own page holds exactly what hearing_card() writes now (issue #46: making the
+        Legistar fields optional must not change a Council hearing's card; issue #63: the card is the
+        meeting's page)."""
         for slug in bh.hearing_slugs():
-            self.assertIn(bh.hearing_card(slug), index, slug)
+            self.assertIn(bh.hearing_card(slug), (bh.meeting_dir(slug) / "index.html").read_text(encoding="utf-8"), slug)
 
     def test_pending_caveats_toggle(self):
         meta = {"video": {"archive_playable": False}, "media": {"audio_mp3": {"release_published": False}}}
@@ -283,8 +283,8 @@ class BuiltFileTests(unittest.TestCase):
         for link in links:
             self.assertTrue((REPO / link).is_file(), link)
 
-    def test_index_accessibility_basics(self):
-        html_text = (REPO / "index.html").read_text(encoding="utf-8")
+    def test_meeting_page_accessibility_basics(self):
+        html_text = (H / "index.html").read_text(encoding="utf-8")
         p = LinkParser()
         p.feed(html_text)
         self.assertEqual(p.lang, "en")
@@ -322,7 +322,7 @@ class NotHostedTests(unittest.TestCase):
                 self.assertTrue((self.h / "legistar" / m["filename"]).is_file(), m["filename"])
 
     def test_pages_link_to_the_council(self):
-        index = (REPO / "index.html").read_text(encoding="utf-8")
+        index = (self.h / "index.html").read_text(encoding="utf-8")
         readme = (self.h / "README.md").read_text(encoding="utf-8")
         hearing = json.loads((self.h / "hearing.json").read_text(encoding="utf-8"))
         for m in self.manifest:
@@ -348,9 +348,9 @@ class UnpublishedAudioTests(unittest.TestCase):
     then say so instead of linking a file that is not there."""
 
     def test_pages_say_audio_not_published(self):
-        index = (REPO / "index.html").read_text(encoding="utf-8")
         found = 0
         for _, _, hdir in bodies.meetings(REPO):
+            index = (hdir / "index.html").read_text(encoding="utf-8")
             meta = json.loads((hdir / "hearing.json").read_text(encoding="utf-8"))
             rel = meta["media"]["audio_opus"]["path"]
             readme = (hdir / "README.md").read_text(encoding="utf-8")
@@ -361,10 +361,9 @@ class UnpublishedAudioTests(unittest.TestCase):
                 continue
             found += 1
             self.assertFalse(bh.opus_published(meta), hdir.name)
-            self.assertNotIn(f"{hdir.relative_to(REPO).as_posix()}/{rel}", index)
+            self.assertNotIn(f'href="{rel}"', index)
             self.assertIn(bh.OPUS_PENDING_NOTE, readme)
             self.assertIn("not published yet", media)
-        if found:
             self.assertIn("Audio, small (not published yet)", index)
 
 
@@ -436,15 +435,19 @@ def parse_menu(page: Path) -> MenuParser:
     return p
 
 
+BODY_PAGES = [f"{b['slug']}/index.html" for b in bodies.load(REPO)]
+
+
 def site_pages() -> list[Path]:
-    return [REPO / "index.html", REPO / "about.html", REPO / "whats-changed.html", REPO / "rabrc" / "index.html",
+    return [REPO / "index.html", REPO / "about.html", REPO / "whats-changed.html",
+            *[REPO / b["slug"] / "index.html" for b in bodies.load(REPO)],
             *sorted(p for _, _, d in bodies.meetings(REPO) for p in d.rglob("*.html"))]
 
 
 class AboutAndMenuTests(unittest.TestCase):
     """Issue #30: the About page, and the site menu on every page."""
 
-    MENU = ("index.html", "rabrc/index.html", "about.html", "about.html#dictionary", "whats-changed.html", "about.html#corrections")
+    MENU = ("index.html", "council/index.html", "rabrc/index.html", "about.html", "about.html#dictionary", "whats-changed.html", "about.html#corrections")
 
     def test_about_page_sections(self):
         p = parse_menu(REPO / "about.html")
@@ -535,55 +538,52 @@ class AboutAndMenuTests(unittest.TestCase):
                 self.assertIn("hidden", btn[0])
                 for img in [a for a in p.find("img") if "assets/template/" in a.get("src", "")]:
                     self.assertTrue((page.parent / img["src"]).resolve().is_file(), img["src"])
-                # Search lives on index.html only.
-                self.assertEqual(bool(p.find("input", id="site-q")), rel == "index.html")
+                # Search lives on the body pages only (issue #63), each over its own meetings.
+                self.assertEqual(bool(p.find("input", id="site-q")), rel in BODY_PAGES)
                 self.assertEqual(len(p.ids), len(set(p.ids)), "duplicate id")
 
-    def test_search_on_index(self):
-        p = parse_menu(REPO / "index.html")
-        self.assertTrue(p.find("form", role="search", action="index.html", method="get"))
-        self.assertTrue(p.find("label", **{"for": "site-q"}))
-        self.assertTrue(p.find("input", id="site-q", name="q", type="search"))
-        self.assertTrue(p.find("p", id="site-q-status", role="status", **{"aria-live": "polite"}))
-        text = (REPO / "index.html").read_text(encoding="utf-8")
-        self.assertLess(text.index('id="site-q"'), text.index('id="toc-h"'), "search box is above the list")
-        self.assertIn("URLSearchParams(location.search),v=p.get('q'),b=p.get('body')", text)
+    def test_search_on_body_pages(self):
+        for rel in BODY_PAGES:
+            with self.subTest(page=rel):
+                p = parse_menu(REPO / rel)
+                self.assertTrue(p.find("form", role="search", action="index.html", method="get"))
+                self.assertTrue(p.find("label", **{"for": "site-q"}))
+                self.assertTrue(p.find("input", id="site-q", name="q", type="search"))
+                self.assertTrue(p.find("p", id="site-q-status", role="status", **{"aria-live": "polite"}))
+                text = (REPO / rel).read_text(encoding="utf-8")
+                self.assertLess(text.index('id="site-q"'), text.index('id="meeting-list"'), "search box is above the list")
 
-    def test_body_filter_on_index(self):
-        """Issue #49: a Body filter (All / NYC Council / RABRC) beside the search box, driven by
-        body_kind(); every row and card carries its body; the Body column replaces Committee."""
-        p = parse_menu(REPO / "index.html")
+    def test_front_door_has_one_section_per_body_and_no_filter(self):
+        """Issue #63: the front page has one section per body in bodies.json, in its order, linking the
+        body's page and its newest meetings; the mixed list and the Body filter are gone."""
         text = (REPO / "index.html").read_text(encoding="utf-8")
-        fs = p.find("fieldset", id="site-body")
-        self.assertEqual(len(fs), 1)
-        self.assertIn("hidden", fs[0])  # shown by the script; without it every row shows
-        radios = [a for a in p.find("input") if a.get("name") == "body"]
-        slugs = bh.hearing_slugs()
-        kinds = [bh.body_kind(json.loads((bh.meeting_dir(s) / "hearing.json").read_text(encoding="utf-8")))
-                 for s in slugs]
-        self.assertEqual([r["value"] for r in radios], ["", "Council", "RABRC"])
-        self.assertIn("checked", radios[0])
-        form = text.split('<form class="search"', 1)[1].split("</form>", 1)[0]
-        for label in (f"All ({len(kinds)})", f"NYC Council ({kinds.count('Council')})", f"RABRC ({kinds.count('RABRC')})"):
-            self.assertIn(label, form)
-        self.assertIn('<legend>Body</legend>', form)
-        # Every row and every card names its body, the same one.
-        rows = re.findall(r'<tr data-body="([^"]+)"><td class="nowrap">[^<]+</td><td>(.*?)</td>\s*<th scope="row"><a href="#h-([^"]+)"', text)
-        self.assertEqual([s for _, _, s in rows], slugs)
-        for (kind, cell, slug), want in zip(rows, kinds, strict=True):
-            self.assertEqual(kind, want, slug)
-            self.assertIn(f'aria-labelledby="h-{slug}" data-body="{want}"', text)
-            self.assertIn("NYC Council" if want == "Council" else '<abbr title="Report and Advisory Board Review Commission">RABRC</abbr>', cell)
-        self.assertIn('<th scope="col">Body</th>', text)
-        self.assertNotIn('<th scope="col">Committee</th>', text)
-        # The script filters on the row's data-body and the search terms together, and keeps both in the URL.
-        self.assertIn("(!b||it.body===b)&&terms.every(t=>it.text.includes(t))", text)
-        self.assertIn("u.set('body',b)", text)
-        self.assertIn("radios.forEach(r=>r.addEventListener('change',apply))", text)
-        # A shared link keeps its card anchor (QA code N1).
-        self.assertIn("history.replaceState(null,'',(u.toString()?'?'+u:location.pathname)+location.hash)", text)
-        # Touch targets: each choice is at least 44px tall.
-        self.assertIn("form.search .body-filter label { display:inline-flex; align-items:center; gap:6px; min-height:44px;", text)
+        p = parse_menu(REPO / "index.html")
+        rows = bodies.load(REPO)
+        ids = [i for i in p.ids if i.startswith("b-")]
+        self.assertEqual(ids, [f"b-{b['slug']}" for b in rows])
+        for b in rows:
+            sec = text.split(f'id="b-{b["slug"]}"', 1)[1].split("</section>", 1)[0]
+            with self.subTest(body=b["slug"]):
+                self.assertIn(f'href="{b["slug"]}/index.html">{bh.esc(b["all_link"])}</a>', sec)
+                self.assertIn(bh.esc(b["description"]), sec)
+                mine = [s for bb, s, _ in bodies.meetings(REPO) if bb["slug"] == b["slug"]]
+                self.assertIn(f"{len(mine)} {b['meeting_noun']}s transcribed here", sec)
+                for slug in re.findall(r'href="([^"]+)/index.html">', sec):
+                    if slug != b["slug"]:
+                        self.assertTrue(slug.startswith(b["slug"] + "/"), slug)  # only its own meetings
+        self.assertFalse(p.find("fieldset", id="site-body"))
+        self.assertNotIn('data-body="', text)
+        self.assertNotIn('class="toc"', text)
+
+    def test_old_card_anchors_go_to_the_meeting_page(self):
+        """Before issue #63 each meeting was index.html#h-<slug>; the front page sends such links on."""
+        text = (REPO / "index.html").read_text(encoding="utf-8")
+        m = re.search(r"const P=(\{.*?\}),m=location.hash", text)
+        pages = json.loads(m.group(1))
+        self.assertEqual(sorted(pages), sorted(bh.hearing_slugs()))
+        for slug, href in pages.items():
+            self.assertTrue((REPO / href).is_file(), href)
+            self.assertIn(f'id="h-{slug}"', (REPO / href).read_text(encoding="utf-8"))
 
     def test_every_section_has_back_to_top(self):
         # Every page with two or more sections gets a "Back to top" link per section (h2), and
@@ -602,8 +602,7 @@ class AboutAndMenuTests(unittest.TestCase):
                 elif len(p.h2) >= 2:
                     self.assertGreaterEqual(len(tops), len(p.h2))
         index = parse_menu(REPO / "index.html")
-        cards = len(bh.hearing_slugs())
-        self.assertEqual(len(index.find("a", href="#top", **{"class": "to-top"})), cards + 2)  # cards, list, license
+        self.assertEqual(len(index.find("a", href="#top", **{"class": "to-top"})), len(bodies.load(REPO)) + 1)  # bodies, license
 
     def test_template_copies_are_unchanged(self):
         import hashlib
@@ -629,30 +628,27 @@ def headless_browser() -> str | None:
     return None
 
 
-# Appended to a copy of index.html: runs after the page's own DOMContentLoaded handler and writes what
-# a person would see into the DOM, which --dump-dom prints. `act` (read before the page rewrites the URL)
-# clicks that Body radio first.
-PROBE = """<script>const act=new URLSearchParams(location.search).get('act');document.addEventListener('DOMContentLoaded',()=>{
-if(act!==null){const r=document.querySelector('input[name=body][value="'+act+'"]');r.checked=true;r.dispatchEvent(new Event('change'))}
-const rows=[...document.querySelectorAll('table.toc tbody tr')],cards=[...document.querySelectorAll('article.card[data-body]')];
+# Appended to a copy of a body page: runs after the page's own DOMContentLoaded handler and writes what
+# a person would see into the DOM, which --dump-dom prints.
+PROBE = """<script>document.addEventListener('DOMContentLoaded',()=>{
+const cards=[...document.querySelectorAll('#meeting-list > article')];
 const o=document.createElement('pre');o.id='probe';o.textContent=JSON.stringify({
- status:document.getElementById('site-q-status').textContent,shown:rows.filter(r=>!r.hidden).map(r=>r.dataset.body),
- cards:cards.filter(c=>!c.hidden).length,fieldset:!document.getElementById('site-body').hidden,
- q:document.getElementById('site-q').value,url:location.search+location.hash});document.body.append(o)})</script>"""
+ status:document.getElementById('site-q-status').textContent,shown:cards.filter(c=>!c.hidden).map(c=>c.querySelector('h3').id),
+ total:cards.length,q:document.getElementById('site-q').value,url:location.search+location.hash});document.body.append(o)})</script>"""
 
 
 @unittest.skipUnless(headless_browser(), "no headless Chromium on this machine (set CHROME_BIN to run)")
-class FilterInABrowser(unittest.TestCase):
-    """QA code N2: the search box and Body filter, run by a real browser, not read as source text."""
+class SearchInABrowser(unittest.TestCase):
+    """QA code N2, issue #63: a body page's search box, run by a real browser, not read as source text."""
 
     @classmethod
     def setUpClass(cls):
         cls.tmp = tempfile.TemporaryDirectory()
-        cls.page = Path(cls.tmp.name) / "index.html"
-        cls.page.write_text((REPO / "index.html").read_text(encoding="utf-8").replace("</body>", PROBE + "</body>"),
+        cls.page = Path(cls.tmp.name) / "council" / "index.html"
+        cls.page.parent.mkdir()
+        cls.page.write_text((REPO / "council" / "index.html").read_text(encoding="utf-8").replace("</body>", PROBE + "</body>"),
                             encoding="utf-8")
-        cls.kinds = [bh.body_kind(json.loads((bh.meeting_dir(s) / "hearing.json").read_text(encoding="utf-8")))
-                     for s in bh.hearing_slugs()]
+        cls.n = sum(1 for b, _, _ in bodies.meetings(REPO) if b["slug"] == "council")
 
     @classmethod
     def tearDownClass(cls):
@@ -667,41 +663,23 @@ class FilterInABrowser(unittest.TestCase):
         self.assertIsNotNone(m, f"the page did not run: {out[:300]!r}")
         return json.loads(html.unescape(m.group(1)))
 
-    def test_no_filter_shows_everything(self):
+    def test_no_search_shows_every_hearing_and_only_the_councils(self):
         r = self.run_page("")
-        self.assertEqual(len(r["shown"]), len(self.kinds))
-        self.assertEqual(r["cards"], len(self.kinds))
+        self.assertEqual(r["total"], self.n)
+        self.assertEqual(len(r["shown"]), self.n)
         self.assertEqual(r["status"], "")
-        self.assertTrue(r["fieldset"])  # the script reveals the radios
+        self.assertFalse([i for i in r["shown"] if i.endswith("-rabrc") or i.startswith("m-20") and len(i) == 12])
 
-    def test_body_from_the_url(self):
-        r = self.run_page("?body=RABRC")
-        self.assertEqual(r["shown"], ["RABRC"] * self.kinds.count("RABRC"))
-        self.assertEqual(r["cards"], self.kinds.count("RABRC"))
-        self.assertEqual(r["status"], f"Showing {self.kinds.count('RABRC')} of {len(self.kinds)} hearings and meetings.")
-
-    def test_body_and_search_together(self):
-        r = self.run_page("?body=Council&q=311")
-        self.assertEqual(r["shown"], ["Council"])
+    def test_search_from_the_url(self):
+        r = self.run_page("?q=311")
+        self.assertEqual(r["shown"], ["m-2026-09-30-technology-311"])
         self.assertEqual(r["q"], "311")
+        self.assertEqual(r["status"], f"Showing 1 of {self.n} hearings.")
         self.assertEqual(self.run_page("?q=xyzzy")["shown"], [])
 
-    def test_unknown_body_is_ignored(self):
-        r = self.run_page("?body=bogus")
-        self.assertEqual(len(r["shown"]), len(self.kinds))
-        self.assertEqual(r["status"], "")
-
     def test_fragment_survives(self):
-        r = self.run_page("?q=ai#h-2026-10-16-technology-ai")
-        self.assertEqual(r["url"], "?q=ai#h-2026-10-16-technology-ai")
-
-    def test_clicking_a_radio(self):
-        r = self.run_page("?act=RABRC#h-2022-03-31-rabrc")
-        self.assertEqual(r["shown"], ["RABRC"] * self.kinds.count("RABRC"))
-        self.assertEqual(r["url"], "?body=RABRC#h-2022-03-31-rabrc")
-        r = self.run_page("?body=RABRC&act=")  # back to All
-        self.assertEqual(len(r["shown"]), len(self.kinds))
-        self.assertEqual(r["url"], "")
+        r = self.run_page("?q=ai#m-2026-10-16-technology-ai")
+        self.assertEqual(r["url"], "?q=ai#m-2026-10-16-technology-ai")
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):

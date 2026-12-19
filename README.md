@@ -7,7 +7,7 @@ those of the City's Report and Advisory Board Review Commission (RABRC).
 
 Browse and download: **https://betanyc.github.io/hearings-transcripts/** (or open `index.html`).
 
-How the transcripts are made, their known limits, the transcription dictionary and BetaNYC's related tools: the [About page](https://betanyc.github.io/hearings-transcripts/about.html) (`about.html`). Every page has BetaNYC's blue top bar and footer, from [BetaNYC's Pages template](https://github.com/BetaNYC/betanyc-pages-template) (copied unchanged into `assets/template/`). The front page has a search box and a Body filter (All, NYC Council, RABRC) above the list of hearings and meetings.
+How the transcripts are made, their known limits, the transcription dictionary and BetaNYC's related tools: the [About page](https://betanyc.github.io/hearings-transcripts/about.html) (`about.html`). Every page has BetaNYC's blue top bar and footer, from [BetaNYC's Pages template](https://github.com/BetaNYC/betanyc-pages-template) (copied unchanged into `assets/template/`). The front page has one section per body (NYC Council, RABRC), from [`bodies.json`](bodies.json). Each body has its own page, with one list of its meetings (and a search box over them), then its documents, and each meeting has its own page with its speakers, downloads and documents.
 
 What's changed: every change a reader would notice, newest first, is in [`WHATS-CHANGED.md`](WHATS-CHANGED.md) and on the site at https://betanyc.github.io/hearings-transcripts/whats-changed.html, linked from the bottom of every page.
 
@@ -77,6 +77,7 @@ A meeting's folder is `<body>/<meeting>/`, for example `council/2026-09-30-techn
 | File | Format | Contents |
 |---|---|---|
 | `hearing.json` | JSON | Title, date, body, video links, duration, counts. A Council hearing adds its Legistar event id and URL (`legistar`), the oversight topic and the bills heard (file number, subject, lead sponsor). A City board meeting has no Legistar event: it has `source` (the https URL of the page the City posted the meeting on), `body_kind` (the body's short name, for example `RABRC`), `public_record_by` (the City office that posted the video and documents) and, when the City posted the video, `video.source_url`. `body_kind` is absent for Council hearings and means `Council` |
+| `index.html` | HTML | The meeting's own page: how to watch it, every download, its documents and who spoke the longest. Written by `scripts/build_hearing.py` (also by `--index-only`) |
 | `transcript/transcript.txt` | text | Unedited machine transcript, `[HH:MM:SS] Name: text`, one turn per paragraph |
 | `transcript/transcript-clean.txt` | text | Clean verbatim edit of the same turns |
 | `transcript/turns.csv`, `turns.json` | CSV, JSON | One row per speaker turn: `turn_id, start_sec, end_sec, start_hms, end_hms, speaker_name, speaker_role, confidence, deepgram_cluster, text_clean, text_unedited`, plus `mixed` (`true`/`false`) for 2026-09-30, 2026-10-16 and the 2026 Committee on Technology hearings added on 2026-12-03: the turn holds more than one voice and is credited to the person named on it |
@@ -230,15 +231,20 @@ Adding one needs no code change.
    the end of its meetings' slugs to leave out of their folder names (`-rabrc` makes
    `2021-01-27-rabrc` live in `rabrc/2021-01-27/`); `readme_link`, the text of the link from each
    meeting's README to the body's page; and `page_config`, a JSON file listing meetings that have no
-   transcript (the RABRC's is `scripts/meta/rabrc-page.json`). `scripts/bodies.py` checks every
-   row and stops the build on a mistake.
+   transcript (the RABRC's is `scripts/meta/rabrc-page.json`), with their documents in
+   `<body>/documents/`; and `page_extras`, a module in `scripts/` that adds sections of the body's
+   own to its page (the RABRC's is `scripts/body_rabrc.py`). A body needs neither: with just its row
+   and its meetings it gets a front-page section, a page and a menu link. `scripts/bodies.py` checks
+   every row and stops the build on a mistake.
 2. **Write each meeting's `scripts/meta/<slug>.json`** with `body_kind` set to the body's `kind`,
    `source` (the https page the City posted the meeting on) and `public_record_by` (see
    `check_meta()` in `scripts/build_hearing.py`). Copy a RABRC meeting's meta to start.
 3. **Build each meeting** with `scripts/build_hearing.py` as in [`docs/PIPELINE.md`](docs/PIPELINE.md). The
    build puts it in `<body slug>/<meeting folder>/`, and refuses a meeting that sits in another
    body's folder or in a folder its slug does not name.
-4. **Rebuild the site's pages** with `python3 scripts/build_hearing.py --index-only`, then run
+4. **Rebuild the site's pages** with `python3 scripts/build_hearing.py --index-only`. It writes each
+   meeting's page, the front page (one section per body) and each body's page
+   (`scripts/build_bodies.py`). Then run
    `python3 -m unittest discover -s scripts -p 'test_*.py'` and `python3 scripts/check_links.py`.
 5. **Add a `WHATS-CHANGED.md` entry** (below).
 

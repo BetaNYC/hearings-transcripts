@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New York City Council · NYC Council hearings and City board meetings · BetaNYC</title>
+<meta name="description" content="Hearings of New York City Council committees, with the Legistar documents that were before the Council.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" href="../assets/template/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/template/site.css">
+<script src="../assets/template/nav.js" defer></script>
+<style>
+:root { --blue:#2359a8; --text:#414141; --border:#949494; --bg-blue:#EEF4FF; --bg-light:#F9FAFF; }
+body { margin:0; font-family:Poppins, sans-serif; font-size:17px; line-height:30px; color:var(--text); background:#fff; }
+.wrap { max-width:1230px; margin:0 auto; padding:0 max(1.25rem, 5vw); }
+h1 { font-family:Poppins, sans-serif; font-weight:700; font-size:clamp(32px, 5vw, 51px); line-height:1.4; color:#000; margin:36px 0 16px; }
+h2, h3, h4 { font-family:Roboto, sans-serif; font-weight:700; color:#000; }
+h2 { font-size:32px; line-height:46px; margin:54px 0 16px; }
+h3 { font-size:22px; line-height:30px; margin:0 0 11px; }
+h4 { font-size:20px; line-height:30px; margin:24px 0 8px; }
+.lede { max-width:750px; }
+.card { border:1px solid var(--border); border-radius:0; padding:24px; margin:24px 0; background:#fff; }
+.button { display:inline-block; background:var(--blue); color:#fff; text-decoration:none; padding:8px 30px; line-height:29px; margin-right:11px; }
+.button:hover { background:#1b467f; }
+.button:focus-visible { outline:3px solid #000; }
+.meta { color:#595959; font-size:15px; }
+ul.files { list-style:none; padding:0; margin:0; columns:2 340px; }
+ul.files li { break-inside:avoid; padding:2px 0; }
+details { margin:11px 0; }
+summary { cursor:pointer; color:var(--blue); }
+.legend { list-style:none; padding:0; display:flex; flex-wrap:wrap; gap:4px 24px; }
+.legend .sw { display:inline-block; width:14px; height:14px; margin-right:7px; vertical-align:-1px; border:1px solid #414141; }
+svg.chart { max-width:860px; height:auto; display:block; margin:11px 0; }
+svg.chart text { font-family:Roboto, sans-serif; font-size:13px; fill:#414141; }
+svg.chart .role { fill:#595959; font-size:12px; }
+table { border-collapse:collapse; font-size:15px; line-height:22px; }
+th, td { border:1px solid var(--border); padding:4px 8px; text-align:left; }
+.note { background:var(--bg-blue); padding:16px 24px; max-width:750px; }
+nav.toc h2 { margin-top:32px; }
+.tablewrap { overflow-x:auto; }
+table.toc { width:100%; }
+table.toc th[scope=row] { font-weight:700; }
+table.toc thead th { background:var(--bg-blue); }
+table.toc td.pages a { white-space:nowrap; }
+table.toc .body-name { display:block; font-weight:700; }
+table.toc abbr { text-decoration:none; }
+.nowrap { white-space:nowrap; }
+.vh { position:absolute; left:-9999px; }
+/* The workflow: one ordered list drawn as a flow. Each step is a box with its number and title,
+   its explanation beside it (under it on a phone), and a decorative arrow down to the next box. */
+ol.flow { list-style:none; padding:0; margin:24px 0 16px; max-width:960px; counter-reset:step; }
+ol.flow li { counter-increment:step; display:grid; grid-template-columns:240px 1fr; gap:6px 24px; align-items:start; position:relative; padding-bottom:40px; }
+ol.flow li:last-child { padding-bottom:0; }
+ol.flow .stage { margin:0; border:2px solid var(--blue); background:var(--bg-blue); padding:10px 14px; font-family:Roboto, sans-serif; font-weight:700; line-height:24px; color:#000; }
+ol.flow .stage::before { content:counter(step) ". "; color:var(--blue); }
+ol.flow .what { margin:0; padding-top:8px; }
+ol.flow li:not(:last-child)::after { content:"\2193" / ""; position:absolute; left:120px; bottom:4px; transform:translateX(-50%); font-size:24px; line-height:32px; color:var(--text); }
+@media (max-width: 620px) {
+  ol.flow li { grid-template-columns:1fr; }
+  ol.flow .what { padding-top:0; }
+  ol.flow li:not(:last-child)::after { left:24px; transform:none; }
+}
+ul.links li { margin:4px 0; }
+/* Keep this page's look where the template's site.css styles the same elements. */
+table { width:auto; margin:0; }
+th { background:none; color:inherit; }
+
+.to-top-wrap { text-align:right; font-size:14px; line-height:20px; margin:12px 0 0; }
+#top:focus { outline:none; }
+
+form.search { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin:16px 0 0; max-width:750px; }
+form.search label { flex-basis:100%; font-family:Roboto, sans-serif; font-weight:700; color:#000; }
+form.search input { font:inherit; min-height:44px; padding:0 10px; border:1px solid var(--border); flex:1 1 14em; min-width:0; }
+form.search .button { margin:0; min-height:44px; }
+form.search .meta { flex-basis:100%; margin:0; }
+form.search [role=status] { flex-basis:100%; margin:0; font-weight:700; }
+form.search [role=status]:empty { display:none; }
+
+.card .actions { margin:8px 0; }
+.card .actions .button { margin-bottom:6px; }
+.card .pages { margin:4px 0; }
+ul.links li { margin:4px 0; }
+@media (max-width: 620px) { .card { padding:16px; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-bar" id="top" tabindex="-1">
+  <div class="wrap">
+    <a class="home" href="../index.html"><img src="../assets/template/betanyc-wordmark-white.svg" alt="BetaNYC" width="78" height="26"><span>NYC Council hearings and City board meetings</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" hidden><svg aria-hidden="true" focusable="false" viewBox="0 0 20 20"><path d="M2 4h16M2 10h16M2 16h16" stroke="currentColor" stroke-width="2" fill="none"/></svg>Menu</button>
+    <nav id="site-menu" aria-label="Site">
+      <ul><li><a href="../index.html">Transcripts</a></li><li><a href="../council/index.html" aria-current="page">NYC Council</a></li><li><a href="../rabrc/index.html">RABRC</a></li><li><a href="../about.html">About</a></li><li><a href="../about.html#dictionary">Dictionary</a></li><li><a href="../whats-changed.html">What&rsquo;s changed</a></li><li><a href="../about.html#corrections">Report a correction</a></li></ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+<h1>New York City Council</h1>
+<p class="lede">Hearings of New York City Council committees, with the Legistar documents that were before the Council. Source: <a href="https://legistar.council.nyc.gov/">the Council&#x27;s Legistar site</a>.</p>
+
+
+<h2 id="meetings">Every hearing, newest first</h2>
+<p class="lede">Each hearing links to its transcript and to its own page, with its speakers, downloads and documents.</p>
+<form class="search" role="search" action="index.html" method="get">
+<label for="site-q">Search these hearings</label>
+<input type="search" id="site-q" name="q" autocomplete="off" aria-describedby="site-q-hint">
+<button type="submit" class="button">Search</button>
+<p id="site-q-hint" class="meta">By title, date, place or document.</p>
+<p id="site-q-status" role="status" aria-live="polite"></p>
+</form>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{const q=document.getElementById('site-q'),st=document.getElementById('site-q-status');
+const items=[...document.querySelectorAll('#meeting-list > article')].map(c=>({c,text:c.textContent.toLowerCase()}));
+function apply(){const terms=q.value.toLowerCase().split(/\s+/).filter(Boolean);let n=0;
+ items.forEach(it=>{const ok=terms.every(t=>it.text.includes(t));it.c.hidden=!ok;if(ok)n++});
+ st.textContent=terms.length?`Showing ${n} of ${items.length} hearings.`:'';
+ history.replaceState(null,'',(q.value?'?q='+encodeURIComponent(q.value):location.pathname)+location.hash)}
+q.addEventListener('input',apply);q.form.addEventListener('submit',e=>{e.preventDefault();apply()});
+const v=new URLSearchParams(location.search).get('q');if(v){q.value=v;apply()}});
+</script>
+<div id="meeting-list">
+<article class="card" aria-labelledby="m-2026-10-16-technology-ai">
+  <h3 id="m-2026-10-16-technology-ai">Oversight - Continuing Discussion about the Risks Posed by Artificial Intelligence</h3>
+  <p class="meta">NYC Council Committee on Technology</p>
+  <p class="facts"><strong>October 16, 2026, 10:00 am, Council Chambers, City Hall, New York, NY</strong></p>
+  <p class="actions">
+  <a class="button" href="2026-10-16-technology-ai/transcript/transcript-clean.txt">Read the transcript</a>
+  <a href="https://councilnyc.viebit.com/vod/?s=true&amp;v=NYCC-PV-CH-CHA_261016-101016.mp4">Watch the Council&rsquo;s video</a> (01:57:28) · <a href="2026-10-16-technology-ai/index.html">Speakers and downloads</a> · <a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/council/2026-10-16-technology-ai/README.md">Hearing README</a>
+</p>
+  <p class="pages"><a href="2026-10-16-technology-ai/panels.html">Who spoke, panel by panel</a> · <a href="2026-10-16-technology-ai/wordclouds/index.html">What each group talked about</a></p>
+  
+  <h4>Documents</h4>
+  <p>2 documents from Legistar, listed on <a href="2026-10-16-technology-ai/index.html#downloads">the hearing&rsquo;s page</a>.</p>
+</article>
+<article class="card" aria-labelledby="m-2026-10-05-committee-of-the-whole-ai">
+  <h3 id="m-2026-10-05-committee-of-the-whole-ai">Oversight - Examining the Risks Posed by Artificial Intelligence</h3>
+  <p class="meta">NYC Council Committee of the Whole</p>
+  <p class="facts"><strong>October 5, 2026, 11:00 am, City Hall, New York, NY</strong></p>
+  <p class="actions">
+  <a class="button" href="2026-10-05-committee-of-the-whole-ai/transcript/transcript-clean.txt">Read the transcript</a>
+  <a href="https://councilnyc.viebit.com/vod/?s=true&amp;v=NYCC-PV-CH-CHA_261005-110828.mp4">Watch the Council&rsquo;s video</a> (10:08:12) · <a href="2026-10-05-committee-of-the-whole-ai/index.html">Speakers and downloads</a> · <a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/council/2026-10-05-committee-of-the-whole-ai/README.md">Hearing README</a>
+</p>
+  <p class="pages"><a href="2026-10-05-committee-of-the-whole-ai/wordclouds/index.html">What each group talked about</a> · <a href="2026-10-05-committee-of-the-whole-ai/city-qa.html">What the City said</a></p>
+  <p>BetaNYC&#x27;s executive director, Noel Hidalgo, testified at this hearing; his testimony is transcribed and labeled the same way as everyone else&#x27;s.</p>
+  <h4>Documents</h4>
+  <p>45 documents from Legistar, listed on <a href="2026-10-05-committee-of-the-whole-ai/index.html#downloads">the hearing&rsquo;s page</a>.</p>
+</article>
+<article class="card" aria-labelledby="m-2026-09-30-technology-311">
+  <h3 id="m-2026-09-30-technology-311">Oversight - New York City’s 311 System</h3>
+  <p class="meta">NYC Council Committee on Technology</p>
+  <p class="facts"><strong>September 30, 2026, 1:00 pm, 250 Broadway, 8th Floor, Hearing Room 3, New York, NY</strong></p>
+  <p class="actions">
+  <a class="button" href="2026-09-30-technology-311/transcript/transcript-clean.txt">Read the transcript</a>
+  <a href="https://councilnyc.viebit.com/vod/?s=true&amp;v=NYCC-250-8-3_260930-131436.mp4">Watch the Council&rsquo;s video</a> (01:34:30) · <a href="2026-09-30-technology-311/index.html">Speakers and downloads</a> · <a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/council/2026-09-30-technology-311/README.md">Hearing README</a>
+</p>
+  <p class="pages"><a href="2026-09-30-technology-311/panels.html">Who spoke, panel by panel</a> · <a href="2026-09-30-technology-311/wordclouds/index.html">What each group talked about</a> · <a href="2026-09-30-technology-311/city-qa.html">What the City said</a></p>
+  
+  <h4>Documents</h4>
+  <p>33 documents from Legistar, listed on <a href="2026-09-30-technology-311/index.html#downloads">the hearing&rsquo;s page</a>.</p>
+</article>
+<article class="card" aria-labelledby="m-2026-09-09-technology-911-emergency-system-outage">
+  <h3 id="m-2026-09-09-technology-911-emergency-system-outage">Oversight - Examining New York City’s 911 Emergency System Outage</h3>
+  <p class="meta">NYC Council Committee on Technology, jointly with the Committees on Public Safety, Fire and Emergency Management, and Governmental Operations, State &amp; Federal Legislation</p>
+  <p class="facts"><strong>September 9, 2026, 10:00 am, Council Chambers, City Hall, New York, NY</strong></p>
+  <p class="actions">
+  <a class="button" href="2026-09-09-technology-911-emergency-system-outage/transcript/transcript-clean.txt">Read the transcript</a>
+  <a href="https://councilnyc.viebit.com/vod/?s=true&amp;v=NYCC-PV-CH-CHA_260909-102709.mp4">Watch the Council&rsquo;s video</a> (03:11:26) · <a href="2026-09-09-technology-911-emergency-system-outage/index.html">Speakers and downloads</a> · <a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/council/2026-09-09-technology-911-emergency-system-outage/README.md">Hearing README</a>
+</p>
+  <p class="pages"><a href="2026-09-09-technology-911-emergency-system-outage/panels.html">Who spoke, panel by panel</a> · <a href="2026-09-09-technology-911-emergency-system-outage/wordclouds/index.html">What each group talked about</a> · <a href="2026-09-09-technology-911-emergency-system-outage/city-qa.html">What the City said</a></p>
+  <p>BetaNYC, which built these pages, submitted written testimony for this hearing (in the Council&#x27;s hearing testimony attachment). It did not speak at the hearing.</p>
+  <h4>Documents</h4>
+  <p>5 documents from Legistar, listed on <a href="2026-09-09-technology-911-emergency-system-outage/index.html#downloads">the hearing&rsquo;s page</a>.</p>
+</article>
+<article class="card" aria-labelledby="m-2026-06-24-technology-artificial-intelligence-student-data">
+  <h3 id="m-2026-06-24-technology-artificial-intelligence-student-data">Oversight - Artificial Intelligence, Student Data, and Privacy in NYC Public Schools</h3>
+  <p class="meta">NYC Council Committee on Education, jointly with the Committee on Technology</p>
+  <p class="facts"><strong>June 24, 2026, 1:00 pm, Council Chambers, City Hall, New York, NY</strong></p>
+  <p class="actions">
+  <a class="button" href="2026-06-24-technology-artificial-intelligence-student-data/transcript/transcript-clean.txt">Read the transcript</a>
+  <a href="https://councilnyc.viebit.com/vod/?s=true&amp;v=NYCC-PV-CH-CHA_260624-130421.mp4">Watch the Council&rsquo;s video</a> (05:09:27) · <a href="2026-06-24-technology-artificial-intelligence-student-data/index.html">Speakers and downloads</a> · <a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/council/2026-06-24-technology-artificial-intelligence-student-data/README.md">Hearing README</a>
+</p>
+  <p class="pages"><a href="2026-06-24-technology-artificial-intelligence-student-data/panels.html">Who spoke, panel by panel</a> · <a href="2026-06-24-technology-artificial-intelligence-student-data/wordclouds/index.html">What each group talked about</a> · <a href="2026-06-24-technology-artificial-intelligence-student-data/city-qa.html">What the City said</a></p>
+  
+  <h4>Documents</h4>
+  <p>58 documents from Legistar, listed on <a href="2026-06-24-technology-artificial-intelligence-student-data/index.html#downloads">the hearing&rsquo;s page</a>.</p>
+</article>
+<article class="card" aria-labelledby="m-2026-04-29-technology-protections-against-harassment-digital">
+  <h3 id="m-2026-04-29-technology-protections-against-harassment-digital">Oversight - Protections against harassment in digital and physical spaces for women and gender expansive people</h3>
+  <p class="meta">NYC Council Committee on Women and Gender Equity, jointly with the Committee on Technology</p>
+  <p class="facts"><strong>April 29, 2026, 10:00 am, Committee Room, City Hall, New York, NY</strong></p>
+  <p class="actions">
+  <a class="button" href="2026-04-29-technology-protections-against-harassment-digital/transcript/transcript-clean.txt">Read the transcript</a>
+  <a href="https://councilnyc.viebit.com/vod/?s=true&amp;v=NYCC-PV-CH-COM_260429-101752.mp4">Watch the Council&rsquo;s video</a> (01:09:10) · <a href="2026-04-29-technology-protections-against-harassment-digital/index.html">Speakers and downloads</a> · <a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/council/2026-04-29-technology-protections-against-harassment-digital/README.md">Hearing README</a>
+</p>
+  <p class="pages"><a href="2026-04-29-technology-protections-against-harassment-digital/panels.html">Who spoke, panel by panel</a> · <a href="2026-04-29-technology-protections-against-harassment-digital/wordclouds/index.html">What each group talked about</a> · <a href="2026-04-29-technology-protections-against-harassment-digital/city-qa.html">What the City said</a></p>
+  
+  <h4>Documents</h4>
+  <p>61 documents from Legistar, listed on <a href="2026-04-29-technology-protections-against-harassment-digital/index.html#downloads">the hearing&rsquo;s page</a>.</p>
+</article>
+<article class="card" aria-labelledby="m-2026-03-18-technology-preliminary-budget-hearing-technology">
+  <h3 id="m-2026-03-18-technology-preliminary-budget-hearing-technology">Preliminary Budget Hearing - Technology</h3>
+  <p class="meta">NYC Council Committee on Technology</p>
+  <p class="facts"><strong>March 18, 2026, 11:30 am, 250 Broadway, 8th Floor, Hearing Room 2, New York, NY</strong></p>
+  <p class="actions">
+  <a class="button" href="2026-03-18-technology-preliminary-budget-hearing-technology/transcript/transcript-clean.txt">Read the transcript</a>
+  <a href="https://councilnyc.viebit.com/vod/?s=true&amp;v=NYCC-250-8-2_260318-114223.mp4">Watch the Council&rsquo;s video</a> (01:54:16) · <a href="2026-03-18-technology-preliminary-budget-hearing-technology/index.html">Speakers and downloads</a> · <a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/council/2026-03-18-technology-preliminary-budget-hearing-technology/README.md">Hearing README</a>
+</p>
+  <p class="pages"><a href="2026-03-18-technology-preliminary-budget-hearing-technology/panels.html">Who spoke, panel by panel</a> · <a href="2026-03-18-technology-preliminary-budget-hearing-technology/wordclouds/index.html">What each group talked about</a> · <a href="2026-03-18-technology-preliminary-budget-hearing-technology/city-qa.html">What the City said</a></p>
+  <p>BetaNYC, which built these pages, submitted written testimony for this hearing (in the Council&#x27;s hearing testimony attachment). It did not speak at the hearing.</p>
+  <h4>Documents</h4>
+  <p>5 documents from Legistar, listed on <a href="2026-03-18-technology-preliminary-budget-hearing-technology/index.html#downloads">the hearing&rsquo;s page</a>.</p>
+</article>
+<article class="card" aria-labelledby="m-2026-03-02-technology-facial-recognition-technology-collection">
+  <h3 id="m-2026-03-02-technology-facial-recognition-technology-collection">Oversight - Facial Recognition Technology and the Collection of Biometric Data</h3>
+  <p class="meta">NYC Council Committee on Technology</p>
+  <p class="facts"><strong>March 2, 2026, 10:00 am, 250 Broadway, 8th Floor, Hearing Room 2, New York, NY</strong></p>
+  <p class="actions">
+  <a class="button" href="2026-03-02-technology-facial-recognition-technology-collection/transcript/transcript-clean.txt">Read the transcript</a>
+  <a href="https://councilnyc.viebit.com/vod/?s=true&amp;v=NYCC-250-8-2_260302-101149.mp4">Watch the Council&rsquo;s video</a> (03:02:26) · <a href="2026-03-02-technology-facial-recognition-technology-collection/index.html">Speakers and downloads</a> · <a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/council/2026-03-02-technology-facial-recognition-technology-collection/README.md">Hearing README</a>
+</p>
+  <p class="pages"><a href="2026-03-02-technology-facial-recognition-technology-collection/panels.html">Who spoke, panel by panel</a> · <a href="2026-03-02-technology-facial-recognition-technology-collection/wordclouds/index.html">What each group talked about</a> · <a href="2026-03-02-technology-facial-recognition-technology-collection/city-qa.html">What the City said</a></p>
+  
+  <h4>Documents</h4>
+  <p>26 documents from Legistar, listed on <a href="2026-03-02-technology-facial-recognition-technology-collection/index.html#downloads">the hearing&rsquo;s page</a>.</p>
+</article>
+</div>
+<p class="to-top-wrap"><a href="#top" class="to-top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
+
+
+</main>
+<footer><div class="wrap"><img class="wordmark" src="../assets/template/betanyc-wordmark-blue.svg" alt="BetaNYC" width="90" height="30"><p class="feedback">See a mistake, a wrong name or a missing document? <a href="mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20and%20meeting%20transcripts&amp;body=Page%3A%20https%3A%2F%2Fbetanyc.github.io%2Fhearings-transcripts%2Fcouncil%2Findex.html%0AHearing%3A%20%0ATime%20in%20the%20video%20%28for%20example%2001%3A23%3A45%29%3A%20%0AWhat%20is%20wrong%2C%20and%20what%20it%20should%20say%3A%20%0A">Email lab@beta.nyc</a> (no account needed), or <a href="https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml&amp;title=Correction%3A%20the%20site%2C%20council%2Findex.html&amp;page=https%3A%2F%2Fbetanyc.github.io%2Fhearings-transcripts%2Fcouncil%2Findex.html">open an issue on GitHub</a> (needs a GitHub account).</p><p>This site, <strong>NYC Council hearings and City board meetings</strong>, is built by <a href="https://beta.nyc/">BetaNYC</a>, a project of the Fund for the City of New York. <a href="https://github.com/BetaNYC/hearings-transcripts">Source code on GitHub</a>.</p><p><a href="../index.html">All transcripts</a> · <a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/README.md">About this repository</a> · <a href="../about.html#corrections">How to report a correction</a> · <a href="../whats-changed.html">What&rsquo;s changed</a></p><p class="small">BetaNYC&rsquo;s transcripts, speaker labels and exports are licensed <a href="../LICENSE-DATA">CC BY 4.0</a>; the code is <a href="../LICENSE">MIT</a>. The video, audio and documents are public records, produced by the New York City Council or, for a City board meeting, posted by a City office (testimony belongs to its authors). Our license does not cover them.</p></div></footer>
+</body>
+</html>

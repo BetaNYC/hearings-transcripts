@@ -5,7 +5,7 @@ Python 3.11 to 3.14, standard library only. No network access.
 The frame is BetaNYC's Pages template (BetaNYC/betanyc-pages-template): its `site.css`, `nav.js`
 and logos are copied unchanged into `assets/template/` (see the README there), and the markup
 below follows the template's `docs/index.html`. One helper for every builder (build_hearing.py,
-build_panels.py, build_wordclouds.py, build_qa.py), so the frame is the same everywhere. `root` is
+build_panels.py, build_wordclouds.py, build_qa.py, build_bodies.py), so the frame is the same everywhere. `root` is
 the relative path from the page to the site root: "" for index.html, "../../" for a hearing page,
 "../../../" for a word-cloud page.
 
@@ -15,6 +15,9 @@ JavaScript the button stays hidden and the links wrap under the site name.
 
 from __future__ import annotations
 
+import html
+
+import bodies
 from feedback import (
     ABOUT_URL,
     CORRECTIONS_PAGE,
@@ -25,7 +28,9 @@ from feedback import (
 )
 
 ABOUT_PAGE = "about.html"
-RABRC_PAGE = "rabrc/index.html"  # built by scripts/build_rabrc.py
+# The menu has one link per body (bodies.json), to its page (scripts/build_bodies.py). Tests that build a
+# site in a temporary folder can point this at it.
+MENU_REPO = bodies.REAL_REPO
 TEMPLATE = "assets/template/"
 # Whose the video, audio and documents are, on every page (footer) and in the license block.
 PUBLIC_RECORDS = ("The video, audio and documents are public records, produced by the New York City Council or, "
@@ -45,8 +50,10 @@ def site_head(root: str) -> str:
 def site_header(root: str, current: str = "") -> str:
     """Skip link and the template's top bar. `current` is the menu href (relative to the root) of
     this page, marked aria-current."""
-    items = [("index.html", "Transcripts"), (RABRC_PAGE, "RABRC"), (ABOUT_PAGE, "About"), (ABOUT_PAGE + "#dictionary", "Dictionary"),
-             (WHATS_CHANGED_PAGE, "What&rsquo;s changed"), (CORRECTIONS_PAGE, "Report a correction")]
+    items = ([("index.html", "Transcripts")]
+             + [(f"{b['slug']}/index.html", html.escape(b["short_name"])) for b in bodies.load(MENU_REPO)]
+             + [(ABOUT_PAGE, "About"), (ABOUT_PAGE + "#dictionary", "Dictionary"),
+                (WHATS_CHANGED_PAGE, "What&rsquo;s changed"), (CORRECTIONS_PAGE, "Report a correction")])
     here = ' aria-current="page"'
     links = "".join(f'<li><a href="{root}{href}"{here if href == current else ""}>{label}</a></li>'
                     for href, label in items)
