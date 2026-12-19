@@ -1,0 +1,10 @@
+{
+  "name": "hearings-transcripts-search",
+  "private": true,
+  "description": "Builds the site search index (scripts/build_search.py). Pagefind's version is pinned exactly.",
+  "license": "MIT",
+  "type": "module",
+  "devDependencies": {
+    "pagefind": "1.3.0"
+  }
+}

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search · NYC hearing and meeting transcripts · BetaNYC</title>
+<meta name="description" content="Search the transcripts, meetings and documents on this site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/template/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/template/site.css">
+<link rel="stylesheet" href="assets/search.css">
+<script src="assets/template/nav.js" defer></script>
+<style>
+:root { --blue:#2359a8; --text:#414141; --border:#949494; --bg-blue:#EEF4FF; --bg-light:#F9FAFF; }
+body { margin:0; font-family:Poppins, sans-serif; font-size:17px; line-height:30px; color:var(--text); background:#fff; }
+.wrap { max-width:1230px; margin:0 auto; padding:0 max(1.25rem, 5vw); }
+h1 { font-family:Poppins, sans-serif; font-weight:700; font-size:clamp(32px, 5vw, 51px); line-height:1.4; color:#000; margin:36px 0 16px; }
+h2, h3, h4 { font-family:Roboto, sans-serif; font-weight:700; color:#000; }
+h2 { font-size:32px; line-height:46px; margin:54px 0 16px; }
+h3 { font-size:22px; line-height:30px; margin:0 0 11px; }
+h4 { font-size:20px; line-height:30px; margin:24px 0 8px; }
+.lede { max-width:750px; }
+.card { border:1px solid var(--border); border-radius:0; padding:24px; margin:24px 0; background:#fff; }
+.button { display:inline-block; background:var(--blue); color:#fff; text-decoration:none; padding:8px 30px; line-height:29px; margin-right:11px; }
+.button:hover { background:#1b467f; }
+.button:focus-visible { outline:3px solid #000; }
+.meta { color:#595959; font-size:15px; }
+ul.files { list-style:none; padding:0; margin:0; columns:2 340px; }
+ul.files li { break-inside:avoid; padding:2px 0; }
+details { margin:11px 0; }
+summary { cursor:pointer; color:var(--blue); }
+.legend { list-style:none; padding:0; display:flex; flex-wrap:wrap; gap:4px 24px; }
+.legend .sw { display:inline-block; width:14px; height:14px; margin-right:7px; vertical-align:-1px; border:1px solid #414141; }
+svg.chart { max-width:860px; height:auto; display:block; margin:11px 0; }
+svg.chart text { font-family:Roboto, sans-serif; font-size:13px; fill:#414141; }
+svg.chart .role { fill:#595959; font-size:12px; }
+table { border-collapse:collapse; font-size:15px; line-height:22px; }
+th, td { border:1px solid var(--border); padding:4px 8px; text-align:left; }
+.note { background:var(--bg-blue); padding:16px 24px; max-width:750px; }
+nav.toc h2 { margin-top:32px; }
+.tablewrap { overflow-x:auto; }
+table.toc { width:100%; }
+table.toc th[scope=row] { font-weight:700; }
+table.toc thead th { background:var(--bg-blue); }
+table.toc td.pages a { white-space:nowrap; }
+table.toc .body-name { display:block; font-weight:700; }
+table.toc abbr { text-decoration:none; }
+.nowrap { white-space:nowrap; }
+.vh { position:absolute; left:-9999px; }
+/* The workflow: one ordered list drawn as a flow. Each step is a box with its number and title,
+   its explanation beside it (under it on a phone), and a decorative arrow down to the next box. */
+ol.flow { list-style:none; padding:0; margin:24px 0 16px; max-width:960px; counter-reset:step; }
+ol.flow li { counter-increment:step; display:grid; grid-template-columns:240px 1fr; gap:6px 24px; align-items:start; position:relative; padding-bottom:40px; }
+ol.flow li:last-child { padding-bottom:0; }
+ol.flow .stage { margin:0; border:2px solid var(--blue); background:var(--bg-blue); padding:10px 14px; font-family:Roboto, sans-serif; font-weight:700; line-height:24px; color:#000; }
+ol.flow .stage::before { content:counter(step) ". "; color:var(--blue); }
+ol.flow .what { margin:0; padding-top:8px; }
+ol.flow li:not(:last-child)::after { content:"\2193" / ""; position:absolute; left:120px; bottom:4px; transform:translateX(-50%); font-size:24px; line-height:32px; color:var(--text); }
+@media (max-width: 620px) {
+  ol.flow li { grid-template-columns:1fr; }
+  ol.flow .what { padding-top:0; }
+  ol.flow li:not(:last-child)::after { left:24px; transform:none; }
+}
+ul.links li { margin:4px 0; }
+/* Keep this page's look where the template's site.css styles the same elements. */
+table { width:auto; margin:0; }
+th { background:none; color:inherit; }
+
+.to-top-wrap { text-align:right; font-size:14px; line-height:20px; margin:12px 0 0; }
+#top:focus { outline:none; }
+
+.search-hint { max-width:62ch; }
+#search-status { font-weight:700; min-height:1.65em; }
+.search-group h2 { margin-top:40px; }
+.search-group h2 .count { font-weight:400; font-size:.7em; color:var(--ink); }
+ol.results { list-style:none; margin:0; padding:0; }
+ol.results li { border-top:1px solid var(--line-soft); padding:14px 0; }
+ol.results li:first-child { border-top:0; }
+ol.results .rt { font-family:var(--font-head); font-weight:700; font-size:18px; overflow-wrap:anywhere; }
+ol.results .rmeta { font-size:15px; margin:2px 0 4px; }
+ol.results .kind { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--blue); border:1px solid var(--blue); padding:0 6px; margin-right:6px; }
+ol.results .excerpt { margin:0; font-size:15px; overflow-wrap:anywhere; }
+ol.results mark { background:#fff1a8; color:inherit; }
+.search-group .more { margin-top:8px; }
+.search-group .more[hidden] { display:none; }
+.browse ul { padding-left:1.2em; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-bar" id="top" tabindex="-1">
+  <div class="wrap">
+    <a class="home" href="index.html"><img src="assets/template/betanyc-wordmark-white.svg" alt="BetaNYC" width="78" height="26"><span>NYC hearing and meeting transcripts</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" hidden><svg aria-hidden="true" focusable="false" viewBox="0 0 20 20"><path d="M2 4h16M2 10h16M2 16h16" stroke="currentColor" stroke-width="2" fill="none"/></svg>Menu</button>
+    <nav id="site-menu" aria-label="Site">
+      <ul><li><a href="index.html">Home</a></li><li><a href="council/index.html">NYC Council</a></li><li><a href="rabrc/index.html">RABRC</a></li><li><a href="about.html">About</a></li><li><a href="about.html#dictionary">Dictionary</a></li><li><a href="whats-changed.html">What&rsquo;s changed</a></li><li><a href="about.html#corrections">Report a correction</a></li></ul>
+    </nav>
+    <form class="site-search" role="search" action="search.html" method="get"><label class="vh" for="site-search-q">Search this site</label><input type="search" id="site-search-q" name="q" autocomplete="off" enterkeyhint="search" placeholder="Search transcripts"><button type="submit">Search</button></form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<h1>Search</h1>
+<p class="lede search-hint">Search every meeting, document and transcript on this site with the box in the top bar. Results are grouped by body. A transcript result names the speaker and the time in the recording, and opens the meeting&rsquo;s page; look for that time in the recording or the transcript.</p>
+<p id="search-status" role="status" aria-live="polite"></p>
+<div id="search-results"></div>
+<noscript>
+<div class="browse">
+<p class="note">Search needs JavaScript. Here is every meeting on the site instead, by body: use your browser&rsquo;s Find (Ctrl+F, or Command+F on a Mac) to look through it. Each body&rsquo;s page also lists its documents.</p>
+<h3><a href="council/index.html">New York City Council</a></h3>
+<ul><li><a href="council/2026-10-16-technology-ai/index.html">Oversight - Continuing Discussion about the Risks Posed by Artificial Intelligence</a></li><li><a href="council/2026-10-05-committee-of-the-whole-ai/index.html">Oversight - Examining the Risks Posed by Artificial Intelligence</a></li><li><a href="council/2026-09-30-technology-311/index.html">Oversight - New York City’s 311 System</a></li><li><a href="council/2026-09-09-technology-911-emergency-system-outage/index.html">Oversight - Examining New York City’s 911 Emergency System Outage</a></li><li><a href="council/2026-06-24-technology-artificial-intelligence-student-data/index.html">Oversight - Artificial Intelligence, Student Data, and Privacy in NYC Public Schools</a></li><li><a href="council/2026-04-29-technology-protections-against-harassment-digital/index.html">Oversight - Protections against harassment in digital and physical spaces for women and gender expansive people</a></li><li><a href="council/2026-03-18-technology-preliminary-budget-hearing-technology/index.html">Preliminary Budget Hearing - Technology</a></li><li><a href="council/2026-03-02-technology-facial-recognition-technology-collection/index.html">Oversight - Facial Recognition Technology and the Collection of Biometric Data</a></li></ul>
+<h3><a href="rabrc/index.html">Report and Advisory Board Review Commission</a></h3>
+<ul><li><a href="rabrc/index.html#m-2026-12-18">December 18, 2026: Public Meeting #16</a></li><li><a href="rabrc/2024-12-13/index.html">December 13, 2024: Public Meeting #15</a></li><li><a href="rabrc/2023-06-15/index.html">June 15, 2023: Public Meeting #14</a></li><li><a href="rabrc/2023-01-11/index.html">January 11, 2023: Public Meeting #13</a></li><li><a href="rabrc/index.html#m-2022-09-28">September 28, 2022: Public Meeting #12</a></li><li><a href="rabrc/2022-07-13/index.html">July 13, 2022: Public Meeting #11</a></li><li><a href="rabrc/2022-03-31/index.html">March 31, 2022: Public Meeting #10</a></li><li><a href="rabrc/2021-12-10/index.html">December 10, 2021: Public Hearing</a></li><li><a href="rabrc/2021-07-28/index.html">July 28, 2021: Public Meeting #9</a></li><li><a href="rabrc/2021-05-19/index.html">May 19, 2021: Public Meeting #8</a></li><li><a href="rabrc/2021-01-27/index.html">January 27, 2021: 2020 Public Hearing</a></li><li><a href="rabrc/index.html#m-2019-12-18">December 18, 2019: Public Hearing</a></li><li><a href="rabrc/index.html#m-2018-12">2018: Public Hearing</a></li><li><a href="rabrc/index.html#m-2018-11-15">November 15, 2018: Public Meeting #4</a></li><li><a href="rabrc/index.html#m-2018-09-26">September 26, 2018: Public Meeting #3</a></li><li><a href="rabrc/index.html#m-2018-08-10">August 10, 2018: Public Meeting #2</a></li><li><a href="rabrc/index.html#m-2018-06-06">June 6, 2018: Public Kick-Off Meeting</a></li><li><a href="rabrc/index.html#m-2012-11-19">November 19, 2012: Meeting</a></li></ul>
+</div>
+</noscript>
+<script type="application/json" id="search-data">{"bodies": [{"slug": "council", "name": "New York City Council", "short": "NYC Council"}, {"slug": "rabrc", "name": "Report and Advisory Board Review Commission", "short": "RABRC"}], "types": {"meeting": "Meeting", "document": "Document", "turn": "Transcript"}}</script>
+<script src="assets/search.js" defer></script>
+<p class="to-top-wrap"><a href="#top" class="to-top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
+</main>
+<footer><div class="wrap"><img class="wordmark" src="assets/template/betanyc-wordmark-blue.svg" alt="BetaNYC" width="90" height="30"><p class="feedback">See a mistake, a wrong name or a missing document? <a href="mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20and%20meeting%20transcripts&amp;body=Page%3A%20https%3A%2F%2Fbetanyc.github.io%2Fhearings-transcripts%2Fsearch.html%0AHearing%20or%20meeting%3A%20%0ATime%20in%20the%20video%20%28for%20example%2001%3A23%3A45%29%3A%20%0AWhat%20is%20wrong%2C%20and%20what%20it%20should%20say%3A%20%0A">Email lab@beta.nyc</a> (no account needed), or <a href="https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml&amp;title=Correction%3A%20the%20site%2C%20search.html&amp;page=https%3A%2F%2Fbetanyc.github.io%2Fhearings-transcripts%2Fsearch.html">open an issue on GitHub</a> (needs a GitHub account).</p><p>This site, <strong>NYC hearing and meeting transcripts</strong>, is built by <a href="https://beta.nyc/">BetaNYC</a>, a project of the Fund for the City of New York. <a href="https://github.com/BetaNYC/hearings-transcripts">Source code on GitHub</a>.</p><p><a href="index.html">All transcripts</a> · <a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/README.md">About this repository</a> · <a href="about.html#corrections">How to report a correction</a> · <a href="whats-changed.html">What&rsquo;s changed</a></p><p class="small">BetaNYC&rsquo;s transcripts, speaker labels and exports are licensed <a href="LICENSE-DATA">CC BY 4.0</a>; the code is <a href="LICENSE">MIT</a>. The video, audio and documents are public records, made or posted by the City body that held the hearing or meeting (testimony belongs to its authors). Our license does not cover them.</p></div></footer>
+</body>
+</html>

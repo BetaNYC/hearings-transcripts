@@ -7,7 +7,7 @@ meetings of the City's Report and Advisory Board Review Commission (RABRC).
 
 Browse and download: **https://betanyc.github.io/hearings-transcripts/** (or open `index.html`).
 
-How the transcripts are made, their known limits, the transcription dictionary and BetaNYC's related tools: the [About page](https://betanyc.github.io/hearings-transcripts/about.html) (`about.html`). Every page has BetaNYC's blue top bar and footer, from [BetaNYC's Pages template](https://github.com/BetaNYC/betanyc-pages-template) (copied unchanged into `assets/template/`). The front page has one section per body (one per row in [`bodies.json`](bodies.json)). Each body has its own page, with one list of its meetings (and a search box over them), then its documents, and each meeting has its own page with its speakers, downloads and documents.
+How the transcripts are made, their known limits, the transcription dictionary and BetaNYC's related tools: the [About page](https://betanyc.github.io/hearings-transcripts/about.html) (`about.html`). Every page has BetaNYC's blue top bar and footer, from [BetaNYC's Pages template](https://github.com/BetaNYC/betanyc-pages-template) (copied unchanged into `assets/template/`). The front page has one section per body (one per row in [`bodies.json`](bodies.json)). Each body has its own page, with one list of its meetings, then its documents, and each meeting has its own page with its speakers, downloads and documents. One search box in the top bar of every page searches the whole site, the words spoken in every transcript included, on [`search.html`](search.html) (see [Rebuilding the search index](#rebuilding-the-search-index)).
 
 What's changed: every change a reader would notice, newest first, is in [`WHATS-CHANGED.md`](WHATS-CHANGED.md) and on the site at https://betanyc.github.io/hearings-transcripts/whats-changed.html, linked from the bottom of every page.
 
@@ -223,6 +223,26 @@ See [`CITATION.cff`](CITATION.cff). Short form:
 
 > BetaNYC (2026). *NYC hearing and meeting transcripts*. https://github.com/BetaNYC/hearings-transcripts.
 > Machine transcripts; not an official record of any City body.
+
+## Rebuilding the search index
+
+The search box in the top bar sends a search to `search.html`, which reads a static index in
+`pagefind/` in the browser with [Pagefind](https://pagefind.app/) (version 1.3.0, pinned in
+`scripts/package.json` and `scripts/package-lock.json`). Each body has its own index,
+`pagefind/<body slug>/`. It holds every meeting's name, date, place and document names, every
+document's title, the RABRC's reports table, and every speaker turn of every transcript, with the
+speaker and the time. GitHub Pages publishes the files as they are, so the index is committed.
+After any change to a meeting, a transcript, a document list or `bodies.json`, rebuild it and
+commit the result:
+
+```sh
+npm ci --prefix scripts            # once per machine: Node.js 18 or later
+python3 scripts/build_search.py    # writes search.html and pagefind/
+python3 scripts/build_search.py --check
+```
+
+A check on every pull request fails when the committed index is stale or missing. Without
+JavaScript, `search.html` lists every body and meeting instead.
 
 ## How to add a body
 

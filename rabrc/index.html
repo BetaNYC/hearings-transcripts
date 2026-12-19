@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
 <link rel="icon" href="../assets/template/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/template/site.css">
+<link rel="stylesheet" href="../assets/search.css">
 <script src="../assets/template/nav.js" defer></script>
 <style>
 :root { --blue:#2359a8; --text:#414141; --border:#949494; --bg-blue:#EEF4FF; --bg-light:#F9FAFF; }
@@ -70,14 +71,6 @@ th { background:none; color:inherit; }
 .to-top-wrap { text-align:right; font-size:14px; line-height:20px; margin:12px 0 0; }
 #top:focus { outline:none; }
 
-form.search { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin:16px 0 0; max-width:750px; }
-form.search label { flex-basis:100%; font-family:Roboto, sans-serif; font-weight:700; color:#000; }
-form.search input { font:inherit; min-height:44px; padding:0 10px; border:1px solid var(--border); flex:1 1 14em; min-width:0; }
-form.search .button { margin:0; min-height:44px; }
-form.search .meta { flex-basis:100%; margin:0; }
-form.search [role=status] { flex-basis:100%; margin:0; font-weight:700; }
-form.search [role=status]:empty { display:none; }
-
 .card .actions { margin:8px 0; }
 .card .actions .button { margin-bottom:6px; }
 .card .pages { margin:4px 0; }
@@ -97,8 +90,9 @@ table.reports thead th { background:var(--bg-blue); }
     <a class="home" href="../index.html"><img src="../assets/template/betanyc-wordmark-white.svg" alt="BetaNYC" width="78" height="26"><span>NYC hearing and meeting transcripts</span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" hidden><svg aria-hidden="true" focusable="false" viewBox="0 0 20 20"><path d="M2 4h16M2 10h16M2 16h16" stroke="currentColor" stroke-width="2" fill="none"/></svg>Menu</button>
     <nav id="site-menu" aria-label="Site">
-      <ul><li><a href="../index.html">Transcripts</a></li><li><a href="../council/index.html">NYC Council</a></li><li><a href="../rabrc/index.html" aria-current="page">RABRC</a></li><li><a href="../about.html">About</a></li><li><a href="../about.html#dictionary">Dictionary</a></li><li><a href="../whats-changed.html">What&rsquo;s changed</a></li><li><a href="../about.html#corrections">Report a correction</a></li></ul>
+      <ul><li><a href="../index.html">Home</a></li><li><a href="../council/index.html">NYC Council</a></li><li><a href="../rabrc/index.html" aria-current="page">RABRC</a></li><li><a href="../about.html">About</a></li><li><a href="../about.html#dictionary">Dictionary</a></li><li><a href="../whats-changed.html">What&rsquo;s changed</a></li><li><a href="../about.html#corrections">Report a correction</a></li></ul>
     </nav>
+    <form class="site-search" role="search" action="../search.html" method="get"><label class="vh" for="site-search-q">Search this site</label><input type="search" id="site-search-q" name="q" autocomplete="off" enterkeyhint="search" placeholder="Search transcripts"><button type="submit">Search</button></form>
   </div>
 </header>
 <main id="main" class="wrap">
@@ -135,23 +129,6 @@ table.reports thead th { background:var(--bg-blue); }
 
 <h2 id="meetings">Every meeting on this site, newest first</h2>
 <p class="lede">Each document links to our copy and to the City&rsquo;s. Meetings with a recording link to our transcript; its speakers, captions and data are under &ldquo;Speakers and downloads&rdquo;.</p>
-<form class="search" role="search" action="index.html" method="get">
-<label for="site-q">Search these meetings</label>
-<input type="search" id="site-q" name="q" autocomplete="off" aria-describedby="site-q-hint">
-<button type="submit" class="button">Search</button>
-<p id="site-q-hint" class="meta">By title, date, place or document.</p>
-<p id="site-q-status" role="status" aria-live="polite"></p>
-</form>
-<script>
-document.addEventListener('DOMContentLoaded',()=>{const q=document.getElementById('site-q'),st=document.getElementById('site-q-status');
-const items=[...document.querySelectorAll('#meeting-list > article')].map(c=>({c,text:c.textContent.toLowerCase()}));
-function apply(){const terms=q.value.toLowerCase().split(/\s+/).filter(Boolean);let n=0;
- items.forEach(it=>{const ok=terms.every(t=>it.text.includes(t));it.c.hidden=!ok;if(ok)n++});
- st.textContent=terms.length?`Showing ${n} of ${items.length} meetings.`:'';
- history.replaceState(null,'',(q.value?'?q='+encodeURIComponent(q.value):location.pathname)+location.hash)}
-q.addEventListener('input',apply);q.form.addEventListener('submit',e=>{e.preventDefault();apply()});
-const v=new URLSearchParams(location.search).get('q');if(v){q.value=v;apply()}});
-</script>
 <div id="meeting-list">
 <article class="card" aria-labelledby="m-2026-12-18">
   <h3 id="m-2026-12-18">December 18, 2026: Public Meeting #16</h3>

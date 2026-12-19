@@ -172,6 +172,9 @@ operator's private workspace.
       after) (`known_gaps`, a list of sentences;
       `witness_spelling` if names do not simply follow the transcription). The build writes the
       README from the meta, so anything typed into the README by hand is lost on the next build.
+- [ ] Rebuild the site search, so the new meeting, its documents and its transcript are searchable:
+      `npm ci --prefix scripts` (once per machine), then `python3 scripts/build_search.py`. Commit
+      `search.html` and `pagefind/`. CI fails while they are stale (`python3 scripts/build_search.py --check`).
 
 ## 7. Word clouds (scripted)
 
@@ -271,6 +274,7 @@ python3 scripts/build_panels.py && python3 scripts/build_wordclouds.py
 for c in scripts/meta/*-city-qa.json; do python3 scripts/build_qa.py --config "$c"; done
 python3 scripts/whats_changed.py render WHATS-CHANGED.md --format fragment --into whats-changed.html --repo-url https://github.com/BetaNYC/hearings-transcripts
 python3 scripts/build_hearing.py --index-only
+python3 scripts/build_search.py    # the search index (after: npm ci --prefix scripts)
 ```
 
 Without `--legistar-*`, `--panels` or `--audio-opus`, the published `legistar/`, `panels.json` and

@@ -193,7 +193,7 @@ def copy_site(dst: Path) -> None:
         else:
             shutil.copy2(src, d)
     shutil.copytree(REPO, dst, copy_function=copy,
-                    ignore=shutil.ignore_patterns(".git", "__pycache__", "tests"))
+                    ignore=shutil.ignore_patterns(".git", "__pycache__", "tests", "node_modules", "pagefind"))
 
 
 class FakeBody(unittest.TestCase):

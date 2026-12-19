@@ -54,3 +54,32 @@ jobs:
       # test_fetch, test_hearing_names and test_validate_clean were never run in CI before).
       - name: Every test (python3 -m unittest discover -s scripts -p 'test_*.py')
         run: python3 -m unittest discover -s scripts -p 'test_*.py' -v
+
+  # The site search (issue #73). GitHub Pages serves the main branch as is, with no build step, so the
+  # search page and its index (search.html, pagefind/<body>/) are committed. This job rebuilds both
+  # in a temporary folder and fails when the committed ones are stale or missing; fix it with
+  #   npm ci --prefix scripts && python3 scripts/build_search.py
+  # and commit the result. Pagefind's exact version is pinned in scripts/package-lock.json.
+  search-index:
+    name: Search index is current
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Pagefind (npm ci --prefix scripts)
+        run: npm ci --prefix scripts
+
+      - name: search.html and pagefind/ match a fresh build (python3 scripts/build_search.py --check)
+        run: python3 scripts/build_search.py --check
