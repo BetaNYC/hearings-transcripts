@@ -562,7 +562,7 @@ Issue #76. Every page is built on the New York State Design System (NYSDS 1.24.0
 template's `site.css`, `assets/search.css`, the BetaNYC theme, then NYSDS's components (a module
 script) and the template's `nav.js`. `site_menu.skip_link()` is NYSDS's `<nys-skipnav>` with a plain
 link inside, and every builder wraps its tables in `<nys-table bordered>`. `404.html`
-(`bodies.not_found_html()`) loads NYSDS by its path from the domain root, `/hearings-transcripts/`.
+(`bodies.not_found_html()`) loads NYSDS by its path from the domain root, `/` (the site is served at https://transcripts.beta.nyc/).
 
 ```sh
 python3 scripts/check_nysds.py           # exit 1 when a page lacks NYSDS or a vendored file changed
@@ -577,7 +577,7 @@ stylesheet, the theme after it, and the NYSDS script, each by a path that reache
 (a CDN copy does not count), and that each vendored file matches its sha256 in
 `assets/nysds/nysds.json`.
 
-`a11y_check.mjs` serves the repository on 127.0.0.1 (at `/` and at `/hearings-transcripts/`), opens
+`a11y_check.mjs` serves the repository on 127.0.0.1 (at `/`, the site root), opens
 each page in an installed Chrome through puppeteer-core (no browser download; `CHROME_PATH` picks
 one), waits for the NYSDS components to be defined, opens every `<details>`, and runs axe-core's
 WCAG 2.0 and 2.1 A and AA rules. It blocks every request to another host and names them (only Google

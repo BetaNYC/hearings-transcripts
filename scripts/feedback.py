@@ -28,7 +28,7 @@ GITHUB_REPO = "https://github.com/BetaNYC/hearings-transcripts"
 # (scripts/test_bodies.py checks).
 SITE_NAME = "NYC hearing and meeting transcripts"
 ISSUES_NEW = GITHUB_REPO + "/issues/new"
-SITE = "https://betanyc.github.io/hearings-transcripts/"
+SITE = "https://transcripts.beta.nyc/"
 TEMPLATE = "correction.yml"  # .github/ISSUE_TEMPLATE/correction.yml; field ids below must match it
 FIELD_HEARING, FIELD_PAGE = "hearing", "page"
 TEXT = "See a mistake, a wrong name or a missing document?"

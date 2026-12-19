@@ -6,7 +6,7 @@ authors:
   - name: BetaNYC
     website: "https://beta.nyc/"
 repository-code: "https://github.com/BetaNYC/hearings-transcripts"
-url: "https://betanyc.github.io/hearings-transcripts/"
+url: "https://transcripts.beta.nyc/"
 license: CC-BY-4.0
 date-released: "2026-10-06"
 keywords:

@@ -158,7 +158,7 @@ class Forwarding(unittest.TestCase):
         m = re.search(r"const MOVED = (\{.*?\});", text)
         self.assertEqual(json.loads(m.group(1)), MOVED)
         # Served at any depth: absolute links only, or the site's path from the domain root (NYSDS, issue #76).
-        self.assertNotRegex(text, r'(?:href|src)="(?!https://|/hearings-transcripts/)')
+        self.assertNotRegex(text, r'(?:href|src)="(?!https://|/)')
 
     def test_forwards_rebuild_unchanged(self):
         written = {}

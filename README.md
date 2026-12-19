@@ -5,16 +5,16 @@ published by [BetaNYC](https://beta.nyc/) so anyone can read, search, quote (aft
 video), and build visualizations from what was said. So far: New York City Council hearings and
 meetings of the City's Report and Advisory Board Review Commission (RABRC).
 
-Browse and download: **https://betanyc.github.io/hearings-transcripts/** (or open `index.html`).
+Browse and download: **https://transcripts.beta.nyc/** (or open `index.html`).
 
-How the transcripts are made, their known limits, the transcription dictionary and BetaNYC's related tools: the [About page](https://betanyc.github.io/hearings-transcripts/about.html) (`about.html`). Every page has BetaNYC's blue top bar and footer, from [BetaNYC's Pages template](https://github.com/BetaNYC/betanyc-pages-template) (copied unchanged into `assets/template/`). The front page has one section per body (one per row in [`bodies.json`](bodies.json)). Each body has its own page, with one list of its meetings, then its documents, and each meeting has its own page with its speakers, downloads and documents. One search box in the top bar of every page searches the whole site, the words spoken in every transcript included, on [`search.html`](search.html) (see [Rebuilding the search index](#rebuilding-the-search-index)).
+How the transcripts are made, their known limits, the transcription dictionary and BetaNYC's related tools: the [About page](https://transcripts.beta.nyc/about.html) (`about.html`). Every page has BetaNYC's blue top bar and footer, from [BetaNYC's Pages template](https://github.com/BetaNYC/betanyc-pages-template) (copied unchanged into `assets/template/`). The front page has one section per body (one per row in [`bodies.json`](bodies.json)). Each body has its own page, with one list of its meetings, then its documents, and each meeting has its own page with its speakers, downloads and documents. One search box in the top bar of every page searches the whole site, the words spoken in every transcript included, on [`search.html`](search.html) (see [Rebuilding the search index](#rebuilding-the-search-index)).
 
 **Every page uses the New York State Design System and must pass the accessibility check.** Before
 committing any change to the pages, run `python3 scripts/check_nysds.py` and
 `node scripts/a11y_check.mjs` (after `npm ci --prefix scripts`); both run on every pull request. See
 [Design system and accessibility](#design-system-and-accessibility).
 
-What's changed: every change a reader would notice, newest first, is in [`WHATS-CHANGED.md`](WHATS-CHANGED.md) and on the site at https://betanyc.github.io/hearings-transcripts/whats-changed.html, linked from the bottom of every page.
+What's changed: every change a reader would notice, newest first, is in [`WHATS-CHANGED.md`](WHATS-CHANGED.md) and on the site at https://transcripts.beta.nyc/whats-changed.html, linked from the bottom of every page.
 
 ## Where things are
 
@@ -54,7 +54,7 @@ speaker names were assigned by AI assistants from roll calls, on-screen name lab
 meetings' documents, and have not been reviewed by BetaNYC staff. Their folders have no panel,
 word-cloud or "What the City said" pages, and their audio is not published yet.
 
-The commission's own page, [`rabrc/index.html`](https://betanyc.github.io/hearings-transcripts/rabrc/),
+The commission's own page, [`rabrc/index.html`](https://transcripts.beta.nyc/rabrc/),
 explains what it does under Charter § 1113 and lists all 18 meetings on the City's page, 2012 to
 2026, with their recordings, transcripts and documents. A box near the top names the latest one,
 Public Meeting #16 (December 18, 2026, at Tweed Courthouse); the City has not posted a recording or
@@ -201,7 +201,7 @@ Found a mistake, a wrong name or affiliation, or a missing document? Email
 an account. Or, with a GitHub account, use the
 [correction form](https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml).
 Every page has both links at the bottom, with the page and, on a hearing or meeting page, its name already filled in, and the
-[About page](https://betanyc.github.io/hearings-transcripts/about.html#corrections) explains both. Tell us what is wrong, what it should say, and how you
+[About page](https://transcripts.beta.nyc/about.html#corrections) explains both. Tell us what is wrong, what it should say, and how you
 know: a time in the video, a document or a link. We check each report against the source and fix
 it in a pull request that rebuilds the pages. The form lives in
 `.github/ISSUE_TEMPLATE/correction.yml`; the footer links are made by `scripts/feedback.py`.

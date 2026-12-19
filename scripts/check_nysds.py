@@ -18,7 +18,7 @@ at the exact version in `assets/nysds/nysds.json`, with their sha256. This check
 Forwarding pages (a meta refresh to a page's new address, from moved.json) are not checked: a reader
 never sees one. They are also left out of `--list`, which scripts/a11y_check.mjs reads for the
 accessibility check. 404.html is served by GitHub Pages at any depth, so it names the files by their
-path from the domain root (`/hearings-transcripts/...`).
+path from the domain root (`/assets/...`; the site is at https://transcripts.beta.nyc/).
 """
 
 from __future__ import annotations
@@ -38,7 +38,7 @@ NYSDS_CSS = NYSDS_DIR + "nysds-full.min.css"
 NYSDS_JS = NYSDS_DIR + "nysds.js"
 THEME_CSS = "assets/nysds-betanyc.css"
 # GitHub Pages serves the site under this path; 404.html links by it.
-SITE_PATH = "/hearings-transcripts/"
+SITE_PATH = "/"
 # Folders that hold no generated pages.
 SKIP_DIRS = {".git", "scripts", "tests", "node_modules", "assets", "docs", "lexicon", "pagefind"}
 

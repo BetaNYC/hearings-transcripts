@@ -34,7 +34,7 @@ from feedback import SITE_NAME
 REAL_REPO = Path(__file__).resolve().parent.parent
 REGISTRY = "bodies.json"
 MOVED = "moved.json"
-SITE = "https://betanyc.github.io/hearings-transcripts/"
+SITE = "https://transcripts.beta.nyc/"
 COUNCIL_KIND = "Council"  # a meeting whose metadata has no body_kind
 
 REQUIRED = ("slug", "kind", "name", "short_name", "meeting_noun", "source", "source_name", "description",
