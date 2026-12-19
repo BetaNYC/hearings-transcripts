@@ -3,13 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What's changed · NYC Council hearing transcripts · BetaNYC</title>
-<meta name="description" content="Every change to BetaNYC's NYC Council hearing transcripts a reader would notice, newest first.">
+<title>What's changed · NYC hearing and meeting transcripts · BetaNYC</title>
+<meta name="description" content="Every change to BetaNYC's transcripts of hearings and meetings of New York City bodies that a reader would notice, newest first.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/template/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/nysds/nysds-full.min.css">
 <link rel="stylesheet" href="assets/template/site.css">
+<link rel="stylesheet" href="assets/search.css">
+<link rel="stylesheet" href="assets/nysds-betanyc.css">
+<script type="module" src="assets/nysds/nysds.js"></script>
 <script src="assets/template/nav.js" defer></script>
 <!-- The list between the whats-changed markers is generated from WHATS-CHANGED.md; do not
      edit it by hand. Rebuild it with:
@@ -18,7 +22,8 @@
      scripts/test_whats_changed.py fails when it is stale. Everything outside the markers (head,
      menu, footer) is written by scripts/build_hearing.py. -->
 <style>
-:root { --blue:#2359a8; --text:#414141; --border:#949494; --bg-blue:#EEF4FF; --bg-light:#F9FAFF; }
+/* Colors come from NYSDS's tokens, themed in BetaNYC Blue (assets/nysds-betanyc.css). */
+:root { --blue:var(--nys-color-theme); --text:var(--nys-color-text); --border:var(--nys-color-neutral-400); --bg-blue:var(--nys-color-theme-faint); --bg-light:var(--nys-color-theme-faint); }
 body { margin:0; font-family:Poppins, sans-serif; font-size:17px; line-height:30px; color:var(--text); background:#fff; }
 .wrap { max-width:1230px; margin:0 auto; padding:0 max(1.25rem, 5vw); }
 h1 { font-family:Poppins, sans-serif; font-weight:700; font-size:clamp(32px, 5vw, 51px); line-height:1.4; color:#000; margin:36px 0 16px; }
@@ -28,9 +33,7 @@ h3 { font-size:22px; line-height:30px; margin:0 0 11px; }
 h4 { font-size:20px; line-height:30px; margin:24px 0 8px; }
 .lede { max-width:750px; }
 .card { border:1px solid var(--border); border-radius:0; padding:24px; margin:24px 0; background:#fff; }
-.button { display:inline-block; background:var(--blue); color:#fff; text-decoration:none; padding:8px 30px; line-height:29px; margin-right:11px; }
-.button:hover { background:#1b467f; }
-.button:focus-visible { outline:3px solid #000; }
+.button { margin:0 11px 8px 0; } /* NYSDS's filled button (assets/nysds-betanyc.css) */
 .meta { color:#595959; font-size:15px; }
 ul.files { list-style:none; padding:0; margin:0; columns:2 340px; }
 ul.files li { break-inside:avoid; padding:2px 0; }
@@ -50,6 +53,8 @@ table.toc { width:100%; }
 table.toc th[scope=row] { font-weight:700; }
 table.toc thead th { background:var(--bg-blue); }
 table.toc td.pages a { white-space:nowrap; }
+table.toc .body-name { display:block; font-weight:700; }
+table.toc abbr { text-decoration:none; }
 .nowrap { white-space:nowrap; }
 .vh { position:absolute; left:-9999px; }
 /* The workflow: one ordered list drawn as a flow. Each step is a box with its number and title,
@@ -76,14 +81,15 @@ th { background:none; color:inherit; }
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<nys-skipnav href="#main"><a class="skip" href="#main">Skip to content</a></nys-skipnav>
 <header class="site-bar" id="top" tabindex="-1">
   <div class="wrap">
-    <a class="home" href="index.html"><img src="assets/template/betanyc-wordmark-white.svg" alt="BetaNYC" width="78" height="26"><span>NYC Council hearing transcripts</span></a>
+    <a class="home" href="index.html"><img src="assets/template/betanyc-wordmark-white.svg" alt="BetaNYC" width="78" height="26"><span>NYC hearing and meeting transcripts</span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" hidden><svg aria-hidden="true" focusable="false" viewBox="0 0 20 20"><path d="M2 4h16M2 10h16M2 16h16" stroke="currentColor" stroke-width="2" fill="none"/></svg>Menu</button>
     <nav id="site-menu" aria-label="Site">
-      <ul><li><a href="index.html">Hearings</a></li><li><a href="about.html">About</a></li><li><a href="about.html#dictionary">Dictionary</a></li><li><a href="whats-changed.html" aria-current="page">What&rsquo;s changed</a></li><li><a href="about.html#corrections">Report a correction</a></li></ul>
+      <ul><li><a href="index.html">Home</a></li><li><a href="council/index.html">NYC Council</a></li><li><a href="rabrc/index.html">RABRC</a></li><li><a href="about.html">About</a></li><li><a href="about.html#dictionary">Dictionary</a></li><li><a href="whats-changed.html" aria-current="page">What&rsquo;s changed</a></li><li><a href="about.html#corrections">Report a correction</a></li></ul>
     </nav>
+    <form class="site-search" role="search" action="search.html" method="get"><label class="vh" for="site-search-q">Search this site</label><input type="search" id="site-search-q" name="q" autocomplete="off" enterkeyhint="search" placeholder="Search transcripts"><button type="submit">Search</button></form>
   </div>
 </header>
 <main id="main" class="wrap">
@@ -112,9 +118,9 @@ th { background:none; color:inherit; }
 </style>
 <h1>What&#x27;s changed</h1>
 <div class="wc-intro">
-<p>This page lists the changes to BetaNYC&#x27;s NYC Council hearing transcripts that a reader would notice: new hearings, new pages, and fixes to names or text, plus corrections when we published something wrong. Newest first.</p>
-<ul><li><strong>History begins:</strong> 2026-10-06, the day the first hearing was published. Every change since then is listed.</li><li><strong>Data refresh:</strong> none on a schedule. BetaNYC adds a hearing by hand, and a change goes live on the website a few minutes after it is merged on GitHub.</li></ul>
-<p>These are machine transcripts, not an official record of the Council. To report a wrong name, a wrong word or a missing document, email <a href="mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20transcripts">lab@beta.nyc</a> (no account needed) or, if you have a GitHub account, <a href="https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml">open an issue</a>. Both ways are on the <a href="https://betanyc.github.io/hearings-transcripts/about.html#corrections">About page</a>.</p>
+<p>This page lists the changes to BetaNYC&#x27;s transcripts of NYC hearings and meetings that a reader would notice: new hearings and meetings, new pages, and fixes to names or text, plus corrections when we published something wrong. Newest first.</p>
+<ul><li><strong>History begins:</strong> 2026-10-06, the day the first hearing was published. Every change since then is listed.</li><li><strong>Data refresh:</strong> none on a schedule. BetaNYC adds a hearing or meeting by hand, and a change goes live on the website a few minutes after it is merged on GitHub.</li></ul>
+<p>These are machine transcripts, not an official record of the Council or of any other City body. To report a wrong name, a wrong word or a missing document, email <a href="mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20and%20meeting%20transcripts">lab@beta.nyc</a> (no account needed) or, if you have a GitHub account, <a href="https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml">open an issue</a>. Both ways are on the <a href="https://betanyc.github.io/hearings-transcripts/about.html#corrections">About page</a>.</p>
 </div>
 <div class="wc-filters" hidden>
 <fieldset>
@@ -123,7 +129,135 @@ th { background:none; color:inherit; }
 <label class="wc-option"><input type="checkbox" name="wc-tag" value="Data" checked> Data</label>
 </fieldset>
 </div>
-<p class="wc-status" role="status" aria-live="polite" aria-atomic="true">Showing all 21 changes.</p>
+<p class="wc-status" role="status" aria-live="polite" aria-atomic="true">Showing all 37 changes.</p>
+<article class="wc-entry" id="2026-12-18-the-citation-moves-to-the-footer-less-repeated-text" data-tags="Site" aria-labelledby="2026-12-18-the-citation-moves-to-the-footer-less-repeated-text-title">
+<h2 id="2026-12-18-the-citation-moves-to-the-footer-less-repeated-text-title">The citation moves to the footer; less repeated text</h2>
+<p class="wc-meta"><time datetime="2026-12-18">December 18, 2026</time></p>
+<p class="wc-tags"><span class="wc-visually-hidden">Tags: </span><span class="wc-tag">Site</span></p>
+<p>How to cite these transcripts (a link to <code>CITATION.cff</code> and a short citation) is now in the small print at the bottom of every page, next to the license. The big &quot;License and citation&quot; sections on the front page and the About page are gone, and so is the front page&#x27;s line about who publishes the site and where its code is, which the bottom of every page already says. On the About page, &quot;How this was made&quot; is split into shorter items with space between them, and &quot;Report a correction&quot; now comes after &quot;The transcription dictionary&quot;. The small print now also says the text of this site is licensed CC BY 4.0, as the old &quot;License and citation&quot; section did. The &quot;not an official record&quot; lines and the note that AI assistants named the speakers and made the clean edit are unchanged.</p>
+<p><strong>More detail:</strong> <a href="https://betanyc.github.io/hearings-transcripts/about.html">The About page</a> · <a href="https://github.com/BetaNYC/hearings-transcripts/issues/78">Issue</a></p>
+<p class="wc-permalink"><a href="#2026-12-18-the-citation-moves-to-the-footer-less-repeated-text">Link to this change<span class="wc-visually-hidden">: The citation moves to the footer; less repeated text</span></a></p>
+</article>
+<article class="wc-entry" id="2026-12-18-every-page-on-the-new-york-state-design-system-with-an-accessibility-check" data-tags="Site" aria-labelledby="2026-12-18-every-page-on-the-new-york-state-design-system-with-an-accessibility-check-title">
+<h2 id="2026-12-18-every-page-on-the-new-york-state-design-system-with-an-accessibility-check-title">Every page on the New York State Design System, with an accessibility check</h2>
+<p class="wc-meta"><time datetime="2026-12-18">December 18, 2026</time></p>
+<p class="wc-tags"><span class="wc-visually-hidden">Tags: </span><span class="wc-tag">Site</span></p>
+<p>Every page is now built on the New York State Design System, the State&#x27;s open-source set of styles and page parts, themed in BetaNYC Blue. BetaNYC is not a State agency, and the pages do not use the State&#x27;s header, logo or anything that would make them look like an official State site; the BetaNYC wordmark and the &quot;not an official record&quot; lines are unchanged. Buttons now have rounded corners, body text is a little darker, notes have a blue edge, tables use the design system&#x27;s table, and the skip link reads &quot;Skip to main content&quot;. Pages still read and work without JavaScript. Every page is now run through an automated accessibility test (the WCAG 2.1 level A and AA rules that software can check) on wide screens and phones before any change is published; it found no failures before or after this change. An automated test cannot catch every barrier, so please tell us about any you find. The words in the word clouds and bar charts, which can be reached with the Tab key, are now announced as images with their counts by more screen readers.</p>
+<p><strong>More detail:</strong> <a href="https://betanyc.github.io/hearings-transcripts/">The front page</a> · <a href="https://designsystem.ny.gov/">New York State Design System</a> · <a href="https://github.com/BetaNYC/hearings-transcripts/issues/76">Issue</a></p>
+<p class="wc-permalink"><a href="#2026-12-18-every-page-on-the-new-york-state-design-system-with-an-accessibility-check">Link to this change<span class="wc-visually-hidden">: Every page on the New York State Design System, with an accessibility check</span></a></p>
+</article>
+<article class="wc-entry" id="2026-12-18-one-search-box-for-the-whole-site" data-tags="Site" aria-labelledby="2026-12-18-one-search-box-for-the-whole-site-title">
+<h2 id="2026-12-18-one-search-box-for-the-whole-site-title">One search box for the whole site</h2>
+<p class="wc-meta"><time datetime="2026-12-18">December 18, 2026</time></p>
+<p class="wc-tags"><span class="wc-visually-hidden">Tags: </span><span class="wc-tag">Site</span></p>
+<p>Every page now has a search box in the blue top bar. It searches the whole site: the names, dates and places of every hearing and meeting, the names of their documents, the RABRC&#x27;s table of reports the commission reviewed, and the words spoken in every transcript. Results are on a new Search page, grouped by body (NYC Council, then RABRC). A transcript result names the speaker and the time in the recording, and opens the meeting&#x27;s page; the pages cannot yet jump to a single moment, so look for that time in the recording or the transcript. The search boxes on the NYC Council and RABRC pages, which only filtered their own list of meetings, are gone. Without JavaScript, the Search page lists every hearing and meeting instead.</p>
+<p><strong>More detail:</strong> <a href="https://betanyc.github.io/hearings-transcripts/search.html?q=311">Search for 311</a> · <a href="https://github.com/BetaNYC/hearings-transcripts/issues/73">Issue</a></p>
+<p class="wc-permalink"><a href="#2026-12-18-one-search-box-for-the-whole-site">Link to this change<span class="wc-visually-hidden">: One search box for the whole site</span></a></p>
+</article>
+<article class="wc-entry" id="2026-12-18-bigger-text-on-the-front-page" data-tags="Site" aria-labelledby="2026-12-18-bigger-text-on-the-front-page-title">
+<h2 id="2026-12-18-bigger-text-on-the-front-page-title">Bigger text on the front page</h2>
+<p class="wc-meta"><time datetime="2026-12-18">December 18, 2026</time></p>
+<p class="wc-tags"><span class="wc-visually-hidden">Tags: </span><span class="wc-tag">Site</span></p>
+<p>The front page now uses the type of BetaNYC&#x27;s weekly newsletter. Body text is 18px, a little larger than before. Each body&#x27;s section has a 26px heading in BetaNYC Blue over a thick blue line, and the names under &quot;Newest&quot; are 19px. The intro is now three short paragraphs; its words did not change. Other pages did not change.</p>
+<p><strong>More detail:</strong> <a href="https://betanyc.github.io/hearings-transcripts/">The front page</a> · <a href="https://github.com/BetaNYC/hearings-transcripts/issues/72">Issue</a></p>
+<p class="wc-permalink"><a href="#2026-12-18-bigger-text-on-the-front-page">Link to this change<span class="wc-visually-hidden">: Bigger text on the front page</span></a></p>
+</article>
+<article class="wc-entry" id="2026-12-18-public-meeting-16-on-the-rabrc-page-and-one-way-to-name-each-meeting" data-tags="Data Site" aria-labelledby="2026-12-18-public-meeting-16-on-the-rabrc-page-and-one-way-to-name-each-meeting-title">
+<h2 id="2026-12-18-public-meeting-16-on-the-rabrc-page-and-one-way-to-name-each-meeting-title">Public Meeting 16 on the RABRC page, and one way to name each meeting</h2>
+<p class="wc-meta"><time datetime="2026-12-18">December 18, 2026</time></p>
+<p class="wc-tags"><span class="wc-visually-hidden">Tags: </span><span class="wc-tag">Data</span><span class="wc-visually-hidden">, </span><span class="wc-tag">Site</span></p>
+<p>The RABRC page now lists Public Meeting #16, held on Friday, December 18, 2026, at 10:00 am at Tweed Courthouse, 52 Chambers Street. It is first in the list, first under the RABRC on the front page, and in a &quot;Latest meeting&quot; box near the top of the page. The City has not posted a recording or documents for it yet. BetaNYC, which built these pages, testified at it, and the page says so. The page now counts 18 meetings, from 2012 to 2026. Every RABRC meeting is now named date first, then the City&#x27;s own name for it, for example &quot;December 10, 2021: Public Hearing&quot; (it was &quot;2021 Public Hearing&quot;) and &quot;November 19, 2012: Meeting&quot;. The same names are used on the meeting pages, in their READMEs, in the reports table and in the correction links. Council hearing names did not change. Times on the RABRC page and the meeting pages now read &quot;2:00 pm to 3:00 pm&quot;; a transcribed meeting&#x27;s end time, from the City&#x27;s page, is new in its <code>hearing.json</code> (<code>end_time_local</code>). A document whose title already names its kind, such as &quot;Testimony from DSS&quot;, is no longer followed by the kind.</p>
+<p><strong>More detail:</strong> <a href="https://betanyc.github.io/hearings-transcripts/rabrc/">The RABRC page</a> · <a href="https://github.com/BetaNYC/hearings-transcripts/issues/70">Issue</a></p>
+<p class="wc-permalink"><a href="#2026-12-18-public-meeting-16-on-the-rabrc-page-and-one-way-to-name-each-meeting">Link to this change<span class="wc-visually-hidden">: Public Meeting 16 on the RABRC page, and one way to name each meeting</span></a></p>
+</article>
+<article class="wc-entry" id="2026-12-18-a-list-of-the-pdfs-that-need-scanning" data-tags="Site" aria-labelledby="2026-12-18-a-list-of-the-pdfs-that-need-scanning-title">
+<h2 id="2026-12-18-a-list-of-the-pdfs-that-need-scanning-title">A list of the PDFs that need scanning</h2>
+<p class="wc-meta"><time datetime="2026-12-18">December 18, 2026</time></p>
+<p class="wc-tags"><span class="wc-visually-hidden">Tags: </span><span class="wc-tag">Site</span></p>
+<p>A new list, <code>docs/SCAN-QUEUE.md</code> with <code>docs/SCAN-QUEUE.csv</code>, names every hosted PDF and the pages in it that have no text to search: 18 of the 141 files, 95 different pages. Among them are two RABRC waiver determinations, Reinvent Albany&#x27;s 2018 testimony, scanned testimony in two Council hearing packets and four infographic exhibits. It gives the order to scan them in. Handwritten appearance cards come last, because they carry personal details. No file has been scanned yet. A check now fails when a new PDF is not on the list.</p>
+<p><strong>More detail:</strong> <a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/docs/SCAN-QUEUE.md">The list</a> · <a href="https://github.com/BetaNYC/hearings-transcripts/issues/65">Issue</a></p>
+<p class="wc-permalink"><a href="#2026-12-18-a-list-of-the-pdfs-that-need-scanning">Link to this change<span class="wc-visually-hidden">: A list of the PDFs that need scanning</span></a></p>
+</article>
+<article class="wc-entry" id="2026-12-18-the-ai-disclosure-in-the-october-5-and-october-16-hearings-clean-transcripts" data-tags="Data" aria-labelledby="2026-12-18-the-ai-disclosure-in-the-october-5-and-october-16-hearings-clean-transcripts-title">
+<h2 id="2026-12-18-the-ai-disclosure-in-the-october-5-and-october-16-hearings-clean-transcripts-title">The AI disclosure in the October 5 and October 16 hearings&#x27; clean transcripts</h2>
+<p class="wc-meta"><time datetime="2026-12-18">December 18, 2026</time></p>
+<p class="wc-tags"><span class="wc-visually-hidden">Tags: </span><span class="wc-tag">Data</span></p>
+<p>The first lines of the clean transcripts (<code>transcript-clean.txt</code>) of the October 5 and October 16, 2026 hearings now say the machine transcript was &quot;copy-edited by AI assistants&quot;, and that the speaker names are AI drafts. Before, they did not mention AI. No turn&#x27;s words or speaker names changed. Each hearing&#x27;s <code>hearing.json</code> records the change under <code>header_fixes</code>.</p>
+<p><strong>More detail:</strong> <a href="https://betanyc.github.io/hearings-transcripts/council/2026-10-05-committee-of-the-whole-ai/">October 5</a> · <a href="https://betanyc.github.io/hearings-transcripts/council/2026-10-16-technology-ai/">October 16</a> · <a href="https://github.com/BetaNYC/hearings-transcripts/issues/64">Issue</a></p>
+<p class="wc-permalink"><a href="#2026-12-18-the-ai-disclosure-in-the-october-5-and-october-16-hearings-clean-transcripts">Link to this change<span class="wc-visually-hidden">: The AI disclosure in the October 5 and October 16 hearings&#x27; clean transcripts</span></a></p>
+</article>
+<article class="wc-entry" id="2026-12-18-the-ai-disclosure-in-the-october-5-and-october-16-hearings-transcripts" data-tags="Data" aria-labelledby="2026-12-18-the-ai-disclosure-in-the-october-5-and-october-16-hearings-transcripts-title">
+<h2 id="2026-12-18-the-ai-disclosure-in-the-october-5-and-october-16-hearings-transcripts-title">The AI disclosure in the October 5 and October 16 hearings&#x27; transcripts</h2>
+<p class="wc-meta"><time datetime="2026-12-18">December 18, 2026</time></p>
+<p class="wc-tags"><span class="wc-visually-hidden">Tags: </span><span class="wc-tag">Data</span></p>
+<p>The first lines of the unedited transcripts (<code>transcript.txt</code>) of the October 5, 2026 Committee of the Whole hearing and the October 16, 2026 Committee on Technology hearing said their speaker names were &quot;assigned from&quot; self-introductions and other sources. They now say &quot;AI drafts from&quot;, because AI assistants drafted those names. Their clean transcripts&#x27; first lines have no line about speaker names, so they did not change. No turn&#x27;s words or speaker names changed. Each hearing&#x27;s <code>hearing.json</code> records the change under <code>header_fixes</code>.</p>
+<p><strong>More detail:</strong> <a href="https://betanyc.github.io/hearings-transcripts/council/2026-10-05-committee-of-the-whole-ai/">October 5</a> · <a href="https://betanyc.github.io/hearings-transcripts/council/2026-10-16-technology-ai/">October 16</a> · <a href="https://github.com/BetaNYC/hearings-transcripts/issues/64">Issue</a></p>
+<p class="wc-permalink"><a href="#2026-12-18-the-ai-disclosure-in-the-october-5-and-october-16-hearings-transcripts">Link to this change<span class="wc-visually-hidden">: The AI disclosure in the October 5 and October 16 hearings&#x27; transcripts</span></a></p>
+</article>
+<article class="wc-entry" id="2026-12-18-the-ai-disclosure-in-the-september-30-hearings-transcript-files" data-tags="Data" aria-labelledby="2026-12-18-the-ai-disclosure-in-the-september-30-hearings-transcript-files-title">
+<h2 id="2026-12-18-the-ai-disclosure-in-the-september-30-hearings-transcript-files-title">The AI disclosure in the September 30 hearing&#x27;s transcript files</h2>
+<p class="wc-meta"><time datetime="2026-12-18">December 18, 2026</time></p>
+<p class="wc-tags"><span class="wc-visually-hidden">Tags: </span><span class="wc-tag">Data</span></p>
+<p>The first lines of the September 30, 2026 Committee on Technology hearing&#x27;s transcripts (<code>transcript.txt</code> and <code>transcript-clean.txt</code>) said its speaker names were &quot;assigned from&quot; self-introductions and other sources. They now say &quot;AI drafts from&quot;, as the transcripts of the Committee on Technology hearings added on December 3 do, because AI assistants drafted those names. No turn&#x27;s words or speaker names changed. The hearing&#x27;s <code>hearing.json</code> records the change under <code>header_fixes</code>.</p>
+<p><strong>More detail:</strong> <a href="https://betanyc.github.io/hearings-transcripts/council/2026-09-30-technology-311/">The hearing</a> · <a href="https://github.com/BetaNYC/hearings-transcripts/issues/64">Issue</a></p>
+<p class="wc-permalink"><a href="#2026-12-18-the-ai-disclosure-in-the-september-30-hearings-transcript-files">Link to this change<span class="wc-visually-hidden">: The AI disclosure in the September 30 hearing&#x27;s transcript files</span></a></p>
+</article>
+<article class="wc-entry" id="2026-12-18-one-name-for-the-site-and-wording-for-every-body" data-tags="Site" aria-labelledby="2026-12-18-one-name-for-the-site-and-wording-for-every-body-title">
+<h2 id="2026-12-18-one-name-for-the-site-and-wording-for-every-body-title">One name for the site, and wording for every body</h2>
+<p class="wc-meta"><time datetime="2026-12-18">December 18, 2026</time></p>
+<p class="wc-tags"><span class="wc-visually-hidden">Tags: </span><span class="wc-tag">Site</span></p>
+<p>The site is now called &quot;NYC hearing and meeting transcripts&quot;, in the top bar, page titles, the footer, <code>CITATION.cff</code> and the short citation. Text that described only the Council, or only &quot;City board meetings&quot;, now covers every body: the front page, the About page, the footer, the correction form and email, <code>CITATION.cff</code> and the README. The introduction at the top of this page now covers every body too; it is standing text, not an entry, so it was updated, and this entry records the change. Each hearing&#x27;s and meeting&#x27;s own page now says it is a machine transcript, not an official record, and who assigned the speaker names. Pages call a body&#x27;s meetings &quot;hearings&quot; or &quot;meetings&quot; from the body&#x27;s row in <code>bodies.json</code>. Meeting pages and READMEs show dates as &quot;September 30, 2026, 1:00 pm&quot;. The RABRC page counts its 35 documents without the 9 recordings it already lists. The &quot;What the City said&quot; pages now say their question headlines, titles, bill-position summary and follow-up list were written for BetaNYC with AI assistants. The copyright lines in <code>LICENSE</code>, <code>LICENSE-DATA</code> and the README now read &quot;BetaNYC, a project of the Fund for the City of New York&quot;; the licenses did not change.</p>
+<p><strong>More detail:</strong> <a href="https://betanyc.github.io/hearings-transcripts/">The front page</a> · <a href="https://github.com/BetaNYC/hearings-transcripts/issues/64">Issue</a></p>
+<p class="wc-permalink"><a href="#2026-12-18-one-name-for-the-site-and-wording-for-every-body">Link to this change<span class="wc-visually-hidden">: One name for the site, and wording for every body</span></a></p>
+</article>
+<article class="wc-entry" id="2026-12-18-one-section-per-body-and-a-page-for-each-meeting" data-tags="Site" aria-labelledby="2026-12-18-one-section-per-body-and-a-page-for-each-meeting-title">
+<h2 id="2026-12-18-one-section-per-body-and-a-page-for-each-meeting-title">One section per body, and a page for each meeting</h2>
+<p class="wc-meta"><time datetime="2026-12-18">December 18, 2026</time></p>
+<p class="wc-tags"><span class="wc-visually-hidden">Tags: </span><span class="wc-tag">Site</span></p>
+<p>The front page no longer mixes Council hearings and RABRC meetings in one list. It has one section for the NYC Council and one for the RABRC, each with what the body is, how many of its hearings or meetings are here, the newest three and a link to the body&#x27;s own page. Each body&#x27;s page has one list of all its hearings or meetings, newest first, with a search box, then its documents. The NYC Council has a page of its own for the first time, and the menu links both. The RABRC page now has a single list of meetings: a transcribed meeting&#x27;s speakers, downloads and documents are on its own page instead of a card on the front page. Every hearing and meeting now has that page, at its folder&#x27;s address (for example <code>council/2026-09-30-technology-311/</code>). The front page&#x27;s Body filter is gone, because each body has its own page. Old links to a hearing&#x27;s card on the front page go to its new page.</p>
+<p><strong>More detail:</strong> <a href="https://betanyc.github.io/hearings-transcripts/council/">The NYC Council page</a> · <a href="https://betanyc.github.io/hearings-transcripts/rabrc/">The RABRC page</a> · <a href="https://github.com/BetaNYC/hearings-transcripts/issues/63">Issue</a></p>
+<p class="wc-permalink"><a href="#2026-12-18-one-section-per-body-and-a-page-for-each-meeting">Link to this change<span class="wc-visually-hidden">: One section per body, and a page for each meeting</span></a></p>
+</article>
+<article class="wc-entry" id="2026-12-18-each-bodys-meetings-have-their-own-folder" data-tags="Site" aria-labelledby="2026-12-18-each-bodys-meetings-have-their-own-folder-title">
+<h2 id="2026-12-18-each-bodys-meetings-have-their-own-folder-title">Each body&#x27;s meetings have their own folder</h2>
+<p class="wc-meta"><time datetime="2026-12-18">December 18, 2026</time></p>
+<p class="wc-tags"><span class="wc-visually-hidden">Tags: </span><span class="wc-tag">Site</span></p>
+<p>Council hearings moved from <code>hearings/&lt;slug&gt;/</code> to <code>council/&lt;slug&gt;/</code>, and RABRC meetings to <code>rabrc/&lt;date&gt;/</code> (for example <code>rabrc/2021-01-27/</code>), so each body&#x27;s meetings, transcripts and documents sit together under one folder. Old links still work: every old page address, such as a hearing&#x27;s panel or word-cloud page, now forwards to its new address, and a link to an old file, such as a transcript or a PDF, forwards from the site&#x27;s &quot;page not found&quot; page. A new file, <code>bodies.json</code>, lists the bodies the site covers. The transcripts and speaker data did not change; the only change inside a meeting&#x27;s files is that <code>hearing.json</code> now gives the new path of its <code>lexicon.txt</code>.</p>
+<p><strong>More detail:</strong> <a href="https://betanyc.github.io/hearings-transcripts/">The front page</a> · <a href="https://github.com/BetaNYC/hearings-transcripts/issues/62">Issue</a></p>
+<p class="wc-permalink"><a href="#2026-12-18-each-bodys-meetings-have-their-own-folder">Link to this change<span class="wc-visually-hidden">: Each body&#x27;s meetings have their own folder</span></a></p>
+</article>
+<article class="wc-entry" id="2026-12-18-turns-with-more-than-one-voice-are-marked-in-the-transcripts" data-tags="Data Site" aria-labelledby="2026-12-18-turns-with-more-than-one-voice-are-marked-in-the-transcripts-title">
+<h2 id="2026-12-18-turns-with-more-than-one-voice-are-marked-in-the-transcripts-title">Turns with more than one voice are marked in the transcripts</h2>
+<p class="wc-meta"><time datetime="2026-12-18">December 18, 2026</time></p>
+<p class="wc-tags"><span class="wc-visually-hidden">Tags: </span><span class="wc-tag">Data</span><span class="wc-visually-hidden">, </span><span class="wc-tag">Site</span></p>
+<p>Some speaker turns hold more than one person&#x27;s words under one name, for example a roll call where each member answers in turn. <code>turns.csv</code> already marked them <code>mixed</code>. The transcripts now print [more than one voice] after the name on those turns too, and their first lines explain the mark. This covers every RABRC meeting and the 2026 Committee on Technology hearings; the October 5 hearing&#x27;s labels do not record such turns. Check the video before quoting one of these turns, above all a vote. At the May 19, 2021 RABRC meeting, Pauline Toole is now labeled an advisory member from DORIS, as at the other meetings. Each RABRC transcript&#x27;s first lines now name the sources used for that meeting&#x27;s speaker names. The RABRC page and the footer of every page now say a City office posted a board meeting&#x27;s records and that testimony belongs to its authors, and the RABRC page says the City&#x27;s page also lists Public Meeting #16 (December 18, 2026), which is not here yet.</p>
+<p><strong>More detail:</strong> <a href="https://betanyc.github.io/hearings-transcripts/rabrc/">The RABRC page</a> · <a href="https://github.com/BetaNYC/hearings-transcripts/issues/44">Issue</a></p>
+<p class="wc-permalink"><a href="#2026-12-18-turns-with-more-than-one-voice-are-marked-in-the-transcripts">Link to this change<span class="wc-visually-hidden">: Turns with more than one voice are marked in the transcripts</span></a></p>
+</article>
+<article class="wc-entry" id="2026-12-18-filter-by-body-and-wording-for-board-meetings-as-well-as-council-hearings" data-tags="Site" aria-labelledby="2026-12-18-filter-by-body-and-wording-for-board-meetings-as-well-as-council-hearings-title">
+<h2 id="2026-12-18-filter-by-body-and-wording-for-board-meetings-as-well-as-council-hearings-title">Filter by body, and wording for board meetings as well as Council hearings</h2>
+<p class="wc-meta"><time datetime="2026-12-18">December 18, 2026</time></p>
+<p class="wc-tags"><span class="wc-visually-hidden">Tags: </span><span class="wc-tag">Site</span></p>
+<p>The front page has a new Body filter beside the search box: All, NYC Council or RABRC, each with its count. It works together with the search, and a filtered link such as <code>index.html?body=RABRC</code> can be shared. The list&#x27;s Committee column is now Body: a Council hearing shows &quot;NYC Council&quot; above its committee, and a RABRC meeting shows &quot;RABRC&quot;. The site is now called &quot;NYC Council hearings and City board meetings&quot;, and the menu&#x27;s first link is &quot;Transcripts&quot;. The front page, the About page and the footer of every page now cover board meetings as well as Council hearings. The About page has a known-limits note for board meetings: their recordings come from the NYC Mayor&#x27;s Office of Operations, their speaker names were assigned by AI assistants and have not been reviewed by BetaNYC staff, and the City has posted no official transcript of them. On a RABRC meeting&#x27;s card, the main button now reads &quot;Watch the City&#x27;s recording&quot;, and its links say &quot;Meeting README&quot; and &quot;Meeting metadata&quot;. The introduction at the top of this page and older entries still say &quot;NYC Council hearing transcripts&quot;, because text already on this page is never rewritten.</p>
+<p><strong>More detail:</strong> <a href="https://betanyc.github.io/hearings-transcripts/?body=RABRC">The front page</a> · <a href="https://github.com/BetaNYC/hearings-transcripts/issues/49">Issue</a></p>
+<p class="wc-permalink"><a href="#2026-12-18-filter-by-body-and-wording-for-board-meetings-as-well-as-council-hearings">Link to this change<span class="wc-visually-hidden">: Filter by body, and wording for board meetings as well as Council hearings</span></a></p>
+</article>
+<article class="wc-entry" id="2026-12-18-a-page-for-the-report-and-advisory-board-review-commission" data-tags="Data Site" aria-labelledby="2026-12-18-a-page-for-the-report-and-advisory-board-review-commission-title">
+<h2 id="2026-12-18-a-page-for-the-report-and-advisory-board-review-commission-title">A page for the Report and Advisory Board Review Commission</h2>
+<p class="wc-meta"><time datetime="2026-12-18">December 18, 2026</time></p>
+<p class="wc-tags"><span class="wc-visually-hidden">Tags: </span><span class="wc-tag">Data</span><span class="wc-visually-hidden">, </span><span class="wc-tag">Site</span></p>
+<p>A new RABRC page, linked from the menu at the top of every page, explains what the Report and Advisory Board Review Commission does under NYC Charter § 1113, including how the City Council can disapprove its waivers. It lists all 17 past meetings on the City&#x27;s page, from 2012 to 2024, newest first. Each of the nine meetings with a posted recording links to our transcript and the City&#x27;s recording. The page also has the documents for meetings that have no recording: the September 2022 meeting&#x27;s deck and six agency testimonies, the agendas, decks and minutes of the four 2018 meetings, testimony from BetaNYC and Reinvent Albany for the 2018 public hearing, and the 2012 waiver determination. The page notes that BetaNYC, which built this site, is one of those who testified. A table lists, meeting by meeting, the reports the documents show the commission taking up (141 rows). AI assistants compiled that table, BetaNYC staff have not reviewed it, and the page says so above it. Each RABRC meeting&#x27;s card and README now link to the page.</p>
+<p><strong>More detail:</strong> <a href="https://betanyc.github.io/hearings-transcripts/rabrc/">The RABRC page</a> · <a href="https://github.com/BetaNYC/hearings-transcripts/issues/48">Issue</a></p>
+<p class="wc-permalink"><a href="#2026-12-18-a-page-for-the-report-and-advisory-board-review-commission">Link to this change<span class="wc-visually-hidden">: A page for the Report and Advisory Board Review Commission</span></a></p>
+</article>
+<article class="wc-entry" id="2026-12-18-nine-meetings-of-the-citys-report-and-advisory-board-review-commission" data-tags="Data Site" aria-labelledby="2026-12-18-nine-meetings-of-the-citys-report-and-advisory-board-review-commission-title">
+<h2 id="2026-12-18-nine-meetings-of-the-citys-report-and-advisory-board-review-commission-title">Nine meetings of the City&#x27;s Report and Advisory Board Review Commission</h2>
+<p class="wc-meta"><time datetime="2026-12-18">December 18, 2026</time></p>
+<p class="wc-tags"><span class="wc-visually-hidden">Tags: </span><span class="wc-tag">Data</span><span class="wc-visually-hidden">, </span><span class="wc-tag">Site</span></p>
+<p>Transcripts of nine recorded public meetings of the Report and Advisory Board Review Commission (RABRC), from January 2021 to December 2024. Set up by NYC Charter § 1113, the commission reviews the reports and advisory boards that City law requires and can waive the ones it finds outdated. Each meeting has transcripts, speaker data and the documents the Mayor&#x27;s Office of Operations posted with it: meeting decks, testimony, waiver determinations and resolutions. These are the first meetings here that are not Council hearings. AI assistants assigned the speaker names from roll calls, on-screen name labels and the meeting documents. BetaNYC staff have not reviewed them, and each meeting&#x27;s page says so. Names we are unsure of show [?]. The audio is not published yet.</p>
+<p><strong>More detail:</strong> <a href="https://betanyc.github.io/hearings-transcripts/">The meetings</a> · <a href="https://github.com/BetaNYC/hearings-transcripts/issues/51">Issue</a></p>
+<p class="wc-permalink"><a href="#2026-12-18-nine-meetings-of-the-citys-report-and-advisory-board-review-commission">Link to this change<span class="wc-visually-hidden">: Nine meetings of the City&#x27;s Report and Advisory Board Review Commission</span></a></p>
+</article>
 <article class="wc-entry" id="2026-12-18-report-and-advisory-board-review-commission-names-in-the-civic-dictionary" data-tags="Data" aria-labelledby="2026-12-18-report-and-advisory-board-review-commission-names-in-the-civic-dictionary-title">
 <h2 id="2026-12-18-report-and-advisory-board-review-commission-names-in-the-civic-dictionary-title">Report and Advisory Board Review Commission names in the civic dictionary</h2>
 <p class="wc-meta"><time datetime="2026-12-18">December 18, 2026</time></p>
@@ -339,6 +473,6 @@ th { background:none; color:inherit; }
 <!-- whats-changed:end -->
 <p class="to-top-wrap"><a href="#top" class="to-top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
 </main>
-<footer><div class="wrap"><img class="wordmark" src="assets/template/betanyc-wordmark-blue.svg" alt="BetaNYC" width="90" height="30"><p class="feedback">See a mistake, a wrong name or a missing document? <a href="mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20transcripts&amp;body=Page%3A%20https%3A%2F%2Fbetanyc.github.io%2Fhearings-transcripts%2Fwhats-changed.html%0AHearing%3A%20%0ATime%20in%20the%20video%20%28for%20example%2001%3A23%3A45%29%3A%20%0AWhat%20is%20wrong%2C%20and%20what%20it%20should%20say%3A%20%0A">Email lab@beta.nyc</a> (no account needed), or <a href="https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml&amp;title=Correction%3A%20the%20site%2C%20whats-changed.html&amp;page=https%3A%2F%2Fbetanyc.github.io%2Fhearings-transcripts%2Fwhats-changed.html">open an issue on GitHub</a> (needs a GitHub account).</p><p><strong>NYC Council hearing transcripts</strong> is built by <a href="https://beta.nyc/">BetaNYC</a>, a project of the Fund for the City of New York. <a href="https://github.com/BetaNYC/hearings-transcripts">Source code on GitHub</a>.</p><p><a href="index.html">All hearing transcripts</a> · <a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/README.md">About this repository</a> · <a href="about.html#corrections">How to report a correction</a> · <a href="whats-changed.html">What&rsquo;s changed</a></p><p class="small">BetaNYC&rsquo;s transcripts, speaker labels and exports are licensed <a href="LICENSE-DATA">CC BY 4.0</a>; the code is <a href="LICENSE">MIT</a>. The video, audio and Legistar documents are public records produced by the New York City Council; our license does not cover them.</p></div></footer>
+<footer><div class="wrap"><img class="wordmark" src="assets/template/betanyc-wordmark-blue.svg" alt="BetaNYC" width="90" height="30"><p class="feedback">See a mistake, a wrong name or a missing document? <a href="mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20and%20meeting%20transcripts&amp;body=Page%3A%20https%3A%2F%2Fbetanyc.github.io%2Fhearings-transcripts%2Fwhats-changed.html%0AHearing%20or%20meeting%3A%20%0ATime%20in%20the%20video%20%28for%20example%2001%3A23%3A45%29%3A%20%0AWhat%20is%20wrong%2C%20and%20what%20it%20should%20say%3A%20%0A">Email lab@beta.nyc</a> (no account needed), or <a href="https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml&amp;title=Correction%3A%20the%20site%2C%20whats-changed.html&amp;page=https%3A%2F%2Fbetanyc.github.io%2Fhearings-transcripts%2Fwhats-changed.html">open an issue on GitHub</a> (needs a GitHub account).</p><p>This site, <strong>NYC hearing and meeting transcripts</strong>, is built by <a href="https://beta.nyc/">BetaNYC</a>, a project of the Fund for the City of New York. <a href="https://github.com/BetaNYC/hearings-transcripts">Source code on GitHub</a>.</p><p><a href="index.html">All transcripts</a> · <a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/README.md">About this repository</a> · <a href="about.html#corrections">How to report a correction</a> · <a href="whats-changed.html">What&rsquo;s changed</a></p><p class="small">BetaNYC&rsquo;s transcripts, speaker labels, exports and the text of this site are licensed <a href="LICENSE-DATA">CC BY 4.0</a>; the code is <a href="LICENSE">MIT</a>. The video, audio and documents are public records, made or posted by the City body that held the hearing or meeting (testimony belongs to its authors). Our license does not cover them. To cite, see <a href="CITATION.cff">CITATION.cff</a>, or: BetaNYC (2026). <em>NYC hearing and meeting transcripts</em>. https://github.com/BetaNYC/hearings-transcripts</p></div></footer>
 </body>
 </html>

@@ -1,6 +1,8 @@
-# New-hearing checklist
+# New-hearing and new-meeting checklist
 
-Every stage from a Legistar event id to a published hearing folder. Commands and file formats
+Every stage from a Legistar event id, or the page where the City posted a meeting, to a published
+folder. Legistar steps apply to Council hearings only; a board meeting's documents are copied by hand
+into `documents/` with a `manifest.csv` (see the README, "How to add a body"). Commands and file formats
 for the scripted stages are in [`scripts/README.md`](../scripts/README.md). Stages marked
 **manual** have no script; they are done by a person working with AI assistants.
 
@@ -11,13 +13,17 @@ SLUG=2026-10-16-technology-ai                              # <date>-<body>-<topi
 D=~/Movies/BetaNYC/council-hearings/$SLUG                  # raw files; never inside the repo
 ```
 
+A Council hearing is published in `council/$SLUG/`. A City board meeting goes in its body's folder
+instead (for the RABRC, `rabrc/<date>/`): see `bodies.json` and "How to add a body" in the
+[README](../README.md#how-to-add-a-body).
+
 **Committee on Technology hearings run on their own up to the first person step.**
 `scripts/hearing_pipeline.py` (see [`scripts/README.md`](../scripts/README.md#technology-hearings-automatically-watch_hearingspy-hearing_lexiconpy-hearing_pipelinepy))
 finds each new Technology hearing, joint hearings included, in the local Legistar index, does
 stages 1 and 2 with their checks, drafts the keyterm list in `$D/lexicon-draft.txt`, and stops.
 A person edits that list and approves it (`hearing_pipeline.py approve <slug> --by <name> --yes`),
 which is also the yes to pay for transcription; the next run then does stage 3. Copy the approved
-`$D/lexicon.txt` into `hearings/$SLUG/lexicon.txt` when publishing. Everything from stage 4 on is
+`$D/lexicon.txt` into `council/$SLUG/lexicon.txt` when publishing. Everything from stage 4 on is
 still done by a person.
 
 ## 1. Legistar documents (scripted)
@@ -67,7 +73,7 @@ request against Deepgram's pre-recorded API (see [`scripts/README.md`](../script
 the published data but cannot rerun a published hearing from scratch.
 
 - [ ] Note the audio duration from `media.json` before sending: Deepgram bills by audio length.
-- [ ] **Build the keyterm list** `hearings/$SLUG/lexicon.txt` (rules and format:
+- [ ] **Build the keyterm list** `council/$SLUG/lexicon.txt` (rules and format:
       [`lexicon/README.md`](../lexicon/README.md)). Only this hearing's people, organizations and
       terms, each with a source comment: the committee roster and the Speaker from the Legistar
       Web API (OfficeRecords), the committee report, and the Council's `.vtt` captions. No
@@ -81,7 +87,7 @@ the published data but cannot rerun a published hearing from scratch.
       ```sh
       python deepgram_transcribe.py "$D/hearing-audio-64k.mp3" \
         --out "$D/deepgram-intermediate.json" --raw-out "$D/deepgram-response.json" \
-        --keyterms-file ~/Code/hearings-transcripts/hearings/$SLUG/lexicon.txt --no-core
+        --keyterms-file ~/Code/hearings-transcripts/council/$SLUG/lexicon.txt --no-core
       ```
 
       Before any rerun, rename the previous outputs (`*-run1-<what>.*`); never overwrite them.
@@ -166,6 +172,15 @@ operator's private workspace.
       after) (`known_gaps`, a list of sentences;
       `witness_spelling` if names do not simply follow the transcription). The build writes the
       README from the meta, so anything typed into the README by hand is lost on the next build.
+- [ ] Rebuild the site search, so the new meeting, its documents and its transcript are searchable:
+      `npm ci --prefix scripts` (once per machine), then `python3 scripts/build_search.py`. Commit
+      `search.html` and `pagefind/`. CI fails while they are stale (`python3 scripts/build_search.py --check`).
+
+- [ ] **Every page uses the New York State Design System and must pass the accessibility check.**
+      Before committing: `python3 scripts/check_nysds.py` and `node scripts/a11y_check.mjs` (after
+      `npm ci --prefix scripts`). Both run on every pull request. A new builder or page uses
+      `site_menu.site_head()` and `site_header()`, and wraps any table in `<nys-table bordered>`
+      (see the README, "Design system and accessibility").
 
 ## 7. Word clouds (scripted)
 
@@ -246,12 +261,39 @@ Checklist:
 - [ ] On-screen labels confirmed from a video frame.
 - [ ] Code review and credibility review both say ship.
 - [ ] Every page looked at in a browser.
+- [ ] `python3 scripts/check_nysds.py` and `node scripts/a11y_check.mjs` pass (every page on the NYS Design System, 0 accessibility violations).
 - [ ] `python3 -m unittest discover -s scripts -v` passes.
+
+## Rebuilding every meeting after a change to the builders
+
+A change to `scripts/build_hearing.py` that alters a README, a transcript header or `hearing.json`
+needs every meeting rebuilt from its raw folder (`--index-only` rewrites only the pages). On a
+BetaNYC machine that has the raw folders, for each meeting in `bodies.json`:
+
+```sh
+for SLUG in $(python3 -c 'import sys; sys.path.insert(0, "scripts"); import bodies; from pathlib import Path; print("\n".join(s for _, s, _ in bodies.meetings(Path("."))))'); do
+  D=~/Movies/BetaNYC/council-hearings/$SLUG
+  python3 scripts/build_hearing.py --meta "scripts/meta/$SLUG.json" --deepgram "$D/deepgram-intermediate.json" \
+    --labels "$D/speaker-labels.json" --transcript "$(ls "$D"/*-transcript.txt | head -1)" \
+    --transcript-clean "$(ls "$D"/*-transcript-clean.txt | head -1)"
+done
+python3 scripts/build_panels.py && python3 scripts/build_wordclouds.py
+for c in scripts/meta/*-city-qa.json; do python3 scripts/build_qa.py --config "$c"; done
+python3 scripts/whats_changed.py render WHATS-CHANGED.md --format fragment --into whats-changed.html --repo-url https://github.com/BetaNYC/hearings-transcripts
+python3 scripts/build_hearing.py --index-only
+python3 scripts/build_search.py    # the search index (after: npm ci --prefix scripts)
+python3 scripts/check_nysds.py     # every page on the NYS Design System
+node scripts/a11y_check.mjs        # the accessibility check: must report 0 violations
+```
+
+Without `--legistar-*`, `--panels` or `--audio-opus`, the published `legistar/`, `panels.json` and
+audio are kept. Run it twice: the second run must leave `git status` unchanged. The 2026-10-05 raw
+files have a different name prefix, which the `ls` patterns allow for.
 
 ## 9. Publish (manual)
 
-- [ ] `hearings/$SLUG/lexicon.txt` stays in git: it records what Deepgram was told.
-- [ ] Opus audio goes into git (`hearings/$SLUG/media/hearing-audio-16k.opus`, well under 100 MB).
+- [ ] `council/$SLUG/lexicon.txt` stays in git: it records what Deepgram was told.
+- [ ] Opus audio goes into git (`council/$SLUG/media/hearing-audio-16k.opus`, well under 100 MB).
       A hearing can be built and reviewed before this: without `--audio-opus` the pages say the
       small audio is not published yet. Rebuild with `--audio-opus` to add it.
 - [ ] MP3 goes to a GitHub Release tagged `$SLUG`, asset `hearing-audio-64k.mp3`; then set

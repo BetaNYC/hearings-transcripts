@@ -20,6 +20,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bodies  # noqa: E402
 import feedback as fb  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
@@ -34,8 +35,10 @@ def run(args: list[str]) -> subprocess.CompletedProcess:
 
 
 def published_pages() -> list[Path]:
-    """Every HTML page on the site: the two at the root and everything under hearings/."""
-    return [REPO / "index.html", PAGE, *sorted((REPO / "hearings").rglob("*.html"))]
+    """Every HTML page on the site: the two at the root, the RABRC page and every page in a meeting
+    folder (bodies.json). Not the forwarding pages at moved addresses (moved.json), which have no footer."""
+    return [REPO / "index.html", PAGE, REPO / "rabrc" / "index.html",
+            *sorted(p for _, _, d in bodies.meetings(REPO) for p in d.rglob("*.html"))]
 
 
 def footer(page: Path) -> str:

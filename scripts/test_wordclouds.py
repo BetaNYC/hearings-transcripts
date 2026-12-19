@@ -23,7 +23,7 @@ from test_build import relative_links
 
 REPO = Path(__file__).resolve().parent.parent
 SLUG = "2026-10-05-committee-of-the-whole-ai"
-H = REPO / "hearings" / SLUG
+H = REPO / "council" / SLUG
 WC = H / "wordclouds"
 FIXTURES = REPO / "tests" / "fixtures" / "wordclouds"
 CFG = bw.load_config(bw.DEFAULT_CONFIG)
@@ -246,7 +246,8 @@ class PageTests(unittest.TestCase):
                 self.assertTrue((page.parent / link).resolve().is_file(), f"{page}: {link}")
 
     def test_landing_and_readme_link_gallery(self):
-        self.assertIn(f'href="hearings/{SLUG}/wordclouds/index.html"', (REPO / "index.html").read_text(encoding="utf-8"))
+        self.assertIn('href="wordclouds/index.html"', (H / "index.html").read_text(encoding="utf-8"))
+        self.assertIn(f'href="{SLUG}/wordclouds/index.html"', (REPO / "council" / "index.html").read_text(encoding="utf-8"))
         self.assertIn("(wordclouds/index.html)", (H / "README.md").read_text(encoding="utf-8"))
 
     def test_readme_matches_full_build(self):

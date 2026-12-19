@@ -16,13 +16,14 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bodies  # noqa: E402
 import build_hearing as bh  # noqa: E402
 import build_panels as bp  # noqa: E402
 import build_wordclouds as bw  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 SLUG = "2026-10-16-technology-ai"
-H = REPO / "hearings" / SLUG
+H = REPO / "council" / SLUG
 PAGE = H / "panels.html"
 EPS = 0.01
 
@@ -67,7 +68,7 @@ class PureFunctions(unittest.TestCase):
         st = bp.panel_stats(panel, self.TURNS)
         self.assertEqual([(p["name"], p["turns"], p["seconds"]) for p in st["people"]],
                          [("B", 1, 30.0), ("A", 2, 12.5), ("C", 1, 1.0)])
-        self.assertEqual(st["sides"], {"Council Members": 12.5, "Council staff": 1.0, "Witnesses": 30.0,
+        self.assertEqual(st["sides"], {"Board members": 0.0, "Council Members": 12.5, "Council staff": 1.0, "Witnesses": 30.0,
                                        "Unidentified": 0.0})
         self.assertEqual(st["total"], 43.5)
         self.assertEqual([m["name"] for m in st["unheard"]], ["D"])
@@ -97,6 +98,20 @@ class PureFunctions(unittest.TestCase):
 
     def test_every_build_hearing_category_has_a_color(self):
         self.assertEqual(set(bh.CATEGORIES), set(bp.CAT_COLOR))
+
+    def test_board_members_side_only_at_board_meetings(self):
+        """Issue #45: board members get their own side; a part with none does not show it."""
+        turns = {0: {"i": 0, "start": 0.0, "end": 10.0, "name": "A", "role": "RABRC member, OMB",
+                     "cat": "board-member", "text": "w"},
+                 1: {"i": 1, "start": 11.0, "end": 15.0, "name": "B", "role": "Mayor's Office of Operations staff",
+                     "cat": "city-official", "text": "w"}}
+        panel = {"panel_id": "a", "title": "A", "start_hms": "00:00:00", "end_hms": "00:00:15",
+                 "turn_ids": [0, 1], "members": []}
+        st = bp.panel_stats(panel, turns)
+        self.assertEqual(st["sides"]["Board members"], 10.0)
+        self.assertIn("Board members 0:10", bp.panel_section(0, panel, st))
+        st = bp.panel_stats({**panel, "turn_ids": [1]}, turns)
+        self.assertNotIn("Board members", bp.panel_section(0, {**panel, "turn_ids": [1]}, st))
 
     def test_check_panels_rejects_bad_files(self):
         ok = [{"panel_id": "a", "title": "A", "start_hms": "00:00:00", "end_hms": "00:01:00", "turn_ids": [0, 1],
@@ -171,13 +186,15 @@ class PanelsPage(unittest.TestCase):
         text = PAGE.read_text(encoding="utf-8")
         self.assertIn(bp.esc(bp.DISCLOSURE), text)
         readme = (REPO / "README.md").read_text(encoding="utf-8")
-        self.assertIn("Names were assigned by AI agents working from these sources, at BetaNYC's direction.", readme)
+        self.assertIn("Names were assigned by AI assistants working from these sources, at BetaNYC's direction.", readme)
         mixed = json.loads((H / "hearing.json").read_text(encoding="utf-8"))["mixed_turns"]
         self.assertIn(f"{mixed} of the 248 turns hold two speakers", text)
-        self.assertIn("Times are seconds from the start of the Council's recording", text)
+        self.assertIn("Times count from the start of the Council's recording, not the clock time of the hearing", text)
+        self.assertIn("Speaker names come from the sources listed in the transcript&rsquo;s first lines.", text)
 
     def test_linked_from_index_and_readme(self):
-        self.assertIn(f'href="hearings/{SLUG}/panels.html"', (REPO / "index.html").read_text(encoding="utf-8"))
+        self.assertIn('href="panels.html"', (H / "index.html").read_text(encoding="utf-8"))
+        self.assertIn(f'href="{SLUG}/panels.html"', (REPO / "council" / "index.html").read_text(encoding="utf-8"))
         self.assertIn("[`panels.html`](panels.html)", (H / "README.md").read_text(encoding="utf-8"))
 
     def test_build_is_idempotent(self):
@@ -224,7 +241,7 @@ class Hearing20261016(unittest.TestCase):
         self.assertIn(f"- Internet Archive copy: [archive.org]({ia})", readme)
         self.assertNotIn("- Watch: [Internet Archive]", readme)
         self.assertNotIn("has not been published as a GitHub Release", readme)
-        card = (REPO / "index.html").read_text(encoding="utf-8").split(f'id="h-{SLUG}"', 1)[1].split("</article>", 1)[0]
+        card = (H / "index.html").read_text(encoding="utf-8").split(f'id="h-{SLUG}"', 1)[1].split("</article>", 1)[0]
         self.assertIn(f'<a class="button" href="{bh.esc(h["video"]["council_source_url"])}">Watch the Council', card)
         self.assertNotIn("Watch on the Internet Archive", card)
         self.assertIn(f'<a href="{ia}">Internet Archive copy</a>', card)
@@ -234,7 +251,7 @@ class Hearing20261016(unittest.TestCase):
         self.assertFalse(any(H.rglob("*.mp3")) or any(H.rglob("*.mp4")))
 
     def test_index_card_has_no_empty_links(self):
-        text = (REPO / "index.html").read_text(encoding="utf-8")
+        text = (H / "index.html").read_text(encoding="utf-8")
         self.assertNotIn('href=""', text)
 
     def test_legistar_manifest(self):
@@ -249,7 +266,7 @@ class Hearing20260930(unittest.TestCase):
     """The 2026-09-30 Committee on Technology 311 hearing (built 2026-11-08)."""
 
     S = "2026-09-30-technology-311"
-    D = REPO / "hearings" / S
+    D = REPO / "council" / S
 
     def rows(self):
         with open(self.D / "transcript" / "turns.csv", encoding="utf-8", newline="") as f:
@@ -304,7 +321,7 @@ class QaRound1(unittest.TestCase):
 
     def test_readme_matches_current_meta(self):
         text = (H / "README.md").read_text(encoding="utf-8")
-        self.assertIn("not 10:00 AM", text)
+        self.assertIn("not 10:00 am", text)  # one time style on every page (issue #70)
         self.assertNotIn("shown only for the Speaker", text)
         self.assertIn("Zoom name label", text)
         self.assertIn("scripts/meta/2026-10-16-technology-ai-wordclouds.json", text)
@@ -351,7 +368,7 @@ class QaRound1(unittest.TestCase):
         self.assertNotIn("Council Member Wong", clean)
 
     def test_index_chart_counts_speakers(self):
-        text = (REPO / "index.html").read_text(encoding="utf-8")
+        text = (H / "index.html").read_text(encoding="utf-8") + (REPO / "council" / "2026-10-05-committee-of-the-whole-ai" / "index.html").read_text(encoding="utf-8")
         self.assertIn("All 17 speakers by total talk time", text)
         self.assertIn("Top 25 of 106 speakers by total talk time", text)
         self.assertIn(f'<title id="chart-title-{SLUG}">All 17 speakers by talk time</title>', text)
@@ -362,23 +379,25 @@ class QaRound1(unittest.TestCase):
         self.assertIn("(Zoom)", titles["panel-1-spacexai"])
 
 
-class IndexToc(unittest.TestCase):
-    def test_index_lists_every_hearing_newest_first(self):
-        text = (REPO / "index.html").read_text(encoding="utf-8")
-        toc = text.split('<nav aria-labelledby="toc-h"', 1)[1].split("</nav>", 1)[0]
-        hearings = sorted(((json.loads(p.read_text(encoding="utf-8"))["date"], p.parent.name)
-                           for p in (REPO / "hearings").glob("*/hearing.json")), reverse=True)
-        self.assertGreaterEqual(len(hearings), 2)
-        linked = re.findall(r'<th scope="row"><a href="#h-([^"]+)">', toc)
-        self.assertEqual(linked, [slug for _, slug in hearings])
-        dates = re.findall(r'<td class="nowrap">(\d{4}-\d{2}-\d{2})</td>', toc)
-        self.assertEqual(dates, [d for d, _ in hearings])
-        for _, slug in hearings:
-            self.assertIn(f'id="h-{slug}"', text)
-            self.assertIn(f'href="{bh.repo_blob(f"hearings/{slug}/README.md")}"', toc)
-        self.assertIn(f'href="hearings/{SLUG}/panels.html"', toc)
-        self.assertIn('href="hearings/2026-10-05-committee-of-the-whole-ai/city-qa.html"', toc)
-        self.assertLess(text.index('id="toc-h"'), text.index("<h2>Each hearing</h2>"))
+class BodyPageList(unittest.TestCase):
+    def test_each_body_page_lists_its_own_meetings_newest_first(self):
+        """Issue #63: one list per body (it replaced the front page's mixed list)."""
+        for body in bodies.load(REPO):
+            text = (REPO / body["slug"] / "index.html").read_text(encoding="utf-8")
+            mine = sorted(((json.loads((d / "hearing.json").read_text(encoding="utf-8"))["date"], slug, d)
+                           for b, slug, d in bodies.meetings(REPO) if b["slug"] == body["slug"]), reverse=True)
+            others = [slug for b, slug, _ in bodies.meetings(REPO) if b["slug"] != body["slug"]]
+            with self.subTest(body=body["slug"]):
+                self.assertGreaterEqual(len(mine), 2)
+                linked = re.findall(r'<a href="([^"/]+)/index.html">Speakers and downloads</a>', text)
+                self.assertEqual(linked, [d.name for _, _, d in mine])
+                for _, slug, d in mine:
+                    self.assertIn(f'href="{bh.repo_blob(bodies.meeting_rel_of(REPO, slug) + "README.md")}"', text)
+                for slug in others:
+                    self.assertNotIn(slug, text)  # no other body's meeting in this list
+        council = (REPO / "council" / "index.html").read_text(encoding="utf-8")
+        self.assertIn(f'href="{SLUG}/panels.html"', council)
+        self.assertIn('href="2026-10-05-committee-of-the-whole-ai/city-qa.html"', council)
 
 
 class WordcloudConfigs(unittest.TestCase):
@@ -412,13 +431,14 @@ class WordcloudConfigs(unittest.TestCase):
 class Audits20261019(unittest.TestCase):
     """Regression checks for the 2026-10-19 docs audit (M3, M4) and numbers audit (D1-D6)."""
 
-    OCT5 = REPO / "hearings" / "2026-10-05-committee-of-the-whole-ai"
+    OCT5 = REPO / "council" / "2026-10-05-committee-of-the-whole-ai"
 
     def index(self) -> str:
-        return (REPO / "index.html").read_text(encoding="utf-8")
+        """Every meeting's own page (issue #63: they replaced the front page's cards)."""
+        return "".join((d / "index.html").read_text(encoding="utf-8") for _, _, d in bodies.meetings(REPO))
 
     def card(self, slug: str) -> str:
-        return self.index().split(f'id="h-{slug}"', 1)[1].split("</article>", 1)[0]
+        return (bodies.find(REPO, slug) / "index.html").read_text(encoding="utf-8").split(f'id="h-{slug}"', 1)[1].split("</article>", 1)[0]
 
     def test_human_dur_never_shows_zero_minutes(self):  # D5
         self.assertEqual(bh.human_dur(10.48), "10s")
@@ -513,7 +533,7 @@ class Audits20261019(unittest.TestCase):
         self.assertIn("Zoom name labels on 2026-10-16 and 2026-09-30, read from video frames", text)
         self.assertIn("the Council&#x27;s captions", text)
         self.assertNotIn("Some turns are labeled Unidentified", text)
-        self.assertIn("each hearing&#x27;s README gives the count", text)
+        self.assertIn("each one&#x27;s README gives the count", text)
         self.assertIn("includes short pauses inside a turn", text)
 
     def test_oct5_archive_copy_is_playable(self):  # M4

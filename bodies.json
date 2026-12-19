@@ -1,0 +1,34 @@
+{
+  "about": "The bodies whose meetings this site publishes, one row each. The builders (scripts/bodies.py reads this file) loop over it: each body gets its own folder at the site root, named by its slug, holding one folder per meeting, and its own page (<slug>/index.html). kind is the value of body_kind in a meeting's metadata (absent means Council). A meeting's folder is its slug with meeting_suffix removed. page_config (optional) names a JSON file listing meetings that have no transcript; page_extras (optional) names a module in scripts/ that adds body-specific sections to the body's page (scripts/build_bodies.py builds every body's page). See README.md, How to add a body.",
+  "bodies": [
+    {
+      "slug": "council",
+      "kind": "Council",
+      "name": "New York City Council",
+      "short_name": "NYC Council",
+      "meeting_noun": "hearing",
+      "source": "https://legistar.council.nyc.gov/",
+      "source_name": "the Council's Legistar site",
+      "description": "Hearings of New York City Council committees, with the Legistar documents that were before the Council.",
+      "order": 1,
+      "meeting_suffix": "",
+      "all_link": "All NYC Council hearings"
+    },
+    {
+      "slug": "rabrc",
+      "kind": "RABRC",
+      "name": "Report and Advisory Board Review Commission",
+      "short_name": "RABRC",
+      "meeting_noun": "meeting",
+      "source": "https://www.nyc.gov/site/operations/programs/rabrc.page",
+      "source_name": "the commission's page on nyc.gov",
+      "description": "The City's Report and Advisory Board Review Commission (RABRC), which reviews the reports and advisory boards that City law requires.",
+      "order": 2,
+      "meeting_suffix": "-rabrc",
+      "all_link": "All RABRC meetings and documents",
+      "readme_link": "All RABRC meetings and documents, and the reports the commission reviewed",
+      "page_config": "scripts/meta/rabrc-page.json",
+      "page_extras": "body_rabrc"
+    }
+  ]
+}

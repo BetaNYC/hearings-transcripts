@@ -6,11 +6,11 @@ Pure standard library. Tested range: Python 3.11 to 3.14. No network access.
   python3 scripts/build_wordclouds.py                      # every hearing with a turns.csv
   python3 scripts/build_wordclouds.py --slug 2026-10-05-committee-of-the-whole-ai
 
-Reads   hearings/<slug>/transcript/turns.csv, hearings/<slug>/speakers.csv,
-        hearings/<slug>/hearing.json, scripts/meta/wordclouds.json
-Writes  hearings/<slug>/wordclouds/<group>.html and <group>.csv     (one per speaker group)
-        hearings/<slug>/wordclouds/people/<person>.html and .csv    (one per listed person)
-        hearings/<slug>/wordclouds/index.html                       (gallery)
+The meeting folder is <body>/<folder>/ (scripts/bodies.py), written <m>/ below.
+Reads   <m>/transcript/turns.csv, <m>/speakers.csv, <m>/hearing.json, scripts/meta/wordclouds.json
+Writes  <m>/wordclouds/<group>.html and <group>.csv     (one per speaker group)
+        <m>/wordclouds/people/<person>.html and .csv    (one per listed person)
+        <m>/wordclouds/index.html                       (gallery)
 
 Method: weighted log-odds ratio with an informative Dirichlet prior (Monroe, Colaresi and
 Quinn 2008, "Fightin' Words"), comparing one group's 1- to 3-word phrases from text_clean
@@ -37,6 +37,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bodies  # noqa: E402
 from site_menu import TO_TOP_CSS, site_footer, site_head, site_header, to_top  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
@@ -244,13 +245,18 @@ def long_date(iso: str) -> str:
 
 
 def hours_phrase(hms: str) -> str:
+    """How long the video ran, as an adjective: minutes under two hours ("95-minute" for 1:34:30, not a
+    rounded-up "2-hour"), whole hours from two hours on."""
     h, m, s = (int(x) for x in hms.split(":"))
-    return f"{round(h + m / 60 + s / 3600)}-hour"
+    minutes = h * 60 + m + s / 60
+    if minutes < 120:
+        return f"{int(minutes + 0.5)}-minute"
+    return f"{int(minutes / 60 + 0.5)}-hour"
 
 
 # ---- html -----------------------------------------------------------------------------------
 STYLE = """
-:root { --blue:#2359a8; --text:#414141; --muted:#595959; --border:#949494; --grid:#e6e6e6; --bg-blue:#EEF4FF; }
+:root { --blue:var(--nys-color-theme); --text:var(--nys-color-text); --muted:#595959; --border:var(--nys-color-neutral-400); --grid:#e6e6e6; --bg-blue:var(--nys-color-theme-faint); }
 body { margin:0; font-family:Poppins, sans-serif; font-size:17px; line-height:30px; color:var(--text); background:#fff; }
 .wrap { max-width:1230px; margin:0 auto; padding:0 max(1.25rem, 5vw); }
 h1 { font-family:Poppins, sans-serif; font-weight:700; font-size:clamp(30px, 4.5vw, 44px); line-height:1.3; color:#000; margin:24px 0 8px; }
@@ -322,7 +328,7 @@ function cloud(){const svg=document.getElementById('cloud');if(!svg||!PH.length)
  // shrink every word together until all fit (or stop at 60%); the table lists any that still do not
  let k=1,placed=layout(k);while(placed.length<PH.length&&k>0.62){k-=0.06;placed=layout(k)}
  placed.forEach(({x,y,h,s,p,i})=>{
-  const el=mk('text',{x:x+4,y:y+h*0.8,'font-size':s,'font-weight':700,fill:i<HL?'#2359a8':'#414141',tabindex:0,
+  const el=mk('text',{x:x+4,y:y+h*0.8,'font-size':s,'font-weight':700,fill:i<HL?'#2359a8':'#414141',tabindex:0,role:'img',
    'aria-label':`${p.label}: rank ${i+1} of ${PH.length}; ${SUBJECT} ${plural(p.n,'time')}, everyone else ${plural(p.o,'time')}`},svg);
   el.textContent=p.label;wire(el,p)})}
 function bars(){const svg=document.getElementById('bars');if(!svg||!BARS.length)return;
@@ -335,7 +341,7 @@ function bars(){const svg=document.getElementById('bars');if(!svg||!BARS.length)
  for(let v=step;v<=max;v+=step){const gx=L+sx(v);mk('line',{x1:gx,x2:gx,y1:0,y2:H-24,stroke:'#e6e6e6'},svg);
   mk('text',{x:gx,y:H-6,'text-anchor':'middle','font-size':12,fill:'#595959'},svg).textContent=v}
  mk('line',{x1:L,x2:L,y1:0,y2:H-24,stroke:'#949494'},svg);
- BARS.forEach((b,i)=>{const y=i*rowH+5,g=mk('g',{class:'bar',tabindex:0,
+ BARS.forEach((b,i)=>{const y=i*rowH+5,g=mk('g',{class:'bar',tabindex:0,role:'img',
    'aria-label':`${b.label}: ${SUBJECT} ${plural(b.n,'time')}, everyone else ${plural(b.o,'time')}`},svg);
   mk('rect',{x:0,y:y-5,width:W,height:rowH,fill:'transparent'},g);
   mk('text',{class:'lab',x:L-8,y:y+bh-4,'text-anchor':'end','font-size':14,fill:'#414141'},g).textContent=b.label;
@@ -390,12 +396,12 @@ def how_made(subject_kind: str, min_count: int, csv_name: str, root: str, notes:
     if subject_kind == "person":
         base = ("this speaker said much more often than everyone else at the hearing, including the "
                 "rest of their own group")
-        who_rule = ("Turns are assigned to a speaker by the speaker labels, which were assigned by AI agents "
+        who_rule = ("Turns are assigned to a speaker by the speaker labels, which were assigned by AI assistants "
                     "working from self-introductions, the chair calling on people, and voice clusters, at "
                     "BetaNYC&#x27;s direction. A mislabeled turn counts toward the wrong speaker.")
     else:
         base = "this group said much more often than all other speakers at the hearing"
-        who_rule = ("Speaker groups come from the speaker labels, which were assigned by AI agents working "
+        who_rule = ("Speaker groups come from the speaker labels, which were assigned by AI assistants working "
                     "from self-introductions, the chair calling on people, and voice clusters, at BetaNYC&#x27;s "
                     "direction. Each label&#x27;s role sets its group. A mislabeled turn counts toward the "
                     "wrong group.")
@@ -445,9 +451,9 @@ def render_page(*, hearing: dict, groups: list[dict], current_group: str | None,
 <p class="note">The {len(bars)} most distinctive phrases, ordered by how many times {esc(title_who)} said each one in about {stats['minutes']} minutes of talk. The gray number in parentheses is how many times everyone else said it across the rest of the {hours} hearing.</p>
 <svg id="bars" class="bars" viewBox="0 0 980 600" role="group" aria-labelledby="bars-t bars-d" xmlns="http://www.w3.org/2000/svg"><title id="bars-t">Bar chart: times said, with everyone else&#x27;s count</title><desc id="bars-d">{esc("; ".join(f"{x['label']}: {x['group_count']}, everyone else {x['others_count']}" for x in bars))}.</desc></svg>
 <details><summary>Show the data as a table</summary>
-<table><caption>{len(ph)} most distinctive phrases, most distinctive first</caption>
+<nys-table bordered><table><caption>{len(ph)} most distinctive phrases, most distinctive first</caption>
 <thead><tr><th scope="col">Phrase</th><th scope="col" class="num">{subject_col}</th><th scope="col" class="num">Everyone else</th><th scope="col" class="num">Distinctiveness score</th></tr></thead>
-<tbody>{rows}</tbody></table></details>
+<tbody>{rows}</tbody></table></nys-table></details>
 {to_top()}
 </section>"""
     else:
@@ -466,7 +472,7 @@ def render_page(*, hearing: dict, groups: list[dict], current_group: str | None,
 <body>
 {site_header(root)}
 <main id="main" class="wrap">
-<p class="crumbs"><a href="{root}index.html#h-{esc(hearing['slug'])}">{esc(hearing_name)}</a> › <a href="{gallery_href}">What each group talked about</a></p>
+<p class="crumbs"><a href="{root}{esc(bodies.meeting_page(REPO, hearing['slug']))}">{esc(hearing_name)}</a> › <a href="{gallery_href}">What each group talked about</a></p>
 {group_nav(groups, current_group, nav_prefix)}
 <h1>What {esc(title_who)} talked about</h1>
 <p class="sub">{subline}</p>
@@ -509,7 +515,7 @@ def gallery_card(title: str, note: str, href: str, phrases: list[dict], cap: dic
 
 def qa_link(slug: str, prefix: str) -> str:
     """Pointer to the City Q&A page, if build_qa.py has made one."""
-    if not (REPO / "hearings" / slug / "city-qa.html").is_file():
+    if not (bodies.find_or_plan(REPO, slug) / "city-qa.html").is_file():
         return ""
     return (f'<p class="brief"><a href="{prefix}city-qa.html">Read every '
             f'question Council Members asked the City, and the administration&#x27;s answers</a>.</p>')
@@ -532,7 +538,7 @@ def render_gallery(hearing: dict, group_cards: list[str], person_cards: list[str
 <body>
 {site_header(root)}
 <main id="main" class="wrap">
-<p class="crumbs"><a href="{root}index.html#h-{esc(hearing['slug'])}">{esc(hearing_name)}</a> › What each group talked about</p>
+<p class="crumbs"><a href="{root}{esc(bodies.meeting_page(REPO, hearing['slug']))}">{esc(hearing_name)}</a> › What each group talked about</p>
 {group_nav(cfg["groups"], None, "")}
 <h1>What each group talked about</h1>
 <p class="sub">{esc(hearing['title'])}. For each group of speakers, the phrases they used far more often than everyone else at the hearing. Each page has a word cloud, a bar chart of counts, and the data as a table.</p>
@@ -548,7 +554,7 @@ def render_gallery(hearing: dict, group_cards: list[str], person_cards: list[str
 {to_top()}
 </section>
 </main>
-{footer(root, f"hearings/{hearing['slug']}/wordclouds/index.html", hearing)}
+{footer(root, bodies.meeting_rel_of(REPO, hearing['slug']) + "wordclouds/index.html", hearing)}
 </body>
 </html>
 """
@@ -596,7 +602,8 @@ def compute(hdir: Path, cfg: dict) -> dict:
 
 
 def build(slug: str, cfg: dict) -> None:
-    hdir = REPO / "hearings" / slug
+    hdir = bodies.find_or_plan(REPO, slug)
+    rel = bodies.meeting_rel_of(REPO, slug)
     hearing = json.loads((hdir / "hearing.json").read_text(encoding="utf-8"))
     res = compute(hdir, cfg)
     wdir = hdir / "wordclouds"
@@ -623,7 +630,7 @@ def build(slug: str, cfg: dict) -> None:
                            subject="This group", subject_kind="group",
                            min_count=cfg["method"]["min_group_count"], csv_name=f"{g['slug']}.csv",
                            root="../../../", hearing_root="../", nav_prefix="", gallery_href="index.html", notes=cfg,
-                           page_rel=f"hearings/{slug}/wordclouds/{g['slug']}.html")
+                           page_rel=f"{rel}wordclouds/{g['slug']}.html")
         write_text(wdir / f"{g['slug']}.html", page)
         write_phrase_csv(wdir / f"{g['slug']}.csv", result["phrases"])
         title = g["who"][0].upper() + g["who"][1:]
@@ -647,7 +654,7 @@ def build(slug: str, cfg: dict) -> None:
                            subject=p["name"], subject_kind="person", min_count=pm["min_person_count"],
                            csv_name=f"{p['slug']}.csv", root="../../../../", hearing_root="../../",
                            nav_prefix="../", gallery_href="../index.html", notes=cfg,
-                           page_rel=f"hearings/{slug}/wordclouds/people/{p['slug']}.html")
+                           page_rel=f"{rel}wordclouds/people/{p['slug']}.html")
         write_text(wdir / "people" / f"{p['slug']}.html", page)
         write_phrase_csv(wdir / "people" / f"{p['slug']}.csv", result["phrases"])
         pcards.append(gallery_card(f"{p['name']} ({p['affiliation']})", "", f"people/{p['slug']}.html",
@@ -655,6 +662,18 @@ def build(slug: str, cfg: dict) -> None:
         log("person_written", person=p["slug"], turns=st["turns"], phrases=len(result["phrases"]))
     write_text(wdir / "index.html", render_gallery(hearing, gcards, pcards, cfg))
     log("gallery_written", slug=slug, groups=len(gcards), people=len(pcards))
+
+
+def skipped_by_default(slug: str) -> bool:
+    """A City board meeting (hearing.json body_kind set, not "Council") gets word clouds only when it
+    has its own scripts/meta/<slug>-wordclouds.json: the default groups are the Council's."""
+    hearing = json.loads((bodies.find_or_plan(REPO, slug) / "hearing.json").read_text(encoding="utf-8"))
+    if hearing.get("body_kind", "Council") == "Council":
+        return False
+    if (REPO / "scripts" / "meta" / f"{slug}-wordclouds.json").is_file():
+        return False
+    log("skipped", slug=slug, reason="board meeting without its own word-cloud config")
+    return True
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -665,7 +684,8 @@ def main(argv: list[str] | None = None) -> None:
     a = ap.parse_args(argv)
     if a.config and not Path(a.config).is_file():
         die(f"config missing: {a.config}")
-    slugs = a.slug or sorted(p.parent.parent.name for p in (REPO / "hearings").glob("*/transcript/turns.csv"))
+    slugs = a.slug or [s for s in sorted(slug for _, slug, d in bodies.meetings(REPO) if (d / "transcript" / "turns.csv").is_file())
+                       if not skipped_by_default(s)]
     if not slugs:
         die("no hearings with transcript/turns.csv")
     for slug in slugs:

@@ -8,7 +8,7 @@ Python 3.11 to 3.15, standard library only (plus `pdftotext`, `git` and `gh`).
     python3 scripts/hearing_names.py correct <hearing dir> [--repo DIR] [--gh gh] [--no-pr]
 
 `<hearing dir>` is the raw folder `hearing_pipeline.py` keeps (`pipeline.json`, `legistar/`). The
-published hearing is read from the repository's `origin/main` (`hearings/<slug>/`), never from a
+published hearing is read from the repository's `origin/main` (`council/<slug>/`), never from a
 local checkout, so the check sees what readers see.
 
 What `check` does: every person in the published `speakers.csv` and `transcript/turns.csv` is
@@ -53,6 +53,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 sys.path.insert(0, str(HERE))
+import bodies  # noqa: E402
 import build_hearing as bh  # noqa: E402
 import hearing_lexicon as hl  # noqa: E402
 
@@ -137,9 +138,10 @@ def fix_transcript(text: str, turns: list[dict], pairs: dict[str, str], words_to
             raise ValueError("transcript has more turns than turns.json")
         t = turns[k]
         k += 1
-        old = bh.display_name(t["speaker_name"], t["speaker_role"], t["confidence"]) + ": "
+        mixed = t.get(bh.MIXED_FIELD) is True  # the published transcripts mark mixed turns
+        old = bh.display_name(t["speaker_name"], t["speaker_role"], t["confidence"], mixed) + ": "
         new = bh.display_name(fix_label(t["speaker_name"], pairs),
-                              replace_words(t["speaker_role"], list(pairs.items())), t["confidence"]) + ": "
+                              replace_words(t["speaker_role"], list(pairs.items())), t["confidence"], mixed) + ": "
         if old == new:
             body = block[m.end():]
         else:  # the name, or a role naming someone ("counsel to ..."), changed
@@ -157,7 +159,7 @@ def apply(work: Path, slug: str, fixes: list[tuple[str, str]]) -> list[str]:
     """Apply the name fixes inside the worktree `work`. Returns the files changed."""
     pairs = dict(fixes)
     plist = list(fixes)
-    out = work / "hearings" / slug
+    out = hearing_dir(work, slug)
     tdir = out / "transcript"
     turns = json.loads((tdir / "turns.json").read_text(encoding="utf-8"))
     changed = []
@@ -214,7 +216,7 @@ def rebuild(work: Path, slug: str) -> None:
     clouds, the City Q&A page and the site index, with the worktree's own scripts."""
     sc = work / "scripts"
     cmds = []
-    if (work / "hearings" / slug / "panels.json").is_file():
+    if (hearing_dir(work, slug) / "panels.json").is_file():
         cmds.append(["build_panels.py", "--slug", slug])
     if (sc / "meta" / f"{slug}-wordclouds.json").is_file():
         cmds.append(["build_wordclouds.py", "--slug", slug])
@@ -239,7 +241,7 @@ def run_tests(work: Path) -> list[str]:
 
 def validate(work: Path, slug: str) -> list[str]:
     """The build's turn checks, on the published files: [] when they pass."""
-    tdir = work / "hearings" / slug / "transcript"
+    tdir = hearing_dir(work, slug) / "transcript"
     turns = json.loads((tdir / "turns.json").read_text(encoding="utf-8"))
     errors = []
     for which, key in (("transcript.txt", "text_unedited"), ("transcript-clean.txt", "text_clean")):
@@ -252,7 +254,8 @@ def validate(work: Path, slug: str) -> list[str]:
             errors.append(f"{which}: {len(parsed)} turns, turns.json has {len(turns)}")
             continue
         for (hms, rest), t in zip(parsed, turns):
-            prefix = bh.display_name(t["speaker_name"], t["speaker_role"], t["confidence"]) + ": "
+            prefix = bh.display_name(t["speaker_name"], t["speaker_role"], t["confidence"],
+                                     t.get(bh.MIXED_FIELD) is True) + ": "
             if hms != t["start_hms"]:
                 errors.append(f"{which} turn {t['turn_id']}: prefix {hms} != {t['start_hms']}")
             elif not rest.startswith(prefix):
@@ -318,6 +321,28 @@ def official_url(hdir: Path, file: str) -> str:
     return ""
 
 
+def hearing_dir(repo: Path, slug: str) -> Path:
+    """The hearing's folder in `repo`. This script checks Council hearings only, so a slug with no folder
+    and no scripts/meta/<slug>.json (one published only on origin/main) is placed in the Council's."""
+    try:
+        return bodies.find_or_plan(repo, slug)
+    except bodies.RegistryError:
+        return Path(repo) / bodies.by_kind(repo, bodies.COUNCIL_KIND)["slug"] / slug
+
+
+def published_base(repo: Path, slug: str) -> str | None:
+    """The hearing's folder on origin/main as a `git show` prefix, or None if it is not published. Its
+    folder comes from the body registry (council/<slug>/); before 2026-12-18 it was hearings/<slug>/,
+    which is tried too, so a check against an older origin/main still works."""
+    rels = [hearing_dir(repo, slug).relative_to(repo).as_posix(), f"hearings/{slug}"]
+    for rel in rels:
+        base = f"origin/main:{rel}"
+        if subprocess.run(["git", "-C", str(repo), "cat-file", "-e", f"{base}/speakers.csv"],
+                          capture_output=True).returncode == 0:
+            return base
+    return None
+
+
 def check(hdir: Path, st: dict, repo: Path = REPO, fetch: bool = True) -> dict:
     """Compare the published hearing on origin/main with the official transcript."""
     off = hl.official_transcript(hdir, st["date"])
@@ -326,9 +351,8 @@ def check(hdir: Path, st: dict, repo: Path = REPO, fetch: bool = True) -> dict:
     if fetch:
         git(repo, "fetch", "--quiet", "origin", "main")
     slug = st["slug"]
-    base = f"origin/main:hearings/{slug}"
-    if subprocess.run(["git", "-C", str(repo), "cat-file", "-e", f"{base}/speakers.csv"],
-                      capture_output=True).returncode != 0:
+    base = published_base(repo, slug)
+    if base is None:
         return {"status": "not-published", "official": off.file}
     names = published_names(git(repo, "show", f"{base}/speakers.csv"),
                             git(repo, "show", f"{base}/transcript/turns.csv"))

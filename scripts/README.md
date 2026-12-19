@@ -1,5 +1,10 @@
 # Pipeline
 
+**Every page uses the New York State Design System and must pass the accessibility check.** After
+any change to a builder or a page, run `python3 scripts/check_nysds.py` and
+`node scripts/a11y_check.mjs` (after `npm ci --prefix scripts`) before committing. See
+"check_nysds.py and a11y_check.mjs" below.
+
 ```
 Legistar event id
   │  fetch_legistar.py              → legistar/ event.json, README.md, manifest.csv, attachments
@@ -30,9 +35,9 @@ Clean verbatim copy edit            → transcript-clean.txt
   │  number formatting fixed; words the transcription clearly misheard, including names,
   │  corrected. Speaker labels and timestamps unchanged (build_hearing.py enforces this).
   ▼
-build_hearing.py                    → hearings/<slug>/… exports + index.html, about.html
+build_hearing.py                    → <body>/<meeting>/… exports + index.html, about.html
   ▼
-build_wordclouds.py                 → hearings/<slug>/wordclouds/… (then build_hearing.py --index-only)
+build_wordclouds.py                 → <body>/<meeting>/wordclouds/… (then build_hearing.py --index-only)
 ```
 
 Steps 1 to 3 (documents, media, transcription) and the last two steps have scripts. Speaker
@@ -109,7 +114,7 @@ with no network calls. A joint hearing is one Legistar event per committee, and 
 linked on only one of them, often not Technology's (on 2026-06-24 it is on Education's event).
 So events at the same start time are grouped when one is Technology's or names Technology in its
 "Jointly with" note, and the video is taken from whichever event has it. A hearing is new when it
-is not Deferred, has a public video, and none of its event ids is in a `hearings/*/hearing.json`.
+is not Deferred, has a public video, and none of its event ids is in a `<body>/*/hearing.json` (bodies.json).
 
 **The pipeline** (`hearing_pipeline.py`) keeps each hearing in `<root>/<slug>/` (default
 `~/Movies/BetaNYC/council-hearings/`, or `HEARINGS_RAW_ROOT`) with its state in `pipeline.json`:
@@ -267,7 +272,7 @@ by code in this repository:
 ```sh
 python deepgram_transcribe.py "$D/hearing-audio-64k.mp3" \
   --out "$D/deepgram-intermediate.json" --raw-out "$D/deepgram-response.json" \
-  --keyterms-file ~/Code/hearings-transcripts/hearings/<slug>/lexicon.txt --no-core
+  --keyterms-file ~/Code/hearings-transcripts/council/<slug>/lexicon.txt --no-core
 ```
 
 (The keyterms path is absolute: the command runs from the workspace `scripts/` folder, not from
@@ -318,6 +323,9 @@ What it checks before writing, and refuses to continue if any fails:
   (whole seconds, truncated);
 - every turn's speaker string in both transcripts equals the one derived from its label
   (`Speaker <name>`, `CM <name>`, `<name> (<organization>)`, plus ` [?]` for low confidence);
+- a `documents/manifest.csv`, when there is one, passes every check, and `--legistar-*` options come
+  with a `legistar` event in the meta. These checks, the panels check and the Opus size check all run
+  before the first file is written, so a refused build leaves the folder as it was;
 - every confidence is `high`, `medium` or `low`; every role has a category rule;
 - no output file is 100 MB or larger (GitHub's per-file limit).
 
@@ -335,8 +343,96 @@ then gains `hosted` (`yes`/`no`) and `note` columns, `bytes` is the size of the 
 `index.html` and the hearing README link to its `legistar_url` instead. A name not in the download
 stops the build, and so does a kept `legistar/` folder that still holds a file the meta names.
 
+The published transcripts are the raw ones with three changes, made by `render_transcript()`:
+each turn the labels mark `MIXED:` (when the meta counts `mixed_turns`) gets
+` [more than one voice]` after the speaker, and the header gains one line explaining it; a role
+in the meta's `role_fixes` replaces the labeled one; and a board meeting's
+"Speaker names assigned by AI assistants from ..." header line names the meeting's own
+`naming_sources`. `role_fixes` is a list of `{name, role, fixed_role, why}`: the build replaces
+that speaker's role in every file (use it to correct a label without editing the raw folder), and
+refuses a fix that matches no label. Rebuilding from the published transcripts gives the same
+bytes.
+
 Re-running is safe: every output is rewritten in full, and the Opus file is copied only when
 missing or a different size.
+
+### City board meetings: the RABRC
+
+A City board meeting has no Legistar event. Its meta names the page the City posted it on
+(`source`), the body's short name (`body_kind`, `RABRC`), the City office that posted the records
+(`public_record_by`; hearing.json says "posted by", and credits testimony to its authors when the
+documents include any), the City's copy of the video (`video.source_url`) and how the names were
+checked (`naming_check`); `check_meta()` refuses a board meta without `source`, or with
+`oversight_topic` or `legistar_not_hosted`, and a Council meta (or one with no `body_kind`) without
+`legistar`. The nine Report and Advisory Board Review Commission
+meetings (issue #51) are built this way:
+
+- **Slug** `<YYYY-MM-DD>-rabrc`, the same as the raw folder. The meeting page calls some meetings
+  "Public Meeting #N" and two "Public Hearing", so the slug names neither; the title carries it.
+- **Inputs** are the same as a Council hearing's: `deepgram-intermediate.json`,
+  `speaker-labels.json`, `<slug>-transcript.txt` and `<slug>-transcript-clean.txt`. No
+  `--legistar-*`, `--panels` or `--audio-opus`.
+- **Documents** are copied by hand into `rabrc/<date>/documents/` (a board meeting's folder, `<body>/<meeting>/`) with a hand-written
+  `manifest.csv` (see `DOCUMENT_FIELDS`), from the copy of the RABRC page made on 2026-12-17. The
+  recording is listed with `hosted` = `no`. A testimony PDF that shows a member of the public's
+  personal contact details is listed with `hosted` = `no` and a note, as for the Council.
+- **`lexicon.txt`** is the meeting's keyterm list, copied into the folder by hand.
+- **Skipped:** panels, word clouds (`build_wordclouds.py` skips a board meeting unless it has its
+  own `scripts/meta/<slug>-wordclouds.json`) and "What the City said" pages. The audio is not
+  published yet.
+- **Names** were assigned by AI assistants and have not been reviewed by BetaNYC staff. The
+  README, the captions' NOTE and the meeting's page say so.
+
+After building a RABRC meeting, run `python3 scripts/build_hearing.py --index-only`, which also
+rebuilds the body pages (below), so the RABRC page lists it.
+
+```sh
+D=<raw folder>/2022-03-31-rabrc
+python3 scripts/build_hearing.py --meta scripts/meta/2022-03-31-rabrc.json \
+  --deepgram "$D/deepgram-intermediate.json" --labels "$D/speaker-labels.json" \
+  --transcript "$D/2022-03-31-rabrc-transcript.txt" \
+  --transcript-clean "$D/2022-03-31-rabrc-transcript-clean.txt"
+```
+
+### build_bodies.py and body_rabrc.py: each body's page
+
+Python 3.11 to 3.14, standard library only. No network access. `build_bodies.py` writes one page per
+body in `bodies.json`, `<body>/index.html`: one list of all its meetings, newest first, each linking
+its transcript, its recording and its own page (`<body>/<meeting>/index.html`, written by
+`build_hearing.py`), then its documents. `build_hearing.py --index-only` runs it last; it can also run
+alone:
+
+```sh
+python3 scripts/build_bodies.py [--body rabrc]
+```
+
+A body whose registry row names `page_extras` gets that module's sections too (see the docstring of
+`build_bodies.py`). The RABRC's, `body_rabrc.py`, adds what the commission is (from NYC Charter
+§ 1113), the reports it reviewed and its transcripts' known limits. For the RABRC:
+
+- **Meetings with a transcript** come from `rabrc/*/hearing.json` with `body_kind` `RABRC`, and
+  their documents from each folder's `documents/manifest.csv`.
+- **Meetings without one** (no recording posted) are listed in `scripts/meta/rabrc-page.json`:
+  `date` (sort key, newest first), `when`, `title`, `recording` (what the City's page says about
+  the recording), `documents` (filenames) and an optional `disclosure`. Their PDFs are in
+  `rabrc/documents/` with a `manifest.csv` in the same columns as a meeting's (`DOCUMENT_FIELDS`).
+  The build fails when a manifest row is wrong, a file is not in the manifest, a meeting names a
+  document the manifest lacks, or a document is listed under no meeting.
+- **Page facts** in the same file: `source` and `source_copied` (the City's page and the day it was
+  copied), `charter_url` (the Charter's root on American Legal: no § 1113 deep link was found, so
+  the page links the words "New York City Charter", not "section 1113"), and an optional
+  `not_yet_added`, printed after the first paragraph, for a meeting the City lists that is not
+  here yet (remove it when the meeting is added). The meeting count and the span of years are
+  counted from the meetings. `ONE_CAMERA_MEETING` names the meeting whose numbers the known-limits
+  note quotes; the build stops with a message if it is missing.
+- **Reports reviewed** are `rabrc/reports-reviewed.csv`, one row per report per meeting:
+  `meeting_date, report, legal_citation, agency, proposal, outcome, source_pdf, source_page,
+  video_timestamp`. AI assistants compiled it from the meetings' documents and transcripts, and
+  BetaNYC staff have not reviewed it; the page says so above the table and lists its caveats
+  (`REPORT_CAVEATS`).
+
+Each RABRC meeting's card on `index.html` and its README link to the page (`BOARD_PAGES` in
+`build_hearing.py`).
 
 ## validate_clean.py
 
@@ -387,15 +483,15 @@ with a written label and every value is in a table on the page.
 ## build_wordclouds.py
 
 Python 3.11 to 3.14, standard library only. No network access. Reads
-`hearings/<slug>/transcript/turns.csv`, `speakers.csv` and `hearing.json`, plus
-`scripts/meta/wordclouds.json`, and writes `hearings/<slug>/wordclouds/`:
+`<body>/<meeting>/transcript/turns.csv`, `speakers.csv` and `hearing.json`, plus
+`scripts/meta/wordclouds.json`, and writes `<body>/<meeting>/wordclouds/`:
 
 - `<group>.html` and `<group>.csv` for each group in the config;
 - `people/<person>.html` and `.csv` for each person in the config;
 - `index.html`, a gallery with each group's and person's top phrases.
 
 ```sh
-python3 scripts/build_wordclouds.py            # every hearing with a turns.csv
+python3 scripts/build_wordclouds.py            # every hearing with a turns.csv (a board meeting only with its own config)
 python3 scripts/build_hearing.py --index-only  # adds the gallery link to index.html and the hearing README
 ```
 
@@ -424,6 +520,76 @@ Archimedean spiral with bounding-box collision, measured with the page font afte
 shrinking all words together until every phrase fits). Re-running rewrites every output and
 produces identical files.
 
+## build_search.py and pagefind_index.mjs: the site search
+
+Issue #73. Python 3.11 to 3.14, standard library only, plus Node.js and Pagefind 1.3.0 (pinned
+exactly in `package.json` and `package-lock.json`; `node_modules/` is not committed) for the index.
+
+```sh
+npm ci --prefix scripts                       # once per machine
+python3 scripts/build_search.py               # search.html and pagefind/<body>/
+python3 scripts/build_search.py --check       # CI: fails when either is stale or missing
+python3 scripts/build_search.py --page-only   # search.html only, no Node
+python3 scripts/build_search.py --records     # print the records as JSON
+```
+
+It writes records from the same data the pages are built from (`build_bodies.page_context()`), one
+per meeting (name, date, time, place, committee, document names), per document (`documents/` and
+`legistar/` manifests; links to our copy or the City's), per speaker turn (`transcript/turns.csv`,
+`text_clean`, with the speaker, role, time and a low-confidence flag) and whatever a body's
+`page_extras` module adds with `search_records(ctx)` (the RABRC's: one per row of
+`rabrc/reports-reviewed.csv`). `pagefind_index.mjs` hands them to Pagefind's Node API as custom
+records. Each body gets its own index, `pagefind/<body slug>/`: Pagefind 1.3.0 writes filter files
+in a different order on each run, so one index with a body filter could not be checked for
+staleness, while an index without filters is the same bytes every time. `--check` compares every file byte for byte
+except Pagefind's engine files (`wasm.*.pagefind`), which it only requires to exist: each platform's
+Pagefind binary (Mac, CI's Linux) ships its own build of the same version's engine, and the bytes
+differ even unzipped. The pinned version in `scripts/package.json` decides the engine. Only the files the search
+page reads are kept (not Pagefind's ready-made UI).
+
+`search.html` (also written by `build_hearing.py --index-only`) runs `assets/search.js`: it reads
+`?q=`, searches each body's index, and shows ten results per body in `bodies.json` order, with a
+button for ten more, and the counts in a `role="status"` region. A transcript result names the
+meeting, the speaker and the time, and links to the meeting's page: the pages have no anchor for
+one turn. Without JavaScript the page lists every body and meeting. `test_search.py` covers the
+records (with a fake third body) and `--check`.
+
+## check_nysds.py and a11y_check.mjs: the design system and the accessibility check
+
+Issue #76. Every page is built on the New York State Design System (NYSDS 1.24.0, vendored in
+`assets/nysds/`, unchanged, with its license and hashes; see its README) and themed for BetaNYC by
+`assets/nysds-betanyc.css`. `site_menu.site_head()` loads, in this order, NYSDS's stylesheet, the
+template's `site.css`, `assets/search.css`, the BetaNYC theme, then NYSDS's components (a module
+script) and the template's `nav.js`. `site_menu.skip_link()` is NYSDS's `<nys-skipnav>` with a plain
+link inside, and every builder wraps its tables in `<nys-table bordered>`. `404.html`
+(`bodies.not_found_html()`) loads NYSDS by its path from the domain root, `/hearings-transcripts/`.
+
+```sh
+python3 scripts/check_nysds.py           # exit 1 when a page lacks NYSDS or a vendored file changed
+python3 scripts/check_nysds.py --list    # the pages a reader sees (not the forwarding pages)
+npm ci --prefix scripts                  # once per machine: axe-core 4.14.1, puppeteer-core 25.19.0
+node scripts/a11y_check.mjs              # every page, 1280 and 360 px wide; exit 1 on any violation
+node scripts/a11y_check.mjs --page index.html --widths 390 --json /tmp/report.json
+```
+
+`check_nysds.py` (standard library) checks that every page except a forwarding page loads the NYSDS
+stylesheet, the theme after it, and the NYSDS script, each by a path that reaches the vendored file
+(a CDN copy does not count), and that each vendored file matches its sha256 in
+`assets/nysds/nysds.json`.
+
+`a11y_check.mjs` serves the repository on 127.0.0.1 (at `/` and at `/hearings-transcripts/`), opens
+each page in an installed Chrome through puppeteer-core (no browser download; `CHROME_PATH` picks
+one), waits for the NYSDS components to be defined, opens every `<details>`, and runs axe-core's
+WCAG 2.0 and 2.1 A and AA rules. It blocks every request to another host and names them (only Google
+Fonts today). Any violation fails; there is no allow list. "Needs review" items (mostly text over a
+background axe cannot measure) are counted, not failed. `test_nysds.py` covers the checker, the
+frame, and (where Node, the packages and Chrome are installed) a page with a violation and a clean
+one. CI runs both in `.github/workflows/design-system.yml`.
+
+Headless Chrome's own `--screenshot` cannot be narrower than 500 px: at `--window-size=390,…` it lays
+the page out 500 px wide and crops the picture, so the page looks cut off on the right. Take phone
+screenshots with puppeteer's `setViewport` instead (the accessibility check sets the width this way).
+
 ## whats_changed.py
 
 A copy of BetaNYC's shared What's changed checker and renderer (canonical in the BetaNYC AI workspace, `scripts/whats_changed.py`; never edit this copy). It checks `WHATS-CHANGED.md` and writes the list on `whats-changed.html` between the `whats-changed` markers; `build_hearing.py --index-only` writes the rest of that page (head, menu, footer) around that list. Every builder's footer links to the page through `feedback.whats_changed_link()`.
@@ -437,8 +603,14 @@ python3 scripts/whats_changed.py render WHATS-CHANGED.md --format fragment --int
 ## Tests
 
 ```sh
-python3 -m unittest discover -s scripts -v
+python3 -m unittest discover -s scripts -p 'test_*.py' -v
 ```
+
+CI (`.github/workflows/whats-changed.yml`) runs exactly this, on Python 3.11 and 3.14, after the two
+`whats_changed.py` checks. `test_build.py`'s `SearchInABrowser` serves the site over HTTP and runs
+real searches on `search.html` against the committed index in a headless Chromium (`--dump-dom`,
+with a probe script that records the status line and the first results): GitHub's runners have `google-chrome`; on a Mac it finds Playwright's cached headless
+shell, or set `CHROME_BIN`. It skips when there is none. Nothing is installed for it.
 
 `test_wordclouds.py` checks, for the 2026-10-05 hearing, that the six groups are non-empty and disjoint, that the council group
 excludes the two chairs, that each group's and person's top 45 phrases equal the fixtures in
@@ -486,6 +658,26 @@ merging in the raw text, and files listed but not hosted (`legistar_not_hosted`)
 `test_validate_clean.py` checks the clean-transcript validator: header skipping, prefix and turn-count
 failures, shrink warnings and the `--names` report.
 
+`test_board_meeting.py` and `test_board_documents.py` build a synthetic City board meeting in a
+temporary folder: the source page instead of Legistar, the `board-member` category, and every
+`documents/manifest.csv` check.
+
+`test_rabrc_meetings.py` reads the nine published RABRC meetings: every required file, `body_kind`
+`RABRC` and no Legistar keys, a valid `documents/manifest.csv` with the recording listed but not
+hosted, the "assigned by AI assistants, not reviewed by BetaNYC staff" wording on the README,
+captions and card, `[?]` on every low-confidence turn and `[more than one voice]` on every mixed
+one, a transcript header naming the meeting's own sources, Pauline Toole labeled an advisory member
+at every meeting, no audio, no file of 10 MB or more and no local paths, and no panel, word-cloud
+or Q&A pages.
+
+`test_rabrc_page.py` checks the RABRC page: it matches a fresh build, every link on it goes to a
+file in the repository or an https URL, every PDF in `rabrc/documents/` is in a valid manifest and
+under a meeting, every meeting is there newest first, the lede's counts and wording (past
+meetings, the one not added yet, records posted by Operations, testimony credited), the Charter
+summary's wording, the AI-made parts say they are not staff-reviewed, each RABRC card and README
+links to it, and it makes no claim about 311. It also compiles every script with Python 3.11 when
+one is installed.
+
 `test_panels.py` checks `build_panels.py` (talk-time sums, row order, band labels, every turn drawn
 once in time order and keyboard-reachable, bars inside the plot, no external resources, links and
 ids, idempotence), the `panels.json` checks in `build_hearing.py`, per-hearing word cloud configs,
@@ -494,7 +686,7 @@ link states, the top-two talk-time note, mixed-turn notes on word-cloud pages, s
 
 ## site_menu.py
 
-The page frame on every page, from BetaNYC's Pages template ([BetaNYC/betanyc-pages-template](https://github.com/BetaNYC/betanyc-pages-template)): `site_head(root)` links the template's `site.css`, `nav.js` and favicon, `site_header(root)` writes the blue top bar with the site menu (Hearings, About, Dictionary, What's changed, Report a correction; the last goes to the corrections section of `about.html`), `site_footer(root, page_rel, hearing)` writes the footer with the correction links and license line, and `to_top()` writes the "Back to top" link that ends each section (its target is the top bar, `id="top"`). The template's files are copied unchanged into `assets/template/` (its README gives the commit and hashes; never edit them). Page-specific styles stay in each builder's own `<style>`. Below 782px the template's `nav.js` folds the links behind a Menu button. The search box is on `index.html` only, above the list of hearings: it filters the list and cards as you type, and `index.html?q=…` applies a search on load. `test_build.py` checks the frame on every page, the search box, and the template files' hashes.
+The page frame on every page, on the New York State Design System (see check_nysds.py above), from BetaNYC's Pages template ([BetaNYC/betanyc-pages-template](https://github.com/BetaNYC/betanyc-pages-template)): `site_head(root)` links the template's `site.css`, `nav.js` and favicon, `site_header(root)` writes the blue top bar with the site menu (Transcripts, RABRC, About, Dictionary, What's changed, Report a correction; the last goes to the corrections section of `about.html`), `site_footer(root, page_rel, hearing)` writes the footer with the correction links and license line, and `to_top()` writes the "Back to top" link that ends each section (its target is the top bar, `id="top"`). The template's files are copied unchanged into `assets/template/` (its README gives the commit and hashes; never edit them). Page-specific styles stay in each builder's own `<style>`. Below 782px the template's `nav.js` folds the links behind a Menu button. `search_form(root)` puts the site's one search box at the end of the top bar (issue #73): a visually hidden label, `role="search"`, and a GET form to `search.html?q=…`, so it works without JavaScript too. It stays visible at every width; below 782px it takes its own row. `site_head()` links its styles, `assets/search.css`. See build_search.py. `test_build.py` checks the frame and the search box on every page, the template files' hashes, and (where a headless Chromium is found) real searches on `search.html`.
 
 `test_feedback.py` checks the report-a-mistake footer links on every generated page (an email to
 lab@beta.nyc with the page and hearing filled in, and the GitHub issue) against the

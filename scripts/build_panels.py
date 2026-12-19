@@ -6,14 +6,14 @@ Python 3.11 to 3.14, standard library only. No network access.
     python3 scripts/build_panels.py [--slug <slug>]     # default: every hearing with panels.json
     python3 scripts/build_hearing.py --index-only        # adds the page link to index.html and the README
 
-Reads, from hearings/<slug>/:
+Reads, from the meeting folder <body>/<folder>/ (scripts/bodies.py):
   panels.json             [{panel_id, title, start_hms, end_hms, turn_ids, members:[{name, role, org}]}]
                           (copied in by build_hearing.py --panels, which validates it)
   transcript/turns.csv    turn times, speakers and clean text
   speakers.csv            each speaker's category
   hearing.json            title, date, duration, video links, mixed_turns
 
-Writes hearings/<slug>/panels.html: one self-contained page (no external files except the
+Writes <body>/<folder>/panels.html: one self-contained page (no external files except the
 repository's own logo), with
   (a) a timeline of the whole hearing: the panels as bands across the top, one row per speaker
       grouped by category, each turn a bar at its real time and length. Hover or focus shows
@@ -43,6 +43,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bodies  # noqa: E402
+from build_hearing import is_council, recording_of  # noqa: E402
 from feedback import repo_blob  # noqa: E402
 from site_menu import TO_TOP_CSS, site_footer, site_head, site_header, to_top  # noqa: E402
 
@@ -53,6 +55,9 @@ SCRIPT = "build_panels"
 # this adjacent order on a white surface (all checks pass; #1baf7a and #eda100 are under 3:1
 # against white, so every bar has a written row label and every value is in a table).
 CATEGORY_STYLE = [
+    # City board meetings only (never with "council" on one page). Not part of the validated five;
+    # 4.8:1 against white.
+    ("board-member", "Board members", "#c43c84"),
     ("council", "Council Members and the Speaker", "#2359a8"),
     ("ai-company", "AI company", "#eb6834"),
     ("witness", "Other witnesses", "#1baf7a"),
@@ -64,12 +69,25 @@ CATEGORY_STYLE = [
 CAT_LABEL = {k: lab for k, lab, _ in CATEGORY_STYLE}
 CAT_COLOR = {k: col for k, _, col in CATEGORY_STYLE}
 WITNESS_CATS = {"ai-company", "witness", "city-official", "state-or-other-elected"}
-SIDES = [("Council Members", {"council"}), ("Council staff", {"council-staff"}),
-         ("Witnesses", WITNESS_CATS), ("Unidentified", {"unidentified"})]
+# A side with no talk time in a part is not shown, so "Board members" appears only at board meetings.
+SIDES = [("Board members", {"board-member"}), ("Council Members", {"council"}),
+         ("Council staff", {"council-staff"}), ("Witnesses", WITNESS_CATS), ("Unidentified", {"unidentified"})]
 
-DISCLOSURE = ("Names were assigned by AI agents working from these sources, at BetaNYC's direction. "
+DISCLOSURE = ("Names were assigned by AI assistants working from these sources, at BetaNYC's direction. "
               "Elected officials were checked against Legistar and NYS Open Legislation. "
               "Other names were not individually verified by a person.")
+
+# A City board meeting's names were assigned by AI assistants and are not checked against Legistar.
+BOARD_DISCLOSURE = ("Names were assigned by AI assistants working from these sources and the meeting's documents. "
+                    "They have not been reviewed by BetaNYC staff.")
+
+
+def who_note(hearing: dict) -> str:
+    """What each side counts. Only a Council hearing has Council Members and witnesses."""
+    if is_council(hearing):
+        return "Council Members includes the Speaker and the chair; witnesses includes everyone who testified."
+    return "Board members are the commission's members; witnesses includes everyone else who spoke."
+
 
 # Timeline geometry (SVG user units).
 W, LABEL_W, RIGHT_PAD = 1100, 250, 16
@@ -233,7 +251,7 @@ def timeline_svg(hearing: dict, panels: list[dict], turns: list[dict]) -> tuple[
              f'aria-labelledby="tl-t tl-d" xmlns="http://www.w3.org/2000/svg">',
              '<title id="tl-t">Timeline of every speaker turn</title>',
              f'<desc id="tl-d">{len(turns)} turns over {esc(hms(duration))}, one row per speaker, grouped by '
-             f'category, with the {len(panels)} parts of the hearing as bands across the top. '
+             f'category, with the {len(panels)} parts of the {bodies.body_of(REPO, hearing)["meeting_noun"]} as bands across the top. '
              f'Every turn is also listed in the table below.</desc>']
     # Panel bands and guides.
     for k, p in enumerate(panels):
@@ -304,9 +322,9 @@ def panel_section(k: int, p: dict, st: dict) -> str:
 <h3 id="{pid}">{k + 1}. {esc(p['title'])}</h3>
 <p class="note">{esc(p['start_hms'])} to {esc(p['end_hms'])} · {len(p['turn_ids'])} turns · {clock(st['total'])} of talk</p>
 <p class="split"><strong>Who had the floor:</strong> {esc(split) if split else 'no turns'}</p>
-<div class="scroll" tabindex="0" role="region" aria-label="Talk time by speaker, {esc(p['title'])}"><table class="talk"><caption class="vh">Talk time by speaker, {esc(p['title'])}</caption>
+<div class="scroll" tabindex="0" role="region" aria-label="Talk time by speaker, {esc(p['title'])}"><nys-table bordered><table class="talk"><caption class="vh">Talk time by speaker, {esc(p['title'])}</caption>
 <thead><tr><th scope="col">Speaker</th><th scope="col">Role</th><th scope="col" class="num">Turns</th><th scope="col">Talk time</th><th scope="col" class="num">Seconds</th></tr></thead>
-<tbody>{''.join(rows)}</tbody></table></div>
+<tbody>{''.join(rows)}</tbody></table></nys-table></div>
 {unheard}
 </section>"""
 
@@ -318,14 +336,14 @@ def turns_table(turns: list[dict], panels: list[dict]) -> str:
         f'<td class="num">{t["end"] - t["start"]:.0f}</td><td>{esc(t["name"])}</td><td>{esc(t["role"])}</td>'
         f'<td>{(pof[t["i"]] + 1) if t["i"] in pof else ""}</td></tr>' for t in turns)
     return (f'<details id="all-turns"><summary>Every turn as a table ({len(turns)} rows)</summary>'
-            f'<div class="scroll" tabindex="0" role="region" aria-label="Every turn"><table><caption>Every speaker turn in time order. Part numbers match the bands and the sections below.</caption>'
+            f'<div class="scroll" tabindex="0" role="region" aria-label="Every turn"><nys-table bordered><table><caption>Every speaker turn in time order. Part numbers match the bands and the sections below.</caption>'
             f'<thead><tr><th scope="col" class="num">Turn</th><th scope="col">Start</th><th scope="col">End</th>'
             f'<th scope="col" class="num">Seconds</th><th scope="col">Speaker</th><th scope="col">Role</th>'
-            f'<th scope="col">Part</th></tr></thead><tbody>{rows}</tbody></table></div></details>')
+            f'<th scope="col">Part</th></tr></thead><tbody>{rows}</tbody></table></nys-table></div></details>')
 
 
 STYLE = """
-:root { --blue:#2359a8; --text:#414141; --muted:#595959; --border:#949494; --grid:#e6e6e6; --bg-blue:#EEF4FF; }
+:root { --blue:var(--nys-color-theme); --text:var(--nys-color-text); --muted:#595959; --border:var(--nys-color-neutral-400); --grid:#e6e6e6; --bg-blue:var(--nys-color-theme-faint); }
 body { margin:0; font-family:Poppins, "Helvetica Neue", Arial, sans-serif; font-size:17px; line-height:30px; color:var(--text); background:#fff; }
 .wrap { max-width:1230px; margin:0 auto; padding:0 max(1.25rem, 5vw); }
 h1 { font-family:Poppins, "Helvetica Neue", Arial, sans-serif; font-weight:700; font-size:clamp(30px, 4.5vw, 44px); line-height:1.3; color:#000; margin:24px 0 8px; }
@@ -420,35 +438,37 @@ def render(hearing: dict, panels: list[dict], turns: list[dict]) -> str:
     keys = "".join(f"<li>{esc(p['title'])} <span class=\"note\">{esc(p['start_hms'])} to {esc(p['end_hms'])}</span></li>"
                    for p in panels)
     root, slug = "../../", hearing["slug"]
+    rel = bodies.meeting_rel_of(REPO, slug)
+    noun = bodies.body_of(REPO, hearing)["meeting_noun"]  # "hearing" or "meeting", from bodies.json
     return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Who spoke, panel by panel · {esc(name)} · BetaNYC</title>
-<meta name="description" content="Every speaker turn at the {esc(name)} hearing on a timeline, and talk time for each panel.">
+<meta name="description" content="Every speaker turn at the {esc(name)} {noun} on a timeline, and talk time for each panel.">
 {site_head(root)}
 <style>{STYLE}{TO_TOP_CSS}</style>
 </head>
 <body>
 {site_header(root)}
 <main id="main" class="wrap">
-<p class="crumbs"><a href="{root}index.html#h-{esc(slug)}">{esc(name)}</a> › <a href="{repo_blob(f'hearings/{slug}/README.md')}">Hearing README</a></p>
+<p class="crumbs"><a href="{root}{esc(bodies.meeting_page(REPO, slug))}">{esc(name)}</a> › <a href="{repo_blob(rel + 'README.md')}">{noun.capitalize()} README</a></p>
 <h1>Who spoke, panel by panel</h1>
 <p class="sub">{esc(hearing['title'])}. {esc(name)}, {esc(hearing['video']['duration_hms'])} of video, {len(turns)} speaker turns in {len(panels)} parts.</p>
 
-<h2 id="tl-h">The whole hearing</h2>
-<p class="note">Each bar is one turn, placed at its time in the recording and as long as it lasted. Bands across the top are the parts of the hearing. Hover or tab to a bar for the speaker and first words; click it, or press Enter, to read the turn below. Arrow keys move between turns in time order. <a href="#all-turns">Skip to the table of every turn</a>.</p>
+<h2 id="tl-h">The whole {noun}</h2>
+<p class="note">Each bar is one turn, placed at its time in the recording and as long as it lasted. Bands across the top are the parts of the {noun}. Hover or tab to a bar for the speaker and first words; click it, or press Enter, to read the turn below. Arrow keys move between turns in time order. <a href="#all-turns">Skip to the table of every turn</a>.</p>
 {legend(turns)}
 <div class="scroll">
 {svg}
 </div>
-<ol class="note" aria-label="Parts of the hearing">{keys}</ol>
+<ol class="note" aria-label="Parts of the {noun}">{keys}</ol>
 <section id="reader" class="reader" aria-live="polite" aria-label="Selected turn"><p class="note">Select a turn to read it here.</p></section>
 {to_top()}
 
 <h2 id="pn-h">Each part: who spoke, and for how long</h2>
-<p class="note">Talk time is the sum of each speaker's turns in that part, from the turn start and end times, in minutes and seconds. Bars compare speakers within one part. Council Members includes the Speaker and the chair; witnesses includes everyone who testified.</p>
+<p class="note">Talk time is the sum of each speaker's turns in that part, from the turn start and end times, in minutes and seconds. Bars compare speakers within one part. {who_note(hearing)}</p>
 <div class="panels">
 {sections}
 </div>
@@ -458,14 +478,14 @@ def render(hearing: dict, panels: list[dict], turns: list[dict]) -> str:
 
 <h2 id="how-h">How this was made</h2>
 <div class="how">
-<p>Speaker turns come from the Deepgram transcript, merged by voice and gap as described in the repository README; the parts of the hearing and who sat on each are in <a href="panels.json"><code>panels.json</code></a>. Times are seconds from the start of the Council's recording, not the clock time of the hearing.</p>
-<p>Speaker names come from self-introductions, the chair calling on people, and voice clusters. {esc(DISCLOSURE)}</p>
+<p>Speaker turns come from the Deepgram transcript, merged by voice and gap as described in the repository README; the parts of the {noun} and who sat on each are in <a href="panels.json"><code>panels.json</code></a>. Times count from the start of {recording_of(hearing)}, not the clock time of the {noun}.</p>
+<p>Speaker names come from the sources listed in the transcript&rsquo;s first lines. {esc(DISCLOSURE if is_council(hearing) else BOARD_DISCLOSURE)}</p>
 <p>Talk time is approximate. {esc(mixed_txt)}: a question and the start of its answer, for example, where the diarization did not split them. Those turns count toward the person named on the turn.</p>
-<p>Built by <code>scripts/build_panels.py</code> from <code>panels.json</code>, <code>transcript/turns.csv</code> and <code>speakers.csv</code>. This is a machine transcript, not an official record; check the video before quoting anyone.</p>
+<p>Built by <code>scripts/build_panels.py</code> from <code>panels.json</code>, <code>transcript/turns.csv</code> and <code>speakers.csv</code>. This is a machine transcript, not an official record; check the {"video" if is_council(hearing) else "recording"} before quoting anyone.</p>
 </div>
 {to_top()}
 </main>
-{site_footer(root, f"hearings/{slug}/panels.html", hearing)}
+{site_footer(root, rel + "panels.html", hearing)}
 <div class="tip" id="tip" aria-hidden="true"></div>
 <script>
 const TURNS={json_for_script(js_turns)};
@@ -476,7 +496,7 @@ const TURNS={json_for_script(js_turns)};
 
 
 def build(slug: str) -> Path:
-    hdir = REPO / "hearings" / slug
+    hdir = bodies.find_or_plan(REPO, slug)
     hearing, panels, turns = load(hdir)
     out = hdir / "panels.html"
     text = render(hearing, panels, turns)
@@ -490,7 +510,7 @@ def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--slug", action="append", help="hearing slug (repeatable); default: every hearing with panels.json")
     a = ap.parse_args(argv)
-    slugs = a.slug or sorted(p.parent.name for p in (REPO / "hearings").glob("*/panels.json"))
+    slugs = a.slug or sorted(slug for _, slug, d in bodies.meetings(REPO) if (d / "panels.json").is_file())
     if not slugs:
         die("no hearings with panels.json")
     for s in slugs:

@@ -1,0 +1,128 @@
+/* The New York State Design System (NYSDS), themed for BetaNYC (issue #76).
+   Hand-written, not generated. Loaded on every page after NYSDS's stylesheet
+   (assets/nysds/nysds-full.min.css), BetaNYC's Pages template (assets/template/site.css) and the
+   search box styles (assets/search.css), and before each page's own <style>. Order matters: the
+   tokens here win over NYSDS's defaults, and the rules below restyle the template's pieces with
+   NYSDS tokens. scripts/check_nysds.py fails when a page does not load this file after NYSDS.
+
+   BetaNYC is not a New York State agency. NYSDS's agency themes (data-theme=admin, health, ...)
+   and the State's blue are not used; NYSDS's own theme tokens (--nys-color-theme-*) are set to
+   BetaNYC Blue, and its font tokens to BetaNYC's fonts, so every NYSDS component and base style
+   on the page reads as BetaNYC. No universal header, agency header or State logo.
+
+   Contrast, on white unless noted: #2359a8 6.85:1, #1b4785 9.2:1, #1b1b1b 17:1, #6a5700 7.1:1;
+   white on #2359a8 6.85:1; #b8d6ff (the focus ring on the blue bar) on #2359a8 4.6:1. */
+
+:root {
+  /* BetaNYC Blue as NYSDS's theme color, with a ramp of BetaNYC's blues. */
+  --nys-color-theme: #2359a8;
+  --nys-color-theme-strong: #1b4785;
+  --nys-color-theme-stronger: #133463;
+  --nys-color-theme-mid: #4f7bbd;
+  --nys-color-theme-weak: #b8d6ff;
+  --nys-color-theme-weaker: #dde9ff;
+  --nys-color-theme-faint: #eef4ff;
+  --nys-color-link: #2359a8;
+  --nys-color-link-strong: #1b4785;
+  --nys-color-link-strongest: #133463;
+  --nys-color-focus: #2359a8;
+  --nys-color-focus-reverse: #b8d6ff;
+  /* BetaNYC's fonts (Poppins for body, Roboto for headings), used when the reader has them. */
+  --nys-font-family-sans: "Poppins", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --nys-font-family-heading: "Roboto", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --nys-font-family-ui: var(--nys-font-family-sans);
+
+  /* The template's variables, now read from NYSDS tokens. */
+  --blue: var(--nys-color-theme);
+  --blue-dark: var(--nys-color-theme-strong);
+  --blue-2: var(--nys-color-theme-weak);
+  --bg-blue: var(--nys-color-theme-faint);
+  --bg-blue-lt: var(--nys-color-theme-faint);
+  --ink: var(--nys-color-text);
+  --line: var(--nys-color-neutral-400);
+  --white: var(--nys-color-white);
+  --good: var(--nys-color-success);
+  --warn: var(--nys-color-warning-strong);
+  --bad: var(--nys-color-danger);
+  --focus: var(--nys-color-focus);
+  --font-body: var(--nys-font-family-body);
+  --font-head: var(--nys-font-family-heading);
+}
+
+/* NYSDS hides every nys-* element until its script defines it. The two this site uses hold plain
+   HTML that works without the script (a skip link, a table), so show them either way: the page
+   reads and navigates without JavaScript. */
+nys-skipnav:not(:defined), nys-table:not(:defined) { visibility: visible; }
+nys-table { display: block; }
+
+/* Skip link: <nys-skipnav> with a plain link inside, used only until the component is defined. */
+nys-skipnav .skip { position: absolute; left: -999px; }
+nys-skipnav .skip:focus { left: var(--nys-space-200); top: var(--nys-space-100); z-index: 100;
+  padding: var(--nys-space-100) var(--nys-space-200); background: var(--nys-color-surface);
+  color: var(--nys-color-link); border: var(--nys-border-width-md) solid var(--nys-color-link);
+  border-radius: var(--nys-radius-sm); font-weight: var(--nys-font-weight-semibold, 600); }
+
+/* Focus: NYSDS's focus color, everywhere; the lighter ring on the blue bar. */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible,
+[tabindex]:focus-visible { outline: var(--nys-border-width-md) solid var(--nys-color-focus); outline-offset: 2px; }
+.site-bar a:focus-visible, .site-bar button:focus-visible, .site-bar input:focus-visible {
+  outline-color: var(--nys-color-focus-reverse); }
+
+/* Top bar and menu, in the theme color, with NYSDS spacing. (Not <nys-globalheader>: that is the
+   State's agency header, it needs JavaScript to show anything, and it cannot hold the BetaNYC
+   wordmark. See README.md, "Design system and accessibility".) */
+.site-bar { background: var(--nys-color-theme); color: var(--nys-color-text-reverse); }
+.site-bar .wrap { padding-top: var(--nys-space-150); padding-bottom: var(--nys-space-150); gap: var(--nys-space-100) var(--nys-space-250); }
+.site-bar nav ul { gap: var(--nys-space-50) var(--nys-space-250); }
+.site-bar nav li { margin: 0; }
+.site-bar nav a { font-weight: var(--nys-font-weight-semibold, 600); }
+
+/* The Menu button and the search button: NYSDS's outline button on a dark background
+   (nys-button variant=outline inverted): white border, transparent fill, semibold label. */
+.menu-btn, .site-search button {
+  min-height: 44px; padding: 0 var(--nys-space-200); border: var(--nys-border-width-md) solid var(--nys-color-ink-reverse);
+  border-radius: var(--nys-radius-xl); background: transparent; color: var(--nys-color-text-reverse);
+  font: var(--nys-font-weight-semibold, 600) var(--nys-font-size-ui-md, 1rem) var(--nys-font-family-ui); }
+.menu-btn:hover, .site-search button:hover { background: var(--nys-color-white-transparent-200, #ffffff33); }
+.menu-btn:active, .site-search button:active { background: var(--nys-color-white-transparent-300, #ffffff4d); }
+
+/* The search box: NYSDS's text input (nys-textinput) look, a white field with a 1px border and
+   NYSDS's medium radius. */
+.site-search { gap: var(--nys-space-100); }
+.site-search input {
+  min-height: 44px; padding: 0 var(--nys-space-100); border: var(--nys-border-width-sm) solid var(--nys-color-neutral-400);
+  border-radius: var(--nys-radius-md); background: var(--nys-color-surface); color: var(--nys-color-text);
+  font: var(--nys-font-size-ui-md, 1rem) var(--nys-font-family-ui); }
+
+/* Buttons that are links: NYSDS's filled and outline buttons (nys-button variant=filled, outline). */
+.button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: var(--nys-size-600, 48px);
+  padding: calc(var(--nys-space-150) - var(--nys-border-width-md)) calc(var(--nys-space-250) - var(--nys-border-width-md));
+  border: var(--nys-border-width-md) solid var(--nys-color-theme); border-radius: var(--nys-radius-xl);
+  background: var(--nys-color-theme); color: var(--nys-color-text-reverse); text-decoration: none;
+  font: var(--nys-font-weight-semibold, 600) var(--nys-font-size-ui-md, 1rem)/1.5 var(--nys-font-family-ui); line-height: 1.5; }
+.button:hover { background: var(--nys-color-theme-strong); border-color: var(--nys-color-theme-strong); color: var(--nys-color-text-reverse); }
+.button:active { background: var(--nys-color-theme-stronger); border-color: var(--nys-color-theme-stronger); }
+.button.secondary { background: var(--nys-color-surface); color: var(--nys-color-theme); }
+.button.secondary:hover { background: var(--nys-color-theme-weaker); color: var(--nys-color-theme-strong); }
+
+/* Notes and warnings. NYSDS's <nys-alert> is for time-sensitive messages and is a live region, so
+   NYSDS's own guidance rules it out for these standing notes; they keep NYSDS's alert colors and
+   its accent border instead. */
+.note { background: var(--nys-color-theme-faint); border: var(--nys-border-width-sm) solid var(--nys-color-theme-weak);
+  border-left: var(--nys-border-width-lg) solid var(--nys-color-theme); border-radius: var(--nys-radius-md); color: var(--nys-color-text); }
+.warnbox { background: var(--nys-color-warning-weak); border: var(--nys-border-width-sm) solid var(--nys-color-warning);
+  border-left: var(--nys-border-width-lg) solid var(--nys-color-warning); border-radius: var(--nys-radius-md); color: var(--nys-color-text); }
+
+/* Tables sit in <nys-table bordered>, which enhances the table in place (it stays in the page). The
+   header row uses the theme's faint fill. */
+nys-table { margin: var(--nys-space-200) 0; max-width: 100%; }
+nys-table table caption { text-align: left; }
+
+/* Footer: NYSDS spacing and type sizes. */
+footer { background: var(--nys-color-theme-faint); border-top: var(--nys-border-width-sm) solid var(--nys-color-neutral-400);
+  padding: var(--nys-space-400) 0; font-size: var(--nys-font-size-body-sm, .875rem); }
+footer p { margin: 0 0 var(--nys-space-150); }
+
+/* NYSDS spaces list items; the menu and the site's compact lists keep their own spacing. */
+li { margin-bottom: 0; }

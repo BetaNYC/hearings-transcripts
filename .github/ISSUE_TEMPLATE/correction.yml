@@ -1,4 +1,4 @@
-# Correction form for the hearing transcripts.
+# Correction form for the hearing and meeting transcripts.
 # Syntax: https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms
 # Field ids `hearing` and `page` are prefilled by the footer link on every page (scripts/feedback.py).
 name: Correction
@@ -8,12 +8,12 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thank you. Please point us to the exact spot, and to a source we can check: the video time, a document, or a link. We check every report against the Council's video and fix it in a pull request.
+        Thank you. Please point us to the exact spot, and to a source we can check: the video time, a document, or a link. We check every report against the recording and fix it in a pull request.
   - type: input
     id: hearing
     attributes:
-      label: Hearing
-      description: Date and committee, for example "2026-10-16, Committee on Technology".
+      label: Hearing or meeting
+      description: Body, date and title, for example "2026-10-16, NYC Council Committee on Technology" or "2023-01-11, RABRC Public Meeting #13".
     validations:
       required: true
   - type: input
@@ -40,6 +40,6 @@ body:
     id: source
     attributes:
       label: Source
-      description: How you know. A video time we can check, a Legistar document, written testimony, or a link to a public page.
+      description: How you know. A video time we can check, a Legistar or City document, written testimony, or a link to a public page.
     validations:
       required: true

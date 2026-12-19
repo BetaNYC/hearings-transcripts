@@ -1,11 +1,107 @@
 # What's changed
 
-This page lists the changes to BetaNYC's NYC Council hearing transcripts that a reader would notice: new hearings, new pages, and fixes to names or text, plus corrections when we published something wrong. Newest first.
+This page lists the changes to BetaNYC's transcripts of NYC hearings and meetings that a reader would notice: new hearings and meetings, new pages, and fixes to names or text, plus corrections when we published something wrong. Newest first.
 
 - **History begins:** 2026-10-06, the day the first hearing was published. Every change since then is listed.
-- **Data refresh:** none on a schedule. BetaNYC adds a hearing by hand, and a change goes live on the website a few minutes after it is merged on GitHub.
+- **Data refresh:** none on a schedule. BetaNYC adds a hearing or meeting by hand, and a change goes live on the website a few minutes after it is merged on GitHub.
 
-These are machine transcripts, not an official record of the Council. To report a wrong name, a wrong word or a missing document, email [lab@beta.nyc](mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20transcripts) (no account needed) or, if you have a GitHub account, [open an issue](https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml). Both ways are on the [About page](https://betanyc.github.io/hearings-transcripts/about.html#corrections).
+These are machine transcripts, not an official record of the Council or of any other City body. To report a wrong name, a wrong word or a missing document, email [lab@beta.nyc](mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20and%20meeting%20transcripts) (no account needed) or, if you have a GitHub account, [open an issue](https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml). Both ways are on the [About page](https://betanyc.github.io/hearings-transcripts/about.html#corrections).
+
+## 2026-12-18: The citation moves to the footer; less repeated text
+
+- **Tags:** Site
+- **What changed:** How to cite these transcripts (a link to `CITATION.cff` and a short citation) is now in the small print at the bottom of every page, next to the license. The big "License and citation" sections on the front page and the About page are gone, and so is the front page's line about who publishes the site and where its code is, which the bottom of every page already says. On the About page, "How this was made" is split into shorter items with space between them, and "Report a correction" now comes after "The transcription dictionary". The small print now also says the text of this site is licensed CC BY 4.0, as the old "License and citation" section did. The "not an official record" lines and the note that AI assistants named the speakers and made the clean edit are unchanged.
+- **More detail:** [The About page](https://betanyc.github.io/hearings-transcripts/about.html) · [Issue](https://github.com/BetaNYC/hearings-transcripts/issues/78)
+
+## 2026-12-18: Every page on the New York State Design System, with an accessibility check
+
+- **Tags:** Site
+- **What changed:** Every page is now built on the New York State Design System, the State's open-source set of styles and page parts, themed in BetaNYC Blue. BetaNYC is not a State agency, and the pages do not use the State's header, logo or anything that would make them look like an official State site; the BetaNYC wordmark and the "not an official record" lines are unchanged. Buttons now have rounded corners, body text is a little darker, notes have a blue edge, tables use the design system's table, and the skip link reads "Skip to main content". Pages still read and work without JavaScript. Every page is now run through an automated accessibility test (the WCAG 2.1 level A and AA rules that software can check) on wide screens and phones before any change is published; it found no failures before or after this change. An automated test cannot catch every barrier, so please tell us about any you find. The words in the word clouds and bar charts, which can be reached with the Tab key, are now announced as images with their counts by more screen readers.
+- **More detail:** [The front page](https://betanyc.github.io/hearings-transcripts/) · [New York State Design System](https://designsystem.ny.gov/) · [Issue](https://github.com/BetaNYC/hearings-transcripts/issues/76)
+
+## 2026-12-18: One search box for the whole site
+
+- **Tags:** Site
+- **What changed:** Every page now has a search box in the blue top bar. It searches the whole site: the names, dates and places of every hearing and meeting, the names of their documents, the RABRC's table of reports the commission reviewed, and the words spoken in every transcript. Results are on a new Search page, grouped by body (NYC Council, then RABRC). A transcript result names the speaker and the time in the recording, and opens the meeting's page; the pages cannot yet jump to a single moment, so look for that time in the recording or the transcript. The search boxes on the NYC Council and RABRC pages, which only filtered their own list of meetings, are gone. Without JavaScript, the Search page lists every hearing and meeting instead.
+- **More detail:** [Search for 311](https://betanyc.github.io/hearings-transcripts/search.html?q=311) · [Issue](https://github.com/BetaNYC/hearings-transcripts/issues/73)
+
+## 2026-12-18: Bigger text on the front page
+
+- **Tags:** Site
+- **What changed:** The front page now uses the type of BetaNYC's weekly newsletter. Body text is 18px, a little larger than before. Each body's section has a 26px heading in BetaNYC Blue over a thick blue line, and the names under "Newest" are 19px. The intro is now three short paragraphs; its words did not change. Other pages did not change.
+- **More detail:** [The front page](https://betanyc.github.io/hearings-transcripts/) · [Issue](https://github.com/BetaNYC/hearings-transcripts/issues/72)
+
+## 2026-12-18: Public Meeting 16 on the RABRC page, and one way to name each meeting
+
+- **Tags:** Data, Site
+- **What changed:** The RABRC page now lists Public Meeting #16, held on Friday, December 18, 2026, at 10:00 am at Tweed Courthouse, 52 Chambers Street. It is first in the list, first under the RABRC on the front page, and in a "Latest meeting" box near the top of the page. The City has not posted a recording or documents for it yet. BetaNYC, which built these pages, testified at it, and the page says so. The page now counts 18 meetings, from 2012 to 2026. Every RABRC meeting is now named date first, then the City's own name for it, for example "December 10, 2021: Public Hearing" (it was "2021 Public Hearing") and "November 19, 2012: Meeting". The same names are used on the meeting pages, in their READMEs, in the reports table and in the correction links. Council hearing names did not change. Times on the RABRC page and the meeting pages now read "2:00 pm to 3:00 pm"; a transcribed meeting's end time, from the City's page, is new in its `hearing.json` (`end_time_local`). A document whose title already names its kind, such as "Testimony from DSS", is no longer followed by the kind.
+- **More detail:** [The RABRC page](https://betanyc.github.io/hearings-transcripts/rabrc/) · [Issue](https://github.com/BetaNYC/hearings-transcripts/issues/70)
+
+## 2026-12-18: A list of the PDFs that need scanning
+
+- **Tags:** Site
+- **What changed:** A new list, `docs/SCAN-QUEUE.md` with `docs/SCAN-QUEUE.csv`, names every hosted PDF and the pages in it that have no text to search: 18 of the 141 files, 95 different pages. Among them are two RABRC waiver determinations, Reinvent Albany's 2018 testimony, scanned testimony in two Council hearing packets and four infographic exhibits. It gives the order to scan them in. Handwritten appearance cards come last, because they carry personal details. No file has been scanned yet. A check now fails when a new PDF is not on the list.
+- **More detail:** [The list](https://github.com/BetaNYC/hearings-transcripts/blob/main/docs/SCAN-QUEUE.md) · [Issue](https://github.com/BetaNYC/hearings-transcripts/issues/65)
+
+## 2026-12-18: The AI disclosure in the October 5 and October 16 hearings' clean transcripts
+
+- **Tags:** Data
+- **What changed:** The first lines of the clean transcripts (`transcript-clean.txt`) of the October 5 and October 16, 2026 hearings now say the machine transcript was "copy-edited by AI assistants", and that the speaker names are AI drafts. Before, they did not mention AI. No turn's words or speaker names changed. Each hearing's `hearing.json` records the change under `header_fixes`.
+- **More detail:** [October 5](https://betanyc.github.io/hearings-transcripts/council/2026-10-05-committee-of-the-whole-ai/) · [October 16](https://betanyc.github.io/hearings-transcripts/council/2026-10-16-technology-ai/) · [Issue](https://github.com/BetaNYC/hearings-transcripts/issues/64)
+
+## 2026-12-18: The AI disclosure in the October 5 and October 16 hearings' transcripts
+
+- **Tags:** Data
+- **What changed:** The first lines of the unedited transcripts (`transcript.txt`) of the October 5, 2026 Committee of the Whole hearing and the October 16, 2026 Committee on Technology hearing said their speaker names were "assigned from" self-introductions and other sources. They now say "AI drafts from", because AI assistants drafted those names. Their clean transcripts' first lines have no line about speaker names, so they did not change. No turn's words or speaker names changed. Each hearing's `hearing.json` records the change under `header_fixes`.
+- **More detail:** [October 5](https://betanyc.github.io/hearings-transcripts/council/2026-10-05-committee-of-the-whole-ai/) · [October 16](https://betanyc.github.io/hearings-transcripts/council/2026-10-16-technology-ai/) · [Issue](https://github.com/BetaNYC/hearings-transcripts/issues/64)
+
+## 2026-12-18: The AI disclosure in the September 30 hearing's transcript files
+
+- **Tags:** Data
+- **What changed:** The first lines of the September 30, 2026 Committee on Technology hearing's transcripts (`transcript.txt` and `transcript-clean.txt`) said its speaker names were "assigned from" self-introductions and other sources. They now say "AI drafts from", as the transcripts of the Committee on Technology hearings added on December 3 do, because AI assistants drafted those names. No turn's words or speaker names changed. The hearing's `hearing.json` records the change under `header_fixes`.
+- **More detail:** [The hearing](https://betanyc.github.io/hearings-transcripts/council/2026-09-30-technology-311/) · [Issue](https://github.com/BetaNYC/hearings-transcripts/issues/64)
+
+## 2026-12-18: One name for the site, and wording for every body
+
+- **Tags:** Site
+- **What changed:** The site is now called "NYC hearing and meeting transcripts", in the top bar, page titles, the footer, `CITATION.cff` and the short citation. Text that described only the Council, or only "City board meetings", now covers every body: the front page, the About page, the footer, the correction form and email, `CITATION.cff` and the README. The introduction at the top of this page now covers every body too; it is standing text, not an entry, so it was updated, and this entry records the change. Each hearing's and meeting's own page now says it is a machine transcript, not an official record, and who assigned the speaker names. Pages call a body's meetings "hearings" or "meetings" from the body's row in `bodies.json`. Meeting pages and READMEs show dates as "September 30, 2026, 1:00 pm". The RABRC page counts its 35 documents without the 9 recordings it already lists. The "What the City said" pages now say their question headlines, titles, bill-position summary and follow-up list were written for BetaNYC with AI assistants. The copyright lines in `LICENSE`, `LICENSE-DATA` and the README now read "BetaNYC, a project of the Fund for the City of New York"; the licenses did not change.
+- **More detail:** [The front page](https://betanyc.github.io/hearings-transcripts/) · [Issue](https://github.com/BetaNYC/hearings-transcripts/issues/64)
+
+## 2026-12-18: One section per body, and a page for each meeting
+
+- **Tags:** Site
+- **What changed:** The front page no longer mixes Council hearings and RABRC meetings in one list. It has one section for the NYC Council and one for the RABRC, each with what the body is, how many of its hearings or meetings are here, the newest three and a link to the body's own page. Each body's page has one list of all its hearings or meetings, newest first, with a search box, then its documents. The NYC Council has a page of its own for the first time, and the menu links both. The RABRC page now has a single list of meetings: a transcribed meeting's speakers, downloads and documents are on its own page instead of a card on the front page. Every hearing and meeting now has that page, at its folder's address (for example `council/2026-09-30-technology-311/`). The front page's Body filter is gone, because each body has its own page. Old links to a hearing's card on the front page go to its new page.
+- **More detail:** [The NYC Council page](https://betanyc.github.io/hearings-transcripts/council/) · [The RABRC page](https://betanyc.github.io/hearings-transcripts/rabrc/) · [Issue](https://github.com/BetaNYC/hearings-transcripts/issues/63)
+
+## 2026-12-18: Each body's meetings have their own folder
+
+- **Tags:** Site
+- **What changed:** Council hearings moved from `hearings/<slug>/` to `council/<slug>/`, and RABRC meetings to `rabrc/<date>/` (for example `rabrc/2021-01-27/`), so each body's meetings, transcripts and documents sit together under one folder. Old links still work: every old page address, such as a hearing's panel or word-cloud page, now forwards to its new address, and a link to an old file, such as a transcript or a PDF, forwards from the site's "page not found" page. A new file, `bodies.json`, lists the bodies the site covers. The transcripts and speaker data did not change; the only change inside a meeting's files is that `hearing.json` now gives the new path of its `lexicon.txt`.
+- **More detail:** [The front page](https://betanyc.github.io/hearings-transcripts/) · [Issue](https://github.com/BetaNYC/hearings-transcripts/issues/62)
+
+## 2026-12-18: Turns with more than one voice are marked in the transcripts
+
+- **Tags:** Data, Site
+- **What changed:** Some speaker turns hold more than one person's words under one name, for example a roll call where each member answers in turn. `turns.csv` already marked them `mixed`. The transcripts now print [more than one voice] after the name on those turns too, and their first lines explain the mark. This covers every RABRC meeting and the 2026 Committee on Technology hearings; the October 5 hearing's labels do not record such turns. Check the video before quoting one of these turns, above all a vote. At the May 19, 2021 RABRC meeting, Pauline Toole is now labeled an advisory member from DORIS, as at the other meetings. Each RABRC transcript's first lines now name the sources used for that meeting's speaker names. The RABRC page and the footer of every page now say a City office posted a board meeting's records and that testimony belongs to its authors, and the RABRC page says the City's page also lists Public Meeting #16 (December 18, 2026), which is not here yet.
+- **More detail:** [The RABRC page](https://betanyc.github.io/hearings-transcripts/rabrc/) · [Issue](https://github.com/BetaNYC/hearings-transcripts/issues/44)
+
+## 2026-12-18: Filter by body, and wording for board meetings as well as Council hearings
+
+- **Tags:** Site
+- **What changed:** The front page has a new Body filter beside the search box: All, NYC Council or RABRC, each with its count. It works together with the search, and a filtered link such as `index.html?body=RABRC` can be shared. The list's Committee column is now Body: a Council hearing shows "NYC Council" above its committee, and a RABRC meeting shows "RABRC". The site is now called "NYC Council hearings and City board meetings", and the menu's first link is "Transcripts". The front page, the About page and the footer of every page now cover board meetings as well as Council hearings. The About page has a known-limits note for board meetings: their recordings come from the NYC Mayor's Office of Operations, their speaker names were assigned by AI assistants and have not been reviewed by BetaNYC staff, and the City has posted no official transcript of them. On a RABRC meeting's card, the main button now reads "Watch the City's recording", and its links say "Meeting README" and "Meeting metadata". The introduction at the top of this page and older entries still say "NYC Council hearing transcripts", because text already on this page is never rewritten.
+- **More detail:** [The front page](https://betanyc.github.io/hearings-transcripts/?body=RABRC) · [Issue](https://github.com/BetaNYC/hearings-transcripts/issues/49)
+
+## 2026-12-18: A page for the Report and Advisory Board Review Commission
+
+- **Tags:** Data, Site
+- **What changed:** A new RABRC page, linked from the menu at the top of every page, explains what the Report and Advisory Board Review Commission does under NYC Charter § 1113, including how the City Council can disapprove its waivers. It lists all 17 past meetings on the City's page, from 2012 to 2024, newest first. Each of the nine meetings with a posted recording links to our transcript and the City's recording. The page also has the documents for meetings that have no recording: the September 2022 meeting's deck and six agency testimonies, the agendas, decks and minutes of the four 2018 meetings, testimony from BetaNYC and Reinvent Albany for the 2018 public hearing, and the 2012 waiver determination. The page notes that BetaNYC, which built this site, is one of those who testified. A table lists, meeting by meeting, the reports the documents show the commission taking up (141 rows). AI assistants compiled that table, BetaNYC staff have not reviewed it, and the page says so above it. Each RABRC meeting's card and README now link to the page.
+- **More detail:** [The RABRC page](https://betanyc.github.io/hearings-transcripts/rabrc/) · [Issue](https://github.com/BetaNYC/hearings-transcripts/issues/48)
+
+## 2026-12-18: Nine meetings of the City's Report and Advisory Board Review Commission
+
+- **Tags:** Data, Site
+- **What changed:** Transcripts of nine recorded public meetings of the Report and Advisory Board Review Commission (RABRC), from January 2021 to December 2024. Set up by NYC Charter § 1113, the commission reviews the reports and advisory boards that City law requires and can waive the ones it finds outdated. Each meeting has transcripts, speaker data and the documents the Mayor's Office of Operations posted with it: meeting decks, testimony, waiver determinations and resolutions. These are the first meetings here that are not Council hearings. AI assistants assigned the speaker names from roll calls, on-screen name labels and the meeting documents. BetaNYC staff have not reviewed them, and each meeting's page says so. Names we are unsure of show [?]. The audio is not published yet.
+- **More detail:** [The meetings](https://betanyc.github.io/hearings-transcripts/) · [Issue](https://github.com/BetaNYC/hearings-transcripts/issues/51)
 
 ## 2026-12-18: Report and Advisory Board Review Commission names in the civic dictionary
 

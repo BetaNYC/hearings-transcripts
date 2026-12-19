@@ -7,23 +7,30 @@ from __future__ import annotations
 
 import csv
 import functools
+import html
 import http.server
 import json
+import os
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 import threading
 import unittest
 import urllib.parse
 import urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bodies  # noqa: E402
 import build_hearing as bh
 
 REPO = Path(__file__).resolve().parent.parent
 SLUG = "2026-10-05-committee-of-the-whole-ai"
-H = REPO / "hearings" / SLUG
+H = REPO / "council" / SLUG
 T = H / "transcript"
 EXPECTED_TURNS = 830
 EPS = 0.002
@@ -102,6 +109,55 @@ class UnitTests(unittest.TestCase):
         self.assertEqual(c("Unidentified", "Unidentified"), "unidentified")
         with self.assertRaises(ValueError):
             c("Someone", "Mayor")
+
+    def test_categorize_board_roles(self):
+        """Issue #45: City board meetings (RABRC first). Every role form in the RABRC speaker labels."""
+        c = bh.categorize
+        for role in ("RABRC Chair, Mayor's Office of Operations", "RABRC member, City Council",
+                     "RABRC member, Law Department", "RABRC member, OMB", "RABRC member, DoITT",
+                     "RABRC member, OTI", "RABRC member", "RABRC advisory member, DORIS",
+                     "RABRC advisory member, Chief Efficiency Officer"):
+            self.assertEqual(c("A Person", role), "board-member", role)
+        # The City Council's seat on a board is not a Council Member.
+        self.assertNotEqual(c("A Person", "RABRC member, City Council"), "council")
+        self.assertEqual(c("A Person", "Mayor's Office of Operations staff"), "city-official")
+        self.assertEqual(c("A Person", "Witness — Reinvent Albany"), "witness")
+        self.assertEqual(c("Unidentified", "Unidentified"), "unidentified")
+        for role in ("RABRC", "RABRC observer", "RABRC member,", "XYZ member, OMB", "rabrc member, OMB",
+                     "Mayor's Office of Operations"):
+            with self.assertRaises(ValueError, msg=role):
+                c("A Person", role)
+
+    def test_board_member_category_listed_only_when_present(self):
+        """A Council hearing's README category table is unchanged by the board-member category; a
+        board meeting's table lists it with its count."""
+        meta = json.loads((H / "hearing.json").read_text(encoding="utf-8"))
+        with open(H / "speakers.csv", encoding="utf-8", newline="") as f:
+            speakers = list(csv.DictReader(f))
+        manifest = bh.read_manifest(H)
+        council = bh.hearing_readme(meta, meta["stats"], speakers, manifest)
+        self.assertNotIn("`board-member`", council)
+        board = bh.hearing_readme(meta, meta["stats"], speakers + [{"category": "board-member"}], manifest)
+        self.assertIn("| `board-member` | Board or advisory member | 1 |", board)
+
+    def test_readmes_rebuild_unchanged(self):
+        """Every published hearing's README is exactly what hearing_readme() writes from its
+        hearing.json, speakers.csv, legistar/manifest.csv and documents/manifest.csv, so a change to
+        the build that alters a Council hearing's or a board meeting's README fails here."""
+        for slug in bh.hearing_slugs():
+            h = bh.meeting_dir(slug)
+            meta = json.loads((h / "hearing.json").read_text(encoding="utf-8"))
+            with open(h / "speakers.csv", encoding="utf-8", newline="") as f:
+                speakers = list(csv.DictReader(f))
+            self.assertEqual(bh.hearing_readme(meta, meta["stats"], speakers, bh.read_manifest(h), bh.read_documents(h)),
+                             (h / "README.md").read_text(encoding="utf-8"), slug)
+
+    def test_cards_rebuild_unchanged(self):
+        """Every meeting's own page holds exactly what hearing_card() writes now (issue #46: making the
+        Legistar fields optional must not change a Council hearing's card; issue #63: the card is the
+        meeting's page)."""
+        for slug in bh.hearing_slugs():
+            self.assertIn(bh.hearing_card(slug), (bh.meeting_dir(slug) / "index.html").read_text(encoding="utf-8"), slug)
 
     def test_pending_caveats_toggle(self):
         meta = {"video": {"archive_playable": False}, "media": {"audio_mp3": {"release_published": False}}}
@@ -227,8 +283,8 @@ class BuiltFileTests(unittest.TestCase):
         for link in links:
             self.assertTrue((REPO / link).is_file(), link)
 
-    def test_index_accessibility_basics(self):
-        html_text = (REPO / "index.html").read_text(encoding="utf-8")
+    def test_meeting_page_accessibility_basics(self):
+        html_text = (H / "index.html").read_text(encoding="utf-8")
         p = LinkParser()
         p.feed(html_text)
         self.assertEqual(p.lang, "en")
@@ -248,7 +304,7 @@ class NotHostedTests(unittest.TestCase):
     SLUG = "2026-09-30-technology-311"
 
     def setUp(self):
-        self.h = REPO / "hearings" / self.SLUG
+        self.h = REPO / "council" / self.SLUG
         self.meta = json.loads((REPO / "scripts" / "meta" / f"{self.SLUG}.json").read_text(encoding="utf-8"))
         self.manifest = bh.read_manifest(self.h)
 
@@ -266,7 +322,7 @@ class NotHostedTests(unittest.TestCase):
                 self.assertTrue((self.h / "legistar" / m["filename"]).is_file(), m["filename"])
 
     def test_pages_link_to_the_council(self):
-        index = (REPO / "index.html").read_text(encoding="utf-8")
+        index = (self.h / "index.html").read_text(encoding="utf-8")
         readme = (self.h / "README.md").read_text(encoding="utf-8")
         hearing = json.loads((self.h / "hearing.json").read_text(encoding="utf-8"))
         for m in self.manifest:
@@ -281,7 +337,7 @@ class NotHostedTests(unittest.TestCase):
 
     def test_other_hearings_have_no_not_hosted_columns(self):
         for slug in ("2026-10-05-committee-of-the-whole-ai", "2026-10-16-technology-ai"):
-            p = REPO / "hearings" / slug / "legistar" / "manifest.csv"
+            p = REPO / "council" / slug / "legistar" / "manifest.csv"
             if p.exists():
                 header = p.read_text(encoding="utf-8").splitlines()[0]
                 self.assertEqual(header, ",".join(bh.MANIFEST_FIELDS), slug)
@@ -292,9 +348,9 @@ class UnpublishedAudioTests(unittest.TestCase):
     then say so instead of linking a file that is not there."""
 
     def test_pages_say_audio_not_published(self):
-        index = (REPO / "index.html").read_text(encoding="utf-8")
         found = 0
-        for hdir in sorted((REPO / "hearings").iterdir()):
+        for _, _, hdir in bodies.meetings(REPO):
+            index = (hdir / "index.html").read_text(encoding="utf-8")
             meta = json.loads((hdir / "hearing.json").read_text(encoding="utf-8"))
             rel = meta["media"]["audio_opus"]["path"]
             readme = (hdir / "README.md").read_text(encoding="utf-8")
@@ -305,10 +361,9 @@ class UnpublishedAudioTests(unittest.TestCase):
                 continue
             found += 1
             self.assertFalse(bh.opus_published(meta), hdir.name)
-            self.assertNotIn(f"hearings/{hdir.name}/{rel}", index)
+            self.assertNotIn(f'href="{rel}"', index)
             self.assertIn(bh.OPUS_PENDING_NOTE, readme)
             self.assertIn("not published yet", media)
-        if found:
             self.assertIn("Audio, small (not published yet)", index)
 
 
@@ -380,59 +435,98 @@ def parse_menu(page: Path) -> MenuParser:
     return p
 
 
+BODY_PAGES = [f"{b['slug']}/index.html" for b in bodies.load(REPO)]
+
+
 def site_pages() -> list[Path]:
-    return [REPO / "index.html", REPO / "about.html", REPO / "whats-changed.html",
-            *sorted((REPO / "hearings").rglob("*.html"))]
+    return [REPO / "index.html", REPO / "about.html", REPO / "whats-changed.html", REPO / "search.html",
+            *[REPO / b["slug"] / "index.html" for b in bodies.load(REPO)],
+            *sorted(p for _, _, d in bodies.meetings(REPO) for p in d.rglob("*.html"))]
 
 
 class AboutAndMenuTests(unittest.TestCase):
     """Issue #30: the About page, and the site menu on every page."""
 
-    MENU = ("index.html", "about.html", "about.html#dictionary", "whats-changed.html", "about.html#corrections")
+    MENU = ("index.html", "council/index.html", "rabrc/index.html", "about.html", "about.html#dictionary", "whats-changed.html", "about.html#corrections")
 
     def test_about_page_sections(self):
         p = parse_menu(REPO / "about.html")
         self.assertIn("dictionary", p.ids)
         self.assertIn("corrections", p.ids)
-        for h in ("From a hearing to this website", "How this was made", "Known limits", "Report a correction",
-                  "The transcription dictionary", "Related tools from BetaNYC", "License and citation"):
-            self.assertIn(h, p.h2)
+        # Issue #78: license and citation only in the footer; "Report a correction" after the dictionary.
+        # "How this was made" stays (Noel, 2026-12-19), in spaced-out items.
+        self.assertEqual(p.h2, ["From a hearing or meeting to this website", "How this was made", "Known limits",
+                                "The transcription dictionary", "Report a correction", "Related tools from BetaNYC"])
         text = (REPO / "about.html").read_text(encoding="utf-8")
         # The workflow is one ordered list: each step's box and its explanation in the same <li>.
         self.assertFalse([a for a in p.find("svg") if a.get("aria-hidden") != "true"])  # only the Menu icon
         flow = text.split('<ol id="flow-steps" class="flow">', 1)[1].split("</ol>", 1)[0]
         steps = re.findall(r'<li><p class="stage">([^<]+)</p><p class="what">', flow)
         self.assertEqual(len(steps), 8)
-        self.assertEqual(steps[0], "Council video and records")
+        self.assertEqual(steps[0], "Video and records")
         self.assertEqual(steps[-1], "This website")
         self.assertIn('content:"\\2193" / ""', text)  # the arrows are decorative
         # Corrections: email with no account, and GitHub for those with one.
         sec = text.split('<h2 id="corrections">', 1)[1].split("<h2", 1)[0]
-        self.assertIn('href="mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20transcripts', sec)
+        self.assertIn('href="mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20and%20meeting%20transcripts', sec)
         self.assertIn("Email lab@beta.nyc</a>. You don&#x27;t need an account.", sec)
         self.assertIn('href="https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml"', sec)
         self.assertIn("This needs a GitHub account.", sec)
         self.assertNotIn("hello@", text)
         for f in ("README.md", "terms.csv", "hotwords.txt", "misheard.csv", "words.txt", "SOURCES.json"):
             self.assertIn(f"lexicon/civic-dictionary/{f}", text)
-        self.assertIn("CITATION.cff", text)
+        self.assertNotIn("This site&#x27;s code and data", text)
+        self.assertIn('<ol class="lede how">', text)
+        self.assertNotIn('id="license"', text)
+        for fact in ("Speaker&#x27;s name banner on 2026-10-05", "Zoom name labels on 2026-10-16 and 2026-09-30",
+                     "the Council&#x27;s official transcript", "Legistar roster, titles and bill sponsors",
+                     "Other names were not individually verified by a person", "BetaNYC staff have not reviewed them",
+                     "every turn&#x27;s timestamp and speaker label match the unedited copy",
+                     "<code>build_qa.py</code>", "scripts/README.md"):
+            self.assertIn(fact, text)
 
     def test_how_made_and_limits_moved_off_the_landing_page(self):
         index = parse_menu(REPO / "index.html")
         self.assertNotIn("How this was made", index.h2)
         self.assertNotIn("Known limits", index.h2)
-        self.assertIn("License and citation", index.h2)
+        self.assertNotIn("License and citation", index.h2)
         about = (REPO / "about.html").read_text(encoding="utf-8")
         landing = (REPO / "index.html").read_text(encoding="utf-8")
-        self.assertIn(bh.LICENSE_HTML, about)
-        self.assertIn(bh.LICENSE_HTML, landing)
+        self.assertNotIn("Published by <a", landing)
+        self.assertIn('href="about.html#how">how they were made</a>', landing)
         self.assertIn(bh.KNOWN_LIMITS_HTML, about)
         self.assertNotIn(bh.KNOWN_LIMITS_HTML, landing)
+
+    def test_citation_only_in_the_footer(self):
+        """Issue #78: the license and citation are in every page's footer, once, and nowhere else."""
+        for page in site_pages():
+            text = page.read_text(encoding="utf-8")
+            with self.subTest(page=str(page.relative_to(REPO))):
+                self.assertEqual(len(re.findall(r"href=\"[^\"]*CITATION\.cff\"", text)), 1)
+                footer = text.split("<footer", 1)[1]
+                self.assertIn("CITATION.cff", footer)
+                self.assertIn("BetaNYC (2026). <em>NYC hearing and meeting transcripts</em>.", footer)
+                self.assertNotIn(">License and citation</h2>", text)
 
     def test_dictionary_count_matches_terms_csv(self):
         with open(REPO / "lexicon/civic-dictionary/terms.csv", encoding="utf-8", newline="") as f:
             n = sum(1 for _ in csv.DictReader(f))
         self.assertIn(f"list of {n:,} New York City civic names", (REPO / "about.html").read_text(encoding="utf-8"))
+
+    def test_dictionary_sources_follow_sources_json(self):
+        """QA content S9: the About page names the dictionary's term sources from SOURCES.json, so a new
+        source (the RABRC records, #54) shows up when the page is rebuilt, in either merge order."""
+        about = (REPO / "about.html").read_text(encoding="utf-8")
+        self.assertIn(f"Every term comes from a named public source: {bh.dictionary_sources()}.</p>", about)
+        real = bh.read_json(REPO / "lexicon/civic-dictionary/SOURCES.json")
+        fake = {**real, "rabrc": {"name": "RABRC meeting records"}, "zz-new": {"name": "A <new> source"}}
+        with mock.patch.object(bh, "read_json", return_value=fake):
+            text = bh.dictionary_sources()
+        self.assertTrue(text.startswith("NYC Open Data, the Comptroller&#x27;s Checkbook NYC"), text)
+        self.assertIn("the Report and Advisory Board Review Commission&#x27;s meeting records", text)
+        self.assertTrue(text.endswith(" and A &lt;new&gt; source"), text)  # an unknown source is named, escaped
+        self.assertEqual(text.count("NYC Open Data"), 1)
+        self.assertNotIn("Charter", text)  # words-only sources are not term sources
 
     def test_about_relative_links_resolve(self):
         for link in relative_links((REPO / "about.html").read_text(encoding="utf-8")):
@@ -464,19 +558,72 @@ class AboutAndMenuTests(unittest.TestCase):
                 self.assertIn("hidden", btn[0])
                 for img in [a for a in p.find("img") if "assets/template/" in a.get("src", "")]:
                     self.assertTrue((page.parent / img["src"]).resolve().is_file(), img["src"])
-                # Search lives on index.html only.
-                self.assertEqual(bool(p.find("input", id="site-q")), rel == "index.html")
+                # One search box, in the top bar, on every page (issue #73); the per-body boxes are gone.
+                forms = p.find("form", role="search")
+                self.assertEqual(len(forms), 1)
+                self.assertEqual(forms[0].get("action"), root + "search.html")
+                self.assertFalse(p.find("input", id="site-q"))
                 self.assertEqual(len(p.ids), len(set(p.ids)), "duplicate id")
 
-    def test_search_on_index(self):
-        p = parse_menu(REPO / "index.html")
-        self.assertTrue(p.find("form", role="search", action="index.html", method="get"))
-        self.assertTrue(p.find("label", **{"for": "site-q"}))
-        self.assertTrue(p.find("input", id="site-q", name="q", type="search"))
-        self.assertTrue(p.find("p", id="site-q-status", role="status", **{"aria-live": "polite"}))
+    def test_one_search_box_in_the_bar(self):
+        """Issue #73: a real label, a search landmark, a GET form that works without JavaScript, inside
+        the top bar, after the menu; the search page has the index's files and the no-script list."""
+        for page in site_pages():
+            rel = page.relative_to(REPO).as_posix()
+            with self.subTest(page=rel):
+                text = page.read_text(encoding="utf-8")
+                bar = text.split('<header class="site-bar"', 1)[1].split("</header>", 1)[0]
+                self.assertIn('<form class="site-search" role="search" action="', bar)
+                self.assertIn('method="get">', bar)
+                self.assertIn('<label class="vh" for="site-search-q">Search this site</label>', bar)
+                self.assertIn('<input type="search" id="site-search-q" name="q"', bar)
+                self.assertLess(bar.index("</nav>"), bar.index('class="site-search"'))
+                self.assertIn('assets/search.css">', text.split("</head>", 1)[0])
+        page = (REPO / "search.html").read_text(encoding="utf-8")
+        self.assertIn('<p id="search-status" role="status" aria-live="polite"></p>', page)
+        self.assertIn('<script src="assets/search.js" defer></script>', page)
+        noscript = page.split("<noscript>", 1)[1].split("</noscript>", 1)[0]
+        for b in bodies.load(REPO):
+            self.assertIn(f'<a href="{b["slug"]}/index.html">', noscript)
+        for _, slug, d in bodies.meetings(REPO):
+            self.assertIn(f'href="{d.relative_to(REPO).as_posix()}/index.html"', noscript)
+        for f in ("search.css", "search.js"):
+            self.assertTrue((REPO / "assets" / f).is_file())
+        for b in bodies.load(REPO):  # one index per body
+            self.assertTrue((REPO / "pagefind" / b["slug"] / "pagefind.js").is_file())
+            self.assertTrue((REPO / "pagefind" / b["slug"] / "pagefind-entry.json").is_file())
+
+    def test_front_door_has_one_section_per_body_and_no_filter(self):
+        """Issue #63: the front page has one section per body in bodies.json, in its order, linking the
+        body's page and its newest meetings; the mixed list and the Body filter are gone."""
         text = (REPO / "index.html").read_text(encoding="utf-8")
-        self.assertLess(text.index('id="site-q"'), text.index('id="toc-h"'), "search box is above the list")
-        self.assertIn("URLSearchParams(location.search).get('q')", text)
+        p = parse_menu(REPO / "index.html")
+        rows = bodies.load(REPO)
+        ids = [i for i in p.ids if i.startswith("b-")]
+        self.assertEqual(ids, [f"b-{b['slug']}" for b in rows])
+        for b in rows:
+            sec = text.split(f'id="b-{b["slug"]}"', 1)[1].split("</section>", 1)[0]
+            with self.subTest(body=b["slug"]):
+                self.assertIn(f'href="{b["slug"]}/index.html">{bh.esc(b["all_link"])}</a>', sec)
+                self.assertIn(bh.esc(b["description"]), sec)
+                mine = [s for bb, s, _ in bodies.meetings(REPO) if bb["slug"] == b["slug"]]
+                self.assertIn(f"{len(mine)} {b['meeting_noun']}s transcribed here", sec)
+                for slug in re.findall(r'href="([^"]+)/index.html">', sec):
+                    if slug != b["slug"]:
+                        self.assertTrue(slug.startswith(b["slug"] + "/"), slug)  # only its own meetings
+        self.assertFalse(p.find("fieldset", id="site-body"))
+        self.assertNotIn('data-body="', text)
+        self.assertNotIn('class="toc"', text)
+
+    def test_old_card_anchors_go_to_the_meeting_page(self):
+        """Before issue #63 each meeting was index.html#h-<slug>; the front page sends such links on."""
+        text = (REPO / "index.html").read_text(encoding="utf-8")
+        m = re.search(r"const P=(\{.*?\}),m=location.hash", text)
+        pages = json.loads(m.group(1))
+        self.assertEqual(sorted(pages), sorted(bh.hearing_slugs()))
+        for slug, href in pages.items():
+            self.assertTrue((REPO / href).is_file(), href)
+            self.assertIn(f'id="h-{slug}"', (REPO / href).read_text(encoding="utf-8"))
 
     def test_every_section_has_back_to_top(self):
         # Every page with two or more sections gets a "Back to top" link per section (h2), and
@@ -495,8 +642,7 @@ class AboutAndMenuTests(unittest.TestCase):
                 elif len(p.h2) >= 2:
                     self.assertGreaterEqual(len(tops), len(p.h2))
         index = parse_menu(REPO / "index.html")
-        cards = len(bh.hearing_slugs())
-        self.assertEqual(len(index.find("a", href="#top", **{"class": "to-top"})), cards + 2)  # cards, list, license
+        self.assertEqual(len(index.find("a", href="#top", **{"class": "to-top"})), len(bodies.load(REPO)))  # one per body (the license section went to the footer, #78)
 
     def test_template_copies_are_unchanged(self):
         import hashlib
@@ -506,6 +652,99 @@ class AboutAndMenuTests(unittest.TestCase):
                                       "betanyc-wordmark-blue.svg", "favicon.svg"})
         for name, digest in table.items():
             self.assertEqual(hashlib.sha256((tdir / name).read_bytes()).hexdigest(), digest, name)
+
+def headless_browser() -> str | None:
+    """A headless Chromium already on this machine, or None. Nothing is installed: CHROME_BIN, then a
+    browser on PATH (GitHub's Ubuntu runners have google-chrome), then Playwright's cached headless shell."""
+    if os.environ.get("CHROME_BIN"):
+        return os.environ["CHROME_BIN"]
+    for name in ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "chrome-headless-shell"):
+        if shutil.which(name):
+            return shutil.which(name)
+    for cache in (Path.home() / "Library/Caches/ms-playwright", Path.home() / ".cache/ms-playwright"):
+        found = sorted(cache.glob("chromium_headless_shell-*/*/chrome-headless-shell"))
+        if found:
+            return str(found[-1])
+    return None
+
+
+# Appended to search.html: once the status line stops saying "Searching", writes what a person would see
+# into the DOM, which --dump-dom prints.
+PROBE = """<script>(function(){const st=document.getElementById('search-status');let n=0;
+function done(){const o=document.createElement('pre');o.id='probe';o.textContent=JSON.stringify({
+ status:st.textContent,groups:[...document.querySelectorAll('.search-group h2')].map(h=>h.id),
+ first:[...document.querySelectorAll('ol.results li')].slice(0,3).map(li=>({href:li.querySelector('.rt a').getAttribute('href'),
+  meta:li.querySelector('.rmeta').textContent,excerpt:(li.querySelector('.excerpt')||{}).innerHTML||''})),
+ q:document.getElementById('site-search-q').value});document.body.append(o)}
+(function wait(){if(st.textContent&&!/Searching/.test(st.textContent)||++n>1200)done();else setTimeout(wait,50)})()})()</script>"""
+
+
+@unittest.skipUnless(headless_browser(), "no headless Chromium on this machine (set CHROME_BIN to run)")
+class SearchInABrowser(unittest.TestCase):
+    """Issue #73: the site search, run by a real browser against the committed index, served over HTTP
+    (Pagefind fetches its files, which file:// does not allow)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.page = "search-probe.html"
+        (REPO / "assets").exists()
+        text = (REPO / "search.html").read_text(encoding="utf-8").replace("</body>", PROBE + "</body>")
+        cls.site = Path(cls.tmp.name) / "site"
+        cls.site.mkdir()
+        for name in ("pagefind", "assets"):
+            os.symlink(REPO / name, cls.site / name)
+        (cls.site / cls.page).write_text(text, encoding="utf-8")
+        handler = functools.partial(QuietHandler, directory=str(cls.site))
+        cls.srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+        threading.Thread(target=cls.srv.serve_forever, daemon=True).start()
+        cls.base = f"http://127.0.0.1:{cls.srv.server_address[1]}/"
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.srv.shutdown()
+        cls.srv.server_close()
+        cls.tmp.cleanup()
+
+    def run_page(self, query: str) -> dict:
+        profile = Path(self.tmp.name) / "profile"
+        cmd = [headless_browser(), "--headless", "--disable-gpu", "--no-sandbox", f"--user-data-dir={profile}",
+               "--virtual-time-budget=60000", "--dump-dom", self.base + self.page + query]
+        # Chrome's virtual time can run out while the search engine is still compiling on a slow CI
+        # machine, leaving the page at "Searching…". Try up to three times before failing.
+        r: dict = {}
+        for _ in range(3):
+            out = subprocess.run(cmd, capture_output=True, text=True, timeout=180, check=False).stdout
+            m = re.search(r'<pre id="probe">(.*?)</pre>', out, re.DOTALL)
+            self.assertIsNotNone(m, f"the page did not run: {out[:300]!r}")
+            r = json.loads(html.unescape(m.group(1)))
+            if not r.get("status", "").startswith("Searching"):
+                break
+        return r
+
+    def test_no_query_says_what_to_do(self):
+        r = self.run_page("")
+        self.assertEqual(r["status"], "Type a word or phrase in the search box at the top of the page.")
+        self.assertEqual(r["groups"], [])
+
+    def test_a_query_from_the_address_finds_transcripts_grouped_by_body(self):
+        r = self.run_page("?q=311")
+        self.assertEqual(r["q"], "311")
+        self.assertRegex(r["status"], r"^\d+ results for \u201c311\u201d: \d+ in NYC Council")
+        self.assertEqual(r["groups"][0], "r-council")
+        self.assertTrue(any("<mark>311</mark>" in x["excerpt"] for x in r["first"]), r["first"])
+
+    def test_a_phrase_spoken_at_a_meeting_names_the_speaker_and_time(self):
+        r = self.run_page("?q=" + urllib.parse.quote("Bell Tower Park in Riverdale"))
+        hit = next((x for x in r["first"] if x["meta"].startswith("Transcript")), None)
+        self.assertIsNotNone(hit, r)
+        self.assertEqual(hit["href"], "council/2026-09-30-technology-311/index.html")
+        self.assertIn("Eric Dinowitz (Council Member), at 00:04:16 in the recording", hit["meta"])
+
+    def test_nothing_found(self):
+        self.assertEqual(self.run_page("?q=qqqzzzv")["status"],
+                         "No results for \u201cqqqzzzv\u201d. Try fewer or different words.")
+
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *args):

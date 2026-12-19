@@ -19,7 +19,7 @@ by their exact start time, a group counts when one of its events is the Committe
 or names it in its note, and the video comes from whichever event in the group has one.
 
 A hearing is listed as **new** when it is not Deferred, has a public video, and none of its
-event ids appears in a `hearings/*/hearing.json` in this repository. Whether it has been queued
+event ids appears in a `<body>/<meeting>/hearing.json` in this repository (bodies.json). Whether it has been queued
 already is the pipeline's business (`hearing_pipeline.py`), not this script's.
 """
 
@@ -157,7 +157,7 @@ def make_slug(date: str, topic: str) -> str:
 
 def repo_event_ids(repo: Path = REPO) -> set[int]:
     ids = set()
-    for f in sorted((repo / "hearings").glob("*/hearing.json")):
+    for f in sorted(repo.glob("*/*/hearing.json")):  # every body's meeting folders (bodies.json)
         try:
             eid = (json.loads(f.read_text(encoding="utf-8")).get("legistar") or {}).get("event_id")
         except (OSError, json.JSONDecodeError):

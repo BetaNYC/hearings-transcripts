@@ -15,7 +15,9 @@ import urllib.parse
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bodies  # noqa: E402
 import feedback as fb  # noqa: E402
+import names  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 FORM = REPO / ".github" / "ISSUE_TEMPLATE" / fb.TEMPLATE
@@ -27,9 +29,9 @@ LINK = re.compile(r'<footer><div class="wrap">(?:<img class="wordmark"[^>]*>)?<p
 def generated_pages() -> list[Path]:
     """Every HTML page the builds write: index.html, and each hearing's panels, word cloud and
     City Q&A pages."""
-    pages = [REPO / "index.html"]
-    for h in sorted((REPO / "hearings").glob("*/hearing.json")):
-        pages += sorted(h.parent.rglob("*.html"))
+    pages = [REPO / "index.html", REPO / "rabrc" / "index.html"]
+    for _, _, d in bodies.meetings(REPO):
+        pages += sorted(d.rglob("*.html"))
     return pages
 
 
@@ -57,12 +59,13 @@ class FeedbackLink(unittest.TestCase):
             self.assertEqual(q["page"], fb.SITE + rel, rel)
             self.assertIn(rel, q["title"], rel)
             self.assertNotIn("labels", q, rel)
-            if rel == "index.html":
+            if rel.count("/") < 2:  # index.html and a body's page cover many meetings
                 self.assertNotIn("hearing", q)
             else:
-                slug = rel.split("/")[1]
-                h = json.loads((REPO / "hearings" / slug / "hearing.json").read_text(encoding="utf-8"))
-                self.assertEqual(q["hearing"], f"{h['date']}, {h['body']}: {h['title']}", rel)
+                h = json.loads((REPO / "/".join(rel.split("/")[:2]) / "hearing.json").read_text(encoding="utf-8"))
+                self.assertEqual(q["hearing"], fb.hearing_label(h), rel)
+                if h.get("body_kind", "Council") == "Council":
+                    self.assertEqual(q["hearing"], f"{h['date']}, {h['body']}: {h['title']}", rel)
 
     def test_every_page_has_the_email_option(self):
         for page in generated_pages():
@@ -72,11 +75,14 @@ class FeedbackLink(unittest.TestCase):
             self.assertEqual(to, "mailto:lab@beta.nyc", rel)
             q = {k: v[0] for k, v in urllib.parse.parse_qs(query).items()}
             self.assertIn(fb.SITE + rel, q["body"], rel)
-            if rel == "index.html":
-                self.assertEqual(q["subject"], "Correction: hearing transcripts")
+            if rel.count("/") < 2:  # index.html and a body's page cover many meetings
+                self.assertEqual(q["subject"], "Correction: hearing and meeting transcripts")
             else:
-                h = json.loads((REPO / "hearings" / rel.split("/")[1] / "hearing.json").read_text(encoding="utf-8"))
-                self.assertEqual(q["subject"], f"Correction: {h['title']} ({h['date']})", rel)
+                h = json.loads((REPO / "/".join(rel.split("/")[:2]) / "hearing.json").read_text(encoding="utf-8"))
+                if h.get("body_kind", "Council") == "Council":
+                    self.assertEqual(q["subject"], f"Correction: {h['title']} ({h['date']})", rel)
+                else:  # issue #70: the meeting's name starts with its date
+                    self.assertEqual(q["subject"], f"Correction: {names.meeting_name_of(h)} ({h['body_kind']})", rel)
 
     def test_url_encoding_round_trips(self):
         h = {"date": "2026-10-16", "body": "NYC Council Committee on Technology",
