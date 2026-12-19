@@ -1904,10 +1904,16 @@ MEETING_CSS = """
 .meeting h2 { font-size:24px; line-height:32px; margin:36px 0 8px; }
 """
 
+# The front page uses the type of BetaNYC's weekly newsletter: body text 18px at 1.6, the intro at
+# 1.65, section headings 26px in BetaNYC Blue over a 3px blue rule, item headings 19px.
 FRONT_CSS = """
-section.body h2 { margin-top:0; }
+main { font-size:18px; line-height:1.6; }
+main .lede { line-height:1.65; }
+section.body { border-top:3px solid var(--blue); }
+section.body h2 { margin-top:0; font-size:26px; line-height:1.25; color:var(--blue); }
 section.body h2 a { color:inherit; }
-section.body h3 { font-size:18px; margin:16px 0 4px; }
+section.body h3 { font-size:19px; line-height:1.35; margin:16px 0 4px; }
+section.body ul.links li { margin:0; padding:6px 0; line-height:1.4; }
 """
 
 
@@ -1948,7 +1954,9 @@ def build_index() -> None:
         by_body[body(read_json(meeting_dir(s) / "hearing.json"))["slug"]].append(s)
     sections = "\n".join(body_section(b, by_body[b["slug"]]) for b in bodies.load(REPO))
     page_body = f"""<h1>{SITE_NAME}</h1>
-<p class="lede">Searchable transcripts, speaker data, captions and documents for public hearings and meetings of New York City bodies, free to download and reuse. Each body has its own section below. Each hearing or meeting has a plain-text transcript, a table of every speaker turn with timestamps, word-level timings, captions, a speaker list, and the documents that were before the body or posted with the recording. Use them to read, quote (after checking the video), search, or chart who said what.</p>
+<p class="lede">Searchable transcripts, speaker data, captions and documents for public hearings and meetings of New York City bodies, free to download and reuse.</p>
+<p class="lede">Each body has its own section below. Each hearing or meeting has a plain-text transcript, a table of every speaker turn with timestamps, word-level timings, captions, a speaker list, and the documents that were before the body or posted with the recording.</p>
+<p class="lede">Use them to read, quote (after checking the video), search, or chart who said what.</p>
 <p class="lede">Published by <a href="https://beta.nyc/">BetaNYC</a>. Source code and full history: <a href="https://github.com/BetaNYC/hearings-transcripts">github.com/BetaNYC/hearings-transcripts</a>.</p>
 <p class="lede">These are machine transcripts, not an official record of the Council or of any other City body. AI assistants assigned the speaker names and made the clean edit. See <a href="about.html#how">how they were made</a> and their <a href="about.html#limits">known limits</a>.</p>
 
