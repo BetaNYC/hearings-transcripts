@@ -7,6 +7,12 @@ This page lists the changes to BetaNYC's transcripts of NYC hearings and meeting
 
 These are machine transcripts, not an official record of the Council or of any other City body. To report a wrong name, a wrong word or a missing document, email [lab@beta.nyc](mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20and%20meeting%20transcripts) (no account needed) or, if you have a GitHub account, [open an issue](https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml). Both ways are on the [About page](https://betanyc.github.io/hearings-transcripts/about.html#corrections).
 
+## 2026-12-18: Bigger text on the front page
+
+- **Tags:** Site
+- **What changed:** The front page now uses the type of BetaNYC's weekly newsletter. Body text is 18px, a little larger than before. Each body's section has a 26px heading in BetaNYC Blue over a thick blue line, and the names under "Newest" are 19px. The intro is now three short paragraphs; its words did not change. Other pages did not change.
+- **More detail:** [The front page](https://betanyc.github.io/hearings-transcripts/) · [Issue](https://github.com/BetaNYC/hearings-transcripts/issues/72)
+
 ## 2026-12-18: Public Meeting 16 on the RABRC page, and one way to name each meeting
 
 - **Tags:** Data, Site
