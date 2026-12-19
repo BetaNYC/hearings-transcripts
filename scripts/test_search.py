@@ -23,6 +23,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bodies  # noqa: E402
+import names  # noqa: E402
 import build_bodies  # noqa: E402
 import build_hearing as bh  # noqa: E402
 import build_search as bs  # noqa: E402
@@ -55,7 +56,7 @@ class Records(unittest.TestCase):
             with self.subTest(body=body["slug"]):
                 _, ctx = build_bodies.page_context(body)
                 mine = [r for r in self.by_type["meeting"] if r["meta"]["body"] == body["slug"]]
-                self.assertEqual([r["meta"]["title"] for r in mine], [m["name"] for m in ctx["meetings"]])
+                self.assertEqual([r["meta"]["title"] for r in mine], [bs.shown_name(body, m) for m in ctx["meetings"]])
                 for r, m in zip(mine, ctx["meetings"]):
                     self.assertIn(m["date"], r["content"])
                     self.assertIn(m["when"], r["content"])
@@ -125,6 +126,14 @@ class Records(unittest.TestCase):
             self.assertEqual(bs.tree_diff(a, b), ["changed: pagefind-entry.json"])
             (b / "wasm.en.pagefind").unlink()
             self.assertIn("wasm.en.pagefind", " ".join(bs.tree_diff(a, b)))
+
+    def test_a_council_result_names_its_date(self):
+        """A Council hearing's title has no date, so its result adds one; a RABRC name starts with its own."""
+        m = {"name": "Oversight - New York City's 311 System", "date": "2026-09-30"}
+        self.assertEqual(bs.shown_name({"kind": names.COUNCIL_BODY_KIND}, m),
+                         "Oversight - New York City's 311 System, September 30, 2026")
+        r = {"name": "December 18, 2026: Public Meeting #16", "date": "2026-12-18"}
+        self.assertEqual(bs.shown_name({"kind": "RABRC"}, r), r["name"])
 
     def test_hrefs_from_the_root(self):
         body = {"slug": "rabrc"}

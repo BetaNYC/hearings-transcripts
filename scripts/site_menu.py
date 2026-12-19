@@ -66,20 +66,26 @@ def search_form(root: str) -> str:
             f'<button type="submit">Search</button></form>')
 
 
+def home_href(root: str) -> str:
+    """The link to the site's home page. It names index.html rather than the folder, so it also works
+    in a downloaded copy of the site opened from disk, where a folder link shows a file listing."""
+    return root + "index.html"
+
+
 def site_header(root: str, current: str = "") -> str:
     """Skip link and the template's top bar. `current` is the menu href (relative to the root) of
     this page, marked aria-current."""
-    items = ([("index.html", "Transcripts")]
+    items = ([("index.html", "Home")]
              + [(f"{b['slug']}/index.html", html.escape(b["short_name"])) for b in bodies.load(MENU_REPO)]
              + [(ABOUT_PAGE, "About"), (ABOUT_PAGE + "#dictionary", "Dictionary"),
                 (WHATS_CHANGED_PAGE, "What&rsquo;s changed"), (CORRECTIONS_PAGE, "Report a correction")])
     here = ' aria-current="page"'
-    links = "".join(f'<li><a href="{root}{href}"{here if href == current else ""}>{label}</a></li>'
-                    for href, label in items)
+    links = "".join(f'<li><a href="{home_href(root) if href == "index.html" else root + href}"'
+                    f'{here if href == current else ""}>{label}</a></li>' for href, label in items)
     return f"""<a class="skip" href="#main">Skip to content</a>
 <header class="site-bar" id="top" tabindex="-1">
   <div class="wrap">
-    <a class="home" href="{root}index.html"><img src="{root}{TEMPLATE}betanyc-wordmark-white.svg" alt="BetaNYC" width="78" height="26"><span>{SITE_NAME}</span></a>
+    <a class="home" href="{home_href(root)}"><img src="{root}{TEMPLATE}betanyc-wordmark-white.svg" alt="BetaNYC" width="78" height="26"><span>{SITE_NAME}</span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" hidden><svg aria-hidden="true" focusable="false" viewBox="0 0 20 20"><path d="M2 4h16M2 10h16M2 16h16" stroke="currentColor" stroke-width="2" fill="none"/></svg>Menu</button>
     <nav id="site-menu" aria-label="Site">
       <ul>{links}</ul>

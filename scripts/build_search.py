@@ -83,6 +83,14 @@ def record(kind: str, body: dict, *, url: str, title: str, content: str, href: s
     return {"url": url, "content": content, "language": "en", "meta": m}
 
 
+def shown_name(body: dict, m: dict) -> str:
+    """A meeting's name in search results. A Council hearing's title has no date, so the date follows
+    it; another body's name already starts with its date."""
+    if body.get("kind") == names.COUNCIL_BODY_KIND and m.get("date"):
+        return f"{m['name']}, {names.long_date(m['date'])}"
+    return m["name"]
+
+
 def hms(seconds: float) -> str:
     s = int(seconds)
     return f"{s // 3600:02d}:{s % 3600 // 60:02d}:{s % 60:02d}"
@@ -103,7 +111,7 @@ def turn_records(body: dict, m: dict, folder: Path) -> list[dict]:
             speaker = row["speaker_name"].strip()
             role = row["speaker_role"].strip()
             time = hms(float(row["start_sec"]))
-            out.append(record("turn", body, url=f"{page}#turn-{row['turn_id']}", href=page, title=m["name"],
+            out.append(record("turn", body, url=f"{page}#turn-{row['turn_id']}", href=page, title=shown_name(body, m),
                               content=f"{speaker}. {text}", speaker=speaker,
                               role=role if role and role != speaker else "",
                               uncertain="yes" if row["confidence"] == "low" else "", time=time,
@@ -138,11 +146,11 @@ def body_records(body: dict) -> list[dict]:
             docs += legistar_documents(body, m, folder)
         facts = ". ".join(dict.fromkeys(x for x in (m["name"], m.get("title", ""), m["when"], m["date"],
                                                    m.get("committee", ""), body["name"], body["short_name"]) if x))
-        out.append(record("meeting", body, url=href, title=m["name"],
+        out.append(record("meeting", body, url=href, title=shown_name(body, m),
                           content=facts + ". Documents: " + "; ".join(t for _, t in docs) if docs else facts,
                           when=m["when"], date=m["date"]))
         for n, (dhref, title) in enumerate(docs):
-            out.append(record("document", body, url=f"{href.split('#')[0]}#document-{m['anchor']}-{n}", href=dhref, title=title, content=f"{title}. {m['name']}", meeting=m["name"],
+            out.append(record("document", body, url=f"{href.split('#')[0]}#document-{m['anchor']}-{n}", href=dhref, title=title, content=f"{title}. {m['name']}", meeting=shown_name(body, m),
                               mhref=href, date=m["date"]))
         if folder is not None:
             out += turn_records(body, m, folder)
