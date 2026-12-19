@@ -1794,6 +1794,7 @@ DICT_SOURCE_PHRASES = {
     "council": "the Council&#x27;s Legistar records",
     "nys": "NYS Open Legislation",
     "rabrc": "the Report and Advisory Board Review Commission&#x27;s meeting records",
+    "civic-terms": "a hand-picked list of State and City laws and City web pages",
     "charter-code-rules": None,
     "pdd-1993-reviewed": None,
 }

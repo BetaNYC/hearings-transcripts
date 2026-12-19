@@ -131,6 +131,37 @@ class RabrcSourceTest(unittest.TestCase):
             self.assertEqual(got.get(term), kind_exp, term)
 
 
+class CivicTermsSourceTest(unittest.TestCase):
+    """sources/civic-terms.csv is picked by hand; every row says where it is printed (issue #86)."""
+
+    D = ROOT / "lexicon" / "civic-dictionary"
+    KINDS = {"agency", "acronym", "legal-citation", "title", "term", "program", "dataset"}
+
+    def rows(self):
+        return list(csv.DictReader(io.StringIO((self.D / "sources" / "civic-terms.csv").read_text())))
+
+    def test_every_row_has_a_public_source_and_citation(self):
+        rows = self.rows()
+        self.assertTrue(rows)
+        for r in rows:
+            self.assertTrue(r["source_url"].startswith("https://"), r)
+            self.assertTrue(r["citation"].strip(), r)
+
+    def test_no_people(self):
+        for r in self.rows():
+            self.assertIn(r["kind"], self.KINDS, r)
+
+    def test_counts_match(self):
+        n = len(self.rows())
+        self.assertEqual(json.loads((self.D / "SOURCES.json").read_text())["civic-terms"]["rows"], n)
+        self.assertIn(f"| {n} terms that", (self.D / "README.md").read_text())
+
+    def test_terms_reach_terms_csv(self):
+        built = {r["term"]: r for r in csv.DictReader(io.StringIO((self.D / "terms.csv").read_text()))}
+        for r in self.rows():
+            self.assertIn("civic-terms", built[r["term"]]["sources"].split(";"), r["term"])
+
+
 class MisheardFilesTest(unittest.TestCase):
     """misheard.csv holds only rows a person checked against the recording. Rows an AI
     assistant checked against documents only go in misheard-unchecked.csv, and say so."""
