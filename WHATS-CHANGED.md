@@ -7,6 +7,12 @@ This page lists the changes to BetaNYC's transcripts of NYC hearings and meeting
 
 These are machine transcripts, not an official record of the Council or of any other City body. To report a wrong name, a wrong word or a missing document, email [lab@beta.nyc](mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20and%20meeting%20transcripts) (no account needed) or, if you have a GitHub account, [open an issue](https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml). Both ways are on the [About page](https://betanyc.github.io/hearings-transcripts/about.html#corrections).
 
+## 2026-12-19: Senate video mishearings for the dictionary
+
+- **Tags:** Data
+- **What changed:** The transcription dictionary's list of unchecked mishearings (`misheard-unchecked.csv`) will now get new rows from New York State Senate floor video. Each night, BetaNYC's Senate audio pipeline compares what Whisper heard with the Senate's official transcript and proposes pairs it heard at least 3 times, such as "counter" for "calendar" and "homeroom" for "home rule". The rows arrive in a pull request a person reviews, and they stay leads, not fixes, until a person listens to the recording. The only names allowed are State legislators'. No hearing or meeting page changes.
+- **More detail:** [The dictionary's README](https://github.com/BetaNYC/hearings-transcripts/blob/main/lexicon/civic-dictionary/README.md) · [Issue](https://github.com/BetaNYC/hearings-transcripts/issues/84)
+
 ## 2026-12-19: The site moves to transcripts.beta.nyc
 
 - **Tags:** Site
