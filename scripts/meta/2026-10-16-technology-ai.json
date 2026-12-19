@@ -84,5 +84,25 @@
     "Steve Kramer's affiliation, \"Get Out the Vote\", is as stated at the hearing (\"I own the firm Get Out the Vote\", 01:46:32), not a verified firm name.",
     "Devin Kim is labeled \"former xAI employee\". Titles and accounts of how he left xAI appear only as he or Council Members said them in the transcript; BetaNYC has not verified them.",
     "The word lists for this hearing's word clouds were not reviewed by hand. They reuse the stopwords made for the 2026-10-05 hearing, so some filler (for example \"obviously\", \"asked\") remains."
+  ],
+  "header_fixes": [
+    {
+      "old": "Speaker names: assigned from ",
+      "new": "Speaker names: AI drafts from ",
+      "only": "transcript.txt",
+      "why": "AI assistants drafted these speaker names. The header now says so, as BetaNYC always discloses AI use (2026-12-18, issue #64). The clean transcript's header has no speaker-names line."
+    },
+    {
+      "old": "Machine transcript (Deepgram Nova-3), then:",
+      "new": "Machine transcript (Deepgram Nova-3), then copy-edited by AI assistants:",
+      "only": "transcript-clean.txt",
+      "why": "The clean edit was done with AI assistants (docs/prompts/clean-verbatim.md) and the speaker names are AI drafts. The header now says so, as BetaNYC always discloses AI use (2026-12-18, issue #64)."
+    },
+    {
+      "old": "turns, timestamps and speaker names identical to the unedited transcript",
+      "new": "turns, timestamps and speaker names (AI drafts) identical to the unedited transcript",
+      "only": "transcript-clean.txt",
+      "why": "The clean edit was done with AI assistants (docs/prompts/clean-verbatim.md) and the speaker names are AI drafts. The header now says so, as BetaNYC always discloses AI use (2026-12-18, issue #64)."
+    }
   ]
 }

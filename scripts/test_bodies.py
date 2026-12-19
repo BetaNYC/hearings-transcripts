@@ -197,7 +197,9 @@ def copy_site(dst: Path) -> None:
 
 
 class FakeBody(unittest.TestCase):
-    """A third body needs a registry row, a folder of meetings and their metadata: no code change."""
+    """A third body needs a registry row, a folder of meetings and their metadata: no code change. It is
+    not the Council but holds "hearings" (meeting_noun), so its pages must say "hearing" (issue #64: the
+    noun came from "Council or not?" before)."""
 
     @classmethod
     def setUpClass(cls):
@@ -205,7 +207,8 @@ class FakeBody(unittest.TestCase):
         cls.site = Path(cls.tmp.name) / "site"
         copy_site(cls.site)
         reg = json.loads((cls.site / "bodies.json").read_text(encoding="utf-8"))
-        reg["bodies"].append({**GOOD, "meeting_suffix": "-test-board"})
+        reg["bodies"].append({**GOOD, "meeting_suffix": "-test-board", "meeting_noun": "hearing",
+                              "all_link": "All Test Board hearings"})
         (cls.site / "bodies.json").write_text(json.dumps(reg, indent=2), encoding="utf-8")
         d = cls.site / "test-board" / "2099-01-01"
         shutil.copytree(cls.site / "rabrc" / "2021-01-27", d, symlinks=True)
@@ -233,8 +236,8 @@ class FakeBody(unittest.TestCase):
     def test_front_page_has_a_section_for_it(self):
         index = (self.site / "index.html").read_text(encoding="utf-8")
         sec = index.split('id="b-test-board"', 1)[1].split("</section>", 1)[0]
-        self.assertIn('href="test-board/index.html">All Test Board meetings</a>', sec)
-        self.assertIn("1 meeting transcribed here, on January 1, 2099.", sec)
+        self.assertIn('href="test-board/index.html">All Test Board hearings</a>', sec)
+        self.assertIn("1 hearing transcribed here, on January 1, 2099.", sec)
         self.assertIn('href="test-board/2099-01-01/index.html">Fake Meeting #1</a>', sec)
         self.assertLess(index.index('id="b-rabrc"'), index.index('id="b-test-board"'))  # registry order
 
@@ -247,9 +250,23 @@ class FakeBody(unittest.TestCase):
         self.assertIn('href="../test-board/index.html" aria-current="page">Test Board</a>', page)  # in the menu
         meeting = (self.site / "test-board" / "2099-01-01" / "index.html").read_text(encoding="utf-8")
         self.assertIn('id="h-2099-01-01-test-board"', meeting)
-        self.assertIn('href="../../test-board/index.html">All Test Board meetings</a>', meeting)
+        self.assertIn('href="../../test-board/index.html">All Test Board hearings</a>', meeting)
         for b in ("council", "rabrc"):
             self.assertNotIn("test-board", (self.site / b / "index.html").read_text(encoding="utf-8").split("<main")[1].split("</main>")[0])
+
+    def test_its_pages_call_its_meetings_hearings(self):
+        """The noun comes from bodies.json meeting_noun, not from whether the body is the Council."""
+        page = (self.site / "test-board" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<h2 id="meetings">Every hearing on this site, newest first</h2>', page)
+        meeting = (self.site / "test-board" / "2099-01-01" / "index.html").read_text(encoding="utf-8")
+        self.assertIn(">Hearing README</a>", meeting)
+        self.assertIn(">Hearing metadata</a>", meeting)
+        self.assertIn("documents for the January 1, 2099 Test Board hearing: Fake Meeting #1.", meeting)
+        for word in ("Meeting README", "Meeting metadata", "Test Board meeting:"):
+            self.assertNotIn(word, meeting)
+        # Not the Council, so the page's warning is the non-Council one: no Legistar check is claimed.
+        self.assertIn(bh.esc(bh.BOARD_PAGE_NOTE), meeting)
+        self.assertNotIn("Legistar", meeting.split("<main", 1)[1])
 
     def test_built_site_has_no_broken_links(self):
         self.assertEqual(check_links.broken_links(self.site), [])

@@ -22,6 +22,7 @@ from feedback import (
     ABOUT_URL,
     CORRECTIONS_PAGE,
     GITHUB_REPO,
+    SITE_NAME,
     WHATS_CHANGED_PAGE,
     feedback_html,
     whats_changed_link,
@@ -33,10 +34,10 @@ ABOUT_PAGE = "about.html"
 MENU_REPO = bodies.REAL_REPO
 TEMPLATE = "assets/template/"
 # Whose the video, audio and documents are, on every page (footer) and in the license block.
-PUBLIC_RECORDS = ("The video, audio and documents are public records, produced by the New York City Council or, "
-                  "for a City board meeting, posted by a City office (testimony belongs to its authors). Our "
-                  "license does not cover them.")
-SITE_NAME = "NYC Council hearings and City board meetings"
+PUBLIC_RECORDS = ("The video, audio and documents are public records, made or posted by the City body that held the "
+                  "hearing or meeting (testimony belongs to its authors). Our license does not cover them.")
+# SITE_NAME (feedback.py) is the site's one name. The short citation, on the front and About pages:
+SHORT_CITATION = f"BetaNYC (2026). <em>{SITE_NAME}</em>. {GITHUB_REPO}"
 
 
 def site_head(root: str) -> str:

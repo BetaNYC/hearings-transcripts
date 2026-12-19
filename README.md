@@ -1,13 +1,13 @@
-# NYC Council hearings and City board meetings
+# NYC hearing and meeting transcripts
 
-Open, speaker-labeled transcripts and data for New York City Council hearings and City board
-meetings, published by [BetaNYC](https://beta.nyc/) so anyone can read, search, quote (after
-checking the video), and build visualizations from what was said. The board meetings so far are
-those of the City's Report and Advisory Board Review Commission (RABRC).
+Open, speaker-labeled transcripts and data for public hearings and meetings of New York City bodies,
+published by [BetaNYC](https://beta.nyc/) so anyone can read, search, quote (after checking the
+video), and build visualizations from what was said. So far: New York City Council hearings and
+meetings of the City's Report and Advisory Board Review Commission (RABRC).
 
 Browse and download: **https://betanyc.github.io/hearings-transcripts/** (or open `index.html`).
 
-How the transcripts are made, their known limits, the transcription dictionary and BetaNYC's related tools: the [About page](https://betanyc.github.io/hearings-transcripts/about.html) (`about.html`). Every page has BetaNYC's blue top bar and footer, from [BetaNYC's Pages template](https://github.com/BetaNYC/betanyc-pages-template) (copied unchanged into `assets/template/`). The front page has one section per body (NYC Council, RABRC), from [`bodies.json`](bodies.json). Each body has its own page, with one list of its meetings (and a search box over them), then its documents, and each meeting has its own page with its speakers, downloads and documents.
+How the transcripts are made, their known limits, the transcription dictionary and BetaNYC's related tools: the [About page](https://betanyc.github.io/hearings-transcripts/about.html) (`about.html`). Every page has BetaNYC's blue top bar and footer, from [BetaNYC's Pages template](https://github.com/BetaNYC/betanyc-pages-template) (copied unchanged into `assets/template/`). The front page has one section per body (one per row in [`bodies.json`](bodies.json)). Each body has its own page, with one list of its meetings (and a search box over them), then its documents, and each meeting has its own page with its speakers, downloads and documents.
 
 What's changed: every change a reader would notice, newest first, is in [`WHATS-CHANGED.md`](WHATS-CHANGED.md) and on the site at https://betanyc.github.io/hearings-transcripts/whats-changed.html, linked from the bottom of every page.
 
@@ -25,14 +25,14 @@ link to any other file in an old folder).
 
 | Date | Body | Title | Folder |
 |---|---|---|---|
-| 2026-10-16 | Committee on Technology | Oversight - Continuing Discussion about the Risks Posed by Artificial Intelligence | [`council/2026-10-16-technology-ai/`](council/2026-10-16-technology-ai/) |
-| 2026-10-05 | Committee of the Whole | Oversight - Examining the Risks Posed by Artificial Intelligence | [`council/2026-10-05-committee-of-the-whole-ai/`](council/2026-10-05-committee-of-the-whole-ai/) |
-| 2026-09-30 | Committee on Technology | Oversight - New York City’s 311 System | [`council/2026-09-30-technology-311/`](council/2026-09-30-technology-311/) |
-| 2026-09-09 | Committee on Technology, jointly with the Committees on Public Safety, Fire and Emergency Management, and Governmental Operations, State & Federal Legislation | Oversight - Examining New York City’s 911 Emergency System Outage | [`council/2026-09-09-technology-911-emergency-system-outage/`](council/2026-09-09-technology-911-emergency-system-outage/) |
-| 2026-06-24 | Committee on Education, jointly with the Committee on Technology | Oversight - Artificial Intelligence, Student Data, and Privacy in NYC Public Schools | [`council/2026-06-24-technology-artificial-intelligence-student-data/`](council/2026-06-24-technology-artificial-intelligence-student-data/) |
-| 2026-04-29 | Committee on Women and Gender Equity, jointly with the Committee on Technology | Oversight - Protections against harassment in digital and physical spaces for women and gender expansive people | [`council/2026-04-29-technology-protections-against-harassment-digital/`](council/2026-04-29-technology-protections-against-harassment-digital/) |
-| 2026-03-18 | Committee on Technology | Preliminary Budget Hearing - Technology | [`council/2026-03-18-technology-preliminary-budget-hearing-technology/`](council/2026-03-18-technology-preliminary-budget-hearing-technology/) |
-| 2026-03-02 | Committee on Technology | Oversight - Facial Recognition Technology and the Collection of Biometric Data | [`council/2026-03-02-technology-facial-recognition-technology-collection/`](council/2026-03-02-technology-facial-recognition-technology-collection/) |
+| 2026-10-16 | NYC Council Committee on Technology | Oversight - Continuing Discussion about the Risks Posed by Artificial Intelligence | [`council/2026-10-16-technology-ai/`](council/2026-10-16-technology-ai/) |
+| 2026-10-05 | NYC Council Committee of the Whole | Oversight - Examining the Risks Posed by Artificial Intelligence | [`council/2026-10-05-committee-of-the-whole-ai/`](council/2026-10-05-committee-of-the-whole-ai/) |
+| 2026-09-30 | NYC Council Committee on Technology | Oversight - New York City’s 311 System | [`council/2026-09-30-technology-311/`](council/2026-09-30-technology-311/) |
+| 2026-09-09 | NYC Council Committee on Technology, jointly with the Committees on Public Safety, Fire and Emergency Management, and Governmental Operations, State & Federal Legislation | Oversight - Examining New York City’s 911 Emergency System Outage | [`council/2026-09-09-technology-911-emergency-system-outage/`](council/2026-09-09-technology-911-emergency-system-outage/) |
+| 2026-06-24 | NYC Council Committee on Education, jointly with the Committee on Technology | Oversight - Artificial Intelligence, Student Data, and Privacy in NYC Public Schools | [`council/2026-06-24-technology-artificial-intelligence-student-data/`](council/2026-06-24-technology-artificial-intelligence-student-data/) |
+| 2026-04-29 | NYC Council Committee on Women and Gender Equity, jointly with the Committee on Technology | Oversight - Protections against harassment in digital and physical spaces for women and gender expansive people | [`council/2026-04-29-technology-protections-against-harassment-digital/`](council/2026-04-29-technology-protections-against-harassment-digital/) |
+| 2026-03-18 | NYC Council Committee on Technology | Preliminary Budget Hearing - Technology | [`council/2026-03-18-technology-preliminary-budget-hearing-technology/`](council/2026-03-18-technology-preliminary-budget-hearing-technology/) |
+| 2026-03-02 | NYC Council Committee on Technology | Oversight - Facial Recognition Technology and the Collection of Biometric Data | [`council/2026-03-02-technology-facial-recognition-technology-collection/`](council/2026-03-02-technology-facial-recognition-technology-collection/) |
 | 2024-12-13 | Report and Advisory Board Review Commission (RABRC) | Public Meeting #15 | [`rabrc/2024-12-13/`](rabrc/2024-12-13/) |
 | 2023-06-15 | Report and Advisory Board Review Commission (RABRC) | Public Meeting #14 | [`rabrc/2023-06-15/`](rabrc/2023-06-15/) |
 | 2023-01-11 | Report and Advisory Board Review Commission (RABRC) | Public Meeting #13 | [`rabrc/2023-01-11/`](rabrc/2023-01-11/) |
@@ -66,10 +66,10 @@ BetaNYC's executive director, Noel Hidalgo, testified at the 2026-10-05 hearing;
 Council hearings are public, but the official transcript can take weeks to appear and the
 video is hard to search. A timestamped, speaker-labeled transcript lets people find who said
 what, jump to the moment in the video, and count who got the floor.
-City board meetings are public too. The RABRC's page on nyc.gov posts recordings and
+Meetings of other City bodies are public too. The RABRC's page on nyc.gov posts recordings and
 documents, but no transcripts.
 
-## What each hearing folder holds
+## What each meeting folder holds
 
 A meeting's folder is `<body>/<meeting>/`, for example `council/2026-09-30-technology-311/` or
 `rabrc/2021-01-27/`.
@@ -85,7 +85,7 @@ A meeting's folder is `<body>/<meeting>/`, for example `council/2026-09-30-techn
 | `transcript/captions.vtt` | WebVTT | Captions with the speaker in a `<v>` tag; cues of 7 seconds or less, at most two lines |
 | `speakers.csv` | CSV | `speaker_name, speaker_role, category, turns, talk_seconds, first_heard_hms` |
 | `legistar/` | PDF, DOCX, CSV | The Council's documents for the hearing, plus `manifest.csv` (source URL and last-modified time for each). A document that shows a member of the public's personal contact details is not copied here: `manifest.csv` marks it `hosted` = `no` and the pages link to the Council's copy |
-| `documents/` | PDF, CSV | City board meetings, which have no Legistar event: the meeting's documents, copied from the page the City posted it on, plus a hand-built `manifest.csv` with columns `kind, title, source_url, last_modified_utc, retrieved, filename, bytes, hosted, note`. `kind` is one of `agenda`, `deck`, `minutes`, `waiver determination`, `resolution`, `testimony`, `recording`, `other`; `last_modified_utc` is `YYYY-MM-DD HH:MM` or empty when the City's server did not say; `retrieved` is the day BetaNYC copied it. A document marked `hosted` = `no` (a video, for example) is listed and linked at its source, with the reason in `note`. The build checks every row and that the folder holds exactly the hosted files |
+| `documents/` | PDF, CSV | Meetings of bodies other than the Council, which have no Legistar event: the meeting's documents, copied from the page the City posted it on, plus a hand-built `manifest.csv` with columns `kind, title, source_url, last_modified_utc, retrieved, filename, bytes, hosted, note`. `kind` is one of `agenda`, `deck`, `minutes`, `waiver determination`, `resolution`, `testimony`, `recording`, `other`; `last_modified_utc` is `YYYY-MM-DD HH:MM` or empty when the City's server did not say; `retrieved` is the day BetaNYC copied it. A document marked `hosted` = `no` (a video, for example) is listed and linked at its source, with the reason in `note`. The build checks every row and that the folder holds exactly the hosted files |
 | `media/` | Opus, README | Small audio file; links to the video and the full-quality MP3. A hearing built before its audio is published has only the README, which says so |
 | `city-qa.html` | HTML | "What the City said": every question Council Members asked the administration's panel, with the full exchange from the transcript, the follow-ups the City promised and its position on each bill. Built by `scripts/build_qa.py` from `scripts/meta/<slug>-city-qa.json` |
 | `panels.json` | JSON | When present: the hearing's parts in order, `[{panel_id, title, start_hms, end_hms, turn_ids, members:[{name, role, org}]}]`; `turn_ids` are `turn_id`s in `turns.csv`, each in at most one panel |
@@ -93,7 +93,7 @@ A meeting's folder is `<body>/<meeting>/`, for example `council/2026-09-30-techn
 | `lexicon.txt` | text | When present: the keyterms sent to Deepgram for this hearing, with sources (see [`lexicon/README.md`](lexicon/README.md)) |
 | `wordclouds/` | HTML, CSV | "What each group talked about": a gallery (`index.html`), one page and CSV per speaker group, and `people/` pages for some individual speakers. Each CSV is `phrase, group_count, others_count, z` |
 
-All times are seconds from the start of the Council's recording. Text is UTF-8.
+All times are seconds from the start of the recording. Text is UTF-8.
 
 ### Speaker categories
 
@@ -126,9 +126,10 @@ employee testifying on their own (for example Devin Kim, formerly of xAI) is `wi
 
 ## How it was made
 
-1. **Video to audio.** The Council's video was converted to audio with ffmpeg
-   (`scripts/fetch_media.py`, which also downloads the video and captions; the Council's
-   documents come from `scripts/fetch_legistar.py`).
+1. **Video to audio.** The published video (the Council's, or for another body the recording the
+   City posted) was converted to audio with ffmpeg (`scripts/fetch_media.py` for Council hearings,
+   which also downloads the video and captions; the Council's documents come from
+   `scripts/fetch_legistar.py`).
 2. **Transcription.** Deepgram Nova-3 with speaker diarization. Diarization groups speech
    into voice clusters but does not know names.
 3. **Turns.** Consecutive Deepgram segments with the same voice cluster and less than 5
@@ -138,7 +139,7 @@ employee testifying on their own (for example Devin Kim, formerly of xAI) is `wi
    2026-09-30, read from video frames), the Council's captions (and, for 2026-09-30, the
    Council's official transcript, posted in Legistar), and voice clusters, then cross-checked
    against the Legistar roster, titles and bill sponsors and NYS Open Legislation member and
-   sponsor records. Names were assigned by AI agents working from these sources, at BetaNYC's direction. Elected officials were checked against Legistar and NYS Open Legislation. Other names were not individually verified by a person. Each turn carries a confidence (`high`, `medium`, `low`).
+   sponsor records. Names were assigned by AI assistants working from these sources, at BetaNYC's direction. Elected officials were checked against Legistar and NYS Open Legislation. Other names were not individually verified by a person. At RABRC meetings, names were assigned by AI assistants from roll calls, people calling on each other, on-screen name labels and the meeting's documents, and have not been reviewed by BetaNYC staff. Each turn carries a confidence (`high`, `medium`, `low`).
 5. **Clean verbatim.** An AI-assisted copy edit: fillers, stutters and false starts removed; punctuation, spelling and number formatting fixed; and words the transcription clearly misheard, including names, corrected. Speaker labels and timestamps are unchanged. The build checks that every turn's
    timestamp and speaker label match the unedited transcript exactly.
 6. **Exports.** `scripts/build_hearing.py` (Python standard library only) writes the
@@ -156,15 +157,15 @@ employee testifying on their own (for example Devin Kim, formerly of xAI) is `wi
 
 ## Known limits
 
-- **This is a machine transcript, not an official record of the Council or of any City board.**
+- **This is a machine transcript, not an official record of the Council or of any other City body.**
   Words and speaker names can be wrong. Check the video at the timestamp before quoting anyone.
-- **City board meetings** (the RABRC meetings): the recordings are video calls and in-person
+- **RABRC meetings**: the recordings are video calls and in-person
   meetings that the NYC Mayor's Office of Operations posted. Speaker names were assigned by AI
   assistants and have not been reviewed by BetaNYC staff. The City has posted no official
   transcript of these meetings, so there is none to check ours against.
 - `[?]` after a name in the transcripts (and `low` in `turns.csv`) marks a low-confidence
-  speaker label. Some hearings have short turns labeled Unidentified; each hearing's README
-  gives the count.
+  speaker label. Some hearings and meetings have short turns labeled Unidentified; each one's
+  README gives the count.
 - Diarization occasionally puts two voices in one turn, typically a question and the first
   words of the answer. The whole turn, and its talk time and words, are credited to the person
   named on it, so talk time and the word clouds are approximate. Where a hearing records them
@@ -177,7 +178,7 @@ employee testifying on their own (for example Devin Kim, formerly of xAI) is `wi
 - "Words" in a hearing's README and `hearing.json` counts the unedited Deepgram transcript
   (`words.json`). The word-cloud pages count words in the clean verbatim text, which has fewer
   (fillers and false starts removed), so the two do not add up to the same total.
-- Unless a hearing's README says otherwise, witness names are spelled as the transcription heard them and have not been checked against a witness list or written testimony. Some are likely misspelled; corrections are welcome as GitHub issues.
+- Unless a hearing's or meeting's README says otherwise, witness names are spelled as the transcription heard them and have not been checked against a witness list or written testimony. Some are likely misspelled; corrections are welcome as GitHub issues.
 - Word timings in `words.json` and `captions.vtt` come from the unedited transcript. The
   clean edit has no word timings of its own.
 - Each hearing's README lists its own gaps.
@@ -185,10 +186,10 @@ employee testifying on their own (for example Devin Kim, formerly of xAI) is `wi
 ## Corrections
 
 Found a mistake, a wrong name or affiliation, or a missing document? Email
-[lab@beta.nyc](mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20transcripts); you don't need
+[lab@beta.nyc](mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20and%20meeting%20transcripts); you don't need
 an account. Or, with a GitHub account, use the
 [correction form](https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml).
-Every page has both links at the bottom, with the hearing and page already filled in, and the
+Every page has both links at the bottom, with the page and, on a hearing or meeting page, its name already filled in, and the
 [About page](https://betanyc.github.io/hearings-transcripts/about.html#corrections) explains both. Tell us what is wrong, what it should say, and how you
 know: a time in the video, a document or a link. We check each report against the source and fix
 it in a pull request that rebuilds the pages. The form lives in
@@ -201,8 +202,8 @@ request for any misspelling. A person reviews and merges it.
 ## License
 
 - **Data** (transcripts, speaker labels, exports, page text): [CC BY 4.0](LICENSE-DATA),
-  copyright BetaNYC 2026.
-- **Code** (`scripts/`): [MIT](LICENSE).
+  copyright 2026 BetaNYC, a project of the Fund for the City of New York.
+- **Code** (`scripts/`): [MIT](LICENSE), copyright 2026 BetaNYC, a project of the Fund for the City of New York.
 - **Council and City material is not ours.** The hearing video and audio and the Legistar
   documents are public records produced by the New York City Council. A City board meeting's
   recording and documents are public records posted by a City office (for the RABRC, the NYC
@@ -214,13 +215,15 @@ request for any misspelling. A person reviews and merges it.
 
 See [`CITATION.cff`](CITATION.cff). Short form:
 
-> BetaNYC (2026). *NYC Council hearing transcripts*. https://github.com/BetaNYC/hearings-transcripts.
-> Machine transcript; not an official Council record.
+> BetaNYC (2026). *NYC hearing and meeting transcripts*. https://github.com/BetaNYC/hearings-transcripts.
+> Machine transcripts; not an official record of any City body.
 
 ## How to add a body
 
 A body is any City body whose meetings we transcribe: the NYC Council, the RABRC, and the next one.
-Adding one needs no code change.
+Adding one needs no code change for its pages: they call its meetings what its `meeting_noun` says.
+The About page's known limits and how-it-was-made steps (in `scripts/build_hearing.py`) and the
+correction form's example (`.github/ISSUE_TEMPLATE/correction.yml`) need a line for it by hand.
 
 1. **Add a row to [`bodies.json`](bodies.json).** `slug` is the body's folder at the top of the
    repository and the start of its web address (lower case, digits and hyphens); `kind` is the

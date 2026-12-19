@@ -32,8 +32,8 @@ esc = bh.esc
 long_date = bh.long_date
 
 TITLE = "Report and Advisory Board Review Commission (RABRC)"
-DESCRIPTION = ("Every public meeting of NYC's Report and Advisory Board Review Commission (Charter § 1113): "
-               "recordings, transcripts, documents and the reports it reviewed.")
+DESCRIPTION = ("Past public meetings of NYC's Report and Advisory Board Review Commission (Charter § 1113), "
+               "from 2012 to 2024: recordings, transcripts, documents and the reports it reviewed.")
 STYLE = """
 table.reports { min-width:860px; }
 table.reports thead th { background:var(--bg-blue); }
@@ -145,7 +145,8 @@ REPORT_CAVEATS = [
 def lede(ctx: dict) -> str:
     config, meetings = ctx["config"], ctx["meetings"]
     n_transcribed = sum(bool(m.get("slug")) for m in meetings)
-    n_docs = sum(len(m["documents"]) for m in meetings)
+    # Recordings are counted once, above; "documents" are the rest (agendas, decks, minutes...).
+    n_docs = sum(d["kind"] != "recording" for m in meetings for _, d in m["documents"])
     years = sorted(m["date"][:4] for m in meetings)
     not_yet = f" {esc(config['not_yet_added'])}" if config.get("not_yet_added") else ""
     source = esc(config["source"])
@@ -156,7 +157,7 @@ def lede(ctx: dict) -> str:
 def intro(ctx: dict) -> str:
     return f"""<ul class="lede links">
 <li><a href="#what">What the commission does</a></li>
-<li><a href="#meetings">Every meeting, newest first</a></li>
+<li><a href="#meetings">Every meeting on this site, newest first</a></li>
 <li><a href="#reports">Reports the commission reviewed</a></li>
 <li><a href="#limits">Known limits of the transcripts</a></li>
 </ul>

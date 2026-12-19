@@ -72,6 +72,7 @@ from feedback import (  # noqa: E402
 from site_menu import (  # noqa: E402
     ABOUT_PAGE,
     PUBLIC_RECORDS,
+    SHORT_CITATION,
     SITE_NAME,
     TO_TOP_CSS,
     site_footer,
@@ -240,6 +241,12 @@ def body(meta: dict) -> dict:
         raise
 
 
+def noun(meta: dict | None) -> str:
+    """What the meeting's body calls its meetings, from bodies.json meeting_noun: "hearing" or "meeting".
+    No meta (a bare slug in a test) means a Council hearing."""
+    return body(meta)["meeting_noun"] if meta is not None else "hearing"
+
+
 def meeting_dir(meeting: str | dict) -> Path:
     """A meeting's folder, `<body slug>/<meeting folder>/` (scripts/bodies.py), from its slug or its meta.
     A slug that is not built yet is placed by its scripts/meta/<slug>.json."""
@@ -318,7 +325,7 @@ def public_records_line(meta: dict, documents: list[dict] | None = None) -> str:
 def check_meta(meta: dict) -> None:
     """Fail before writing anything when the meta names neither a Legistar event nor a source page,
     names a board without the page it came from, calls itself a Council hearing without a Legistar
-    event, or has a malformed role_fixes list."""
+    event, or has a malformed role_fixes or header_fixes list."""
     leg = meta.get("legistar")
     if leg is not None and not (isinstance(leg, dict) and leg.get("event_id") and leg.get("url")):
         die("meta legistar must have event_id and url")
@@ -345,6 +352,15 @@ def check_meta(meta: dict) -> None:
             categorize(f["name"], f["fixed_role"])  # a fixed role must still map to a category
         except ValueError as e:
             die(f"meta role_fixes: {e}")
+    hfix = meta.get("header_fixes", [])
+    hkeys = ("old", "new", "why")
+    if not isinstance(hfix, list) or not all(
+            isinstance(f, dict) and set(hkeys) <= set(f) <= {*hkeys, "only"}
+            and all(isinstance(f[k], str) and f[k].strip() for k in hkeys)
+            and f.get("only", TRANSCRIPT_FILES[0]) in TRANSCRIPT_FILES
+            for f in hfix):
+        die(f"meta header_fixes must be a list of {{{', '.join(hkeys)}}} with every value filled in, plus "
+            f"optionally only: one of {', '.join(TRANSCRIPT_FILES)}")
 
 
 def opus_published(meta: dict) -> bool:
@@ -409,6 +425,11 @@ def clock_12h(hhmm: str) -> str:
     """'11:00' -> '11:00 AM', '14:30' -> '2:30 PM'."""
     h, m = (int(x) for x in hhmm.split(":"))
     return f"{(h % 12) or 12}:{m:02d} {'AM' if h < 12 else 'PM'}"
+
+
+def clock(hhmm: str) -> str:
+    """'14:00' -> '2:00 pm' (BetaNYC's style on the pages: lower case, no periods)."""
+    return clock_12h(hhmm).replace("AM", "am").replace("PM", "pm")
 
 
 def context_md(meta: dict) -> str:
@@ -579,11 +600,33 @@ def build_turns(dg: dict, labels: list[dict], t_unedited: Path, t_clean: Path,
     return turns
 
 
-def render_transcript(text: str, turns: list[dict], meta: dict) -> str:
+TRANSCRIPT_FILES = ("transcript.txt", "transcript-clean.txt")
+
+
+def fix_header(head: str, meta: dict, name: str = "") -> str:
+    """meta header_fixes ({old, new, why}, optional only): replace text in a transcript's header lines
+    (never a turn), for example to add the AI disclosure to a header written before the wording was
+    settled. `only` limits a fix to one file (`name`, transcript.txt or transcript-clean.txt), for a line
+    that only one header has. Each fix must match the header exactly once, unless the header already
+    carries its new text (a rebuild from the published transcript)."""
+    for f in meta.get("header_fixes", []):
+        if f.get("only") and f["only"] != name:
+            continue
+        if f["new"] in head:
+            continue
+        if head.count(f["old"]) != 1:
+            die(f"meta header_fixes: {f['old']!r} appears {head.count(f['old'])} times in the transcript header, "
+                "expected once")
+        head = head.replace(f["old"], f["new"])
+    return head
+
+
+def render_transcript(text: str, turns: list[dict], meta: dict, name: str = "") -> str:
     """The published copy of a raw transcript: each turn's prefix is rewritten from its turn (fixed role,
     MIXED_TAG when the meta counts mixed turns), and the header gains MIXED_LEGEND when a turn is mixed.
-    A board meeting's header names this meeting's own naming sources. Spacing is kept; running it on its
-    own output changes nothing."""
+    A board meeting's header names this meeting's own naming sources; meta header_fixes edit the header
+    (`name` is the published file's name, for a fix limited to one file).
+    Spacing is kept; running it on its own output changes nothing."""
     marks = MIXED_FIELD in turn_fields(meta)
     blocks = re.split(r"(\n\s*\n)", text)
     k = 0
@@ -602,6 +645,7 @@ def render_transcript(text: str, turns: list[dict], meta: dict) -> str:
     out = "".join(blocks)
     first = TURN_LINE_ANY.search(out)
     head, rest = (out[:first.start()], out[first.start():]) if first else (out, "")
+    head = fix_header(head, meta, name)
     if not is_council(meta) and meta.get("naming_sources"):
         head = BOARD_NAMES_LINE.sub(lambda _: f"Speaker names assigned by AI assistants from {meta['naming_sources']}; "
                                               "not reviewed by staff.", head, count=1)
@@ -919,6 +963,11 @@ def recording_of(meta: dict) -> str:
     return "the Council's recording" if is_council(meta) else "the recording"
 
 
+def video_word(meta: dict) -> str:
+    """What to check before quoting: the Council's video, or another body's recording."""
+    return "video" if is_council(meta) else "recording"
+
+
 def bills_md(meta: dict) -> str:
     """The "Bills and topics heard" section: Council hearings only (a board meeting has neither)."""
     topic, bill_list = meta.get("oversight_topic"), meta.get("bills", [])
@@ -970,6 +1019,17 @@ def documents_row(documents: list[dict]) -> str:
 
 BOARD_NAMES_NOTE = ("Speaker names were assigned by AI assistants and have not been reviewed by BetaNYC "
                     "staff.")
+COUNCIL_PAGE_NOTE = ("This is a machine transcript, not an official record of the Council. Speaker names were "
+                     "assigned by AI assistants working at BetaNYC's direction; elected officials were checked "
+                     "against Legistar and NYS Open Legislation, and other names were not checked by a person. "
+                     "Check the video before quoting anyone.")
+BOARD_PAGE_NOTE = f"This is a machine transcript, not an official record. {BOARD_NAMES_NOTE} Check the recording before quoting anyone."
+
+
+def page_note(meta: dict) -> str:
+    """The meeting page's warning: a search result or a shared link lands on this page, not on the front
+    page, so it says what the transcript is and who named the speakers."""
+    return COUNCIL_PAGE_NOTE if is_council(meta) else BOARD_PAGE_NOTE
 
 
 def intro_md(meta: dict) -> str:
@@ -979,7 +1039,7 @@ def intro_md(meta: dict) -> str:
         return ("This is a machine transcript with speaker names added by BetaNYC. **It is not an official\n"
                 "record.** Check the video before quoting anyone.")
     return ("This is a machine transcript. **Speaker names were assigned by AI assistants and have not\n"
-            "been reviewed by BetaNYC staff.** **It is not an official record.** Check the video before\n"
+            "been reviewed by BetaNYC staff.** **It is not an official record.** Check the recording before\n"
             "quoting anyone.")
 
 
@@ -1019,7 +1079,7 @@ def hearing_readme(meta: dict, stats: dict, speakers: list[dict], manifest: list
                      "  neither the recording nor the meeting's documents show.")
     return f"""# {meta['body']}: {meta['title']}
 
-**{meta['date']}, {meta['start_time_local']}, {meta['location']}.** {where_md(meta)} Video length {meta['video']['duration_hms']}.
+**{long_date(meta['date'])}**, {clock(meta['start_time_local'])}, {meta['location']}. {where_md(meta)} Video length {meta['video']['duration_hms']}.
 
 {archive_md(meta)}
 {video_source_md(meta)}{board_page_md(meta)}
@@ -1031,7 +1091,7 @@ def hearing_readme(meta: dict, stats: dict, speakers: list[dict], manifest: list
 |---|---|
 | `hearing.json` | {hearing_json_row(meta)} |
 | `transcript/transcript.txt` | Unedited transcript, one turn per paragraph: `[HH:MM:SS] Name: text` |
-| `transcript/transcript-clean.txt` | Clean verbatim: fillers, stutters and false starts removed; punctuation, spelling and number formatting fixed; and words the transcription clearly misheard, including names, corrected. Speaker labels and timestamps are unchanged. |
+| `transcript/transcript-clean.txt` | Clean verbatim, an AI-assisted edit: fillers, stutters and false starts removed; punctuation, spelling and number formatting fixed; and words the transcription clearly misheard, including names, corrected. Speaker labels and timestamps are unchanged. |
 | `transcript/turns.csv`, `turns.json` | One row per speaker turn: `{', '.join(turn_fields(meta))}`{mixed_field_note(meta)} |
 | `transcript/words.json` | Every word with its start and end time in seconds and its `turn_id` (unedited words) |
 | `transcript/captions.vtt` | WebVTT captions, speaker in a `<v>` tag, cues of 7 seconds or less |
@@ -1059,7 +1119,7 @@ Speaker categories (derived from the role, see the repository README for the rul
   transcripts and `low` in `turns.csv`. Some turns contain two voices (for example a question
   and the start of an answer) because the diarization did not split them.
 - {unid_line}
-- Speaker names come from {meta.get('naming_sources') or default_naming_sources(meta)}. Names were assigned by AI agents working from these sources, at BetaNYC's direction. {naming_check(meta)}
+- Speaker names come from {meta.get('naming_sources') or default_naming_sources(meta)}. Names were assigned by AI assistants working from these sources, at BetaNYC's direction. {naming_check(meta)}
 - {meta.get('witness_spelling') or DEFAULT_WITNESS_SPELLING}
 - The clean verbatim copy edit was AI-assisted: fillers, stutters and false starts removed; punctuation, spelling and number formatting fixed; and words the transcription clearly misheard, including names, corrected. Speaker labels and timestamps are unchanged. The build checks that every turn's
   timestamp and speaker label match the unedited transcript, which is kept alongside in every
@@ -1191,8 +1251,7 @@ def lexicon_file_row(slug: str, meta: dict | None = None) -> str:
     """The README's lexicon.txt row, when the hearing has one (with or without panels)."""
     if not (meeting_dir(slug) / "lexicon.txt").is_file():
         return ""
-    what = "hearing" if meta is None or is_council(meta) else "meeting"
-    return f"| `lexicon.txt` | The keyterms sent to Deepgram for this {what}, with their sources |\n"
+    return f"| `lexicon.txt` | The keyterms sent to Deepgram for this {noun(meta)}, with their sources |\n"
 
 
 def panels_readme_section(slug: str) -> str:
@@ -1326,7 +1385,7 @@ def hearing_card(slug: str) -> str:
         ("transcript/words.json", "Word-level timings", "JSON"),
         ("transcript/captions.vtt", "Captions", "WebVTT"),
         ("speakers.csv", "Speakers and talk time", "CSV"),
-        ("hearing.json", "Hearing metadata" if is_council(meta) else "Meeting metadata", "JSON"),
+        ("hearing.json", f"{noun(meta).capitalize()} metadata", "JSON"),
     ]
     if meta.get("legistar"):
         files.append(("legistar/manifest.csv", "Legistar document list", "CSV"))
@@ -1413,15 +1472,16 @@ def hearing_card(slug: str) -> str:
   <p class="crumbs"><a href="{root}index.html">Home</a> › <a href="{esc(root + board_page(meta)[0])}">{esc(body(meta)['short_name'])}</a></p>
   <h1 id="h-{slug}">{esc(meta['title'])}</h1>
   <p class="sub">{esc(meta['body'])}</p>
-  <p class="facts"><strong>{esc(meta['date'])}</strong>, {esc(meta['start_time_local'])} at {esc(meta['location'])}.
+  <p class="facts"><strong>{esc(long_date(meta['date']))}</strong>, {esc(clock(meta['start_time_local']))}, {esc(meta['location'])}.
     Duration {esc(meta['video']['duration_hms'])}. {st['turns']} speaker turns, {st['speakers']} speakers.</p>
   <p class="actions">
     {watch}
     {where}
-    <a href="{esc(repo_blob(meeting_rel(slug) + 'README.md'))}">{'Hearing' if is_council(meta) else 'Meeting'} README</a>
+    <a href="{esc(repo_blob(meeting_rel(slug) + 'README.md'))}">{noun(meta).capitalize()} README</a>
   </p>
   {('<p class="meta">' + esc(archive_note(meta)) + '</p>') if archive_note(meta) and ia else ''}
-  {('<p>' + esc(meta['disclosure']) + '</p>') if meta.get('disclosure') else ''}{'' if is_council(meta) else '<p class="meta">' + esc(BOARD_NAMES_NOTE) + ' Check the video before quoting anyone.</p>'}
+  <p class="meta">{esc(page_note(meta))}</p>
+  {('<p>' + esc(meta['disclosure']) + '</p>') if meta.get('disclosure') else ''}
   <h2 id="downloads">Downloads</h2>
   <ul class="files">
 {file_items}
@@ -1451,23 +1511,29 @@ def more_pages(slug: str) -> str:
     parts = [s for s in (panels_card_section(slug), wordclouds_card_section(slug), qa_card_section(slug)) if s]
     if not parts:
         return ""
-    noun = "hearing" if is_council(read_json(meeting_dir(slug) / "hearing.json")) else "meeting"
-    return f'<h2 id="more">More about this {noun}</h2>\n  ' + "\n  ".join(parts) + f"\n  {to_top()}"
+    what = noun(read_json(meeting_dir(slug) / "hearing.json"))
+    return f'<h2 id="more">More about this {what}</h2>\n  ' + "\n  ".join(parts) + f"\n  {to_top()}"
+
+
+def kind_label(d: dict, sep: str) -> str:
+    """A document's kind for its list item ("Deck" + sep), or "" when its title already ends with it
+    ("December 13, 2024 Recording" is not followed by "Recording")."""
+    kind = d["kind"][:1].upper() + d["kind"][1:]
+    return "" if d["title"].lower().endswith(d["kind"].lower()) else esc(kind) + sep
 
 
 def documents_details(p: str, documents: list[dict]) -> str:
     """The card's list of a board meeting's documents, from documents/manifest.csv, in its order."""
     items, elsewhere = [], set()
     for d in documents:
-        kind = d["kind"][:1].upper() + d["kind"][1:]
         if is_hosted(d):
             ext = Path(d["filename"]).suffix.lstrip(".").upper()
             items.append(f'<li><a href="{esc(p + "documents/" + d["filename"])}" download>{esc(d["title"])}</a> '
-                         f'<span class="meta">{esc(kind)}, {ext}, {human_bytes(int(d["bytes"]))}</span></li>')
+                         f'<span class="meta">{kind_label(d, ", ")}{ext}, {human_bytes(int(d["bytes"]))}</span></li>')
         else:
             elsewhere.add(host(d["source_url"]))
             items.append(f'<li><a href="{esc(d["source_url"])}">{esc(d["title"])}</a> <span class="meta">'
-                         f'{esc(kind)}. On {esc(host(d["source_url"]))} (not copied here: {esc(d["note"])})</span></li>')
+                         f'{kind_label(d, ". ")}On {esc(host(d["source_url"]))} (not copied here: {esc(d["note"])})</span></li>')
     copied = sum(is_hosted(d) for d in documents)
     linked = len(documents) - copied
     where = f"on {next(iter(elsewhere))}" if len(elsewhere) == 1 else "linked at their source"
@@ -1635,10 +1701,10 @@ def root_page(*, file: str, title: str, description: str, body: str, extra_style
 def how_made_html() -> str:
     return f"""<h2 id="how">How this was made</h2>
 <ol class="lede">
-<li>The published video (the Council's, or for a City board meeting the recording the City posted) was converted to audio with ffmpeg.</li>
+<li>The published video (the Council's, or for another body the recording the City posted) was converted to audio with ffmpeg.</li>
 <li>The audio was transcribed by Deepgram's Nova-3 model with speaker diarization, which groups speech by voice but does not know names.</li>
-<li>At Council hearings, names were assigned from self-introductions, the chair calling on people, on-screen labels (the Speaker&#x27;s name banner on 2026-10-05; Zoom name labels on 2026-10-16 and 2026-09-30, read from video frames), the Council&#x27;s captions (and, for 2026-09-30, the Council&#x27;s official transcript), and voice clusters, and cross-checked against the Legistar roster, titles and bill sponsors and NYS Open Legislation member and sponsor records. Names were assigned by AI agents working from these sources, at BetaNYC&#x27;s direction. Elected officials were checked against Legistar and NYS Open Legislation. Other names were not individually verified by a person.</li>
-<li>At City board meetings (the RABRC meetings so far), names were assigned by AI assistants from roll calls, people calling on each other, on-screen name labels and the meeting&#x27;s documents. BetaNYC staff have not reviewed them.</li>
+<li>At Council hearings, names were assigned from self-introductions, the chair calling on people, on-screen labels (the Speaker&#x27;s name banner on 2026-10-05; Zoom name labels on 2026-10-16 and 2026-09-30, read from video frames), the Council&#x27;s captions (and, for 2026-09-30, the Council&#x27;s official transcript), and voice clusters, and cross-checked against the Legistar roster, titles and bill sponsors and NYS Open Legislation member and sponsor records. Names were assigned by AI assistants working from these sources, at BetaNYC&#x27;s direction. Elected officials were checked against Legistar and NYS Open Legislation. Other names were not individually verified by a person.</li>
+<li>At RABRC meetings, names were assigned by AI assistants from roll calls, people calling on each other, on-screen name labels and the meeting&#x27;s documents. BetaNYC staff have not reviewed them.</li>
 <li>A clean verbatim copy was produced with AI assistance: fillers, stutters and false starts removed; punctuation, spelling and number formatting fixed; and words the transcription clearly misheard, including names, corrected. Speaker labels and timestamps are unchanged. The build script checks that every turn's timestamp and speaker label match the unedited copy.</li>
 <li><code>scripts/build_hearing.py</code> wrote the transcripts, CSV and JSON exports, captions and this page; <code>build_panels.py</code>, <code>build_wordclouds.py</code> and <code>build_qa.py</code> wrote the panel, word-cloud and Q&amp;A pages. See <a href="{esc(repo_blob('scripts/README.md'))}">scripts/README.md</a>.</li>
 </ol>"""
@@ -1646,19 +1712,19 @@ def how_made_html() -> str:
 
 KNOWN_LIMITS_HTML = """<h2 id="limits">Known limits</h2>
 <div class="note">
-<p><strong>This is a machine transcript, not an official record of the Council or of any City board.</strong> Words can be wrong, and a speaker name can be wrong.</p>
+<p><strong>This is a machine transcript, not an official record of the Council or of any other City body.</strong> Words can be wrong, and a speaker name can be wrong.</p>
 <ul>
-<li><code>[?]</code> after a name marks a low-confidence speaker label. Some hearings have short turns labeled Unidentified; each hearing&#x27;s README gives the count.</li>
-<li>Unless a hearing&#x27;s README says otherwise, witness names are spelled as the transcription heard them and have not been checked against a witness list or written testimony. Some are likely misspelled; corrections are welcome as GitHub issues.</li>
+<li><code>[?]</code> after a name marks a low-confidence speaker label. Some hearings and meetings have short turns labeled Unidentified; each one&#x27;s README gives the count.</li>
+<li>Unless a hearing&#x27;s or meeting&#x27;s README says otherwise, witness names are spelled as the transcription heard them and have not been checked against a witness list or written testimony. Some are likely misspelled; corrections are welcome as GitHub issues.</li>
 <li>Talk time is approximate because some turns contain two voices, credited to the person named on the turn. Where a hearing records them, <code>turns.csv</code> marks them in a <code>mixed</code> column and the transcripts print <code>[more than one voice]</code> after the name. Check the video before quoting such a turn. Talk time runs from a turn&#x27;s start to its end, so it includes short pauses inside a turn.</li>
 <li>Check the video at the timestamp before quoting anyone.</li>
 <li>Timestamps count from the start of the recording, not the clock time of the hearing or meeting.</li>
-<li><strong>City board meetings</strong> (the <a href="rabrc/index.html">RABRC meetings</a>): the recordings are video calls and in-person meetings that the NYC Mayor&#x27;s Office of Operations posted. Speaker names were assigned by AI assistants and have not been reviewed by BetaNYC staff. The City has posted no official transcript of these meetings, so there is none to check ours against. <a href="rabrc/index.html#limits">More on these meetings&#x27; limits</a>.</li>
+<li><strong><a href="rabrc/index.html">RABRC meetings</a></strong>: the recordings are video calls and in-person meetings that the NYC Mayor&#x27;s Office of Operations posted. Speaker names were assigned by AI assistants and have not been reviewed by BetaNYC staff. The City has posted no official transcript of these meetings, so there is none to check ours against. <a href="rabrc/index.html#limits">More on these meetings&#x27; limits</a>.</li>
 </ul>
 </div>"""
 
 LICENSE_HTML = f"""<h2 id="license">License and citation</h2>
-<p class="lede">BetaNYC's work here (transcripts, speaker labels, exports, and this page's text) is licensed <a href="LICENSE-DATA">CC BY 4.0</a>. The code is <a href="LICENSE">MIT</a>. {PUBLIC_RECORDS} To cite, see <a href="CITATION.cff">CITATION.cff</a>, or: BetaNYC (2026). <em>NYC Council hearing transcripts</em>. https://github.com/BetaNYC/hearings-transcripts</p>"""
+<p class="lede">BetaNYC's work here (transcripts, speaker labels, exports, and this page's text) is licensed <a href="LICENSE-DATA">CC BY 4.0</a>. The code is <a href="LICENSE">MIT</a>. {PUBLIC_RECORDS} To cite, see <a href="CITATION.cff">CITATION.cff</a>, or: {SHORT_CITATION}</p>"""
 
 # BetaNYC's public tools (each checked PUBLIC with `gh repo view` on 2026-12-09).
 TOOLS = [
@@ -1720,11 +1786,11 @@ def dictionary_sources() -> str:
 
 def build_about() -> None:
     steps = "".join(f'<li><p class="stage">{esc(t)}</p><p class="what">{d}</p></li>' for t, d in (
-        ("Video and records", "For a Council hearing, the Council's video and captions, and the Legistar documents that were before the Council (<code>fetch_media.py</code>, <code>fetch_legistar.py</code>). For a City board meeting, the recording and documents the City posted on the meeting's page."),
+        ("Video and records", "For a Council hearing, the Council's video and captions, and the Legistar documents that were before the Council (<code>fetch_media.py</code>, <code>fetch_legistar.py</code>). For another body, the recording and documents the City posted on the meeting's page."),
         ("Audio", "The video is converted to audio with ffmpeg."),
-        ("Names to listen for", "A short list of this hearing's people, organizations and terms for the transcription tool to listen for, taken from the hearing's own documents and captions. The NYC civic dictionary supplies the City's spellings (see below)."),
+        ("Names to listen for", "A short list of the people, organizations and terms at each hearing or meeting, for the transcription tool to listen for, taken from its own documents and captions. The NYC civic dictionary supplies the City's spellings (see below)."),
         ("Transcription", "Deepgram's Nova-3 model turns speech into text, with speaker diarization: it groups speech by voice but does not know names."),
-        ("Speaker names", "AI tools, working at BetaNYC's direction, name each speaker from introductions, the chair calling on people, on-screen labels and the Council's captions, checked against Legistar and NYS Open Legislation. At a board meeting they work from roll calls, on-screen labels and the meeting's documents, and BetaNYC staff have not reviewed those names."),
+        ("Speaker names", "AI assistants, working at BetaNYC's direction, name each speaker from introductions, the chair calling on people, on-screen labels and the Council's captions, checked against Legistar and NYS Open Legislation. At RABRC meetings they work from roll calls, on-screen labels and the meeting's documents, and BetaNYC staff have not reviewed those names."),
         ("Clean verbatim copy", "An AI-assisted copy edit removes fillers and false starts and fixes misheard words. The build checks that every timestamp and speaker label still matches the unedited copy."),
         ("Exports and pages", "The build scripts write the transcripts, CSV and JSON exports, captions, the panel-by-panel pages, the word clouds and the &ldquo;What the City said&rdquo; Q&amp;A pages."),
         ("This website", "Everything is published here and on GitHub, free to read, download and reuse."),
@@ -1735,7 +1801,7 @@ def build_about() -> None:
         return f'<a href="{DICT}{name}"><code>{name}</code></a>'
 
     body = f"""<h1>About these transcripts</h1>
-<p class="lede">BetaNYC turns the videos of New York City Council hearings and City board meetings into open, speaker-labeled transcripts and data. This page explains how, what the transcripts can and cannot be trusted for, and the other public tools BetaNYC makes.</p>
+<p class="lede">BetaNYC turns the videos of public hearings and meetings of New York City bodies into open, speaker-labeled transcripts and data. This page explains how, what the transcripts can and cannot be trusted for, and the other public tools BetaNYC makes.</p>
 
 <h2 id="workflow">From a hearing or meeting to this website</h2>
 <ol id="flow-steps" class="flow">{steps}</ol>
@@ -1749,17 +1815,17 @@ def build_about() -> None:
 {to_top()}
 
 <h2 id="corrections">Report a correction</h2>
-<p class="lede">See a wrong word, a wrong name or a missing document? Tell us in either of two ways. Say which hearing, the time in the video, and what is wrong.</p>
+<p class="lede">See a wrong word, a wrong name or a missing document? Tell us in either of two ways. Say which hearing or meeting, the time in the video, and what is wrong.</p>
 <ul class="lede links">
 <li><strong>Email, no account needed.</strong> <a href="{esc(email_url(ABOUT_PAGE, None))}">Email {CORRECTIONS_EMAIL}</a>. You don&#x27;t need an account.</li>
 <li><strong>GitHub, if you have an account.</strong> <a href="{esc(ISSUES_NEW + '?template=' + TEMPLATE)}">Open a correction issue on GitHub</a>. This needs a GitHub account.</li>
 </ul>
-<p class="lede">Every page also has both links at the bottom, with the page and hearing filled in. BetaNYC staff check each report against the recording and the official records. Fixes are listed on <a href="{WHATS_CHANGED_PAGE}">What&rsquo;s changed</a>.</p>
+<p class="lede">Every page also has both links at the bottom, with the page and, on a hearing or meeting page, its name filled in. BetaNYC staff check each report against the recording and the posted records. Fixes are listed on <a href="{WHATS_CHANGED_PAGE}">What&rsquo;s changed</a>.</p>
 {to_top()}
 
 <h2 id="dictionary">The transcription dictionary</h2>
 <p class="lede">The NYC civic dictionary is a list of {dictionary_count():,} New York City civic names spelled the way the City spells them: agencies and their acronyms, job titles, Council Members, committees, State legislators, community boards and neighborhoods. Every term comes from a named public source: {dictionary_sources()}.</p>
-<p class="lede">We use it to pick the names a transcription tool should listen for at each hearing, and to check spellings. It is a list to pick from, never a list to send whole: a tool given a name that is not in the room can put it in someone&#x27;s mouth. So only the names of the people and organizations at a hearing go into that hearing&#x27;s list.</p>
+<p class="lede">We use it to pick the names a transcription tool should listen for at each hearing or meeting, and to check spellings. It is a list to pick from, never a list to send whole: a tool given a name that is not in the room can put it in someone&#x27;s mouth. So only the names of the people and organizations at a hearing go into that hearing&#x27;s list.</p>
 <ul class="lede links">
 <li><a href="{esc(repo_blob(DICT + 'README.md'))}">README</a>: what each file holds, the sources, and how to refresh it.</li>
 <li>{dfile('terms.csv')}: one row per term, with its kind, what an acronym stands for, and its sources.</li>
@@ -1779,7 +1845,7 @@ def build_about() -> None:
 {LICENSE_HTML}
 {to_top()}"""
     page = root_page(file=ABOUT_PAGE, title=f"About · {SITE_NAME} · BetaNYC",
-                     description="How BetaNYC makes its transcripts of NYC Council hearings and City board meetings, "
+                     description="How BetaNYC makes its transcripts of hearings and meetings of New York City bodies, "
                                  "their known limits, the civic dictionary behind them, and related tools.",
                      body=body)
     write_text(REPO / ABOUT_PAGE, page)
@@ -1805,7 +1871,7 @@ def build_whats_changed_shell() -> None:
         die(f"{path.name} has no whats-changed markers")
     fragment = text[text.index(CHANGES_START):text.index(CHANGES_END) + len(CHANGES_END)]
     page = root_page(file=WHATS_CHANGED_PAGE, title=f"What's changed · {SITE_NAME} · BetaNYC",
-                     description="Every change to BetaNYC's transcripts of NYC Council hearings and City board meetings "
+                     description="Every change to BetaNYC's transcripts of hearings and meetings of New York City bodies "
                                  "that a reader would notice, newest first.",
                      body=fragment + "\n" + to_top(), head_note=WC_NOTE)
     write_text(path, page)
@@ -1833,9 +1899,9 @@ def build_meeting_page(slug: str) -> None:
     meta = read_json(hdir / "hearing.json")
     rel = meeting_rel(slug)
     page = site_page(file=rel + "index.html",
-                     title=f"{esc(meta['title'])} · {esc(meta['date'])} · {esc(body(meta)['short_name'])} · BetaNYC",
-                     description=f"Transcript, speaker data and documents for the {esc(meta['date'])} "
-                                 f"{esc(meta['body'])} {'hearing' if is_council(meta) else 'meeting'}: {esc(meta['title'])}.",
+                     title=f"{esc(meta['title'])} · {esc(long_date(meta['date']))} · {esc(body(meta)['short_name'])} · BetaNYC",
+                     description=f"Transcript, speaker data and documents for the {esc(long_date(meta['date']))} "
+                                 f"{esc(meta['body'])} {noun(meta)}: {esc(meta['title'])}.",
                      body=hearing_card(slug), extra_style=MEETING_CSS, hearing=meta)
     write_text(hdir / "index.html", page)
 
@@ -1851,17 +1917,17 @@ def build_index() -> None:
         by_body[body(read_json(meeting_dir(s) / "hearing.json"))["slug"]].append(s)
     sections = "\n".join(body_section(b, by_body[b["slug"]]) for b in bodies.load(REPO))
     page_body = f"""<h1>{SITE_NAME}</h1>
-<p class="lede">Searchable transcripts, speaker data, captions and documents for New York City Council hearings and City board meetings, free to download and reuse. Each one has a plain-text transcript, a table of every speaker turn with timestamps, word-level timings, captions, a speaker list, and any documents: for a Council hearing, the Legistar documents that were before the Council; for a board meeting, what the City posted with the recording. Use them to read, quote (after checking the video), search, or chart who said what.</p>
+<p class="lede">Searchable transcripts, speaker data, captions and documents for public hearings and meetings of New York City bodies, free to download and reuse. Each body has its own section below. Each hearing or meeting has a plain-text transcript, a table of every speaker turn with timestamps, word-level timings, captions, a speaker list, and the documents that were before the body or posted with the recording. Use them to read, quote (after checking the video), search, or chart who said what.</p>
 <p class="lede">Published by <a href="https://beta.nyc/">BetaNYC</a>. Source code and full history: <a href="https://github.com/BetaNYC/hearings-transcripts">github.com/BetaNYC/hearings-transcripts</a>.</p>
-<p class="lede">These are machine transcripts, not an official record of the Council or of any City board. See <a href="about.html#how">how they were made</a> and their <a href="about.html#limits">known limits</a>.</p>
+<p class="lede">These are machine transcripts, not an official record of the Council or of any other City body. AI assistants assigned the speaker names and made the clean edit. See <a href="about.html#how">how they were made</a> and their <a href="about.html#limits">known limits</a>.</p>
 
 {sections}
 
 {LICENSE_HTML}
 {to_top()}"""
     page = root_page(file="index.html", title=f"{SITE_NAME} · BetaNYC",
-                     description="Open transcripts, speaker data and documents for NYC Council hearings and City board "
-                                 "meetings, from BetaNYC.",
+                     description="Open transcripts, speaker data and documents for public hearings and meetings of New York "
+                                 "City bodies, from BetaNYC.",
                      body=page_body, extra_style=FRONT_CSS, head_extra=old_anchor_script(slugs) + "\n")
     write_text(REPO / "index.html", page)
     log("index_written", hearings=len(slugs))
@@ -1912,8 +1978,8 @@ def build_hearing(a: argparse.Namespace) -> None:
     dg = read_json(Path(a.deepgram))
     labels = read_json(Path(a.labels))
     turns = build_turns(dg, labels, Path(a.transcript), Path(a.transcript_clean), role_fixes(meta))
-    t_unedited = render_transcript(Path(a.transcript).read_text(encoding="utf-8"), turns, meta)
-    t_clean = render_transcript(Path(a.transcript_clean).read_text(encoding="utf-8"), turns, meta)
+    t_unedited = render_transcript(Path(a.transcript).read_text(encoding="utf-8"), turns, meta, TRANSCRIPT_FILES[0])
+    t_clean = render_transcript(Path(a.transcript_clean).read_text(encoding="utf-8"), turns, meta, TRANSCRIPT_FILES[1])
     panels = read_json(Path(a.panels)) if a.panels else None
     if panels is not None:
         check_panels(panels, len(turns))

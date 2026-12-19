@@ -200,7 +200,7 @@ def build(cfg_path: Path) -> Path:
 <h2 id="how-h">How this page was made</h2>
 <p>The exchanges are copied from BetaNYC's machine transcript of the Council's video, in its clean edition: an AI-assisted edit that removes filler words, stutters and false starts and corrects words the transcription clearly misheard. They are not the Council's official transcript.</p>
 <p>Speaker names come from the transcript's speaker labels. Sometimes one labeled turn holds words from more than one speaker, including a Council Member's question inside an official's answer. Those turns carry a note. Check the video before quoting anyone.</p>
-<p>The question headlines, titles, bill-position summary and follow-up list were written by BetaNYC from the transcript.</p>
+<p>The question headlines, titles, bill-position summary and follow-up list were written for BetaNYC with AI assistants, from the transcript.</p>
 {draft_how}{to_top()}
 </section>
 </main>

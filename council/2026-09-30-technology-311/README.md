@@ -1,6 +1,6 @@
 # NYC Council Committee on Technology: Oversight - New York City’s 311 System
 
-**2026-09-30, 13:00, 250 Broadway, 8th Floor, Hearing Room 3, New York, NY.** Legistar event
+**September 30, 2026**, 1:00 pm, 250 Broadway, 8th Floor, Hearing Room 3, New York, NY. Legistar event
 [22733](https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22733&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3). Video length 01:34:30.
 
 - Watch: the Internet Archive copy has not been uploaded yet.
@@ -15,7 +15,7 @@ record.** Check the video before quoting anyone.
 |---|---|
 | `hearing.json` | Machine-readable metadata: body, date, Legistar ids, video links, bills heard, counts |
 | `transcript/transcript.txt` | Unedited transcript, one turn per paragraph: `[HH:MM:SS] Name: text` |
-| `transcript/transcript-clean.txt` | Clean verbatim: fillers, stutters and false starts removed; punctuation, spelling and number formatting fixed; and words the transcription clearly misheard, including names, corrected. Speaker labels and timestamps are unchanged. |
+| `transcript/transcript-clean.txt` | Clean verbatim, an AI-assisted edit: fillers, stutters and false starts removed; punctuation, spelling and number formatting fixed; and words the transcription clearly misheard, including names, corrected. Speaker labels and timestamps are unchanged. |
 | `transcript/turns.csv`, `turns.json` | One row per speaker turn: `turn_id, start_sec, end_sec, start_hms, end_hms, speaker_name, speaker_role, confidence, deepgram_cluster, text_clean, text_unedited, mixed`. `mixed` is `true` when the speaker labels record more than one voice in the turn; the turn is credited to the person named on it |
 | `transcript/words.json` | Every word with its start and end time in seconds and its `turn_id` (unedited words) |
 | `transcript/captions.vtt` | WebVTT captions, speaker in a `<v>` tag, cues of 7 seconds or less |
@@ -93,7 +93,7 @@ with the administration's answers from the transcript. Built by
   transcripts and `low` in `turns.csv`. Some turns contain two voices (for example a question
   and the start of an answer) because the diarization did not split them.
 - No turn is labeled Unidentified.
-- Speaker names come from self-introductions, the chair calling on people, a Zoom name label read from a video frame, the Council's own captions and official transcript, and voice clusters. Names were assigned by AI agents working from these sources, at BetaNYC's direction. Elected officials were checked against Legistar and NYS Open Legislation. Other names were not individually verified by a person.
+- Speaker names come from self-introductions, the chair calling on people, a Zoom name label read from a video frame, the Council's own captions and official transcript, and voice clusters. Names were assigned by AI assistants working from these sources, at BetaNYC's direction. Elected officials were checked against Legistar and NYS Open Legislation. Other names were not individually verified by a person.
 - Joe Morrisroe's name and title (Deputy Commissioner, NYC 311) follow OTI's written testimony in Legistar. "Chowdhury Hasan Mahmud" follows his own written briefing sheet, posted with the hearing testimony in Legistar, and his Zoom name label (video frame at 01:28:30); the Council's official transcript has "Chaudhury Hassan Mahmood" and the captions "CHAUDHARY HASSAN MAHMOOD". The Council's official transcript (Legistar attachment, posted 2026-11-02) was used as a second source for names and disputed words; corrections are welcome as GitHub issues.
 - The clean verbatim copy edit was AI-assisted: fillers, stutters and false starts removed; punctuation, spelling and number formatting fixed; and words the transcription clearly misheard, including names, corrected. Speaker labels and timestamps are unchanged. The build checks that every turn's
   timestamp and speaker label match the unedited transcript, which is kept alongside in every

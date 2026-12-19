@@ -28,6 +28,8 @@ import json
 import re
 from pathlib import Path
 
+from feedback import SITE_NAME
+
 REAL_REPO = Path(__file__).resolve().parent.parent
 REGISTRY = "bodies.json"
 MOVED = "moved.json"
@@ -216,7 +218,7 @@ def forward_html(page_rel: str, target_rel: str) -> str:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Moved</title>
+<title>Moved · {e(SITE_NAME)} · BetaNYC</title>
 <link rel="canonical" href="{e(SITE + target_rel)}">
 <meta http-equiv="refresh" content="0; url={e(href)}">
 <script>location.replace({json.dumps(href)} + location.hash);</script>
@@ -251,7 +253,7 @@ NOT_FOUND = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Page not found</title>
+<title>Page not found · {site_name} · BetaNYC</title>
 <style>body {{ font-family:Poppins, sans-serif; color:#414141; max-width:750px; margin:40px auto; padding:0 20px; line-height:1.6; }} a {{ color:#2359a8; }}</style>
 <script>
 // Folders that moved (moved.json): send an old link, a file inside a moved folder included, to its new address.
@@ -280,7 +282,7 @@ const MOVED = {moved};
 
 
 def not_found_html(repo: Path) -> str:
-    return NOT_FOUND.format(moved=json.dumps(moved(repo), ensure_ascii=False, sort_keys=True), site=html.escape(SITE))
+    return NOT_FOUND.format(moved=json.dumps(moved(repo), ensure_ascii=False, sort_keys=True), site=html.escape(SITE), site_name=html.escape(SITE_NAME))
 
 
 def write_forwards(repo: Path, folder_page, write) -> int:

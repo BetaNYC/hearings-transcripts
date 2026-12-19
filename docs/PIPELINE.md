@@ -1,6 +1,8 @@
-# New-hearing checklist
+# New-hearing and new-meeting checklist
 
-Every stage from a Legistar event id to a published hearing folder. Commands and file formats
+Every stage from a Legistar event id, or the page where the City posted a meeting, to a published
+folder. Legistar steps apply to Council hearings only; a board meeting's documents are copied by hand
+into `documents/` with a `manifest.csv` (see the README, "How to add a body"). Commands and file formats
 for the scripted stages are in [`scripts/README.md`](../scripts/README.md). Stages marked
 **manual** have no script; they are done by a person working with AI assistants.
 
@@ -251,6 +253,29 @@ Checklist:
 - [ ] Code review and credibility review both say ship.
 - [ ] Every page looked at in a browser.
 - [ ] `python3 -m unittest discover -s scripts -v` passes.
+
+## Rebuilding every meeting after a change to the builders
+
+A change to `scripts/build_hearing.py` that alters a README, a transcript header or `hearing.json`
+needs every meeting rebuilt from its raw folder (`--index-only` rewrites only the pages). On a
+BetaNYC machine that has the raw folders, for each meeting in `bodies.json`:
+
+```sh
+for SLUG in $(python3 -c 'import sys; sys.path.insert(0, "scripts"); import bodies; from pathlib import Path; print("\n".join(s for _, s, _ in bodies.meetings(Path("."))))'); do
+  D=~/Movies/BetaNYC/council-hearings/$SLUG
+  python3 scripts/build_hearing.py --meta "scripts/meta/$SLUG.json" --deepgram "$D/deepgram-intermediate.json" \
+    --labels "$D/speaker-labels.json" --transcript "$(ls "$D"/*-transcript.txt | head -1)" \
+    --transcript-clean "$(ls "$D"/*-transcript-clean.txt | head -1)"
+done
+python3 scripts/build_panels.py && python3 scripts/build_wordclouds.py
+for c in scripts/meta/*-city-qa.json; do python3 scripts/build_qa.py --config "$c"; done
+python3 scripts/whats_changed.py render WHATS-CHANGED.md --format fragment --into whats-changed.html --repo-url https://github.com/BetaNYC/hearings-transcripts
+python3 scripts/build_hearing.py --index-only
+```
+
+Without `--legistar-*`, `--panels` or `--audio-opus`, the published `legistar/`, `panels.json` and
+audio are kept. Run it twice: the second run must leave `git status` unchanged. The 2026-10-05 raw
+files have a different name prefix, which the `ls` patterns allow for.
 
 ## 9. Publish (manual)
 

@@ -1,6 +1,6 @@
 # NYC Council Committee on Technology: Preliminary Budget Hearing - Technology
 
-**2026-03-18, 11:30, 250 Broadway, 8th Floor, Hearing Room 2, New York, NY.** Legistar event
+**March 18, 2026**, 11:30 am, 250 Broadway, 8th Floor, Hearing Room 2, New York, NY. Legistar event
 [22268](https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22268&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3). Video length 01:54:16.
 
 - Watch: [Internet Archive](https://archive.org/details/nyc-council-technology-preliminary-budget-2026-03-18)
@@ -17,7 +17,7 @@ BetaNYC, which built these pages, submitted written testimony for this hearing (
 |---|---|
 | `hearing.json` | Machine-readable metadata: body, date, Legistar ids, video links, bills heard, counts |
 | `transcript/transcript.txt` | Unedited transcript, one turn per paragraph: `[HH:MM:SS] Name: text` |
-| `transcript/transcript-clean.txt` | Clean verbatim: fillers, stutters and false starts removed; punctuation, spelling and number formatting fixed; and words the transcription clearly misheard, including names, corrected. Speaker labels and timestamps are unchanged. |
+| `transcript/transcript-clean.txt` | Clean verbatim, an AI-assisted edit: fillers, stutters and false starts removed; punctuation, spelling and number formatting fixed; and words the transcription clearly misheard, including names, corrected. Speaker labels and timestamps are unchanged. |
 | `transcript/turns.csv`, `turns.json` | One row per speaker turn: `turn_id, start_sec, end_sec, start_hms, end_hms, speaker_name, speaker_role, confidence, deepgram_cluster, text_clean, text_unedited, mixed`. `mixed` is `true` when the speaker labels record more than one voice in the turn; the turn is credited to the person named on it |
 | `transcript/words.json` | Every word with its start and end time in seconds and its `turn_id` (unedited words) |
 | `transcript/captions.vtt` | WebVTT captions, speaker in a `<v>` tag, cues of 7 seconds or less |
@@ -90,7 +90,7 @@ with the administration's answers from the transcript. Built by
   and the start of an answer) because the diarization did not split them.
 - 1 turns are labeled Unidentified: short interjections, audience
   remarks, off-mic presiding remarks, and a few witnesses whose names were not audible.
-- Speaker names come from self-introductions, the chair calling on people, the Council's own captions, the Council's official transcript and its list of appearances, and voice clusters. Names were assigned by AI agents working from these sources, at BetaNYC's direction. Elected officials were checked against Legistar and NYS Open Legislation. Other names were not individually verified by a person.
+- Speaker names come from self-introductions, the chair calling on people, the Council's own captions, the Council's official transcript and its list of appearances, and voice clusters. Names were assigned by AI assistants working from these sources, at BetaNYC's direction. Elected officials were checked against Legistar and NYS Open Legislation. Other names were not individually verified by a person.
 - OTI witnesses' names follow the list of appearances in the Council's official transcript (Legistar attachment "Hearing Transcript"), except "Lisa Gelobter": that list prints "Geloter", while the same transcript's text and the September 9 hearing's list spell it Gelobter. The official transcript was used as a second source for names and disputed words; corrections are welcome as GitHub issues.
 - The clean verbatim copy edit was AI-assisted: fillers, stutters and false starts removed; punctuation, spelling and number formatting fixed; and words the transcription clearly misheard, including names, corrected. Speaker labels and timestamps are unchanged. The build checks that every turn's
   timestamp and speaker label match the unedited transcript, which is kept alongside in every

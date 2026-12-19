@@ -110,9 +110,10 @@ class BoardDocumentsBuild(SiteCase):
     def test_card_lists_documents_from_the_manifest(self):
         card = bh.hearing_card(SLUG)
         self.assertIn("<summary>Documents (1 file, 1 more on www.nyc.gov)</summary>", card)
+        # A title that already ends with its kind is not followed by the kind again (issue #64, nit 26).
         self.assertIn(f'<a href="documents/test-meeting-deck.pdf" download>Test Meeting Deck</a> '
-                      f'<span class="meta">Deck, PDF, {len(PDF)} B</span>', card)
-        self.assertIn(f'<a href="{RECORDING}">Test Recording</a> <span class="meta">Recording. On www.nyc.gov '
+                      f'<span class="meta">PDF, {len(PDF)} B</span>', card)
+        self.assertIn(f'<a href="{RECORDING}">Test Recording</a> <span class="meta">On www.nyc.gov '
                       "(not copied here: a video, kept at its source)</span>", card)
         self.assertIn(f'<a href="documents/manifest.csv" download>Document list</a>', card)
         self.assertNotIn("Legistar", card)

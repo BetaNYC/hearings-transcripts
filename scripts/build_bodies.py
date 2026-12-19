@@ -44,9 +44,7 @@ ROOT = "../"  # a body's page is <body>/index.html
 esc = bh.esc
 
 
-def clock(hhmm: str) -> str:
-    """'14:00' -> '2:00 pm' (BetaNYC's style: lower case, no periods)."""
-    return bh.clock_12h(hhmm).replace("AM", "am").replace("PM", "pm")
+clock = bh.clock  # '14:00' -> '2:00 pm'
 
 
 def from_page(body: dict, rel: str) -> str:
@@ -127,12 +125,11 @@ def other_meetings(body: dict, config: dict, docs: list[dict]) -> list[dict]:
 
 # ---- the page -----------------------------------------------------------------------------------
 def doc_item(href: str, d: dict) -> str:
-    kind = d["kind"][:1].upper() + d["kind"][1:]
     if bh.is_hosted(d):
         ext = Path(d["filename"]).suffix.lstrip(".").upper()  # as the meeting pages do
-        return (f'<li><a href="{esc(href)}" download>{esc(d["title"])}</a> <span class="meta">{esc(kind)}, {esc(ext)}, '
+        return (f'<li><a href="{esc(href)}" download>{esc(d["title"])}</a> <span class="meta">{bh.kind_label(d, ", ")}{esc(ext)}, '
                 f'{bh.human_bytes(int(d["bytes"]))}. <a href="{esc(d["source_url"])}">The City&rsquo;s copy</a></span></li>')
-    return (f'<li><a href="{esc(d["source_url"])}">{esc(d["title"])}</a> <span class="meta">{esc(kind)}. On '
+    return (f'<li><a href="{esc(d["source_url"])}">{esc(d["title"])}</a> <span class="meta">{bh.kind_label(d, ". ")}On '
             f'{esc(bh.host(d["source_url"]))} (not copied here: {esc(d["note"])})</span></li>')
 
 
@@ -238,7 +235,7 @@ def build_page(body: dict) -> str:
 {lede}
 {intro}
 
-<h2 id="meetings">Every {noun}, newest first</h2>
+<h2 id="meetings">Every {noun} on this site, newest first</h2>
 {note}
 {search}
 <div id="meeting-list">
