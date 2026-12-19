@@ -128,13 +128,17 @@ class Disclosure(unittest.TestCase):
             self.assertNotIn("Speaker names: assigned from", head)
 
     def test_oct_5_and_16_unedited_headers_name_the_ai(self):
-        """The same fix (coordinator, 2026-12-18). Their clean headers have no speaker-names line."""
+        """The same fix (coordinator, 2026-12-18). Their clean headers have no speaker-names line; they say
+        the clean edit and the names are AI's instead."""
         for slug in ("2026-10-05-committee-of-the-whole-ai", "2026-10-16-technology-ai"):
             t = REPO / "council" / slug / "transcript"
             head = (t / "transcript.txt").read_text(encoding="utf-8")[:1200]
             self.assertIn("Speaker names: AI drafts from self-introductions, chair call-outs", head, slug)
             self.assertNotIn("Speaker names: assigned from", head, slug)
-            self.assertNotIn("Speaker names:", (t / "transcript-clean.txt").read_text(encoding="utf-8")[:1200], slug)
+            clean = (t / "transcript-clean.txt").read_text(encoding="utf-8")[:1200]
+            self.assertNotIn("Speaker names:", clean, slug)
+            self.assertIn("Machine transcript (Deepgram Nova-3), then copy-edited by AI assistants:", clean, slug)
+            self.assertIn("turns, timestamps and speaker names (AI drafts) identical to the unedited transcript", clean, slug)
 
     def test_copyright_lines(self):
         for f in ("LICENSE", "LICENSE-DATA"):

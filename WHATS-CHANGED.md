@@ -13,6 +13,12 @@ These are machine transcripts, not an official record of the Council or of any o
 - **What changed:** A new list, `docs/SCAN-QUEUE.md` with `docs/SCAN-QUEUE.csv`, names every hosted PDF and the pages in it that have no text to search: 18 of the 141 files, 95 different pages. Among them are two RABRC waiver determinations, Reinvent Albany's 2018 testimony, scanned testimony in two Council hearing packets and four infographic exhibits. It gives the order to scan them in. Handwritten appearance cards come last, because they carry personal details. No file has been scanned yet. A check now fails when a new PDF is not on the list.
 - **More detail:** [The list](https://github.com/BetaNYC/hearings-transcripts/blob/main/docs/SCAN-QUEUE.md) · [Issue](https://github.com/BetaNYC/hearings-transcripts/issues/65)
 
+## 2026-12-18: The AI disclosure in the October 5 and October 16 hearings' clean transcripts
+
+- **Tags:** Data
+- **What changed:** The first lines of the clean transcripts (`transcript-clean.txt`) of the October 5 and October 16, 2026 hearings now say the machine transcript was "copy-edited by AI assistants", and that the speaker names are AI drafts. Before, they did not mention AI. No turn's words or speaker names changed. Each hearing's `hearing.json` records the change under `header_fixes`.
+- **More detail:** [October 5](https://betanyc.github.io/hearings-transcripts/council/2026-10-05-committee-of-the-whole-ai/) · [October 16](https://betanyc.github.io/hearings-transcripts/council/2026-10-16-technology-ai/) · [Issue](https://github.com/BetaNYC/hearings-transcripts/issues/64)
+
 ## 2026-12-18: The AI disclosure in the October 5 and October 16 hearings' transcripts
 
 - **Tags:** Data
