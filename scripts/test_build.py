@@ -443,7 +443,7 @@ class AboutAndMenuTests(unittest.TestCase):
         p = parse_menu(REPO / "about.html")
         self.assertIn("dictionary", p.ids)
         self.assertIn("corrections", p.ids)
-        for h in ("From a hearing to this website", "How this was made", "Known limits", "Report a correction",
+        for h in ("From a hearing or meeting to this website", "How this was made", "Known limits", "Report a correction",
                   "The transcription dictionary", "Related tools from BetaNYC", "License and citation"):
             self.assertIn(h, p.h2)
         text = (REPO / "about.html").read_text(encoding="utf-8")
@@ -452,12 +452,12 @@ class AboutAndMenuTests(unittest.TestCase):
         flow = text.split('<ol id="flow-steps" class="flow">', 1)[1].split("</ol>", 1)[0]
         steps = re.findall(r'<li><p class="stage">([^<]+)</p><p class="what">', flow)
         self.assertEqual(len(steps), 8)
-        self.assertEqual(steps[0], "Council video and records")
+        self.assertEqual(steps[0], "Video and records")
         self.assertEqual(steps[-1], "This website")
         self.assertIn('content:"\\2193" / ""', text)  # the arrows are decorative
         # Corrections: email with no account, and GitHub for those with one.
         sec = text.split('<h2 id="corrections">', 1)[1].split("<h2", 1)[0]
-        self.assertIn('href="mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20transcripts', sec)
+        self.assertIn('href="mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20and%20meeting%20transcripts', sec)
         self.assertIn("Email lab@beta.nyc</a>. You don&#x27;t need an account.", sec)
         self.assertIn('href="https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml"', sec)
         self.assertIn("This needs a GitHub account.", sec)
@@ -525,7 +525,41 @@ class AboutAndMenuTests(unittest.TestCase):
         self.assertTrue(p.find("p", id="site-q-status", role="status", **{"aria-live": "polite"}))
         text = (REPO / "index.html").read_text(encoding="utf-8")
         self.assertLess(text.index('id="site-q"'), text.index('id="toc-h"'), "search box is above the list")
-        self.assertIn("URLSearchParams(location.search).get('q')", text)
+        self.assertIn("URLSearchParams(location.search),v=p.get('q'),b=p.get('body')", text)
+
+    def test_body_filter_on_index(self):
+        """Issue #49: a Body filter (All / NYC Council / RABRC) beside the search box, driven by
+        body_kind(); every row and card carries its body; the Body column replaces Committee."""
+        p = parse_menu(REPO / "index.html")
+        text = (REPO / "index.html").read_text(encoding="utf-8")
+        fs = p.find("fieldset", id="site-body")
+        self.assertEqual(len(fs), 1)
+        self.assertIn("hidden", fs[0])  # shown by the script; without it every row shows
+        radios = [a for a in p.find("input") if a.get("name") == "body"]
+        slugs = bh.hearing_slugs()
+        kinds = [bh.body_kind(json.loads((REPO / "hearings" / s / "hearing.json").read_text(encoding="utf-8")))
+                 for s in slugs]
+        self.assertEqual([r["value"] for r in radios], ["", "Council", "RABRC"])
+        self.assertIn("checked", radios[0])
+        form = text.split('<form class="search"', 1)[1].split("</form>", 1)[0]
+        for label in (f"All ({len(kinds)})", f"NYC Council ({kinds.count('Council')})", f"RABRC ({kinds.count('RABRC')})"):
+            self.assertIn(label, form)
+        self.assertIn('<legend>Body</legend>', form)
+        # Every row and every card names its body, the same one.
+        rows = re.findall(r'<tr data-body="([^"]+)"><td class="nowrap">[^<]+</td><td>(.*?)</td>\s*<th scope="row"><a href="#h-([^"]+)"', text)
+        self.assertEqual([s for _, _, s in rows], slugs)
+        for (kind, cell, slug), want in zip(rows, kinds, strict=True):
+            self.assertEqual(kind, want, slug)
+            self.assertIn(f'aria-labelledby="h-{slug}" data-body="{want}"', text)
+            self.assertIn("NYC Council" if want == "Council" else '<abbr title="Report and Advisory Board Review Commission">RABRC</abbr>', cell)
+        self.assertIn('<th scope="col">Body</th>', text)
+        self.assertNotIn('<th scope="col">Committee</th>', text)
+        # The script filters on the row's data-body and the search terms together, and keeps both in the URL.
+        self.assertIn("(!b||it.body===b)&&terms.every(t=>it.text.includes(t))", text)
+        self.assertIn("u.set('body',b)", text)
+        self.assertIn("radios.forEach(r=>r.addEventListener('change',apply))", text)
+        # Touch targets: each choice is at least 44px tall.
+        self.assertIn("form.search .body-filter label { display:inline-flex; align-items:center; gap:6px; min-height:44px;", text)
 
     def test_every_section_has_back_to_top(self):
         # Every page with two or more sections gets a "Back to top" link per section (h2), and

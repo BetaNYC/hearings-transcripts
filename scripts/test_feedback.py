@@ -73,7 +73,7 @@ class FeedbackLink(unittest.TestCase):
             q = {k: v[0] for k, v in urllib.parse.parse_qs(query).items()}
             self.assertIn(fb.SITE + rel, q["body"], rel)
             if not rel.startswith("hearings/"):  # index.html and the RABRC page cover many meetings
-                self.assertEqual(q["subject"], "Correction: hearing transcripts")
+                self.assertEqual(q["subject"], "Correction: hearing and meeting transcripts")
             else:
                 h = json.loads((REPO / "hearings" / rel.split("/")[1] / "hearing.json").read_text(encoding="utf-8"))
                 self.assertEqual(q["subject"], f"Correction: {h['title']} ({h['date']})", rel)

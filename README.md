@@ -1,16 +1,17 @@
-# NYC Council hearing transcripts
+# NYC Council hearings and City board meetings
 
-Open, speaker-labeled transcripts and data for New York City Council hearings, published by
-[BetaNYC](https://beta.nyc/) so anyone can read, search, quote (after checking the video), and
-build visualizations from what was said.
+Open, speaker-labeled transcripts and data for New York City Council hearings and City board
+meetings, published by [BetaNYC](https://beta.nyc/) so anyone can read, search, quote (after
+checking the video), and build visualizations from what was said. The board meetings so far are
+those of the City's Report and Advisory Board Review Commission (RABRC).
 
 Browse and download: **https://betanyc.github.io/hearings-transcripts/** (or open `index.html`).
 
-How the transcripts are made, their known limits, the transcription dictionary and BetaNYC's related tools: the [About page](https://betanyc.github.io/hearings-transcripts/about.html) (`about.html`). Every page has BetaNYC's blue top bar and footer, from [BetaNYC's Pages template](https://github.com/BetaNYC/betanyc-pages-template) (copied unchanged into `assets/template/`). The front page has a search box above the list of hearings.
+How the transcripts are made, their known limits, the transcription dictionary and BetaNYC's related tools: the [About page](https://betanyc.github.io/hearings-transcripts/about.html) (`about.html`). Every page has BetaNYC's blue top bar and footer, from [BetaNYC's Pages template](https://github.com/BetaNYC/betanyc-pages-template) (copied unchanged into `assets/template/`). The front page has a search box and a Body filter (All, NYC Council, RABRC) above the list of hearings and meetings.
 
 What's changed: every change a reader would notice, newest first, is in [`WHATS-CHANGED.md`](WHATS-CHANGED.md) and on the site at https://betanyc.github.io/hearings-transcripts/whats-changed.html, linked from the bottom of every page.
 
-## Hearings
+## Hearings and meetings
 
 | Date | Body | Title | Folder |
 |---|---|---|---|
@@ -54,6 +55,8 @@ BetaNYC's executive director, Noel Hidalgo, testified at the 2026-10-05 hearing;
 Council hearings are public, but the official transcript can take weeks to appear and the
 video is hard to search. A timestamped, speaker-labeled transcript lets people find who said
 what, jump to the moment in the video, and count who got the floor.
+City board meetings are public too. The RABRC's page on nyc.gov posts recordings and
+documents, but no transcripts.
 
 ## What each hearing folder holds
 
@@ -138,8 +141,12 @@ employee testifying on their own (for example Devin Kim, formerly of xAI) is `wi
 
 ## Known limits
 
-- **This is a machine transcript, not an official record of the Council.** Words and speaker
-  names can be wrong. Check the video at the timestamp before quoting anyone.
+- **This is a machine transcript, not an official record of the Council or of any City board.**
+  Words and speaker names can be wrong. Check the video at the timestamp before quoting anyone.
+- **City board meetings** (the RABRC meetings): the recordings are video calls and in-person
+  meetings that the NYC Mayor's Office of Operations posted. Speaker names were assigned by AI
+  assistants and have not been reviewed by BetaNYC staff. The City has posted no official
+  transcript of these meetings, so there is none to check ours against.
 - `[?]` after a name in the transcripts (and `low` in `turns.csv`) marks a low-confidence
   speaker label. Some hearings have short turns labeled Unidentified; each hearing's README
   gives the count.
@@ -179,9 +186,11 @@ request for any misspelling. A person reviews and merges it.
 - **Data** (transcripts, speaker labels, exports, page text): [CC BY 4.0](LICENSE-DATA),
   copyright BetaNYC 2026.
 - **Code** (`scripts/`): [MIT](LICENSE).
-- **Council material is not ours.** The hearing video and audio and the Legistar documents are
-  public records produced by the New York City Council. They are reproduced here for
-  convenience; BetaNYC's licenses cover only BetaNYC's work.
+- **Council and City material is not ours.** The hearing video and audio and the Legistar
+  documents are public records produced by the New York City Council. A City board meeting's
+  recording and documents are public records produced by the City office that posted them (for
+  the RABRC, the NYC Mayor's Office of Operations). They are reproduced here for convenience;
+  BetaNYC's licenses cover only BetaNYC's work.
 
 ## How to cite
 

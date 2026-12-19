@@ -122,7 +122,7 @@ class BoardMeetingBuild(unittest.TestCase):
 
     def test_card_links_the_source(self):
         self.assertIn(f'<a href="{SOURCE}">Meeting page on www.nyc.gov</a>', self.card)
-        self.assertIn(f'<a class="button" href="{VIDEO}">Watch the source video</a>', self.card)
+        self.assertIn(f'<a class="button" href="{VIDEO}">Watch the City&rsquo;s recording</a>', self.card)
         self.assertNotIn("Legistar", self.card)
         self.assertNotIn("Oversight topic", self.card)
         self.assertNotIn("Council", self.card)

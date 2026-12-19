@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NYC Council hearing transcripts · BetaNYC</title>
-<meta name="description" content="Open transcripts, speaker data and documents for NYC Council hearings, from BetaNYC.">
+<title>NYC Council hearings and City board meetings · BetaNYC</title>
+<meta name="description" content="Open transcripts, speaker data and documents for NYC Council hearings and City board meetings, from BetaNYC.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
@@ -44,6 +44,8 @@ table.toc { width:100%; }
 table.toc th[scope=row] { font-weight:700; }
 table.toc thead th { background:var(--bg-blue); }
 table.toc td.pages a { white-space:nowrap; }
+table.toc .body-name { display:block; font-weight:700; }
+table.toc abbr { text-decoration:none; }
 .nowrap { white-space:nowrap; }
 .vh { position:absolute; left:-9999px; }
 /* The workflow: one ordered list drawn as a flow. Each step is a box with its number and title,
@@ -75,70 +77,82 @@ form.search .button { margin:0; min-height:44px; }
 form.search .meta { flex-basis:100%; margin:0; }
 form.search [role=status] { flex-basis:100%; margin:0; font-weight:700; }
 form.search [role=status]:empty { display:none; }
+form.search fieldset.body-filter { flex-basis:100%; border:0; padding:0; margin:4px 0 0; display:flex; flex-wrap:wrap; gap:4px 20px; align-items:center; }
+form.search fieldset.body-filter[hidden] { display:none; }
+form.search .body-filter legend { float:left; padding:0; margin-right:8px; font-family:Roboto, sans-serif; font-weight:700; color:#000; }
+form.search .body-filter label { display:inline-flex; align-items:center; gap:6px; min-height:44px; cursor:pointer; flex:0 0 auto; font-family:inherit; font-weight:400; color:var(--text); }
+form.search .body-filter input { flex:none; width:20px; height:20px; min-height:0; padding:0; margin:0; border:0; accent-color:var(--blue); }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-bar" id="top" tabindex="-1">
   <div class="wrap">
-    <a class="home" href="index.html"><img src="assets/template/betanyc-wordmark-white.svg" alt="BetaNYC" width="78" height="26"><span>NYC Council hearing transcripts</span></a>
+    <a class="home" href="index.html"><img src="assets/template/betanyc-wordmark-white.svg" alt="BetaNYC" width="78" height="26"><span>NYC Council hearings and City board meetings</span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" hidden><svg aria-hidden="true" focusable="false" viewBox="0 0 20 20"><path d="M2 4h16M2 10h16M2 16h16" stroke="currentColor" stroke-width="2" fill="none"/></svg>Menu</button>
     <nav id="site-menu" aria-label="Site">
-      <ul><li><a href="index.html" aria-current="page">Hearings</a></li><li><a href="rabrc/index.html">RABRC</a></li><li><a href="about.html">About</a></li><li><a href="about.html#dictionary">Dictionary</a></li><li><a href="whats-changed.html">What&rsquo;s changed</a></li><li><a href="about.html#corrections">Report a correction</a></li></ul>
+      <ul><li><a href="index.html" aria-current="page">Transcripts</a></li><li><a href="rabrc/index.html">RABRC</a></li><li><a href="about.html">About</a></li><li><a href="about.html#dictionary">Dictionary</a></li><li><a href="whats-changed.html">What&rsquo;s changed</a></li><li><a href="about.html#corrections">Report a correction</a></li></ul>
     </nav>
   </div>
 </header>
 <main id="main" class="wrap">
-<h1>NYC Council hearing transcripts</h1>
-<p class="lede">Searchable transcripts, speaker data, captions and the Council's own documents for New York City Council hearings, free to download and reuse. Each hearing has a plain-text transcript, a table of every speaker turn with timestamps, word-level timings, captions, a speaker list, and the Legistar documents that were before the Council. Use them to read, quote (after checking the video), search, or chart who said what.</p>
+<h1>NYC Council hearings and City board meetings</h1>
+<p class="lede">Searchable transcripts, speaker data, captions and documents for New York City Council hearings and City board meetings, free to download and reuse. Each one has a plain-text transcript, a table of every speaker turn with timestamps, word-level timings, captions, a speaker list, and its documents: for a Council hearing, the Legistar documents that were before the Council; for a board meeting, what the City posted with the recording. Use them to read, quote (after checking the video), search, or chart who said what.</p>
+<p class="lede">The board meetings so far are those of the City&rsquo;s <a href="rabrc/index.html">Report and Advisory Board Review Commission (RABRC)</a>, which reviews the reports and advisory boards that City law requires.</p>
 <p class="lede">Published by <a href="https://beta.nyc/">BetaNYC</a>. Source code and full history: <a href="https://github.com/BetaNYC/hearings-transcripts">github.com/BetaNYC/hearings-transcripts</a>.</p>
-<p class="lede">These are machine transcripts, not an official record of the Council. See <a href="about.html#how">how they were made</a> and their <a href="about.html#limits">known limits</a>.</p>
+<p class="lede">These are machine transcripts, not an official record of the Council or of any City board. See <a href="about.html#how">how they were made</a> and their <a href="about.html#limits">known limits</a>.</p>
 
 <form class="search" role="search" action="index.html" method="get">
-<label for="site-q">Search the hearings</label>
+<label for="site-q">Search hearings and meetings</label>
 <input type="search" id="site-q" name="q" autocomplete="off" aria-describedby="site-q-hint">
 <button type="submit" class="button">Search</button>
-<p id="site-q-hint" class="meta">By title, committee, date or speaker.</p>
+<p id="site-q-hint" class="meta">By title, body, committee, date or speaker.</p>
+<fieldset class="body-filter" id="site-body" hidden><legend>Body</legend><label><input type="radio" name="body" value="" checked> All (17)</label><label><input type="radio" name="body" value="Council"> NYC Council (8)</label><label><input type="radio" name="body" value="RABRC"> RABRC (9)</label></fieldset>
 <p id="site-q-status" role="status" aria-live="polite"></p>
 </form>
 <script>
-document.addEventListener('DOMContentLoaded',()=>{const q=document.getElementById('site-q'),st=document.getElementById('site-q-status');
+document.addEventListener('DOMContentLoaded',()=>{const q=document.getElementById('site-q'),st=document.getElementById('site-q-status'),fs=document.getElementById('site-body');
+const radios=[...fs.querySelectorAll('input[name=body]')];fs.hidden=false;
 const items=[...document.querySelectorAll('table.toc tbody tr')].map(r=>{const a=r.querySelector('a[href^="#h-"]'),h=a&&document.getElementById(a.getAttribute('href').slice(1)),c=h&&h.closest('article');
- return{r,c,text:(r.textContent+' '+(c?c.textContent:'')).toLowerCase()}});
-function apply(){const terms=q.value.toLowerCase().split(/\s+/).filter(Boolean);let n=0;
- items.forEach(it=>{const ok=terms.every(t=>it.text.includes(t));it.r.hidden=!ok;if(it.c)it.c.hidden=!ok;if(ok)n++});
- st.textContent=terms.length?`Showing ${n} of ${items.length} hearings.`:''}
-q.addEventListener('input',apply);
+ return{r,c,body:r.dataset.body,text:(r.textContent+' '+(c?c.textContent:'')).toLowerCase()}});
+function body(){const r=radios.find(x=>x.checked);return r?r.value:''}
+function apply(){const terms=q.value.toLowerCase().split(/\s+/).filter(Boolean),b=body();let n=0;
+ items.forEach(it=>{const ok=(!b||it.body===b)&&terms.every(t=>it.text.includes(t));it.r.hidden=!ok;if(it.c)it.c.hidden=!ok;if(ok)n++});
+ st.textContent=(terms.length||b)?`Showing ${n} of ${items.length} hearings and meetings.`:'';
+ const u=new URLSearchParams();if(q.value)u.set('q',q.value);if(b)u.set('body',b);
+ history.replaceState(null,'',u.toString()?'?'+u:location.pathname)}
+q.addEventListener('input',apply);radios.forEach(r=>r.addEventListener('change',apply));
 q.form.addEventListener('submit',e=>{e.preventDefault();apply()});
-const v=new URLSearchParams(location.search).get('q');if(v){q.value=v;apply()}});
+const p=new URLSearchParams(location.search),v=p.get('q'),b=p.get('body');
+if(v)q.value=v;const r=radios.find(x=>x.value===b);if(r)r.checked=true;if(v||r)apply()});
 </script>
 <nav aria-labelledby="toc-h" class="toc">
-<h2 id="toc-h">All hearings (17)</h2>
-<div class="tablewrap"><table class="toc"><caption class="vh">Every hearing, newest first</caption>
-<thead><tr><th scope="col">Date</th><th scope="col">Committee</th><th scope="col">Hearing</th><th scope="col">Pages</th></tr></thead>
-<tbody><tr><td class="nowrap">2026-10-16</td><td>Committee on Technology</td><th scope="row"><a href="#h-2026-10-16-technology-ai">Oversight - Continuing Discussion about the Risks Posed by Artificial Intelligence</a></th><td class="pages"><a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2026-10-16-technology-ai/README.md">README</a> · <a href="hearings/2026-10-16-technology-ai/transcript/transcript-clean.txt">Transcript</a> · <a href="hearings/2026-10-16-technology-ai/panels.html">Who spoke, panel by panel</a> · <a href="hearings/2026-10-16-technology-ai/wordclouds/index.html">What each group talked about</a></td></tr>
-<tr><td class="nowrap">2026-10-05</td><td>Committee of the Whole</td><th scope="row"><a href="#h-2026-10-05-committee-of-the-whole-ai">Oversight - Examining the Risks Posed by Artificial Intelligence</a></th><td class="pages"><a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2026-10-05-committee-of-the-whole-ai/README.md">README</a> · <a href="hearings/2026-10-05-committee-of-the-whole-ai/transcript/transcript-clean.txt">Transcript</a> · <a href="hearings/2026-10-05-committee-of-the-whole-ai/wordclouds/index.html">What each group talked about</a> · <a href="hearings/2026-10-05-committee-of-the-whole-ai/city-qa.html">What the City said</a></td></tr>
-<tr><td class="nowrap">2026-09-30</td><td>Committee on Technology</td><th scope="row"><a href="#h-2026-09-30-technology-311">Oversight - New York City’s 311 System</a></th><td class="pages"><a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2026-09-30-technology-311/README.md">README</a> · <a href="hearings/2026-09-30-technology-311/transcript/transcript-clean.txt">Transcript</a> · <a href="hearings/2026-09-30-technology-311/panels.html">Who spoke, panel by panel</a> · <a href="hearings/2026-09-30-technology-311/wordclouds/index.html">What each group talked about</a> · <a href="hearings/2026-09-30-technology-311/city-qa.html">What the City said</a></td></tr>
-<tr><td class="nowrap">2026-09-09</td><td>Committee on Technology, jointly with the Committees on Public Safety, Fire and Emergency Management, and Governmental Operations, State &amp; Federal Legislation</td><th scope="row"><a href="#h-2026-09-09-technology-911-emergency-system-outage">Oversight - Examining New York City’s 911 Emergency System Outage</a></th><td class="pages"><a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2026-09-09-technology-911-emergency-system-outage/README.md">README</a> · <a href="hearings/2026-09-09-technology-911-emergency-system-outage/transcript/transcript-clean.txt">Transcript</a> · <a href="hearings/2026-09-09-technology-911-emergency-system-outage/panels.html">Who spoke, panel by panel</a> · <a href="hearings/2026-09-09-technology-911-emergency-system-outage/wordclouds/index.html">What each group talked about</a> · <a href="hearings/2026-09-09-technology-911-emergency-system-outage/city-qa.html">What the City said</a></td></tr>
-<tr><td class="nowrap">2026-06-24</td><td>Committee on Education, jointly with the Committee on Technology</td><th scope="row"><a href="#h-2026-06-24-technology-artificial-intelligence-student-data">Oversight - Artificial Intelligence, Student Data, and Privacy in NYC Public Schools</a></th><td class="pages"><a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2026-06-24-technology-artificial-intelligence-student-data/README.md">README</a> · <a href="hearings/2026-06-24-technology-artificial-intelligence-student-data/transcript/transcript-clean.txt">Transcript</a> · <a href="hearings/2026-06-24-technology-artificial-intelligence-student-data/panels.html">Who spoke, panel by panel</a> · <a href="hearings/2026-06-24-technology-artificial-intelligence-student-data/wordclouds/index.html">What each group talked about</a> · <a href="hearings/2026-06-24-technology-artificial-intelligence-student-data/city-qa.html">What the City said</a></td></tr>
-<tr><td class="nowrap">2026-04-29</td><td>Committee on Women and Gender Equity, jointly with the Committee on Technology</td><th scope="row"><a href="#h-2026-04-29-technology-protections-against-harassment-digital">Oversight - Protections against harassment in digital and physical spaces for women and gender expansive people</a></th><td class="pages"><a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2026-04-29-technology-protections-against-harassment-digital/README.md">README</a> · <a href="hearings/2026-04-29-technology-protections-against-harassment-digital/transcript/transcript-clean.txt">Transcript</a> · <a href="hearings/2026-04-29-technology-protections-against-harassment-digital/panels.html">Who spoke, panel by panel</a> · <a href="hearings/2026-04-29-technology-protections-against-harassment-digital/wordclouds/index.html">What each group talked about</a> · <a href="hearings/2026-04-29-technology-protections-against-harassment-digital/city-qa.html">What the City said</a></td></tr>
-<tr><td class="nowrap">2026-03-18</td><td>Committee on Technology</td><th scope="row"><a href="#h-2026-03-18-technology-preliminary-budget-hearing-technology">Preliminary Budget Hearing - Technology</a></th><td class="pages"><a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2026-03-18-technology-preliminary-budget-hearing-technology/README.md">README</a> · <a href="hearings/2026-03-18-technology-preliminary-budget-hearing-technology/transcript/transcript-clean.txt">Transcript</a> · <a href="hearings/2026-03-18-technology-preliminary-budget-hearing-technology/panels.html">Who spoke, panel by panel</a> · <a href="hearings/2026-03-18-technology-preliminary-budget-hearing-technology/wordclouds/index.html">What each group talked about</a> · <a href="hearings/2026-03-18-technology-preliminary-budget-hearing-technology/city-qa.html">What the City said</a></td></tr>
-<tr><td class="nowrap">2026-03-02</td><td>Committee on Technology</td><th scope="row"><a href="#h-2026-03-02-technology-facial-recognition-technology-collection">Oversight - Facial Recognition Technology and the Collection of Biometric Data</a></th><td class="pages"><a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2026-03-02-technology-facial-recognition-technology-collection/README.md">README</a> · <a href="hearings/2026-03-02-technology-facial-recognition-technology-collection/transcript/transcript-clean.txt">Transcript</a> · <a href="hearings/2026-03-02-technology-facial-recognition-technology-collection/panels.html">Who spoke, panel by panel</a> · <a href="hearings/2026-03-02-technology-facial-recognition-technology-collection/wordclouds/index.html">What each group talked about</a> · <a href="hearings/2026-03-02-technology-facial-recognition-technology-collection/city-qa.html">What the City said</a></td></tr>
-<tr><td class="nowrap">2024-12-13</td><td>Report and Advisory Board Review Commission</td><th scope="row"><a href="#h-2024-12-13-rabrc">Public Meeting #15</a></th><td class="pages"><a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2024-12-13-rabrc/README.md">README</a> · <a href="hearings/2024-12-13-rabrc/transcript/transcript-clean.txt">Transcript</a></td></tr>
-<tr><td class="nowrap">2023-06-15</td><td>Report and Advisory Board Review Commission</td><th scope="row"><a href="#h-2023-06-15-rabrc">Public Meeting #14</a></th><td class="pages"><a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2023-06-15-rabrc/README.md">README</a> · <a href="hearings/2023-06-15-rabrc/transcript/transcript-clean.txt">Transcript</a></td></tr>
-<tr><td class="nowrap">2023-01-11</td><td>Report and Advisory Board Review Commission</td><th scope="row"><a href="#h-2023-01-11-rabrc">Public Meeting #13</a></th><td class="pages"><a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2023-01-11-rabrc/README.md">README</a> · <a href="hearings/2023-01-11-rabrc/transcript/transcript-clean.txt">Transcript</a></td></tr>
-<tr><td class="nowrap">2022-07-13</td><td>Report and Advisory Board Review Commission</td><th scope="row"><a href="#h-2022-07-13-rabrc">Public Meeting #11</a></th><td class="pages"><a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2022-07-13-rabrc/README.md">README</a> · <a href="hearings/2022-07-13-rabrc/transcript/transcript-clean.txt">Transcript</a></td></tr>
-<tr><td class="nowrap">2022-03-31</td><td>Report and Advisory Board Review Commission</td><th scope="row"><a href="#h-2022-03-31-rabrc">Public Meeting #10</a></th><td class="pages"><a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2022-03-31-rabrc/README.md">README</a> · <a href="hearings/2022-03-31-rabrc/transcript/transcript-clean.txt">Transcript</a></td></tr>
-<tr><td class="nowrap">2021-12-10</td><td>Report and Advisory Board Review Commission</td><th scope="row"><a href="#h-2021-12-10-rabrc">2021 Public Hearing</a></th><td class="pages"><a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2021-12-10-rabrc/README.md">README</a> · <a href="hearings/2021-12-10-rabrc/transcript/transcript-clean.txt">Transcript</a></td></tr>
-<tr><td class="nowrap">2021-07-28</td><td>Report and Advisory Board Review Commission</td><th scope="row"><a href="#h-2021-07-28-rabrc">Public Meeting #9</a></th><td class="pages"><a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2021-07-28-rabrc/README.md">README</a> · <a href="hearings/2021-07-28-rabrc/transcript/transcript-clean.txt">Transcript</a></td></tr>
-<tr><td class="nowrap">2021-05-19</td><td>Report and Advisory Board Review Commission</td><th scope="row"><a href="#h-2021-05-19-rabrc">Public Meeting #8</a></th><td class="pages"><a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2021-05-19-rabrc/README.md">README</a> · <a href="hearings/2021-05-19-rabrc/transcript/transcript-clean.txt">Transcript</a></td></tr>
-<tr><td class="nowrap">2021-01-27</td><td>Report and Advisory Board Review Commission</td><th scope="row"><a href="#h-2021-01-27-rabrc">2020 Public Hearing</a></th><td class="pages"><a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2021-01-27-rabrc/README.md">README</a> · <a href="hearings/2021-01-27-rabrc/transcript/transcript-clean.txt">Transcript</a></td></tr></tbody></table></div>
+<h2 id="toc-h">All hearings and meetings (17)</h2>
+<div class="tablewrap"><table class="toc"><caption class="vh">Every hearing and meeting, newest first</caption>
+<thead><tr><th scope="col">Date</th><th scope="col">Body</th><th scope="col">Hearing or meeting</th><th scope="col">Pages</th></tr></thead>
+<tbody><tr data-body="Council"><td class="nowrap">2026-10-16</td><td><span class="body-name">NYC Council</span> <span class="meta">Committee on Technology</span></td><th scope="row"><a href="#h-2026-10-16-technology-ai">Oversight - Continuing Discussion about the Risks Posed by Artificial Intelligence</a></th><td class="pages"><a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2026-10-16-technology-ai/README.md">README</a> · <a href="hearings/2026-10-16-technology-ai/transcript/transcript-clean.txt">Transcript</a> · <a href="hearings/2026-10-16-technology-ai/panels.html">Who spoke, panel by panel</a> · <a href="hearings/2026-10-16-technology-ai/wordclouds/index.html">What each group talked about</a></td></tr>
+<tr data-body="Council"><td class="nowrap">2026-10-05</td><td><span class="body-name">NYC Council</span> <span class="meta">Committee of the Whole</span></td><th scope="row"><a href="#h-2026-10-05-committee-of-the-whole-ai">Oversight - Examining the Risks Posed by Artificial Intelligence</a></th><td class="pages"><a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2026-10-05-committee-of-the-whole-ai/README.md">README</a> · <a href="hearings/2026-10-05-committee-of-the-whole-ai/transcript/transcript-clean.txt">Transcript</a> · <a href="hearings/2026-10-05-committee-of-the-whole-ai/wordclouds/index.html">What each group talked about</a> · <a href="hearings/2026-10-05-committee-of-the-whole-ai/city-qa.html">What the City said</a></td></tr>
+<tr data-body="Council"><td class="nowrap">2026-09-30</td><td><span class="body-name">NYC Council</span> <span class="meta">Committee on Technology</span></td><th scope="row"><a href="#h-2026-09-30-technology-311">Oversight - New York City’s 311 System</a></th><td class="pages"><a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2026-09-30-technology-311/README.md">README</a> · <a href="hearings/2026-09-30-technology-311/transcript/transcript-clean.txt">Transcript</a> · <a href="hearings/2026-09-30-technology-311/panels.html">Who spoke, panel by panel</a> · <a href="hearings/2026-09-30-technology-311/wordclouds/index.html">What each group talked about</a> · <a href="hearings/2026-09-30-technology-311/city-qa.html">What the City said</a></td></tr>
+<tr data-body="Council"><td class="nowrap">2026-09-09</td><td><span class="body-name">NYC Council</span> <span class="meta">Committee on Technology, jointly with the Committees on Public Safety, Fire and Emergency Management, and Governmental Operations, State &amp; Federal Legislation</span></td><th scope="row"><a href="#h-2026-09-09-technology-911-emergency-system-outage">Oversight - Examining New York City’s 911 Emergency System Outage</a></th><td class="pages"><a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2026-09-09-technology-911-emergency-system-outage/README.md">README</a> · <a href="hearings/2026-09-09-technology-911-emergency-system-outage/transcript/transcript-clean.txt">Transcript</a> · <a href="hearings/2026-09-09-technology-911-emergency-system-outage/panels.html">Who spoke, panel by panel</a> · <a href="hearings/2026-09-09-technology-911-emergency-system-outage/wordclouds/index.html">What each group talked about</a> · <a href="hearings/2026-09-09-technology-911-emergency-system-outage/city-qa.html">What the City said</a></td></tr>
+<tr data-body="Council"><td class="nowrap">2026-06-24</td><td><span class="body-name">NYC Council</span> <span class="meta">Committee on Education, jointly with the Committee on Technology</span></td><th scope="row"><a href="#h-2026-06-24-technology-artificial-intelligence-student-data">Oversight - Artificial Intelligence, Student Data, and Privacy in NYC Public Schools</a></th><td class="pages"><a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2026-06-24-technology-artificial-intelligence-student-data/README.md">README</a> · <a href="hearings/2026-06-24-technology-artificial-intelligence-student-data/transcript/transcript-clean.txt">Transcript</a> · <a href="hearings/2026-06-24-technology-artificial-intelligence-student-data/panels.html">Who spoke, panel by panel</a> · <a href="hearings/2026-06-24-technology-artificial-intelligence-student-data/wordclouds/index.html">What each group talked about</a> · <a href="hearings/2026-06-24-technology-artificial-intelligence-student-data/city-qa.html">What the City said</a></td></tr>
+<tr data-body="Council"><td class="nowrap">2026-04-29</td><td><span class="body-name">NYC Council</span> <span class="meta">Committee on Women and Gender Equity, jointly with the Committee on Technology</span></td><th scope="row"><a href="#h-2026-04-29-technology-protections-against-harassment-digital">Oversight - Protections against harassment in digital and physical spaces for women and gender expansive people</a></th><td class="pages"><a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2026-04-29-technology-protections-against-harassment-digital/README.md">README</a> · <a href="hearings/2026-04-29-technology-protections-against-harassment-digital/transcript/transcript-clean.txt">Transcript</a> · <a href="hearings/2026-04-29-technology-protections-against-harassment-digital/panels.html">Who spoke, panel by panel</a> · <a href="hearings/2026-04-29-technology-protections-against-harassment-digital/wordclouds/index.html">What each group talked about</a> · <a href="hearings/2026-04-29-technology-protections-against-harassment-digital/city-qa.html">What the City said</a></td></tr>
+<tr data-body="Council"><td class="nowrap">2026-03-18</td><td><span class="body-name">NYC Council</span> <span class="meta">Committee on Technology</span></td><th scope="row"><a href="#h-2026-03-18-technology-preliminary-budget-hearing-technology">Preliminary Budget Hearing - Technology</a></th><td class="pages"><a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2026-03-18-technology-preliminary-budget-hearing-technology/README.md">README</a> · <a href="hearings/2026-03-18-technology-preliminary-budget-hearing-technology/transcript/transcript-clean.txt">Transcript</a> · <a href="hearings/2026-03-18-technology-preliminary-budget-hearing-technology/panels.html">Who spoke, panel by panel</a> · <a href="hearings/2026-03-18-technology-preliminary-budget-hearing-technology/wordclouds/index.html">What each group talked about</a> · <a href="hearings/2026-03-18-technology-preliminary-budget-hearing-technology/city-qa.html">What the City said</a></td></tr>
+<tr data-body="Council"><td class="nowrap">2026-03-02</td><td><span class="body-name">NYC Council</span> <span class="meta">Committee on Technology</span></td><th scope="row"><a href="#h-2026-03-02-technology-facial-recognition-technology-collection">Oversight - Facial Recognition Technology and the Collection of Biometric Data</a></th><td class="pages"><a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2026-03-02-technology-facial-recognition-technology-collection/README.md">README</a> · <a href="hearings/2026-03-02-technology-facial-recognition-technology-collection/transcript/transcript-clean.txt">Transcript</a> · <a href="hearings/2026-03-02-technology-facial-recognition-technology-collection/panels.html">Who spoke, panel by panel</a> · <a href="hearings/2026-03-02-technology-facial-recognition-technology-collection/wordclouds/index.html">What each group talked about</a> · <a href="hearings/2026-03-02-technology-facial-recognition-technology-collection/city-qa.html">What the City said</a></td></tr>
+<tr data-body="RABRC"><td class="nowrap">2024-12-13</td><td><span class="body-name"><abbr title="Report and Advisory Board Review Commission">RABRC</abbr></span></td><th scope="row"><a href="#h-2024-12-13-rabrc">Public Meeting #15</a></th><td class="pages"><a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2024-12-13-rabrc/README.md">README</a> · <a href="hearings/2024-12-13-rabrc/transcript/transcript-clean.txt">Transcript</a></td></tr>
+<tr data-body="RABRC"><td class="nowrap">2023-06-15</td><td><span class="body-name"><abbr title="Report and Advisory Board Review Commission">RABRC</abbr></span></td><th scope="row"><a href="#h-2023-06-15-rabrc">Public Meeting #14</a></th><td class="pages"><a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2023-06-15-rabrc/README.md">README</a> · <a href="hearings/2023-06-15-rabrc/transcript/transcript-clean.txt">Transcript</a></td></tr>
+<tr data-body="RABRC"><td class="nowrap">2023-01-11</td><td><span class="body-name"><abbr title="Report and Advisory Board Review Commission">RABRC</abbr></span></td><th scope="row"><a href="#h-2023-01-11-rabrc">Public Meeting #13</a></th><td class="pages"><a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2023-01-11-rabrc/README.md">README</a> · <a href="hearings/2023-01-11-rabrc/transcript/transcript-clean.txt">Transcript</a></td></tr>
+<tr data-body="RABRC"><td class="nowrap">2022-07-13</td><td><span class="body-name"><abbr title="Report and Advisory Board Review Commission">RABRC</abbr></span></td><th scope="row"><a href="#h-2022-07-13-rabrc">Public Meeting #11</a></th><td class="pages"><a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2022-07-13-rabrc/README.md">README</a> · <a href="hearings/2022-07-13-rabrc/transcript/transcript-clean.txt">Transcript</a></td></tr>
+<tr data-body="RABRC"><td class="nowrap">2022-03-31</td><td><span class="body-name"><abbr title="Report and Advisory Board Review Commission">RABRC</abbr></span></td><th scope="row"><a href="#h-2022-03-31-rabrc">Public Meeting #10</a></th><td class="pages"><a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2022-03-31-rabrc/README.md">README</a> · <a href="hearings/2022-03-31-rabrc/transcript/transcript-clean.txt">Transcript</a></td></tr>
+<tr data-body="RABRC"><td class="nowrap">2021-12-10</td><td><span class="body-name"><abbr title="Report and Advisory Board Review Commission">RABRC</abbr></span></td><th scope="row"><a href="#h-2021-12-10-rabrc">2021 Public Hearing</a></th><td class="pages"><a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2021-12-10-rabrc/README.md">README</a> · <a href="hearings/2021-12-10-rabrc/transcript/transcript-clean.txt">Transcript</a></td></tr>
+<tr data-body="RABRC"><td class="nowrap">2021-07-28</td><td><span class="body-name"><abbr title="Report and Advisory Board Review Commission">RABRC</abbr></span></td><th scope="row"><a href="#h-2021-07-28-rabrc">Public Meeting #9</a></th><td class="pages"><a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2021-07-28-rabrc/README.md">README</a> · <a href="hearings/2021-07-28-rabrc/transcript/transcript-clean.txt">Transcript</a></td></tr>
+<tr data-body="RABRC"><td class="nowrap">2021-05-19</td><td><span class="body-name"><abbr title="Report and Advisory Board Review Commission">RABRC</abbr></span></td><th scope="row"><a href="#h-2021-05-19-rabrc">Public Meeting #8</a></th><td class="pages"><a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2021-05-19-rabrc/README.md">README</a> · <a href="hearings/2021-05-19-rabrc/transcript/transcript-clean.txt">Transcript</a></td></tr>
+<tr data-body="RABRC"><td class="nowrap">2021-01-27</td><td><span class="body-name"><abbr title="Report and Advisory Board Review Commission">RABRC</abbr></span></td><th scope="row"><a href="#h-2021-01-27-rabrc">2020 Public Hearing</a></th><td class="pages"><a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2021-01-27-rabrc/README.md">README</a> · <a href="hearings/2021-01-27-rabrc/transcript/transcript-clean.txt">Transcript</a></td></tr></tbody></table></div>
 <p class="to-top-wrap"><a href="#top" class="to-top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
 </nav>
 
-<h2>Each hearing</h2>
+<h2>Each hearing and meeting</h2>
 
-<article class="card" aria-labelledby="h-2026-10-16-technology-ai">
+<article class="card" aria-labelledby="h-2026-10-16-technology-ai" data-body="Council">
   <h3 id="h-2026-10-16-technology-ai">NYC Council Committee on Technology: Oversight - Continuing Discussion about the Risks Posed by Artificial Intelligence</h3>
   <p class="facts"><strong>2026-10-16</strong>, 10:00 at Council Chambers, City Hall, New York, NY.
     Duration 01:57:28. 248 speaker turns, 17 speakers.</p>
@@ -194,7 +208,7 @@ const v=new URLSearchParams(location.search).get('q');if(v){q.value=v;apply()}})
   <p class="to-top-wrap"><a href="#top" class="to-top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
 </article>
 
-<article class="card" aria-labelledby="h-2026-10-05-committee-of-the-whole-ai">
+<article class="card" aria-labelledby="h-2026-10-05-committee-of-the-whole-ai" data-body="Council">
   <h3 id="h-2026-10-05-committee-of-the-whole-ai">NYC Council Committee of the Whole: Oversight - Examining the Risks Posed by Artificial Intelligence</h3>
   <p class="facts"><strong>2026-10-05</strong>, 11:00 at City Hall, New York, NY.
     Duration 10:08:12. 830 speaker turns, 106 speakers.</p>
@@ -249,7 +263,7 @@ const v=new URLSearchParams(location.search).get('q');if(v){q.value=v;apply()}})
   <p class="to-top-wrap"><a href="#top" class="to-top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
 </article>
 
-<article class="card" aria-labelledby="h-2026-09-30-technology-311">
+<article class="card" aria-labelledby="h-2026-09-30-technology-311" data-body="Council">
   <h3 id="h-2026-09-30-technology-311">NYC Council Committee on Technology: Oversight - New York City’s 311 System</h3>
   <p class="facts"><strong>2026-09-30</strong>, 13:00 at 250 Broadway, 8th Floor, Hearing Room 3, New York, NY.
     Duration 01:34:30. 151 speaker turns, 10 speakers.</p>
@@ -305,7 +319,7 @@ const v=new URLSearchParams(location.search).get('q');if(v){q.value=v;apply()}})
   <p class="to-top-wrap"><a href="#top" class="to-top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
 </article>
 
-<article class="card" aria-labelledby="h-2026-09-09-technology-911-emergency-system-outage">
+<article class="card" aria-labelledby="h-2026-09-09-technology-911-emergency-system-outage" data-body="Council">
   <h3 id="h-2026-09-09-technology-911-emergency-system-outage">NYC Council Committee on Technology, jointly with the Committees on Public Safety, Fire and Emergency Management, and Governmental Operations, State &amp; Federal Legislation: Oversight - Examining New York City’s 911 Emergency System Outage</h3>
   <p class="facts"><strong>2026-09-09</strong>, 10:00 at Council Chambers, City Hall, New York, NY.
     Duration 03:11:26. 383 speaker turns, 25 speakers.</p>
@@ -362,7 +376,7 @@ const v=new URLSearchParams(location.search).get('q');if(v){q.value=v;apply()}})
   <p class="to-top-wrap"><a href="#top" class="to-top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
 </article>
 
-<article class="card" aria-labelledby="h-2026-06-24-technology-artificial-intelligence-student-data">
+<article class="card" aria-labelledby="h-2026-06-24-technology-artificial-intelligence-student-data" data-body="Council">
   <h3 id="h-2026-06-24-technology-artificial-intelligence-student-data">NYC Council Committee on Education, jointly with the Committee on Technology: Oversight - Artificial Intelligence, Student Data, and Privacy in NYC Public Schools</h3>
   <p class="facts"><strong>2026-06-24</strong>, 13:00 at Council Chambers, City Hall, New York, NY.
     Duration 05:09:27. 488 speaker turns, 63 speakers.</p>
@@ -419,7 +433,7 @@ const v=new URLSearchParams(location.search).get('q');if(v){q.value=v;apply()}})
   <p class="to-top-wrap"><a href="#top" class="to-top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
 </article>
 
-<article class="card" aria-labelledby="h-2026-04-29-technology-protections-against-harassment-digital">
+<article class="card" aria-labelledby="h-2026-04-29-technology-protections-against-harassment-digital" data-body="Council">
   <h3 id="h-2026-04-29-technology-protections-against-harassment-digital">NYC Council Committee on Women and Gender Equity, jointly with the Committee on Technology: Oversight - Protections against harassment in digital and physical spaces for women and gender expansive people</h3>
   <p class="facts"><strong>2026-04-29</strong>, 10:00 at Committee Room, City Hall, New York, NY.
     Duration 01:09:10. 86 speaker turns, 14 speakers.</p>
@@ -476,7 +490,7 @@ const v=new URLSearchParams(location.search).get('q');if(v){q.value=v;apply()}})
   <p class="to-top-wrap"><a href="#top" class="to-top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
 </article>
 
-<article class="card" aria-labelledby="h-2026-03-18-technology-preliminary-budget-hearing-technology">
+<article class="card" aria-labelledby="h-2026-03-18-technology-preliminary-budget-hearing-technology" data-body="Council">
   <h3 id="h-2026-03-18-technology-preliminary-budget-hearing-technology">NYC Council Committee on Technology: Preliminary Budget Hearing - Technology</h3>
   <p class="facts"><strong>2026-03-18</strong>, 11:30 at 250 Broadway, 8th Floor, Hearing Room 2, New York, NY.
     Duration 01:54:16. 238 speaker turns, 16 speakers.</p>
@@ -533,7 +547,7 @@ const v=new URLSearchParams(location.search).get('q');if(v){q.value=v;apply()}})
   <p class="to-top-wrap"><a href="#top" class="to-top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
 </article>
 
-<article class="card" aria-labelledby="h-2026-03-02-technology-facial-recognition-technology-collection">
+<article class="card" aria-labelledby="h-2026-03-02-technology-facial-recognition-technology-collection" data-body="Council">
   <h3 id="h-2026-03-02-technology-facial-recognition-technology-collection">NYC Council Committee on Technology: Oversight - Facial Recognition Technology and the Collection of Biometric Data</h3>
   <p class="facts"><strong>2026-03-02</strong>, 10:00 at 250 Broadway, 8th Floor, Hearing Room 2, New York, NY.
     Duration 03:02:26. 277 speaker turns, 22 speakers.</p>
@@ -590,15 +604,15 @@ const v=new URLSearchParams(location.search).get('q');if(v){q.value=v;apply()}})
   <p class="to-top-wrap"><a href="#top" class="to-top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
 </article>
 
-<article class="card" aria-labelledby="h-2024-12-13-rabrc">
+<article class="card" aria-labelledby="h-2024-12-13-rabrc" data-body="RABRC">
   <h3 id="h-2024-12-13-rabrc">Report and Advisory Board Review Commission: Public Meeting #15</h3>
   <p class="facts"><strong>2024-12-13</strong>, 09:00 at an in-person meeting (the meeting page gives no address).
     Duration 00:19:28. 16 speaker turns, 4 speakers.</p>
   <p class="actions">
-    <a class="button" href="https://drive.google.com/file/d/1uE-Xop3PFqns7qxeDQ4ljdGyRfVhGXsz/view">Watch the source video</a>
+    <a class="button" href="https://drive.google.com/file/d/1uE-Xop3PFqns7qxeDQ4ljdGyRfVhGXsz/view">Watch the City&rsquo;s recording</a>
     <a href="https://www.nyc.gov/site/operations/programs/rabrc.page">Meeting page on www.nyc.gov</a> ·
     <a href="rabrc/index.html">All RABRC meetings and documents</a> ·
-    <a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2024-12-13-rabrc/README.md">Hearing README</a>
+    <a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2024-12-13-rabrc/README.md">Meeting README</a>
   </p>
   
   <p class="meta">Speaker names were assigned by AI assistants and have not been reviewed by BetaNYC staff. Check the video before quoting anyone.</p>
@@ -611,7 +625,7 @@ const v=new URLSearchParams(location.search).get('q');if(v){q.value=v;apply()}})
 <li><a href="hearings/2024-12-13-rabrc/transcript/words.json" download>Word-level timings</a> <span class="meta">JSON, 148.5 KB</span></li>
 <li><a href="hearings/2024-12-13-rabrc/transcript/captions.vtt" download>Captions</a> <span class="meta">WebVTT, 44.9 KB</span></li>
 <li><a href="hearings/2024-12-13-rabrc/speakers.csv" download>Speakers and talk time</a> <span class="meta">CSV, 360 B</span></li>
-<li><a href="hearings/2024-12-13-rabrc/hearing.json" download>Hearing metadata</a> <span class="meta">JSON, 2.6 KB</span></li>
+<li><a href="hearings/2024-12-13-rabrc/hearing.json" download>Meeting metadata</a> <span class="meta">JSON, 2.6 KB</span></li>
 <li><a href="hearings/2024-12-13-rabrc/documents/manifest.csv" download>Document list</a> <span class="meta">CSV, 485 B</span></li>
 <li>Audio, small (not published yet) <span class="meta">Opus audio, 16 kbps mono</span></li>
 <li>Audio, full quality (GitHub Release, not published yet) <span class="meta">MP3 audio, 64 kbps mono, 16 kHz, 8.9 MB</span></li>
@@ -639,15 +653,15 @@ const v=new URLSearchParams(location.search).get('q');if(v){q.value=v;apply()}})
   <p class="to-top-wrap"><a href="#top" class="to-top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
 </article>
 
-<article class="card" aria-labelledby="h-2023-06-15-rabrc">
+<article class="card" aria-labelledby="h-2023-06-15-rabrc" data-body="RABRC">
   <h3 id="h-2023-06-15-rabrc">Report and Advisory Board Review Commission: Public Meeting #14</h3>
   <p class="facts"><strong>2023-06-15</strong>, 15:00 at an online video call.
     Duration 00:24:58. 51 speaker turns, 10 speakers.</p>
   <p class="actions">
-    <a class="button" href="https://drive.google.com/file/d/1IoJZbRcSp-s0rNTep760SR8xonbs5J0R/view">Watch the source video</a>
+    <a class="button" href="https://drive.google.com/file/d/1IoJZbRcSp-s0rNTep760SR8xonbs5J0R/view">Watch the City&rsquo;s recording</a>
     <a href="https://www.nyc.gov/site/operations/programs/rabrc.page">Meeting page on www.nyc.gov</a> ·
     <a href="rabrc/index.html">All RABRC meetings and documents</a> ·
-    <a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2023-06-15-rabrc/README.md">Hearing README</a>
+    <a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2023-06-15-rabrc/README.md">Meeting README</a>
   </p>
   
   <p class="meta">Speaker names were assigned by AI assistants and have not been reviewed by BetaNYC staff. Check the video before quoting anyone.</p>
@@ -660,7 +674,7 @@ const v=new URLSearchParams(location.search).get('q');if(v){q.value=v;apply()}})
 <li><a href="hearings/2023-06-15-rabrc/transcript/words.json" download>Word-level timings</a> <span class="meta">JSON, 222.2 KB</span></li>
 <li><a href="hearings/2023-06-15-rabrc/transcript/captions.vtt" download>Captions</a> <span class="meta">WebVTT, 59.9 KB</span></li>
 <li><a href="hearings/2023-06-15-rabrc/speakers.csv" download>Speakers and talk time</a> <span class="meta">CSV, 804 B</span></li>
-<li><a href="hearings/2023-06-15-rabrc/hearing.json" download>Hearing metadata</a> <span class="meta">JSON, 2.6 KB</span></li>
+<li><a href="hearings/2023-06-15-rabrc/hearing.json" download>Meeting metadata</a> <span class="meta">JSON, 2.6 KB</span></li>
 <li><a href="hearings/2023-06-15-rabrc/documents/manifest.csv" download>Document list</a> <span class="meta">CSV, 946 B</span></li>
 <li>Audio, small (not published yet) <span class="meta">Opus audio, 16 kbps mono</span></li>
 <li>Audio, full quality (GitHub Release, not published yet) <span class="meta">MP3 audio, 64 kbps mono, 16 kHz, 11.4 MB</span></li>
@@ -688,15 +702,15 @@ const v=new URLSearchParams(location.search).get('q');if(v){q.value=v;apply()}})
   <p class="to-top-wrap"><a href="#top" class="to-top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
 </article>
 
-<article class="card" aria-labelledby="h-2023-01-11-rabrc">
+<article class="card" aria-labelledby="h-2023-01-11-rabrc" data-body="RABRC">
   <h3 id="h-2023-01-11-rabrc">Report and Advisory Board Review Commission: Public Meeting #13</h3>
   <p class="facts"><strong>2023-01-11</strong>, 13:00 at an online video call.
     Duration 00:25:07. 104 speaker turns, 12 speakers.</p>
   <p class="actions">
-    <a class="button" href="https://s-media.nyc.gov/agencies/operations/rabrc/Jan-11-2023-Recording.mp4">Watch the source video</a>
+    <a class="button" href="https://s-media.nyc.gov/agencies/operations/rabrc/Jan-11-2023-Recording.mp4">Watch the City&rsquo;s recording</a>
     <a href="https://www.nyc.gov/site/operations/programs/rabrc.page">Meeting page on www.nyc.gov</a> ·
     <a href="rabrc/index.html">All RABRC meetings and documents</a> ·
-    <a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2023-01-11-rabrc/README.md">Hearing README</a>
+    <a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2023-01-11-rabrc/README.md">Meeting README</a>
   </p>
   
   <p class="meta">Speaker names were assigned by AI assistants and have not been reviewed by BetaNYC staff. Check the video before quoting anyone.</p>
@@ -709,7 +723,7 @@ const v=new URLSearchParams(location.search).get('q');if(v){q.value=v;apply()}})
 <li><a href="hearings/2023-01-11-rabrc/transcript/words.json" download>Word-level timings</a> <span class="meta">JSON, 187.7 KB</span></li>
 <li><a href="hearings/2023-01-11-rabrc/transcript/captions.vtt" download>Captions</a> <span class="meta">WebVTT, 61.0 KB</span></li>
 <li><a href="hearings/2023-01-11-rabrc/speakers.csv" download>Speakers and talk time</a> <span class="meta">CSV, 939 B</span></li>
-<li><a href="hearings/2023-01-11-rabrc/hearing.json" download>Hearing metadata</a> <span class="meta">JSON, 2.5 KB</span></li>
+<li><a href="hearings/2023-01-11-rabrc/hearing.json" download>Meeting metadata</a> <span class="meta">JSON, 2.5 KB</span></li>
 <li><a href="hearings/2023-01-11-rabrc/documents/manifest.csv" download>Document list</a> <span class="meta">CSV, 851 B</span></li>
 <li>Audio, small (not published yet) <span class="meta">Opus audio, 16 kbps mono</span></li>
 <li>Audio, full quality (GitHub Release, not published yet) <span class="meta">MP3 audio, 64 kbps mono, 16 kHz, 11.5 MB</span></li>
@@ -737,15 +751,15 @@ const v=new URLSearchParams(location.search).get('q');if(v){q.value=v;apply()}})
   <p class="to-top-wrap"><a href="#top" class="to-top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
 </article>
 
-<article class="card" aria-labelledby="h-2022-07-13-rabrc">
+<article class="card" aria-labelledby="h-2022-07-13-rabrc" data-body="RABRC">
   <h3 id="h-2022-07-13-rabrc">Report and Advisory Board Review Commission: Public Meeting #11</h3>
   <p class="facts"><strong>2022-07-13</strong>, 14:00 at an online video call.
     Duration 00:18:48. 36 speaker turns, 10 speakers.</p>
   <p class="actions">
-    <a class="button" href="https://s-media.nyc.gov/agencies/operations/rabrc/Jul-13-2022-Recording.mp4">Watch the source video</a>
+    <a class="button" href="https://s-media.nyc.gov/agencies/operations/rabrc/Jul-13-2022-Recording.mp4">Watch the City&rsquo;s recording</a>
     <a href="https://www.nyc.gov/site/operations/programs/rabrc.page">Meeting page on www.nyc.gov</a> ·
     <a href="rabrc/index.html">All RABRC meetings and documents</a> ·
-    <a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2022-07-13-rabrc/README.md">Hearing README</a>
+    <a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2022-07-13-rabrc/README.md">Meeting README</a>
   </p>
   
   <p class="meta">Speaker names were assigned by AI assistants and have not been reviewed by BetaNYC staff. Check the video before quoting anyone.</p>
@@ -758,7 +772,7 @@ const v=new URLSearchParams(location.search).get('q');if(v){q.value=v;apply()}})
 <li><a href="hearings/2022-07-13-rabrc/transcript/words.json" download>Word-level timings</a> <span class="meta">JSON, 165.7 KB</span></li>
 <li><a href="hearings/2022-07-13-rabrc/transcript/captions.vtt" download>Captions</a> <span class="meta">WebVTT, 43.0 KB</span></li>
 <li><a href="hearings/2022-07-13-rabrc/speakers.csv" download>Speakers and talk time</a> <span class="meta">CSV, 795 B</span></li>
-<li><a href="hearings/2022-07-13-rabrc/hearing.json" download>Hearing metadata</a> <span class="meta">JSON, 2.4 KB</span></li>
+<li><a href="hearings/2022-07-13-rabrc/hearing.json" download>Meeting metadata</a> <span class="meta">JSON, 2.4 KB</span></li>
 <li><a href="hearings/2022-07-13-rabrc/documents/manifest.csv" download>Document list</a> <span class="meta">CSV, 576 B</span></li>
 <li>Audio, small (not published yet) <span class="meta">Opus audio, 16 kbps mono</span></li>
 <li>Audio, full quality (GitHub Release, not published yet) <span class="meta">MP3 audio, 64 kbps mono, 16 kHz, 8.6 MB</span></li>
@@ -786,15 +800,15 @@ const v=new URLSearchParams(location.search).get('q');if(v){q.value=v;apply()}})
   <p class="to-top-wrap"><a href="#top" class="to-top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
 </article>
 
-<article class="card" aria-labelledby="h-2022-03-31-rabrc">
+<article class="card" aria-labelledby="h-2022-03-31-rabrc" data-body="RABRC">
   <h3 id="h-2022-03-31-rabrc">Report and Advisory Board Review Commission: Public Meeting #10</h3>
   <p class="facts"><strong>2022-03-31</strong>, 14:00 at an online video call.
     Duration 00:48:27. 56 speaker turns, 13 speakers.</p>
   <p class="actions">
-    <a class="button" href="https://s-media.nyc.gov/agencies/operations/rabrc/Mar-31-2022-Recording.mp4">Watch the source video</a>
+    <a class="button" href="https://s-media.nyc.gov/agencies/operations/rabrc/Mar-31-2022-Recording.mp4">Watch the City&rsquo;s recording</a>
     <a href="https://www.nyc.gov/site/operations/programs/rabrc.page">Meeting page on www.nyc.gov</a> ·
     <a href="rabrc/index.html">All RABRC meetings and documents</a> ·
-    <a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2022-03-31-rabrc/README.md">Hearing README</a>
+    <a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2022-03-31-rabrc/README.md">Meeting README</a>
   </p>
   
   <p class="meta">Speaker names were assigned by AI assistants and have not been reviewed by BetaNYC staff. Check the video before quoting anyone.</p>
@@ -807,7 +821,7 @@ const v=new URLSearchParams(location.search).get('q');if(v){q.value=v;apply()}})
 <li><a href="hearings/2022-03-31-rabrc/transcript/words.json" download>Word-level timings</a> <span class="meta">JSON, 435.1 KB</span></li>
 <li><a href="hearings/2022-03-31-rabrc/transcript/captions.vtt" download>Captions</a> <span class="meta">WebVTT, 115.7 KB</span></li>
 <li><a href="hearings/2022-03-31-rabrc/speakers.csv" download>Speakers and talk time</a> <span class="meta">CSV, 1.0 KB</span></li>
-<li><a href="hearings/2022-03-31-rabrc/hearing.json" download>Hearing metadata</a> <span class="meta">JSON, 2.5 KB</span></li>
+<li><a href="hearings/2022-03-31-rabrc/hearing.json" download>Meeting metadata</a> <span class="meta">JSON, 2.5 KB</span></li>
 <li><a href="hearings/2022-03-31-rabrc/documents/manifest.csv" download>Document list</a> <span class="meta">CSV, 425 B</span></li>
 <li>Audio, small (not published yet) <span class="meta">Opus audio, 16 kbps mono</span></li>
 <li>Audio, full quality (GitHub Release, not published yet) <span class="meta">MP3 audio, 64 kbps mono, 16 kHz, 22.2 MB</span></li>
@@ -835,15 +849,15 @@ const v=new URLSearchParams(location.search).get('q');if(v){q.value=v;apply()}})
   <p class="to-top-wrap"><a href="#top" class="to-top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
 </article>
 
-<article class="card" aria-labelledby="h-2021-12-10-rabrc">
+<article class="card" aria-labelledby="h-2021-12-10-rabrc" data-body="RABRC">
   <h3 id="h-2021-12-10-rabrc">Report and Advisory Board Review Commission: 2021 Public Hearing</h3>
   <p class="facts"><strong>2021-12-10</strong>, 13:00 at an online video call.
     Duration 00:32:47. 111 speaker turns, 10 speakers.</p>
   <p class="actions">
-    <a class="button" href="https://s-media.nyc.gov/agencies/operations/rabrc/Dec-10-2021-Recording.mp4">Watch the source video</a>
+    <a class="button" href="https://s-media.nyc.gov/agencies/operations/rabrc/Dec-10-2021-Recording.mp4">Watch the City&rsquo;s recording</a>
     <a href="https://www.nyc.gov/site/operations/programs/rabrc.page">Meeting page on www.nyc.gov</a> ·
     <a href="rabrc/index.html">All RABRC meetings and documents</a> ·
-    <a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2021-12-10-rabrc/README.md">Hearing README</a>
+    <a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2021-12-10-rabrc/README.md">Meeting README</a>
   </p>
   
   <p class="meta">Speaker names were assigned by AI assistants and have not been reviewed by BetaNYC staff. Check the video before quoting anyone.</p>
@@ -856,7 +870,7 @@ const v=new URLSearchParams(location.search).get('q');if(v){q.value=v;apply()}})
 <li><a href="hearings/2021-12-10-rabrc/transcript/words.json" download>Word-level timings</a> <span class="meta">JSON, 261.1 KB</span></li>
 <li><a href="hearings/2021-12-10-rabrc/transcript/captions.vtt" download>Captions</a> <span class="meta">WebVTT, 77.9 KB</span></li>
 <li><a href="hearings/2021-12-10-rabrc/speakers.csv" download>Speakers and talk time</a> <span class="meta">CSV, 793 B</span></li>
-<li><a href="hearings/2021-12-10-rabrc/hearing.json" download>Hearing metadata</a> <span class="meta">JSON, 2.7 KB</span></li>
+<li><a href="hearings/2021-12-10-rabrc/hearing.json" download>Meeting metadata</a> <span class="meta">JSON, 2.7 KB</span></li>
 <li><a href="hearings/2021-12-10-rabrc/documents/manifest.csv" download>Document list</a> <span class="meta">CSV, 665 B</span></li>
 <li>Audio, small (not published yet) <span class="meta">Opus audio, 16 kbps mono</span></li>
 <li>Audio, full quality (GitHub Release, not published yet) <span class="meta">MP3 audio, 64 kbps mono, 16 kHz, 15.0 MB</span></li>
@@ -884,15 +898,15 @@ const v=new URLSearchParams(location.search).get('q');if(v){q.value=v;apply()}})
   <p class="to-top-wrap"><a href="#top" class="to-top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
 </article>
 
-<article class="card" aria-labelledby="h-2021-07-28-rabrc">
+<article class="card" aria-labelledby="h-2021-07-28-rabrc" data-body="RABRC">
   <h3 id="h-2021-07-28-rabrc">Report and Advisory Board Review Commission: Public Meeting #9</h3>
   <p class="facts"><strong>2021-07-28</strong>, 14:00 at an in-person meeting (the meeting page gives no address).
     Duration 00:28:03. 44 speaker turns, 8 speakers.</p>
   <p class="actions">
-    <a class="button" href="https://s-media.nyc.gov/agencies/operations/rabrc/July-28-2021-Recording.mp4">Watch the source video</a>
+    <a class="button" href="https://s-media.nyc.gov/agencies/operations/rabrc/July-28-2021-Recording.mp4">Watch the City&rsquo;s recording</a>
     <a href="https://www.nyc.gov/site/operations/programs/rabrc.page">Meeting page on www.nyc.gov</a> ·
     <a href="rabrc/index.html">All RABRC meetings and documents</a> ·
-    <a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2021-07-28-rabrc/README.md">Hearing README</a>
+    <a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2021-07-28-rabrc/README.md">Meeting README</a>
   </p>
   
   <p class="meta">Speaker names were assigned by AI assistants and have not been reviewed by BetaNYC staff. Check the video before quoting anyone.</p>
@@ -905,7 +919,7 @@ const v=new URLSearchParams(location.search).get('q');if(v){q.value=v;apply()}})
 <li><a href="hearings/2021-07-28-rabrc/transcript/words.json" download>Word-level timings</a> <span class="meta">JSON, 211.1 KB</span></li>
 <li><a href="hearings/2021-07-28-rabrc/transcript/captions.vtt" download>Captions</a> <span class="meta">WebVTT, 60.8 KB</span></li>
 <li><a href="hearings/2021-07-28-rabrc/speakers.csv" download>Speakers and talk time</a> <span class="meta">CSV, 634 B</span></li>
-<li><a href="hearings/2021-07-28-rabrc/hearing.json" download>Hearing metadata</a> <span class="meta">JSON, 2.7 KB</span></li>
+<li><a href="hearings/2021-07-28-rabrc/hearing.json" download>Meeting metadata</a> <span class="meta">JSON, 2.7 KB</span></li>
 <li><a href="hearings/2021-07-28-rabrc/documents/manifest.csv" download>Document list</a> <span class="meta">CSV, 422 B</span></li>
 <li>Audio, small (not published yet) <span class="meta">Opus audio, 16 kbps mono</span></li>
 <li>Audio, full quality (GitHub Release, not published yet) <span class="meta">MP3 audio, 64 kbps mono, 16 kHz, 12.8 MB</span></li>
@@ -933,15 +947,15 @@ const v=new URLSearchParams(location.search).get('q');if(v){q.value=v;apply()}})
   <p class="to-top-wrap"><a href="#top" class="to-top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
 </article>
 
-<article class="card" aria-labelledby="h-2021-05-19-rabrc">
+<article class="card" aria-labelledby="h-2021-05-19-rabrc" data-body="RABRC">
   <h3 id="h-2021-05-19-rabrc">Report and Advisory Board Review Commission: Public Meeting #8</h3>
   <p class="facts"><strong>2021-05-19</strong>, 15:00 at an online video call.
     Duration 00:16:24. 27 speaker turns, 5 speakers.</p>
   <p class="actions">
-    <a class="button" href="https://s-media.nyc.gov/agencies/operations/rabrc/May-19-2021-Recording.mp4">Watch the source video</a>
+    <a class="button" href="https://s-media.nyc.gov/agencies/operations/rabrc/May-19-2021-Recording.mp4">Watch the City&rsquo;s recording</a>
     <a href="https://www.nyc.gov/site/operations/programs/rabrc.page">Meeting page on www.nyc.gov</a> ·
     <a href="rabrc/index.html">All RABRC meetings and documents</a> ·
-    <a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2021-05-19-rabrc/README.md">Hearing README</a>
+    <a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2021-05-19-rabrc/README.md">Meeting README</a>
   </p>
   
   <p class="meta">Speaker names were assigned by AI assistants and have not been reviewed by BetaNYC staff. Check the video before quoting anyone.</p>
@@ -954,7 +968,7 @@ const v=new URLSearchParams(location.search).get('q');if(v){q.value=v;apply()}})
 <li><a href="hearings/2021-05-19-rabrc/transcript/words.json" download>Word-level timings</a> <span class="meta">JSON, 116.8 KB</span></li>
 <li><a href="hearings/2021-05-19-rabrc/transcript/captions.vtt" download>Captions</a> <span class="meta">WebVTT, 34.8 KB</span></li>
 <li><a href="hearings/2021-05-19-rabrc/speakers.csv" download>Speakers and talk time</a> <span class="meta">CSV, 371 B</span></li>
-<li><a href="hearings/2021-05-19-rabrc/hearing.json" download>Hearing metadata</a> <span class="meta">JSON, 2.7 KB</span></li>
+<li><a href="hearings/2021-05-19-rabrc/hearing.json" download>Meeting metadata</a> <span class="meta">JSON, 2.7 KB</span></li>
 <li><a href="hearings/2021-05-19-rabrc/documents/manifest.csv" download>Document list</a> <span class="meta">CSV, 243 B</span></li>
 <li>Audio, small (not published yet) <span class="meta">Opus audio, 16 kbps mono</span></li>
 <li>Audio, full quality (GitHub Release, not published yet) <span class="meta">MP3 audio, 64 kbps mono, 16 kHz, 7.5 MB</span></li>
@@ -982,15 +996,15 @@ const v=new URLSearchParams(location.search).get('q');if(v){q.value=v;apply()}})
   <p class="to-top-wrap"><a href="#top" class="to-top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
 </article>
 
-<article class="card" aria-labelledby="h-2021-01-27-rabrc">
+<article class="card" aria-labelledby="h-2021-01-27-rabrc" data-body="RABRC">
   <h3 id="h-2021-01-27-rabrc">Report and Advisory Board Review Commission: 2020 Public Hearing</h3>
   <p class="facts"><strong>2021-01-27</strong>, 11:30 at an online video call.
     Duration 00:27:56. 31 speaker turns, 8 speakers.</p>
   <p class="actions">
-    <a class="button" href="https://s-media.nyc.gov/agencies/operations/rabrc/Jan-27-2021-Recording.mp4">Watch the source video</a>
+    <a class="button" href="https://s-media.nyc.gov/agencies/operations/rabrc/Jan-27-2021-Recording.mp4">Watch the City&rsquo;s recording</a>
     <a href="https://www.nyc.gov/site/operations/programs/rabrc.page">Meeting page on www.nyc.gov</a> ·
     <a href="rabrc/index.html">All RABRC meetings and documents</a> ·
-    <a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2021-01-27-rabrc/README.md">Hearing README</a>
+    <a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/hearings/2021-01-27-rabrc/README.md">Meeting README</a>
   </p>
   
   <p class="meta">Speaker names were assigned by AI assistants and have not been reviewed by BetaNYC staff. Check the video before quoting anyone.</p>
@@ -1003,7 +1017,7 @@ const v=new URLSearchParams(location.search).get('q');if(v){q.value=v;apply()}})
 <li><a href="hearings/2021-01-27-rabrc/transcript/words.json" download>Word-level timings</a> <span class="meta">JSON, 223.2 KB</span></li>
 <li><a href="hearings/2021-01-27-rabrc/transcript/captions.vtt" download>Captions</a> <span class="meta">WebVTT, 65.5 KB</span></li>
 <li><a href="hearings/2021-01-27-rabrc/speakers.csv" download>Speakers and talk time</a> <span class="meta">CSV, 658 B</span></li>
-<li><a href="hearings/2021-01-27-rabrc/hearing.json" download>Hearing metadata</a> <span class="meta">JSON, 2.4 KB</span></li>
+<li><a href="hearings/2021-01-27-rabrc/hearing.json" download>Meeting metadata</a> <span class="meta">JSON, 2.4 KB</span></li>
 <li><a href="hearings/2021-01-27-rabrc/documents/manifest.csv" download>Document list</a> <span class="meta">CSV, 248 B</span></li>
 <li>Audio, small (not published yet) <span class="meta">Opus audio, 16 kbps mono</span></li>
 <li>Audio, full quality (GitHub Release, not published yet) <span class="meta">MP3 audio, 64 kbps mono, 16 kHz, 12.8 MB</span></li>
@@ -1032,9 +1046,9 @@ const v=new URLSearchParams(location.search).get('q');if(v){q.value=v;apply()}})
 </article>
 
 <h2 id="license">License and citation</h2>
-<p class="lede">BetaNYC's work here (transcripts, speaker labels, exports, and this page's text) is licensed <a href="LICENSE-DATA">CC BY 4.0</a>. The code is <a href="LICENSE">MIT</a>. The video, audio and Legistar documents are public records produced by the New York City Council; our license does not cover them. To cite, see <a href="CITATION.cff">CITATION.cff</a>, or: BetaNYC (2026). <em>NYC Council hearing transcripts</em>. https://github.com/BetaNYC/hearings-transcripts</p>
+<p class="lede">BetaNYC's work here (transcripts, speaker labels, exports, and this page's text) is licensed <a href="LICENSE-DATA">CC BY 4.0</a>. The code is <a href="LICENSE">MIT</a>. The video, audio and documents are public records produced by the New York City Council or, for a City board meeting, the City office that posted them; our license does not cover them. To cite, see <a href="CITATION.cff">CITATION.cff</a>, or: BetaNYC (2026). <em>NYC Council hearing transcripts</em>. https://github.com/BetaNYC/hearings-transcripts</p>
 <p class="to-top-wrap"><a href="#top" class="to-top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
 </main>
-<footer><div class="wrap"><img class="wordmark" src="assets/template/betanyc-wordmark-blue.svg" alt="BetaNYC" width="90" height="30"><p class="feedback">See a mistake, a wrong name or a missing document? <a href="mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20transcripts&amp;body=Page%3A%20https%3A%2F%2Fbetanyc.github.io%2Fhearings-transcripts%2Findex.html%0AHearing%3A%20%0ATime%20in%20the%20video%20%28for%20example%2001%3A23%3A45%29%3A%20%0AWhat%20is%20wrong%2C%20and%20what%20it%20should%20say%3A%20%0A">Email lab@beta.nyc</a> (no account needed), or <a href="https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml&amp;title=Correction%3A%20the%20site%2C%20index.html&amp;page=https%3A%2F%2Fbetanyc.github.io%2Fhearings-transcripts%2Findex.html">open an issue on GitHub</a> (needs a GitHub account).</p><p><strong>NYC Council hearing transcripts</strong> is built by <a href="https://beta.nyc/">BetaNYC</a>, a project of the Fund for the City of New York. <a href="https://github.com/BetaNYC/hearings-transcripts">Source code on GitHub</a>.</p><p><a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/README.md">About this repository</a> · <a href="about.html#corrections">How to report a correction</a> · <a href="whats-changed.html">What&rsquo;s changed</a></p><p class="small">BetaNYC&rsquo;s transcripts, speaker labels and exports are licensed <a href="LICENSE-DATA">CC BY 4.0</a>; the code is <a href="LICENSE">MIT</a>. The video, audio and Legistar documents are public records produced by the New York City Council; our license does not cover them.</p></div></footer>
+<footer><div class="wrap"><img class="wordmark" src="assets/template/betanyc-wordmark-blue.svg" alt="BetaNYC" width="90" height="30"><p class="feedback">See a mistake, a wrong name or a missing document? <a href="mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20and%20meeting%20transcripts&amp;body=Page%3A%20https%3A%2F%2Fbetanyc.github.io%2Fhearings-transcripts%2Findex.html%0AHearing%3A%20%0ATime%20in%20the%20video%20%28for%20example%2001%3A23%3A45%29%3A%20%0AWhat%20is%20wrong%2C%20and%20what%20it%20should%20say%3A%20%0A">Email lab@beta.nyc</a> (no account needed), or <a href="https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml&amp;title=Correction%3A%20the%20site%2C%20index.html&amp;page=https%3A%2F%2Fbetanyc.github.io%2Fhearings-transcripts%2Findex.html">open an issue on GitHub</a> (needs a GitHub account).</p><p>This site, <strong>NYC Council hearings and City board meetings</strong>, is built by <a href="https://beta.nyc/">BetaNYC</a>, a project of the Fund for the City of New York. <a href="https://github.com/BetaNYC/hearings-transcripts">Source code on GitHub</a>.</p><p><a href="https://github.com/BetaNYC/hearings-transcripts/blob/main/README.md">About this repository</a> · <a href="about.html#corrections">How to report a correction</a> · <a href="whats-changed.html">What&rsquo;s changed</a></p><p class="small">BetaNYC&rsquo;s transcripts, speaker labels and exports are licensed <a href="LICENSE-DATA">CC BY 4.0</a>; the code is <a href="LICENSE">MIT</a>. The video, audio and documents are public records produced by the New York City Council or, for a City board meeting, the City office that posted them; our license does not cover them.</p></div></footer>
 </body>
 </html>
