@@ -23,6 +23,14 @@
     "url": "https://www.checkbooknyc.com/data-feeds/api",
     "via": "nyc-checkbook-mcp search_budget, fiscal_year 2026, all pages"
   },
+  "civic-terms": {
+    "compiled": "2026-12-19",
+    "name": "Hand-picked civic terms with public sources",
+    "note": "picked by hand from words BetaNYC uses in its civic work; each row links a public page that prints the term as written, and names the section or dataset in its citation column; no people's names",
+    "publisher": "several: New York State Senate (Open Legislation), American Legal Publishing (NYC Charter, Administrative Code and Rules), NYC Open Data, the Department of Consumer and Worker Protection and the Office of the Mayor",
+    "rows": 24,
+    "url": "https://github.com/BetaNYC/hearings-transcripts/blob/main/lexicon/civic-dictionary/sources/civic-terms.csv"
+  },
   "council": {
     "index_source": "jehiah/nyc_legislation@7d5cbe7d",
     "name": "NYC Council members, committees and other bodies",

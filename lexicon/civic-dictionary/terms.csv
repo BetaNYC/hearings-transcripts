@@ -105,11 +105,13 @@ Administrator,title,,agencies;greenbook
 Administrator for County Clerk Operations,title,,greenbook
 Administrator for Jury Operations,title,,greenbook
 Adolfo Carrion,council-member,,council
+adopted budget,term,,civic-terms
 Adriano Espaillat,state-assembly-member;state-senator,,nys
 Adrienne E. Adams,council-member,,council
 Adult Operations,division,,greenbook
 Advisory Council for the NYC Civil Court Housing Part,agency,,agencies
 Advisory Council on Procurement Lobbying,agency,,agencies
+AEDT,acronym,Automated Employment Decision Tools,civic-terms
 "Affirmative Action & Compliance Officer, Chief Diversity Officer",title,,greenbook
 Affirmative Claims/Quality Control,title,,greenbook
 Affirmative Litigation,division,,greenbook
@@ -479,6 +481,7 @@ Audit Committee,agency,,agencies
 Audit Committee of the City of New York,division,,greenbook
 Audrey Pheffer,state-assembly-member,,nys
 Aurelia Greene,state-assembly-member,,nys
+automated employment decision tool,term,,civic-terms
 Baisley Park,neighborhood,,neighborhoods
 BAM,acronym,Brooklyn Academy of Music,agencies
 Banking Commission,agency,,agencies
@@ -491,6 +494,7 @@ Bay Ridge,neighborhood,,neighborhoods
 Bay Terrace-Clearview,neighborhood,,neighborhoods
 Bayside,neighborhood,,neighborhoods
 BBG,acronym,Brooklyn Botanic Garden,agencies
+BBL,acronym,"borough code, tax block and tax lot",civic-terms
 BBP,acronym,Brooklyn Bridge Park Corporation,agencies
 BCM,acronym,Brooklyn Children's Museum,agencies
 Bedford Park,neighborhood,,neighborhoods
@@ -512,6 +516,7 @@ Bill Nojay,state-assembly-member,,nys
 Bill Perkins,council-member;state-senator,,council;nys
 Bill Reilich,state-assembly-member,,nys
 Billy Jones,state-assembly-member,,nys
+BIN,acronym,Building Identification Number,civic-terms
 BNYDC,acronym,Brooklyn Navy Yard Development Corporation,agencies
 Board Counsel,title,,greenbook
 Board of Correction,agency,,agencies;checkbook
@@ -1058,6 +1063,7 @@ Co-chair,title,,greenbook
 Co-Counsel,title,,greenbook
 Co-op City,neighborhood,,neighborhoods
 Coastal Resiliency - Construction,division,,greenbook
+COGE,acronym,Commission on Government Efficiency,civic-terms
 COIB,acronym,Conflicts of Interest Board,agencies;greenbook
 Colin Schmitt,state-assembly-member,,nys
 Collection and Recycling Operations,division,,greenbook
@@ -1067,6 +1073,7 @@ College Point,neighborhood,,neighborhoods
 Commercial and Real Estate Litigation,division,,greenbook
 "Commercial, Real Estate, Property Damage, & Affirmative Claims Settlement & Adjudication",division,,greenbook
 Commission on Gender Equity,agency,,agencies
+Commission on Government Efficiency,agency,,civic-terms
 Commission on Human Rights,agency,,checkbook
 Commission on Racial Equity,agency,,agencies
 Commission Secretary,title,,greenbook
@@ -1788,6 +1795,7 @@ District Attorney - Richmond County,division,,greenbook
 District Attorney -Kings County,agency,,checkbook
 District Attorney -Richmond County,agency,,checkbook
 District Health Centers,division,,greenbook
+district manager,title,,civic-terms
 Diversity Officer,title,,greenbook
 Diversity Officer & Title IX Officer,title,,greenbook
 "Diversity, Equity, Inclusion, and Belonging (DEIB)",division,,greenbook
@@ -2023,6 +2031,7 @@ Executive Assistant to the Chancellor,title,,greenbook
 Executive Assistant to the Commissioner,title,,greenbook
 Executive Assistant to the Commissioner/Chair,title,,greenbook
 Executive Assistant to the First Deputy,title,,greenbook
+executive budget,term,,civic-terms
 Executive Chief of Staff,title,,greenbook
 Executive Counsel,title,,greenbook
 Executive Counsel & Labor Designee,title,,greenbook
@@ -2190,6 +2199,7 @@ Flushing Meadows-Corona Park,neighborhood,,neighborhoods
 Flushing Town Hall,agency-former,Flushing Council on Culture and the Arts / Flushing Town Hall,agencies
 Flushing Town Hall(Flushing Council On Culture & The Arts),division,,greenbook
 Flushing-Willets Point,neighborhood,,neighborhoods
+FOIL,acronym,Freedom of Information Law,civic-terms
 FOIL Officer,division;title,,greenbook
 FOIL/Records Access,title,,greenbook
 Food Policy Report,report,,rabrc
@@ -2216,6 +2226,7 @@ FRC,acronym,Domestic Violence Fatality Review Committee,agencies
 Fred Thiele,state-assembly-member,,nys
 Fredrick J. Akshar II,state-senator,,nys
 Freedom of Information Act Officer,title,,greenbook
+Freedom of Information Law,legal-citation,,civic-terms
 Fresh Meadows-Utopia,neighborhood,,neighborhoods
 Freshkills Park (North),neighborhood,,neighborhoods
 Freshkills Park (South),neighborhood,,neighborhoods
@@ -2645,6 +2656,7 @@ Lincoln Restler,council-member,,council
 Lincoln Terrace Park,neighborhood,,neighborhoods
 Linda Lee,council-member,,council
 Linda Rosenthal,state-assembly-member,,nys
+LION,dataset,,civic-terms
 Litigation Support and Information Management,division,,greenbook
 Liz Krueger,state-senator,,nys
 "LL 19/1999, DHS Outreach Report",report,,rabrc
@@ -2652,6 +2664,7 @@ Liz Krueger,state-senator,,nys
 LL 40 Urban Renewal Plans,report,,rabrc
 Lloyd Henry,council-member,,council
 LMDC,acronym,Lower Manhattan Development Corporation,agencies;greenbook
+Local Law 144 of 2021,legal-citation,,civic-terms
 Local Law 24 of 2011 Compliance Report,report,,rabrc
 Local Law 26 of 2011 Compliance Report,report,,rabrc
 Local Law 38/2005 Annual Report,report,,rabrc
@@ -2706,6 +2719,7 @@ Manhattan/Pedestrian Ramps Program,division,,greenbook
 Manhattanville-West Harlem,neighborhood,,neighborhoods
 Manny De Los Santos,state-assembly-member,,nys
 Mapleton-Midwood (West),neighborhood,,neighborhoods
+MapPLUTO,dataset,Primary Land Use Tax Lot Output - Map,civic-terms
 Marc Alessi,state-assembly-member,,nys
 Marc Butler,state-assembly-member,,nys
 Marc Panepinto,state-senator,,nys
@@ -3227,6 +3241,8 @@ OMB,acronym,Mayor's Office of Management and Budget,agencies;greenbook
 ONL,acronym,Office of Nightlife,agencies
 OOM,acronym,,greenbook
 OPA,acronym,Office of Payroll Administration,agencies;greenbook
+Open Data Law,legal-citation,,civic-terms
+Open Meetings Law,legal-citation,,civic-terms
 Operation Manager,title,,greenbook
 Operations,division,,greenbook
 Operations Borough Offices,division,,greenbook
@@ -3247,6 +3263,7 @@ Ozone Park,neighborhood,,neighborhoods
 Ozone Park (North),neighborhood,,neighborhoods
 Packaging Reduction Survey,report,,rabrc
 PACNYC,acronym,Perelman Performing Arts Center,agencies
+PAD,acronym,Property Address Directory,civic-terms
 Pamela Harris,state-assembly-member,,nys
 Pamela Helming,state-senator,,nys
 Pamela J. Hunter,state-assembly-member,,nys
@@ -3256,6 +3273,7 @@ Park Slope,neighborhood,,neighborhoods
 Parkchester,neighborhood,,neighborhoods
 Parking Operations,division,,greenbook
 Parks,acronym-former,Department of Parks and Recreation,agencies
+participatory budgeting,program,,civic-terms
 PASSPort,program,MOCS procurement system,rabrc
 PASSPort Public,program,MOCS data transparency portal,rabrc
 Patricia Canzoneri-Fitzpatrick,state-senator,,nys
@@ -3318,6 +3336,7 @@ Phillip Goldfeder,state-assembly-member,,nys
 Physical Education Information (Physical education reporting),report,,rabrc
 Pierina Ana Sanchez,council-member,,council
 Pipeline and Commission Operations,division,,greenbook
+PLUTO,acronym,Primary Land Use Tax Lot Output,civic-terms
 Police Academy,division,,greenbook
 Police Commissioner,title,,greenbook
 Police Commissioner Designee,title,,greenbook
@@ -3327,11 +3346,13 @@ Policy and Legal Affairs,division,,greenbook
 Policy Director,title,,greenbook
 Policy Division,division,,greenbook
 Pomonok-Electchester-Hillcrest,neighborhood,,neighborhoods
+POPS,acronym,Privately Owned Public Spaces,civic-terms
 Port Richmond,neighborhood,,neighborhoods
 Post Acute Care,division,,greenbook
 PPB,acronym,Procurement Policy Board,agencies
 PPF,acronym,New York City Police Pension Fund,agencies
 Preferred Source,report,,rabrc
+preliminary budget,term,,civic-terms
 Preliminary Mayor's Management Report,report,,rabrc
 President,title,,agencies;greenbook
 President & CEO,title,,agencies;greenbook
@@ -3355,10 +3376,12 @@ Press Secretary,title,,agencies;greenbook
 "Press Secretary, Press Office",title,,greenbook
 "Press Secretary, Press Relations and Communications",title,,greenbook
 Primary Care Development Corporation,agency,,agencies
+Primary Land Use Tax Lot Output,dataset,,civic-terms
 Principal Law Librarian,title,,greenbook
 Priority Area and Services Provided Report,report,,rabrc
 Priscilla A. Wooten,council-member,,council
 "Privacy & Records Access Unit, Deputy Counsel",title,,greenbook
+Privately Owned Public Spaces,dataset,,civic-terms
 Procurement,division,,greenbook
 Procurement & Contracts Administration,division,,greenbook
 Procurement Policy Board,agency,,agencies
@@ -3366,6 +3389,7 @@ Program and Initiatives,division,,greenbook
 Program Management,division,,greenbook
 Programs,division,,greenbook
 Project Controls Division,division,,greenbook
+Property Address Directory,dataset,,civic-terms
 Property Damage,title,,greenbook
 Property Division,division,,greenbook
 Property Management Departments,division,,greenbook

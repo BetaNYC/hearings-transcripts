@@ -7,6 +7,12 @@ This page lists the changes to BetaNYC's transcripts of NYC hearings and meeting
 
 These are machine transcripts, not an official record of the Council or of any other City body. To report a wrong name, a wrong word or a missing document, email [lab@beta.nyc](mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20and%20meeting%20transcripts) (no account needed) or, if you have a GitHub account, [open an issue](https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml). Both ways are on the [About page](https://betanyc.github.io/hearings-transcripts/about.html#corrections).
 
+## 2026-12-19: Laws, City data names and COGE in the civic dictionary
+
+- **Tags:** Data
+- **What changed:** The NYC civic dictionary has 24 more terms, picked by hand from words BetaNYC uses in its civic work: the Freedom of Information Law (FOIL) and the Open Meetings Law; the Open Data Law; Local Law 144 of 2021 on automated employment decision tools (AEDT); participatory budgeting, the preliminary, executive and adopted budget, and district manager, as the NYC Charter writes them; the City datasets PLUTO, MapPLUTO, PAD, LION and POPS, and the BBL and BIN codes; and the Commission on Government Efficiency (COGE). Each term links a public page that prints it, such as the State law, the Charter section or the NYC Open Data page. No people's names are included. The About page now lists this new source.
+- **More detail:** [The dictionary](lexicon/civic-dictionary/README.md) · [Issue](https://github.com/BetaNYC/hearings-transcripts/issues/86)
+
 ## 2026-12-19: The site moves to transcripts.beta.nyc
 
 - **Tags:** Site
