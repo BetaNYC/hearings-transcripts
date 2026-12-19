@@ -1,4 +1,4 @@
-# Media: Public Meeting #15 (2024-12-13)
+# Media: December 13, 2024: Public Meeting #15
 
 The video and audio are a public record posted by the NYC Mayor's Office of Operations. BetaNYC's
 license does not cover them.

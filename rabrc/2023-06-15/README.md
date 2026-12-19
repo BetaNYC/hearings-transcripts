@@ -1,6 +1,6 @@
-# Report and Advisory Board Review Commission: Public Meeting #14
+# Report and Advisory Board Review Commission, June 15, 2023: Public Meeting #14
 
-**June 15, 2023**, 3:00 pm, an online video call. Meeting page:
+**June 15, 2023**, 3:00 pm to 3:30 pm, an online video call. Meeting page:
 [www.nyc.gov](https://www.nyc.gov/site/operations/programs/rabrc.page). Video length 00:24:58.
 
 - Watch: the Internet Archive copy has not been uploaded yet.
@@ -27,7 +27,7 @@ quoting anyone.
 | `lexicon.txt` | The keyterms sent to Deepgram for this meeting, with their sources |
 
 Times are seconds from the start of the recording (00:00:00 is the first frame,
-not 3:00 PM).
+not 3:00 pm).
 
 ## Counts
 

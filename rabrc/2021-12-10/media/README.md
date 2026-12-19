@@ -1,4 +1,4 @@
-# Media: 2021 Public Hearing (2021-12-10)
+# Media: December 10, 2021: Public Hearing
 
 The video and audio are a public record posted by the NYC Mayor's Office of Operations. BetaNYC's
 license does not cover them.

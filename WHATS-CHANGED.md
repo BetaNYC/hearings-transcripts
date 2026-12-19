@@ -7,6 +7,12 @@ This page lists the changes to BetaNYC's transcripts of NYC hearings and meeting
 
 These are machine transcripts, not an official record of the Council or of any other City body. To report a wrong name, a wrong word or a missing document, email [lab@beta.nyc](mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20and%20meeting%20transcripts) (no account needed) or, if you have a GitHub account, [open an issue](https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml). Both ways are on the [About page](https://betanyc.github.io/hearings-transcripts/about.html#corrections).
 
+## 2026-12-18: Public Meeting 16 on the RABRC page, and one way to name each meeting
+
+- **Tags:** Data, Site
+- **What changed:** The RABRC page now lists Public Meeting #16, held on Friday, December 18, 2026, at 10:00 am at Tweed Courthouse, 52 Chambers Street. It is first in the list, first under the RABRC on the front page, and in a "Latest meeting" box near the top of the page. The City has not posted a recording or documents for it yet. BetaNYC, which built these pages, testified at it, and the page says so. The page now counts 18 meetings, from 2012 to 2026. Every RABRC meeting is now named date first, then the City's own name for it, for example "December 10, 2021: Public Hearing" (it was "2021 Public Hearing") and "November 19, 2012: Meeting". The same names are used on the meeting pages, in their READMEs, in the reports table and in the correction links. Council hearing names did not change. Times on the RABRC page and the meeting pages now read "2:00 pm to 3:00 pm"; a transcribed meeting's end time, from the City's page, is new in its `hearing.json` (`end_time_local`). A document whose title already names its kind, such as "Testimony from DSS", is no longer followed by the kind.
+- **More detail:** [The RABRC page](https://betanyc.github.io/hearings-transcripts/rabrc/) · [Issue](https://github.com/BetaNYC/hearings-transcripts/issues/70)
+
 ## 2026-12-18: A list of the PDFs that need scanning
 
 - **Tags:** Site

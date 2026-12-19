@@ -238,7 +238,7 @@ class FakeBody(unittest.TestCase):
         sec = index.split('id="b-test-board"', 1)[1].split("</section>", 1)[0]
         self.assertIn('href="test-board/index.html">All Test Board hearings</a>', sec)
         self.assertIn("1 hearing transcribed here, on January 1, 2099.", sec)
-        self.assertIn('href="test-board/2099-01-01/index.html">Fake Meeting #1</a>', sec)
+        self.assertIn('href="test-board/2099-01-01/index.html">January 1, 2099: Fake Meeting #1</a>', sec)  # names.py
         self.assertLess(index.index('id="b-rabrc"'), index.index('id="b-test-board"'))  # registry order
 
     def test_its_page_lists_only_its_meetings(self):
@@ -261,8 +261,9 @@ class FakeBody(unittest.TestCase):
         meeting = (self.site / "test-board" / "2099-01-01" / "index.html").read_text(encoding="utf-8")
         self.assertIn(">Hearing README</a>", meeting)
         self.assertIn(">Hearing metadata</a>", meeting)
-        self.assertIn("documents for the January 1, 2099 Test Board hearing: Fake Meeting #1.", meeting)
-        for word in ("Meeting README", "Meeting metadata", "Test Board meeting:"):
+        self.assertIn("documents for the Test Board hearing of January 1, 2099: Fake Meeting #1.", meeting)
+        self.assertIn("<title>January 1, 2099: Fake Meeting #1 · Test Board · BetaNYC</title>", meeting)
+        for word in ("Meeting README", "Meeting metadata", "Test Board meeting"):
             self.assertNotIn(word, meeting)
         # Not the Council, so the page's warning is the non-Council one: no Legistar check is claimed.
         self.assertIn(bh.esc(bh.BOARD_PAGE_NOTE), meeting)

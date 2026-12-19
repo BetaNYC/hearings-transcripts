@@ -1,4 +1,4 @@
-# Media: Public Meeting #10 (2022-03-31)
+# Media: March 31, 2022: Public Meeting #10
 
 The video and audio are a public record posted by the NYC Mayor's Office of Operations. BetaNYC's
 license does not cover them.

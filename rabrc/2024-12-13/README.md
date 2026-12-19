@@ -1,6 +1,6 @@
-# Report and Advisory Board Review Commission: Public Meeting #15
+# Report and Advisory Board Review Commission, December 13, 2024: Public Meeting #15
 
-**December 13, 2024**, 9:00 am, an in-person meeting (the meeting page gives no address). Meeting page:
+**December 13, 2024**, 9:00 am to 10:00 am, an in-person meeting (the meeting page gives no address). Meeting page:
 [www.nyc.gov](https://www.nyc.gov/site/operations/programs/rabrc.page). Video length 00:19:28.
 
 - Watch: the Internet Archive copy has not been uploaded yet.
@@ -27,7 +27,7 @@ quoting anyone.
 | `lexicon.txt` | The keyterms sent to Deepgram for this meeting, with their sources |
 
 Times are seconds from the start of the recording (00:00:00 is the first frame,
-not 9:00 AM).
+not 9:00 am).
 
 ## Counts
 

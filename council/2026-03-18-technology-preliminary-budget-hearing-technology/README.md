@@ -29,7 +29,7 @@ BetaNYC, which built these pages, submitted written testimony for this hearing (
 | `lexicon.txt` | The keyterms sent to Deepgram for this hearing, with their sources |
 
 Times are seconds from the start of the Council's recording (00:00:00 is the first frame,
-not 11:30 AM).
+not 11:30 am).
 
 ## Bills and topics heard
 

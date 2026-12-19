@@ -26,7 +26,7 @@ BetaNYC's executive director, Noel Hidalgo, testified at this hearing; his testi
 | `media/` | 16 kbps Opus audio, and pointers to the video and the full-quality MP3 |
 
 Times are seconds from the start of the Council's recording (00:00:00 is the first frame,
-not 11:00 AM).
+not 11:00 am).
 
 ## Bills and topics heard
 

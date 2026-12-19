@@ -321,7 +321,7 @@ class QaRound1(unittest.TestCase):
 
     def test_readme_matches_current_meta(self):
         text = (H / "README.md").read_text(encoding="utf-8")
-        self.assertIn("not 10:00 AM", text)
+        self.assertIn("not 10:00 am", text)  # one time style on every page (issue #70)
         self.assertNotIn("shown only for the Speaker", text)
         self.assertIn("Zoom name label", text)
         self.assertIn("scripts/meta/2026-10-16-technology-ai-wordclouds.json", text)

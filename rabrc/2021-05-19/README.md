@@ -1,6 +1,6 @@
-# Report and Advisory Board Review Commission: Public Meeting #8
+# Report and Advisory Board Review Commission, May 19, 2021: Public Meeting #8
 
-**May 19, 2021**, 3:00 pm, an online video call. Meeting page:
+**May 19, 2021**, 3:00 pm to 4:00 pm, an online video call. Meeting page:
 [www.nyc.gov](https://www.nyc.gov/site/operations/programs/rabrc.page). Video length 00:16:24.
 
 - Watch: the Internet Archive copy has not been uploaded yet.
@@ -27,7 +27,7 @@ quoting anyone.
 | `lexicon.txt` | The keyterms sent to Deepgram for this meeting, with their sources |
 
 Times are seconds from the start of the recording (00:00:00 is the first frame,
-not 3:00 PM).
+not 3:00 pm).
 
 ## Counts
 

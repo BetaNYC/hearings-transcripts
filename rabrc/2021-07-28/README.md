@@ -1,6 +1,6 @@
-# Report and Advisory Board Review Commission: Public Meeting #9
+# Report and Advisory Board Review Commission, July 28, 2021: Public Meeting #9
 
-**July 28, 2021**, 2:00 pm, an in-person meeting (the meeting page gives no address). Meeting page:
+**July 28, 2021**, 2:00 pm to 3:00 pm, an in-person meeting (the meeting page gives no address). Meeting page:
 [www.nyc.gov](https://www.nyc.gov/site/operations/programs/rabrc.page). Video length 00:28:03.
 
 - Watch: the Internet Archive copy has not been uploaded yet.
@@ -27,7 +27,7 @@ quoting anyone.
 | `lexicon.txt` | The keyterms sent to Deepgram for this meeting, with their sources |
 
 Times are seconds from the start of the recording (00:00:00 is the first frame,
-not 2:00 PM).
+not 2:00 pm).
 
 ## Counts
 

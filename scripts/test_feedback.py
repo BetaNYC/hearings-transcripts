@@ -17,6 +17,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bodies  # noqa: E402
 import feedback as fb  # noqa: E402
+import names  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 FORM = REPO / ".github" / "ISSUE_TEMPLATE" / fb.TEMPLATE
@@ -62,7 +63,9 @@ class FeedbackLink(unittest.TestCase):
                 self.assertNotIn("hearing", q)
             else:
                 h = json.loads((REPO / "/".join(rel.split("/")[:2]) / "hearing.json").read_text(encoding="utf-8"))
-                self.assertEqual(q["hearing"], f"{h['date']}, {h['body']}: {h['title']}", rel)
+                self.assertEqual(q["hearing"], fb.hearing_label(h), rel)
+                if h.get("body_kind", "Council") == "Council":
+                    self.assertEqual(q["hearing"], f"{h['date']}, {h['body']}: {h['title']}", rel)
 
     def test_every_page_has_the_email_option(self):
         for page in generated_pages():
@@ -76,7 +79,10 @@ class FeedbackLink(unittest.TestCase):
                 self.assertEqual(q["subject"], "Correction: hearing and meeting transcripts")
             else:
                 h = json.loads((REPO / "/".join(rel.split("/")[:2]) / "hearing.json").read_text(encoding="utf-8"))
-                self.assertEqual(q["subject"], f"Correction: {h['title']} ({h['date']})", rel)
+                if h.get("body_kind", "Council") == "Council":
+                    self.assertEqual(q["subject"], f"Correction: {h['title']} ({h['date']})", rel)
+                else:  # issue #70: the meeting's name starts with its date
+                    self.assertEqual(q["subject"], f"Correction: {names.meeting_name_of(h)} ({h['body_kind']})", rel)
 
     def test_url_encoding_round_trips(self):
         h = {"date": "2026-10-16", "body": "NYC Council Committee on Technology",
