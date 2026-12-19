@@ -101,6 +101,18 @@
       "new": "Speaker names: AI drafts from ",
       "only": "transcript.txt",
       "why": "AI assistants drafted these speaker names. The header now says so, as BetaNYC always discloses AI use (2026-12-18, issue #64). The clean transcript's header has no speaker-names line."
+    },
+    {
+      "old": "Machine transcript (Deepgram Nova-3), then:",
+      "new": "Machine transcript (Deepgram Nova-3), then copy-edited by AI assistants:",
+      "only": "transcript-clean.txt",
+      "why": "The clean edit was done with AI assistants (docs/prompts/clean-verbatim.md) and the speaker names are AI drafts. The header now says so, as BetaNYC always discloses AI use (2026-12-18, issue #64)."
+    },
+    {
+      "old": "turns, timestamps and speaker names identical to the unedited transcript",
+      "new": "turns, timestamps and speaker names (AI drafts) identical to the unedited transcript",
+      "only": "transcript-clean.txt",
+      "why": "The clean edit was done with AI assistants (docs/prompts/clean-verbatim.md) and the speaker names are AI drafts. The header now says so, as BetaNYC always discloses AI use (2026-12-18, issue #64)."
     }
   ],
   "stats": {

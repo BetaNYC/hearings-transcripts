@@ -1,10 +1,10 @@
 NYC Council, Committee of the Whole: Oversight - Examining the Risks Posed by Artificial Intelligence
 Hearing date: 2026-10-05, 11:00 AM, City Hall. Legistar event 22752.
 Video: https://councilnyc.viebit.com/vod/?s=true&v=NYCC-PV-CH-CHA_261005-110828.mp4 (10:08:12)
-CLEAN VERBATIM EDITION, generated 2026-10-06. Machine transcript (Deepgram Nova-3), then:
+CLEAN VERBATIM EDITION, generated 2026-10-06. Machine transcript (Deepgram Nova-3), then copy-edited by AI assistants:
   - fillers, stutters and false starts removed; punctuation fixed; American spelling
   - proper nouns corrected where context made them certain (council roster, Legistar, well-known names)
-  - wording otherwise unchanged; turns, timestamps and speaker names identical to the unedited transcript
+  - wording otherwise unchanged; turns, timestamps and speaker names (AI drafts) identical to the unedited transcript
 Timestamps are video time. [?] = low-confidence speaker name or word. Not an official record;
 check the video or the unedited transcript before quoting.
 
