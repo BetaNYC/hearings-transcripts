@@ -133,7 +133,7 @@ def site_footer(root: str, page_rel: str, hearing: dict | None = None) -> str:
             f'Fund for the City of New York. <a href="{GITHUB_REPO}">Source code on GitHub</a>.</p>'
             f'<p>{hearings}<a href="{ABOUT_URL}">About this repository</a> · '
             f'<a href="{root}{CORRECTIONS_PAGE}">How to report a correction</a> · {whats_changed_link(root)}</p>'
-            f'<p class="small">BetaNYC&rsquo;s transcripts, speaker labels and exports are licensed '
+            f'<p class="small">BetaNYC&rsquo;s transcripts, speaker labels, exports and the text of this site are licensed '
             f'<a href="{root}LICENSE-DATA">CC BY 4.0</a>; the code is <a href="{root}LICENSE">MIT</a>. {PUBLIC_RECORDS} '
             f'To cite, see <a href="{root}CITATION.cff">CITATION.cff</a>, or: {SHORT_CITATION}'
             f'</p></div></footer>')

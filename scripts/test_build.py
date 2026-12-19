@@ -453,10 +453,10 @@ class AboutAndMenuTests(unittest.TestCase):
         p = parse_menu(REPO / "about.html")
         self.assertIn("dictionary", p.ids)
         self.assertIn("corrections", p.ids)
-        # Issue #78: "How this was made" folded into the steps; license and citation only in the footer;
-        # "Report a correction" after the dictionary.
-        self.assertEqual(p.h2, ["From a hearing or meeting to this website", "Known limits", "The transcription dictionary",
-                                "Report a correction", "Related tools from BetaNYC"])
+        # Issue #78: license and citation only in the footer; "Report a correction" after the dictionary.
+        # "How this was made" stays (Noel, 2026-12-19), in spaced-out items.
+        self.assertEqual(p.h2, ["From a hearing or meeting to this website", "How this was made", "Known limits",
+                                "The transcription dictionary", "Report a correction", "Related tools from BetaNYC"])
         text = (REPO / "about.html").read_text(encoding="utf-8")
         # The workflow is one ordered list: each step's box and its explanation in the same <li>.
         self.assertFalse([a for a in p.find("svg") if a.get("aria-hidden") != "true"])  # only the Menu icon
@@ -476,15 +476,14 @@ class AboutAndMenuTests(unittest.TestCase):
         for f in ("README.md", "terms.csv", "hotwords.txt", "misheard.csv", "words.txt", "SOURCES.json"):
             self.assertIn(f"lexicon/civic-dictionary/{f}", text)
         self.assertNotIn("This site&#x27;s code and data", text)
-        self.assertNotIn('id="how"', text)
+        self.assertIn('<ol class="lede how">', text)
         self.assertNotIn('id="license"', text)
-        # Facts that only "How this was made" had, now in the steps.
-        for fact in ("Speaker's name banner on 2026-10-05", "Zoom name labels on 2026-10-16 and 2026-09-30",
-                     "the Council's official transcript", "Legistar roster, titles and bill sponsors",
-                     "other names were not individually verified by a person", "BetaNYC staff have not reviewed those names",
-                     "every turn's timestamp and speaker label match the unedited copy",
+        for fact in ("Speaker&#x27;s name banner on 2026-10-05", "Zoom name labels on 2026-10-16 and 2026-09-30",
+                     "the Council&#x27;s official transcript", "Legistar roster, titles and bill sponsors",
+                     "Other names were not individually verified by a person", "BetaNYC staff have not reviewed them",
+                     "every turn&#x27;s timestamp and speaker label match the unedited copy",
                      "<code>build_qa.py</code>", "scripts/README.md"):
-            self.assertIn(fact, flow)
+            self.assertIn(fact, text)
 
     def test_how_made_and_limits_moved_off_the_landing_page(self):
         index = parse_menu(REPO / "index.html")
@@ -494,7 +493,7 @@ class AboutAndMenuTests(unittest.TestCase):
         about = (REPO / "about.html").read_text(encoding="utf-8")
         landing = (REPO / "index.html").read_text(encoding="utf-8")
         self.assertNotIn("Published by <a", landing)
-        self.assertIn('href="about.html#workflow">how they were made</a>', landing)
+        self.assertIn('href="about.html#how">how they were made</a>', landing)
         self.assertIn(bh.KNOWN_LIMITS_HTML, about)
         self.assertNotIn(bh.KNOWN_LIMITS_HTML, landing)
 

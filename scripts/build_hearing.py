@@ -1712,6 +1712,34 @@ def root_page(*, file: str, title: str, description: str, body: str, extra_style
                      head_note=head_note, current=current, head_extra=head_extra)
 
 
+# Moved from index.html to about.html on 2026-12-09 (issue #30). Restored on 2026-12-19 after #78 removed it:
+# Noel wanted it kept, in shorter items with space between them (HOW_CSS), not cut.
+HOW_CSS = """
+ol.how > li { margin-bottom:1.1em; }
+ol.how > li > ul { margin:.4em 0; font-size:inherit; line-height:inherit; }
+ol.how > li > ul > li { margin:.2em 0; }
+"""
+
+
+def how_made_html() -> str:
+    return f"""<h2 id="how">How this was made</h2>
+<ol class="lede how">
+<li><strong>Audio.</strong> The published video (the Council&#x27;s, or for another body the recording the City posted) was converted to audio with ffmpeg.</li>
+<li><strong>Transcription.</strong> Deepgram&#x27;s Nova-3 model transcribed the audio. Its speaker diarization groups speech by voice, but it does not know names.</li>
+<li><strong>Speaker names at Council hearings.</strong> AI assistants, working at BetaNYC&#x27;s direction, assigned names from:
+<ul>
+<li>self-introductions and the chair calling on people;</li>
+<li>on-screen labels: the Speaker&#x27;s name banner on 2026-10-05, and Zoom name labels on 2026-10-16 and 2026-09-30, read from video frames;</li>
+<li>the Council&#x27;s captions and, for 2026-09-30, the Council&#x27;s official transcript;</li>
+<li>voice clusters.</li>
+</ul>
+Names were cross-checked against the Legistar roster, titles and bill sponsors, and NYS Open Legislation member and sponsor records. Elected officials were checked against Legistar and NYS Open Legislation. Other names were not individually verified by a person.</li>
+<li><strong>Speaker names at RABRC meetings.</strong> AI assistants assigned names from roll calls, people calling on each other, on-screen name labels and the meeting&#x27;s documents. BetaNYC staff have not reviewed them.</li>
+<li><strong>Clean verbatim copy.</strong> AI assistants removed fillers, stutters and false starts; fixed punctuation, spelling and number formatting; and corrected words the transcription clearly misheard, including names. Speaker labels and timestamps are unchanged: the build script checks that every turn&#x27;s timestamp and speaker label match the unedited copy.</li>
+<li><strong>Pages and exports.</strong> <code>scripts/build_hearing.py</code> wrote the transcripts, CSV and JSON exports, captions and this page. <code>build_panels.py</code>, <code>build_wordclouds.py</code> and <code>build_qa.py</code> wrote the panel, word-cloud and Q&amp;A pages. See <a href="{esc(repo_blob('scripts/README.md'))}">scripts/README.md</a>.</li>
+</ol>"""
+
+
 KNOWN_LIMITS_HTML = """<h2 id="limits">Known limits</h2>
 <div class="note">
 <p><strong>This is a machine transcript, not an official record of the Council or of any other City body.</strong> Words can be wrong, and a speaker name can be wrong.</p>
@@ -1789,9 +1817,9 @@ def build_about() -> None:
         ("Audio", "The video is converted to audio with ffmpeg."),
         ("Names to listen for", "A short list of the people, organizations and terms at each hearing or meeting, for the transcription tool to listen for, taken from its own documents and captions. The NYC civic dictionary supplies the City's spellings (see below)."),
         ("Transcription", "Deepgram's Nova-3 model turns speech into text, with speaker diarization: it groups speech by voice but does not know names."),
-        ("Speaker names", "AI assistants, working at BetaNYC's direction, name each speaker. At Council hearings they work from self-introductions, the chair calling on people, on-screen labels (the Speaker's name banner on 2026-10-05; Zoom name labels on 2026-10-16 and 2026-09-30, read from video frames), the Council's captions (and, for 2026-09-30, the Council's official transcript) and voice clusters, cross-checked against the Legistar roster, titles and bill sponsors and NYS Open Legislation member and sponsor records. Elected officials were checked against Legistar and NYS Open Legislation; other names were not individually verified by a person. At RABRC meetings they work from roll calls, people calling on each other, on-screen name labels and the meeting's documents, and BetaNYC staff have not reviewed those names."),
-        ("Clean verbatim copy", "An AI-assisted copy edit removes fillers, stutters and false starts; fixes punctuation, spelling and number formatting; and corrects words the transcription clearly misheard, including names. Speaker labels and timestamps are unchanged: the build script checks that every turn's timestamp and speaker label match the unedited copy."),
-        ("Exports and pages", f"<code>scripts/build_hearing.py</code> writes the transcripts, CSV and JSON exports, captions and this page; <code>build_panels.py</code>, <code>build_wordclouds.py</code> and <code>build_qa.py</code> write the panel-by-panel pages, the word clouds and the &ldquo;What the City said&rdquo; Q&amp;A pages. See <a href=\"{esc(repo_blob('scripts/README.md'))}\">scripts/README.md</a>."),
+        ("Speaker names", "AI assistants, working at BetaNYC's direction, name each speaker from introductions, the chair calling on people, on-screen labels and the Council's captions, checked against Legistar and NYS Open Legislation. At RABRC meetings they work from roll calls, on-screen labels and the meeting's documents, and BetaNYC staff have not reviewed those names. Details: How this was made, below."),
+        ("Clean verbatim copy", "An AI-assisted copy edit removes fillers and false starts and fixes misheard words. The build checks that every timestamp and speaker label still matches the unedited copy."),
+        ("Exports and pages", "The build scripts write the transcripts, CSV and JSON exports, captions, the panel-by-panel pages, the word clouds and the &ldquo;What the City said&rdquo; Q&amp;A pages."),
         ("This website", "Everything is published here and on GitHub, free to read, download and reuse."),
     ))
     tools = "".join(f'<li><a href="{esc(u)}">{esc(n)}</a>: {esc(d)}</li>' for u, n, d in TOOLS)
@@ -1805,6 +1833,9 @@ def build_about() -> None:
 <h2 id="workflow">From a hearing or meeting to this website</h2>
 <ol id="flow-steps" class="flow">{steps}</ol>
 <p class="lede">Step by step, with every command: <a href="{esc(repo_blob('docs/PIPELINE.md'))}">docs/PIPELINE.md</a>.</p>
+{to_top()}
+
+{how_made_html()}
 {to_top()}
 
 {KNOWN_LIMITS_HTML}
@@ -1839,7 +1870,7 @@ def build_about() -> None:
     page = root_page(file=ABOUT_PAGE, title=f"About · {SITE_NAME} · BetaNYC",
                      description="How BetaNYC makes its transcripts of hearings and meetings of New York City bodies, "
                                  "their known limits, the civic dictionary behind them, and related tools.",
-                     body=body)
+                     body=body, extra_style=HOW_CSS)
     write_text(REPO / ABOUT_PAGE, page)
     log("about_written")
 
@@ -1931,7 +1962,7 @@ def build_index() -> None:
 <p class="lede">Searchable transcripts, speaker data, captions and documents for public hearings and meetings of New York City bodies, free to download and reuse.</p>
 <p class="lede">Each body has its own section below. Each hearing or meeting has a plain-text transcript, a table of every speaker turn with timestamps, word-level timings, captions, a speaker list, and the documents that were before the body or posted with the recording.</p>
 <p class="lede">Use them to read, quote (after checking the video), search, or chart who said what.</p>
-<p class="lede">These are machine transcripts, not an official record of the Council or of any other City body. AI assistants assigned the speaker names and made the clean edit. See <a href="about.html#workflow">how they were made</a> and their <a href="about.html#limits">known limits</a>.</p>
+<p class="lede">These are machine transcripts, not an official record of the Council or of any other City body. AI assistants assigned the speaker names and made the clean edit. See <a href="about.html#how">how they were made</a> and their <a href="about.html#limits">known limits</a>.</p>
 
 {sections}"""
     page = root_page(file="index.html", title=f"{SITE_NAME} · BetaNYC",

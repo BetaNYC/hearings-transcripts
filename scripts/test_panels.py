@@ -527,12 +527,11 @@ class Audits20261019(unittest.TestCase):
         self.assertTrue(bw.mixed_note({}, None).startswith("Some turns hold two voices"))
 
     def test_shared_how_made_covers_both_hearings(self):  # M3, D3
-        # "How this was made" and "Known limits" moved from index.html to about.html (#30); "How this was
-        # made" was folded into the workflow steps (#78).
+        # "How this was made" and "Known limits" moved from index.html to about.html (#30).
         text = (REPO / "about.html").read_text(encoding="utf-8")
         self.assertNotIn("shown only for the Speaker", text)
         self.assertIn("Zoom name labels on 2026-10-16 and 2026-09-30, read from video frames", text)
-        self.assertIn("the Council's captions", text)
+        self.assertIn("the Council&#x27;s captions", text)
         self.assertNotIn("Some turns are labeled Unidentified", text)
         self.assertIn("each one&#x27;s README gives the count", text)
         self.assertIn("includes short pauses inside a turn", text)
