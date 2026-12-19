@@ -7,6 +7,12 @@ This page lists the changes to BetaNYC's transcripts of NYC hearings and meeting
 
 These are machine transcripts, not an official record of the Council or of any other City body. To report a wrong name, a wrong word or a missing document, email [lab@beta.nyc](mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20and%20meeting%20transcripts) (no account needed) or, if you have a GitHub account, [open an issue](https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml). Both ways are on the [About page](https://betanyc.github.io/hearings-transcripts/about.html#corrections).
 
+## 2026-12-18: The AI disclosure in the October 5 and October 16 hearings' transcripts
+
+- **Tags:** Data
+- **What changed:** The first lines of the unedited transcripts (`transcript.txt`) of the October 5, 2026 Committee of the Whole hearing and the October 16, 2026 Committee on Technology hearing said their speaker names were "assigned from" self-introductions and other sources. They now say "AI drafts from", because AI assistants drafted those names. Their clean transcripts' first lines have no line about speaker names, so they did not change. No turn's words or speaker names changed. Each hearing's `hearing.json` records the change under `header_fixes`.
+- **More detail:** [October 5](https://betanyc.github.io/hearings-transcripts/council/2026-10-05-committee-of-the-whole-ai/) · [October 16](https://betanyc.github.io/hearings-transcripts/council/2026-10-16-technology-ai/) · [Issue](https://github.com/BetaNYC/hearings-transcripts/issues/64)
+
 ## 2026-12-18: The AI disclosure in the September 30 hearing's transcript files
 
 - **Tags:** Data

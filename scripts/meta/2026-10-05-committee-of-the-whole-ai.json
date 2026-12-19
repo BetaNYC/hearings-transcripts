@@ -94,5 +94,13 @@
     "generated": "2026-10-06",
     "turn_merge_rule": "Consecutive Deepgram segments merged into one turn when they share a speaker cluster and the gap between them is under 5 seconds."
   },
-  "disclosure": "BetaNYC's executive director, Noel Hidalgo, testified at this hearing; his testimony is transcribed and labeled the same way as everyone else's."
+  "disclosure": "BetaNYC's executive director, Noel Hidalgo, testified at this hearing; his testimony is transcribed and labeled the same way as everyone else's.",
+  "header_fixes": [
+    {
+      "old": "Speaker names: assigned from ",
+      "new": "Speaker names: AI drafts from ",
+      "only": "transcript.txt",
+      "why": "AI assistants drafted these speaker names. The header now says so, as BetaNYC always discloses AI use (2026-12-18, issue #64). The clean transcript's header has no speaker-names line."
+    }
+  ]
 }

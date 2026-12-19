@@ -127,6 +127,15 @@ class Disclosure(unittest.TestCase):
             self.assertIn("Speaker names: AI drafts from self-introductions, chair call-outs, a Zoom name label", head)
             self.assertNotIn("Speaker names: assigned from", head)
 
+    def test_oct_5_and_16_unedited_headers_name_the_ai(self):
+        """The same fix (coordinator, 2026-12-18). Their clean headers have no speaker-names line."""
+        for slug in ("2026-10-05-committee-of-the-whole-ai", "2026-10-16-technology-ai"):
+            t = REPO / "council" / slug / "transcript"
+            head = (t / "transcript.txt").read_text(encoding="utf-8")[:1200]
+            self.assertIn("Speaker names: AI drafts from self-introductions, chair call-outs", head, slug)
+            self.assertNotIn("Speaker names: assigned from", head, slug)
+            self.assertNotIn("Speaker names:", (t / "transcript-clean.txt").read_text(encoding="utf-8")[:1200], slug)
+
     def test_copyright_lines(self):
         for f in ("LICENSE", "LICENSE-DATA"):
             self.assertIn("Copyright (c) 2026 BetaNYC, a project of the Fund for the City of New York",
@@ -143,6 +152,12 @@ class HeaderFixes(unittest.TestCase):
         fixed = bh.fix_header(head, self.META)
         self.assertEqual(fixed, "Title\nSpeaker names: AI drafts from introductions.\n")
         self.assertEqual(bh.fix_header(fixed, self.META), fixed)  # a rebuild from the published transcript
+
+    def test_only_limits_a_fix_to_one_file(self):
+        meta = {"header_fixes": [{**self.META["header_fixes"][0], "only": "transcript.txt"}]}
+        head = "Title\nSpeaker names: assigned from introductions.\n"
+        self.assertEqual(bh.fix_header("Clean title\n", meta, "transcript-clean.txt"), "Clean title\n")
+        self.assertIn("AI drafts from", bh.fix_header(head, meta, "transcript.txt"))
 
     def test_refuses_a_fix_that_matches_nothing(self):
         with mock.patch.object(bh, "die", side_effect=SystemExit) as die:

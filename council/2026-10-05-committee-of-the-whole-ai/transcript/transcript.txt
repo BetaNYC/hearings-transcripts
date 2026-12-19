@@ -2,7 +2,7 @@ NYC Council, Committee of the Whole: Oversight - Examining the Risks Posed by Ar
 Hearing date: 2026-10-05, 11:00 AM, City Hall. Legistar event 22752.
 Video: https://councilnyc.viebit.com/vod/?s=true&v=NYCC-PV-CH-CHA_261005-110828.mp4 (10:08:12)
 Transcript: Deepgram Nova-3, generated 2026-10-06. Timestamps are video time (00:00:00 = start of recording).
-Speaker names: assigned from self-introductions, chair call-outs, the on-screen name banner, and voice clusters.
+Speaker names: AI drafts from self-introductions, chair call-outs, the on-screen name banner, and voice clusters.
   [?] = low confidence. Machine transcript: not an official record; check against the video before quoting.
 
 [00:01:43] Sergeant-at-Arms: Quiet, please. Quiet, please. Good morning, ladies and gentlemen, and welcome to today's New York City Council Committee of the Whole. At this time, we ask that you silence all cell phones and electronic devices to minimize disruptions throughout today's proceedings. If you have any questions, please get the attention of one of the sergeant at arms. If you wish to testify, please see the sergeant at arms outside in the rotunda. At no time throughout today's proceeding are you to approach the dais. We thank you for your kind cooperation. Speaker, we are ready to begin.
