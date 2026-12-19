@@ -61,3 +61,11 @@ python3 -m unittest scripts/test_civic_dictionary.py
 - `sources/rabrc.csv` is picked by hand, so `pull` never touches it. Its extra `source_url` column links each name's PDF; `build` reads only the first three columns. To add a name, add a row with its PDF link, after checking the spelling against the PDF. Never add a person's name.
 
 To add a misheard word, add a row to `misheard.csv` with the date and your name, after listening to the recording yourself. If you checked a row against documents but not the recording, put it in `misheard-unchecked.csv` and say so in `added_by`. The RABRC rows leave out every fix whose right spelling is a City staff member's name, because the dictionary never holds City staff names.
+
+### Rows from New York State Senate video
+
+Some rows in `misheard-unchecked.csv` come from the Senate audio pipeline in [nys-openlegislation-mcp](https://github.com/BetaNYC/nys-openlegislation-mcp/tree/main/pipeline/audio) ([#84](https://github.com/BetaNYC/hearings-transcripts/issues/84)). Each night it transcribes new Senate floor sessions with Whisper and compares Whisper's words with the Senate's official stenographic transcript. A pair is added when Whisper heard it at least 3 times, across all sessions so far, after formatting and wording differences are dropped. Their `added_by` says "Senate audio pipeline", and each `note` has the count, the sessions, a YouTube link a few seconds before the first example, and the transcript's page and line.
+
+- They are checked against the official transcript, not the recording. A person still listens before a row moves to `misheard.csv`.
+- Names: only State legislators listed in `terms.csv`. A pair whose right spelling is any other person's name is left out.
+- The rows arrive in one open pull request, which collects each night's new rows until it is merged. A row removed from that pull request is never added again.
