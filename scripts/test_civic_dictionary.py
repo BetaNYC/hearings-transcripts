@@ -108,7 +108,11 @@ class RabrcSourceTest(unittest.TestCase):
         """The README and What's changed say how many names; keep them true (QA 2026-12-18)."""
         rows = self.rows()
         kinds = [r["kind"] for r in rows]
-        unchecked = list(csv.DictReader(io.StringIO((self.D / "misheard-unchecked.csv").read_text())))
+        # The entry's "lists N words" counts the RABRC rows it added. Other feeds add rows to the same file
+        # (the nightly Senate audio pipeline, #84), and a dated entry is never edited afterward
+        # (AGENTS.md), so count only the rows that entry is about.
+        unchecked = [r for r in csv.DictReader(io.StringIO((self.D / "misheard-unchecked.csv").read_text()))
+                     if r["note"].startswith("RABRC meeting")]
         entry = (ROOT / "WHATS-CHANGED.md").read_text().split("names in the civic dictionary", 1)[1].split("\n## ", 1)[0]
         self.assertIn(f"spells {len(rows)} names from the records", entry)
         self.assertIn(f"{kinds.count('report')} report names and {kinds.count('advisory-board')} advisory-board names",
