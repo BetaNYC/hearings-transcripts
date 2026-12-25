@@ -411,6 +411,17 @@ class FakeStages:
         raise AssertionError(f"unexpected command {cmd}")
 
 
+class DefaultRootTest(unittest.TestCase):
+    def test_raw_folder_is_movies_council_hearings(self):
+        self.assertEqual(hp.DEFAULT_ROOT, Path.home() / "Movies" / "council-hearings")
+
+    def test_help_names_the_same_folder(self):
+        out = io.StringIO()
+        with redirect_stdout(out), self.assertRaises(SystemExit):
+            hp.main(["--help"])
+        self.assertIn("~/Movies/council-hearings", "".join(out.getvalue().split()))
+
+
 class PipelineTest(Fixture):
     def setUp(self):
         super().setUp()

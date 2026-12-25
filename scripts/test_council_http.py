@@ -146,5 +146,37 @@ class FetchScriptsStopOnBlockTest(unittest.TestCase):
         self.assertEqual(len(calls), 1)
 
 
+class UserAgentTest(unittest.TestCase):
+    """Legistar's edge refuses a User-Agent with a web address in it (issue #43)."""
+
+    def sent_by(self, call):
+        """The User-Agent header on the one request `call` makes."""
+        reqs = []
+
+        def fake(req, timeout):
+            reqs.append(req)
+            raise http_error(req.full_url, 403)
+        with mock.patch.object(ch, "PACER", ch._Pacer()), \
+                mock.patch.object(ch.urllib.request, "urlopen", fake), \
+                self.assertRaises(ch.CouncilBlocked):
+            call()
+        self.assertEqual(len(reqs), 1)
+        return reqs[0].get_header("User-agent")
+
+    def test_no_request_sends_a_web_address(self):
+        never = Path("/nonexistent-never-written")
+        calls = {
+            "fetch_legistar.api_get": lambda: fl.api_get("/events/1", "t"),
+            "fetch_legistar.download": lambda: fl.download("https://nyc.legistar1.com/a.pdf", never),
+            "fetch_media.http": lambda: fm.http("https://councilnyc.viebit.com/vod/"),
+        }
+        for name, call in calls.items():
+            with self.subTest(name):
+                ua = self.sent_by(call)
+                self.assertIn("BetaNYC hearings-transcripts", ua)
+                for bad in ("http", "github", "://", "www."):
+                    self.assertNotIn(bad, ua.lower())
+
+
 if __name__ == "__main__":
     unittest.main()

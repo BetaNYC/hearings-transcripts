@@ -51,7 +51,8 @@ from council_http import EXIT_BLOCKED, CouncilBlocked, paced_urlopen  # noqa: E4
 
 SCRIPT = "fetch_media"
 ALLOWED_HOSTS = {"councilnyc.viebit.com", "vbfast-vod.viebit.com"}
-USER_AGENT = "BetaNYC hearings-transcripts fetch_media.py (+https://github.com/BetaNYC/hearings-transcripts)"
+# No web address in here: Legistar's edge answers 403 to a User-Agent that has one (issue #43).
+USER_AGENT = "BetaNYC hearings-transcripts fetch_media.py (beta.nyc)"
 FILENAME_RE = re.compile(r"^NYCC-[A-Z0-9-]+_\d{6}-\d{6}\.mp4$")
 CHUNK = 8 * 1024 * 1024
 

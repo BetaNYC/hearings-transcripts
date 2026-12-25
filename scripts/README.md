@@ -45,7 +45,7 @@ naming and the clean verbatim edit are done by hand with AI assistance and are n
 full checklist for a new hearing, including the manual stages, is [`docs/PIPELINE.md`](../docs/PIPELINE.md).
 
 Raw files live outside the repository, in a per-hearing folder (BetaNYC uses
-`~/Movies/BetaNYC/council-hearings/<slug>/`). Below, `$D` is that folder.
+`~/Movies/council-hearings/<slug>/`). Below, `$D` is that folder.
 
 ## 1. fetch_legistar.py: the Council's documents
 
@@ -117,7 +117,7 @@ So events at the same start time are grouped when one is Technology's or names T
 is not Deferred, has a public video, and none of its event ids is in a `<body>/*/hearing.json` (bodies.json).
 
 **The pipeline** (`hearing_pipeline.py`) keeps each hearing in `<root>/<slug>/` (default
-`~/Movies/BetaNYC/council-hearings/`, or `HEARINGS_RAW_ROOT`) with its state in `pipeline.json`:
+`~/Movies/council-hearings/`, or `HEARINGS_RAW_ROOT`) with its state in `pipeline.json`:
 
 | Stage | What happened | What moves it on |
 |---|---|---|

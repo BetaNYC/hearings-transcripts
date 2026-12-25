@@ -62,7 +62,8 @@ GONE_CODES = (404, 410)  # an attachment Legistar lists but does not serve
 SCRIPT = "fetch_legistar"
 API = "https://webapi.legistar.com/v1/nyc"
 FILE_HOSTS = {"nyc.legistar1.com", "legistar.council.nyc.gov", "nyc.legistar.com"}
-USER_AGENT = "BetaNYC hearings-transcripts fetch_legistar.py (+https://github.com/BetaNYC/hearings-transcripts)"
+# No web address in here: Legistar's edge answers 403 to a User-Agent that has one (issue #43).
+USER_AGENT = "BetaNYC hearings-transcripts fetch_legistar.py (beta.nyc)"
 MANIFEST_COLUMNS = ["matter_file", "matter_title", "attachment_name", "legistar_url",
                     "last_modified_utc", "filename", "bytes"]
 
