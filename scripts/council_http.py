@@ -55,11 +55,26 @@ def refusal_text(err: urllib.error.HTTPError, url: str, limit: int = 300) -> str
     except Exception:  # the refusal itself matters more than its page
         return ""
     text = html.unescape(re.sub(r"<[^>]*>", " ", body))
-    for k, v in urllib.parse.parse_qsl(urllib.parse.urlparse(url).query):
-        if k.lower() == "token" and v:
-            for form in {v, urllib.parse.quote(v, safe=""), urllib.parse.quote_plus(v)}:
-                text = re.sub(re.escape(form), "REDACTED", text, flags=re.I)
-    text = re.sub(r"(?i)(token=)[^\s&\"'<>]+", r"\1REDACTED", urllib.parse.unquote(text))
+    tokens = {v for k, v in urllib.parse.parse_qsl(urllib.parse.urlparse(url).query)
+              if k.lower() == "token" and v}
+
+    def clean(t: str) -> str:
+        t = re.sub(r"(?i)(token(?:=|%(?:25)*3D))[^\s&\"'<>]+", r"\1REDACTED", t)
+        for v in tokens:
+            for form in (v, urllib.parse.quote(v, safe=""), urllib.parse.quote(v), urllib.parse.quote_plus(v)):
+                t = re.sub(re.escape(form), "REDACTED", t, flags=re.I)
+        return t
+
+    # The page may quote our URL encoded once, twice or more: clean every layer, then drop the page
+    # if there are still layers left to open.
+    text = clean(text)
+    for _ in range(5):
+        opened = clean(html.unescape(urllib.parse.unquote(text)))
+        if opened == text:
+            break
+        text = opened
+    else:
+        return ""
     return " ".join(text.split())[:limit]
 
 

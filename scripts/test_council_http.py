@@ -126,9 +126,20 @@ class RefusalTextTest(unittest.TestCase):
 
     def test_the_token_never_survives(self):
         for body in (b"no s3cr+t/x here", b"GET /v1?token=s3cr%2Bt%2Fx&a=1", b"token=s3cr%2bt%2fx",
-                     b"token&#61;s3cr&#43;t&#47;x"):
+                     b"token&#61;s3cr&#43;t&#47;x",
+                     # Found in review: half-encoded, encoded twice, and a cut at an encoded "&".
+                     b"bad key s3cr%2Bt/x", b"ref=https%3A%2F%2Fx%2F%3Ftoken%253Ds3cr%252Bt%252Fx",
+                     b"GET /v1?token=s3cr%26part2/x"):
             with self.subTest(body):
-                self.assertNotIn("s3cr", self.refused(body))
+                said = self.refused(body)
+                self.assertNotIn("s3cr", said)
+                self.assertNotIn("part2", said)
+
+    def test_a_page_encoded_too_many_times_is_not_quoted(self):
+        body = "s3cr+t/x"
+        for _ in range(9):
+            body = ch.urllib.parse.quote(body, safe="")
+        self.assertNotIn("s3cr", self.refused(body.encode()))
 
     def test_a_long_page_is_cut_and_an_empty_one_adds_nothing(self):
         self.assertLess(len(self.refused(b"x" * 9000)), 700)
