@@ -173,7 +173,7 @@ class FetchScriptsStopOnBlockTest(unittest.TestCase):
 
 
 class UserAgentTest(unittest.TestCase):
-    """Legistar's edge refuses a User-Agent with a web address in it (issue #43)."""
+    """Legistar refused the User-Agents that had a web address in them (issue #43)."""
 
     def sent_by(self, call):
         """The User-Agent header on the one request `call` makes."""
