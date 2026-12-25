@@ -258,8 +258,12 @@ set 2026-12-02, because none of these sites publishes a rate limit:
 
 - one request at a time (opening a second while one is open raises);
 - at least 2 seconds from the end of one request to the start of the next;
-- a 403 or 429 stops the run at once: no retry, exit code 4, the URL (with any token removed)
-  and the code in the message. Wait, and let a person decide what to do next.
+- a 403 or 429 stops the run at once: no retry, exit code 4. The message has the URL, the code and
+  the first words of the site's own page, with our token removed. Wait, and let a person decide what
+  to do next.
+
+The scripts call themselves `BetaNYC-hearings-transcripts/1.0 (beta.nyc)`. Keep web addresses out of
+that name: Legistar refused the versions that had one (#43).
 
 Other errors (a 5xx, a dropped connection) keep the scripts' few paced retries.
 
