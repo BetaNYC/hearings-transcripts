@@ -7,10 +7,10 @@ from __future__ import annotations
 
 import csv
 import functools
-import html
 import http.server
 import json
 import os
+import queue
 import re
 import shutil
 import subprocess
@@ -668,15 +668,20 @@ def headless_browser() -> str | None:
     return None
 
 
-# Appended to search.html: once the status line stops saying "Searching", writes what a person would see
-# into the DOM, which --dump-dom prints.
-PROBE = """<script>(function(){const st=document.getElementById('search-status');let n=0;
-function done(){const o=document.createElement('pre');o.id='probe';o.textContent=JSON.stringify({
+# Appended to search.html: once the status line holds a final answer (not empty, not exactly
+# "Searching…" as set by assets/search.js), sends
+# what a person would see to the test's server. It watches the line for changes and sets no timers, so
+# it waits for the real results however long the search engine takes to load. The test's own clock
+# (PROBE_TIMEOUT_SEC, real seconds) is the only limit.
+PROBE = """<script>(function(){const st=document.getElementById('search-status');let sent=false;
+function report(){if(sent||!st.textContent||st.textContent==="Searching\\u2026")return;sent=true;
+ fetch('/__probe',{method:'POST',body:JSON.stringify({
  status:st.textContent,groups:[...document.querySelectorAll('.search-group h2')].map(h=>h.id),
  first:[...document.querySelectorAll('ol.results li')].slice(0,3).map(li=>({href:li.querySelector('.rt a').getAttribute('href'),
   meta:li.querySelector('.rmeta').textContent,excerpt:(li.querySelector('.excerpt')||{}).innerHTML||''})),
- q:document.getElementById('site-search-q').value});document.body.append(o)}
-(function wait(){if(st.textContent&&!/Searching/.test(st.textContent)||++n>1200)done();else setTimeout(wait,50)})()})()</script>"""
+ q:document.getElementById('site-search-q').value})})}
+new MutationObserver(report).observe(st,{childList:true,characterData:true,subtree:true});report()})()</script>"""
+PROBE_TIMEOUT_SEC = 120
 
 
 @unittest.skipUnless(headless_browser(), "no headless Chromium on this machine (set CHROME_BIN to run)")
@@ -695,7 +700,8 @@ class SearchInABrowser(unittest.TestCase):
         for name in ("pagefind", "assets"):
             os.symlink(REPO / name, cls.site / name)
         (cls.site / cls.page).write_text(text, encoding="utf-8")
-        handler = functools.partial(QuietHandler, directory=str(cls.site))
+        cls.reports: queue.Queue = queue.Queue()
+        handler = functools.partial(ProbeHandler, cls.reports, directory=str(cls.site))
         cls.srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
         threading.Thread(target=cls.srv.serve_forever, daemon=True).start()
         cls.base = f"http://127.0.0.1:{cls.srv.server_address[1]}/"
@@ -707,20 +713,22 @@ class SearchInABrowser(unittest.TestCase):
         cls.tmp.cleanup()
 
     def run_page(self, query: str) -> dict:
-        profile = Path(self.tmp.name) / "profile"
+        """Open the page in headless Chromium and return what the probe sends once the search is done.
+        Real time, not Chrome's virtual time: virtual time ran out while Pagefind was still compiling on
+        a slow CI machine and left the page at "Searching…" (CI, 2026-12-19)."""
+        while not self.reports.empty():
+            self.reports.get_nowait()
+        profile = tempfile.mkdtemp(dir=self.tmp.name)
         cmd = [headless_browser(), "--headless", "--disable-gpu", "--no-sandbox", f"--user-data-dir={profile}",
-               "--virtual-time-budget=60000", "--dump-dom", self.base + self.page + query]
-        # Chrome's virtual time can run out while the search engine is still compiling on a slow CI
-        # machine, leaving the page at "Searching…". Try up to three times before failing.
-        r: dict = {}
-        for _ in range(3):
-            out = subprocess.run(cmd, capture_output=True, text=True, timeout=180, check=False).stdout
-            m = re.search(r'<pre id="probe">(.*?)</pre>', out, re.DOTALL)
-            self.assertIsNotNone(m, f"the page did not run: {out[:300]!r}")
-            r = json.loads(html.unescape(m.group(1)))
-            if not r.get("status", "").startswith("Searching"):
-                break
-        return r
+               "--remote-debugging-port=0", self.base + self.page + query]
+        chrome = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        try:
+            return self.reports.get(timeout=PROBE_TIMEOUT_SEC)
+        except queue.Empty:
+            self.fail(f"the search page gave no final answer within {PROBE_TIMEOUT_SEC} s")
+        finally:
+            chrome.kill()
+            chrome.wait(timeout=30)
 
     def test_no_query_says_what_to_do(self):
         r = self.run_page("")
@@ -749,6 +757,23 @@ class SearchInABrowser(unittest.TestCase):
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
+
+
+class ProbeHandler(QuietHandler):
+    """Serves the site, and takes the probe's one POST to /__probe into a queue the test reads."""
+
+    def __init__(self, reports: queue.Queue, *args, **kwargs):
+        self.reports = reports
+        super().__init__(*args, **kwargs)
+
+    def do_POST(self):
+        if self.path != "/__probe":
+            self.send_error(404)
+            return
+        body = self.rfile.read(int(self.headers.get("Content-Length") or 0))
+        self.send_response(204)
+        self.end_headers()
+        self.reports.put(json.loads(body))
 
 
 if __name__ == "__main__":
