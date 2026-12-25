@@ -45,7 +45,7 @@ naming and the clean verbatim edit are done by hand with AI assistance and are n
 full checklist for a new hearing, including the manual stages, is [`docs/PIPELINE.md`](../docs/PIPELINE.md).
 
 Raw files live outside the repository, in a per-hearing folder (BetaNYC uses
-`~/Movies/BetaNYC/council-hearings/<slug>/`). Below, `$D` is that folder.
+`~/Movies/council-hearings/<slug>/`). Below, `$D` is that folder.
 
 ## 1. fetch_legistar.py: the Council's documents
 
@@ -117,7 +117,7 @@ So events at the same start time are grouped when one is Technology's or names T
 is not Deferred, has a public video, and none of its event ids is in a `<body>/*/hearing.json` (bodies.json).
 
 **The pipeline** (`hearing_pipeline.py`) keeps each hearing in `<root>/<slug>/` (default
-`~/Movies/BetaNYC/council-hearings/`, or `HEARINGS_RAW_ROOT`) with its state in `pipeline.json`:
+`~/Movies/council-hearings/`, or `HEARINGS_RAW_ROOT`) with its state in `pipeline.json`:
 
 | Stage | What happened | What moves it on |
 |---|---|---|
@@ -258,8 +258,12 @@ set 2026-12-02, because none of these sites publishes a rate limit:
 
 - one request at a time (opening a second while one is open raises);
 - at least 2 seconds from the end of one request to the start of the next;
-- a 403 or 429 stops the run at once: no retry, exit code 4, the URL (with any token removed)
-  and the code in the message. Wait, and let a person decide what to do next.
+- a 403 or 429 stops the run at once: no retry, exit code 4. The message has the URL, the code and
+  the first words of the site's own page, with our token removed. Wait, and let a person decide what
+  to do next.
+
+The scripts call themselves `BetaNYC-hearings-transcripts/1.0 (beta.nyc)`. Keep web addresses out of
+that name: Legistar refused the versions that had one (#43).
 
 Other errors (a 5xx, a dropped connection) keep the scripts' few paced retries.
 

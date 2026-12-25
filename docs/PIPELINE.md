@@ -10,7 +10,7 @@ Set two names first:
 
 ```sh
 SLUG=2026-10-16-technology-ai                              # <date>-<body>-<topic>
-D=~/Movies/BetaNYC/council-hearings/$SLUG                  # raw files; never inside the repo
+D=~/Movies/council-hearings/$SLUG                          # raw files; never inside the repo
 ```
 
 A Council hearing is published in `council/$SLUG/`. A City board meeting goes in its body's folder
@@ -272,7 +272,7 @@ BetaNYC machine that has the raw folders, for each meeting in `bodies.json`:
 
 ```sh
 for SLUG in $(python3 -c 'import sys; sys.path.insert(0, "scripts"); import bodies; from pathlib import Path; print("\n".join(s for _, s, _ in bodies.meetings(Path("."))))'); do
-  D=~/Movies/BetaNYC/council-hearings/$SLUG
+  D=~/Movies/council-hearings/$SLUG
   python3 scripts/build_hearing.py --meta "scripts/meta/$SLUG.json" --deepgram "$D/deepgram-intermediate.json" \
     --labels "$D/speaker-labels.json" --transcript "$(ls "$D"/*-transcript.txt | head -1)" \
     --transcript-clean "$(ls "$D"/*-transcript-clean.txt | head -1)"
