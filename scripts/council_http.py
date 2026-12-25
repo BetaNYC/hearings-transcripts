@@ -21,6 +21,8 @@ request while one is still open raises, which is how "one at a time" is enforced
 
 from __future__ import annotations
 
+import html
+import re
 import time
 import urllib.error
 import urllib.parse
@@ -38,10 +40,27 @@ EXIT_BLOCKED = 4  # exit code a fetch script uses after CouncilBlocked
 class CouncilBlocked(RuntimeError):
     """A Council site answered 403 or 429. Not an OSError, so no retry loop catches it."""
 
-    def __init__(self, url: str, code: int):
-        self.url, self.code = redact(url), code
+    def __init__(self, url: str, code: int, said: str = ""):
+        self.url, self.code, self.said = redact(url), code, said
         super().__init__(f"{urllib.parse.urlparse(url).hostname} answered {code} for {self.url}; "
-                         f"stopping without a retry (BetaNYC pacing rule). Wait, then ask a person.")
+                         f"stopping without a retry (BetaNYC pacing rule). Wait, then ask a person."
+                         + (f" The site said: {said}" if said else ""))
+
+
+def refusal_text(err: urllib.error.HTTPError, url: str, limit: int = 300) -> str:
+    """The first words of a refusal page as one line, so a person can tell a bad token from a
+    blocked client. The token never survives, in any spelling. Empty if the page can't be read."""
+    try:
+        body = err.read(4096).decode("utf-8", "replace")
+    except Exception:  # the refusal itself matters more than its page
+        return ""
+    text = html.unescape(re.sub(r"<[^>]*>", " ", body))
+    for k, v in urllib.parse.parse_qsl(urllib.parse.urlparse(url).query):
+        if k.lower() == "token" and v:
+            for form in {v, urllib.parse.quote(v, safe=""), urllib.parse.quote_plus(v)}:
+                text = re.sub(re.escape(form), "REDACTED", text, flags=re.I)
+    text = re.sub(r"(?i)(token=)[^\s&\"'<>]+", r"\1REDACTED", urllib.parse.unquote(text))
+    return " ".join(text.split())[:limit]
 
 
 def redact(url: str) -> str:
@@ -116,7 +135,7 @@ def paced_urlopen(req, timeout: float = 60, pacer: _Pacer | None = None):
     except urllib.error.HTTPError as e:
         pacer.done()
         if e.code in STOP_CODES:
-            raise CouncilBlocked(url, e.code) from None
+            raise CouncilBlocked(url, e.code, refusal_text(e, url)) from None
         raise
     except BaseException:
         pacer.done()

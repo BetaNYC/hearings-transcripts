@@ -63,7 +63,7 @@ SCRIPT = "fetch_legistar"
 API = "https://webapi.legistar.com/v1/nyc"
 FILE_HOSTS = {"nyc.legistar1.com", "legistar.council.nyc.gov", "nyc.legistar.com"}
 # No web address in here: Legistar's edge answers 403 to a User-Agent that has one (issue #43).
-USER_AGENT = "BetaNYC hearings-transcripts fetch_legistar.py (beta.nyc)"
+USER_AGENT = "BetaNYC-hearings-transcripts/1.0 (beta.nyc)"  # name/version, the shape nyc-council-mcp sends
 MANIFEST_COLUMNS = ["matter_file", "matter_title", "attachment_name", "legistar_url",
                     "last_modified_utc", "filename", "bytes"]
 

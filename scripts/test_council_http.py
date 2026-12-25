@@ -39,8 +39,8 @@ class Body(io.BytesIO):
         return "https://nyc.legistar1.com/x.pdf"
 
 
-def http_error(url, code):
-    return urllib.error.HTTPError(url, code, "x", {}, io.BytesIO(b""))
+def http_error(url, code, body=b""):
+    return urllib.error.HTTPError(url, code, "x", {}, io.BytesIO(body))
 
 
 class PacingTest(unittest.TestCase):
@@ -109,6 +109,32 @@ class PacingTest(unittest.TestCase):
                          "https://webapi.legistar.com/v1/nyc/events/1?EventItems=1&token=REDACTED")
 
 
+class RefusalTextTest(unittest.TestCase):
+    """A refusal says why, so a person can tell a bad token from a blocked client (issue #43)."""
+
+    def refused(self, body, token="s3cr+t/x"):
+        url = "https://webapi.legistar.com/v1/nyc/events/1?" + ch.urllib.parse.urlencode({"token": token})
+        with mock.patch.object(ch.urllib.request, "urlopen",
+                               mock.Mock(side_effect=http_error(url, 403, body))), \
+                self.assertRaises(ch.CouncilBlocked) as c:
+            ch.paced_urlopen(url, pacer=ch._Pacer())
+        return str(c.exception)
+
+    def test_the_page_is_quoted_as_one_line(self):
+        said = self.refused(b"<H1>Access Denied</H1>\n<p>Reference&#32;#18.abc</p>")
+        self.assertIn("The site said: Access Denied Reference #18.abc", said)
+
+    def test_the_token_never_survives(self):
+        for body in (b"no s3cr+t/x here", b"GET /v1?token=s3cr%2Bt%2Fx&a=1", b"token=s3cr%2bt%2fx",
+                     b"token&#61;s3cr&#43;t&#47;x"):
+            with self.subTest(body):
+                self.assertNotIn("s3cr", self.refused(body))
+
+    def test_a_long_page_is_cut_and_an_empty_one_adds_nothing(self):
+        self.assertLess(len(self.refused(b"x" * 9000)), 700)
+        self.assertNotIn("The site said", self.refused(b""))
+
+
 class FetchScriptsStopOnBlockTest(unittest.TestCase):
     """A 403 or 429 ends fetch_legistar.py and fetch_media.py with exit 4 after ONE request."""
 
@@ -173,7 +199,7 @@ class UserAgentTest(unittest.TestCase):
         for name, call in calls.items():
             with self.subTest(name):
                 ua = self.sent_by(call)
-                self.assertIn("BetaNYC hearings-transcripts", ua)
+                self.assertIn("BetaNYC-hearings-transcripts/", ua)
                 for bad in ("http", "github", "://", "www."):
                     self.assertNotIn(bad, ua.lower())
 
