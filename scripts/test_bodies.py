@@ -81,7 +81,7 @@ class Registry(unittest.TestCase):
 class Folders(unittest.TestCase):
     def test_every_meeting_is_in_its_own_bodys_folder(self):
         found = bodies.meetings(REPO)  # raises on a meeting in the wrong body's folder
-        self.assertEqual(len(found), 17)
+        self.assertEqual(len(found), 18)
         for body, slug, d in found:
             meta = json.loads((d / "hearing.json").read_text(encoding="utf-8"))
             with self.subTest(slug=slug):
@@ -113,7 +113,8 @@ class Folders(unittest.TestCase):
 
 class Forwarding(unittest.TestCase):
     def test_every_old_folder_is_in_moved_json(self):
-        slugs = sorted(s for _, s, _ in bodies.meetings(REPO))
+        # A meeting added after the move (2026-12-18) never had a hearings/ address.
+        slugs = sorted(s for _, s, _ in bodies.meetings(REPO) if s[:10] < "2026-12-15")
         self.assertEqual(sorted(o.removeprefix("hearings/").removesuffix("/") for o in MOVED), slugs)
         for old, new in MOVED.items():
             meta = json.loads((REPO / new / "hearing.json").read_text(encoding="utf-8"))

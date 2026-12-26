@@ -7,6 +7,12 @@ This page lists the changes to BetaNYC's transcripts of NYC hearings and meeting
 
 These are machine transcripts, not an official record of the Council or of any other City body. To report a wrong name, a wrong word or a missing document, email [lab@beta.nyc](mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20and%20meeting%20transcripts) (no account needed) or, if you have a GitHub account, [open an issue](https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml). Both ways are on the [About page](https://betanyc.github.io/hearings-transcripts/about.html#corrections).
 
+## 2026-12-26: The December 15 hearing on 311, dog runs and .gov websites
+
+- **Tags:** Data
+- **What changed:** The NYC Council Committee on Technology's December 15, 2026 hearing is on the site: 44 minutes on six bills, including a 311 category for dog runs, live chat and human translation for 311, and a rule that City websites use .gov. It has the full transcript with speaker names, a clean copy, who spoke panel by panel, word clouds, the Council's documents and a draft page of what the City said. AI assistants named the speakers and made the clean copy, and a person has not yet checked every name against the video. The written testimony is linked on the Council's site, not copied here, because it includes witnesses' contact details.
+- **More detail:** [The hearing](council/2026-12-15-technology-adding-311-complaint-category/index.html) · [What the City said](council/2026-12-15-technology-adding-311-complaint-category/city-qa.html)
+
 ## 2026-12-19: More Report and Advisory Board Review Commission names in the civic dictionary
 
 - **Tags:** Data

@@ -478,7 +478,7 @@ class AboutAndMenuTests(unittest.TestCase):
         self.assertNotIn("This site&#x27;s code and data", text)
         self.assertIn('<ol class="lede how">', text)
         self.assertNotIn('id="license"', text)
-        for fact in ("Speaker&#x27;s name banner on 2026-10-05", "Zoom name labels on 2026-10-16 and 2026-09-30",
+        for fact in ("Speaker&#x27;s name banner on 2026-10-05", "Zoom name labels on 2026-12-15, 2026-10-16 and 2026-09-30",
                      "the Council&#x27;s official transcript", "Legistar roster, titles and bill sponsors",
                      "Other names were not individually verified by a person", "BetaNYC staff have not reviewed them",
                      "every turn&#x27;s timestamp and speaker label match the unedited copy",

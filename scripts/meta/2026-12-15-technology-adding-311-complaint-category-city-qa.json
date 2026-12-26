@@ -1,0 +1,218 @@
+{
+  "slug": "2026-12-15-technology-adding-311-complaint-category",
+  "page": "city-qa.html",
+  "topic": "six bills about 311 and City websites",
+  "title": "What the City said: Council questions to the administration",
+  "draft": true,
+  "panel": {
+    "start_hms": "00:04:45",
+    "end_hms": "00:36:47",
+    "summary": "The administration's panel came first, after the chair's opening statement, and before public testimony. It ran about 32 minutes. Joe Morrisroe, Deputy Commissioner for NYC 311 at OTI, was the only City witness. He read OTI's opening statement, then answered the chair's questions. Council Member Yusef Salaam read a statement on Intro 720 partway through."
+  },
+  "officials": [
+    {
+      "name": "Joe Morrisroe",
+      "title": "Deputy Commissioner, NYC 311, Office of Technology and Innovation (OTI)."
+    }
+  ],
+  "titles_note": "Title as introduced at the hearing.",
+  "opening": {
+    "turns": [
+      4
+    ],
+    "speaker": "Joe Morrisroe",
+    "start_hms": "00:05:02",
+    "summary": "Joe Morrisroe's opening statement for OTI"
+  },
+  "positions": [
+    [
+      "Int 162 (De La Rosa)",
+      "A 311 complaint category for dog runs",
+      "Supports the intent. People can already report dog runs through a Parks form. Parks has agreed to add \"dog run\" as an option for several problem types in that form, expected \"sometime next year\"; no firm date."
+    ],
+    [
+      "Int 169 (Dinowitz)",
+      "A mobile app for City workers who handle 311 requests",
+      "Does not see a need for a new app. Says many agencies use their own applications, and the 311 application already lets an agency that opts in view requests on a mobile device."
+    ],
+    [
+      "Int 170 (Dinowitz)",
+      "Live chat on the 311 website and app",
+      "Opposes adding resources for it. Says 311 already answers texts with live agents. 311 offered live chat until about 2018; from memory, he said it was less than 1% of contacts."
+    ],
+    [
+      "Int 487 (Ung)",
+      "Human translation of the 311 app",
+      "Says 311 already complies with Local Law 30, using human interpreters by phone through LanguageLine. Translating the app and its thousands of yearly edits would need significant added resources, and no translation work is under way."
+    ],
+    [
+      "Int 720 (Salaam)",
+      "City agency websites must use .gov",
+      "Supports the concept and calls a uniform, trusted web address good practice. Left the details to OTI's product development team, which was not at the hearing."
+    ],
+    [
+      "Int 852 (Williams)",
+      "311 says when an agency can't respond, and shows proof of action",
+      "No position stated for or against. Says 311 takes in requests and agencies must answer and update them; 311 is not an oversight agency. 311 can work with an agency that wants clearer messages."
+    ]
+  ],
+  "sections": [
+    {
+      "id": "de-la-rosa-1",
+      "who": "Chair Carmen De La Rosa (September follow-ups, dog runs, translation, closed requests)",
+      "turns": [
+        5,
+        29
+      ],
+      "questions": [
+        [
+          "00:14:11",
+          "Is 311 mobile app data encrypted in transit and at rest?"
+        ],
+        [
+          "00:15:36",
+          "Can people have their 311 app data deleted?"
+        ],
+        [
+          "00:15:36",
+          "Who built the AI Smart Select tool, and what personal data does it hold?"
+        ],
+        [
+          "00:16:24",
+          "Does the new contact center RFP require cybersecurity standards, breach notice and indemnification?"
+        ],
+        [
+          "00:16:52",
+          "When will the dog run option go live?"
+        ],
+        [
+          "00:17:38",
+          "Is there a timeline, budget or language list for translating the app?"
+        ],
+        [
+          "00:18:21",
+          "Is LanguageLine a machine translation?"
+        ],
+        [
+          "00:19:30",
+          "How do agencies learn about a 311 complaint?"
+        ],
+        [
+          "00:21:28",
+          "What happens when a request shows as closed but the problem is still there?"
+        ],
+        [
+          "00:23:06",
+          "Has anyone considered 311 staff checking on requests in person?"
+        ],
+        [
+          "00:23:42",
+          "Would that be a capacity issue?"
+        ]
+      ]
+    },
+    {
+      "id": "salaam",
+      "who": "Council Member Yusef Salaam (statement on Intro 720), and the chair's questions on .gov",
+      "turns": [
+        30,
+        32
+      ],
+      "questions": [
+        [
+          "00:27:06",
+          "Why do some agencies not use .gov, and what would it take to switch?"
+        ]
+      ]
+    },
+    {
+      "id": "de-la-rosa-2",
+      "who": "Chair Carmen De La Rosa (tracking requests, live chat, Google Translate)",
+      "turns": [
+        33,
+        47
+      ],
+      "questions": [
+        [
+          "00:28:38",
+          "Can 311 confirm that an agency has seen a request?"
+        ],
+        [
+          "00:29:51",
+          "What happens if no agency responds in the promised time?"
+        ],
+        [
+          "00:31:11",
+          "Does the 311 website offer live chat now?"
+        ],
+        [
+          "00:32:07",
+          "Would live chat help residents?"
+        ],
+        [
+          "00:34:17",
+          "How many languages does the 311 website support?"
+        ],
+        [
+          "00:34:58",
+          "Has anyone tested how well Google Translate handles 311 content?"
+        ],
+        [
+          "00:35:17",
+          "Are there plans for professional human translation of the website?"
+        ]
+      ]
+    }
+  ],
+  "speaker_notes": {
+    "6": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+    "7": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+    "8": "This turn also contains words from Joe Morrisroe or another speaker; the transcript did not split the speakers. Check the video.",
+    "9": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+    "11": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+    "13": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+    "15": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+    "17": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+    "18": "This turn also contains words from Joe Morrisroe or another speaker; the transcript did not split the speakers. Check the video.",
+    "20": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+    "21": "This turn also contains words from Joe Morrisroe or another speaker; the transcript did not split the speakers. Check the video.",
+    "22": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+    "24": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+    "25": "This turn also contains words from Joe Morrisroe or another speaker; the transcript did not split the speakers. Check the video.",
+    "27": "This turn also contains words from Joe Morrisroe or another speaker; the transcript did not split the speakers. Check the video.",
+    "28": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+    "34": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+    "36": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+    "40": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+    "42": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+    "44": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+    "46": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+    "47": "This turn also contains words from Joe Morrisroe or another speaker; the transcript did not split the speakers. Check the video."
+  },
+  "followups": [
+    [
+      "Joe Morrisroe",
+      "Chair De La Rosa",
+      "Whether 311 mobile app data is encrypted (he said OTI has the answer but he did not have it with him)",
+      "00:15:24"
+    ],
+    [
+      "Joe Morrisroe",
+      "Chair De La Rosa",
+      "Whether users can have their 311 app data deleted, and the retention policy",
+      "00:15:36"
+    ],
+    [
+      "Joe Morrisroe",
+      "Chair De La Rosa",
+      "Cost estimates for human translation of the 311 app",
+      "00:19:13"
+    ],
+    [
+      "Joe Morrisroe",
+      "Chair De La Rosa",
+      "Take the committee's .gov questions and Intro 720 back to OTI's product development team",
+      "00:28:09"
+    ]
+  ]
+}

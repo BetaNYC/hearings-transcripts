@@ -1465,7 +1465,7 @@ def hearing_card(slug: str) -> str:
     if board_page(meta):
         where += f'\n    <a href="{esc(root + board_page(meta)[0])}">{esc(board_page(meta)[1])}</a> ·'
     topic = meta.get("oversight_topic")
-    bills_block = (f"<summary>Bills heard ({len(bill_list)}) and oversight topic</summary>" if bill_list
+    bills_block = (f"<summary>Bills heard ({len(bill_list)}){' and oversight topic' if topic else ''}</summary>" if bill_list
                    else "<summary>Oversight topic</summary>")
     bills_details = f"""<details>
     {bills_block}
@@ -1729,7 +1729,7 @@ def how_made_html() -> str:
 <li><strong>Speaker names at Council hearings.</strong> AI assistants, working at BetaNYC&#x27;s direction, assigned names from:
 <ul>
 <li>self-introductions and the chair calling on people;</li>
-<li>on-screen labels: the Speaker&#x27;s name banner on 2026-10-05, and Zoom name labels on 2026-10-16 and 2026-09-30, read from video frames;</li>
+<li>on-screen labels: the Speaker&#x27;s name banner on 2026-10-05, and Zoom name labels on 2026-12-15, 2026-10-16 and 2026-09-30, read from video frames;</li>
 <li>the Council&#x27;s captions and, for 2026-09-30, the Council&#x27;s official transcript;</li>
 <li>voice clusters.</li>
 </ul>
