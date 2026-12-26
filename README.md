@@ -30,6 +30,7 @@ link to any other file in an old folder).
 
 | Date | Body | Title | Folder |
 |---|---|---|---|
+| 2026-12-15 | NYC Council Committee on Technology | Hearing on six bills about 311 and City websites | [`council/2026-12-15-technology-adding-311-complaint-category/`](council/2026-12-15-technology-adding-311-complaint-category/) |
 | 2026-10-16 | NYC Council Committee on Technology | Oversight - Continuing Discussion about the Risks Posed by Artificial Intelligence | [`council/2026-10-16-technology-ai/`](council/2026-10-16-technology-ai/) |
 | 2026-10-05 | NYC Council Committee of the Whole | Oversight - Examining the Risks Posed by Artificial Intelligence | [`council/2026-10-05-committee-of-the-whole-ai/`](council/2026-10-05-committee-of-the-whole-ai/) |
 | 2026-09-30 | NYC Council Committee on Technology | Oversight - New York City’s 311 System | [`council/2026-09-30-technology-311/`](council/2026-09-30-technology-311/) |
@@ -143,8 +144,8 @@ employee testifying on their own (for example Devin Kim, formerly of xAI) is `wi
 3. **Turns.** Consecutive Deepgram segments with the same voice cluster and less than 5
    seconds between them are merged into one turn.
 4. **Speaker names.** Assigned from self-introductions, the chair calling on people, on-screen
-   labels (the Speaker's name banner on 2026-10-05; Zoom name labels on 2026-10-16 and
-   2026-09-30, read from video frames), the Council's captions (and, for 2026-09-30, the
+   labels (the Speaker's name banner on 2026-10-05; Zoom name labels on 2026-12-15,
+   2026-10-16 and 2026-09-30, read from video frames), the Council's captions (and, for 2026-09-30, the
    Council's official transcript, posted in Legistar), and voice clusters, then cross-checked
    against the Legistar roster, titles and bill sponsors and NYS Open Legislation member and
    sponsor records. Names were assigned by AI assistants working from these sources, at BetaNYC's direction. Elected officials were checked against Legistar and NYS Open Legislation. Other names were not individually verified by a person. At RABRC meetings, names were assigned by AI assistants from roll calls, people calling on each other, on-screen name labels and the meeting's documents, and have not been reviewed by BetaNYC staff. Each turn carries a confidence (`high`, `medium`, `low`).

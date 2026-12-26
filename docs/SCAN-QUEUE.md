@@ -1,13 +1,15 @@
 # PDF scan queue
 
 Which hosted PDFs have pages with no usable text layer, so that a search or a screen reader finds
-nothing on them. [`SCAN-QUEUE.csv`](SCAN-QUEUE.csv) has one row per PDF in a body's folder (141
+nothing on them. [`SCAN-QUEUE.csv`](SCAN-QUEUE.csv) has one row per PDF in a body's folder (160
 files). Running OCR on these pages is a future task. Nothing has been scanned yet, and no published
 file has changed.
 
 - **Measured:** 2026-12-18, on commit `1c6a0ed`, before the files moved from `hearings/` to
   `council/` and `rabrc/`. Each row was then matched to the file's new path by its sha256, and every
   file matched.
+- **Added 2026-12-26:** the 19 PDFs of the December 15, 2026 hearing, measured with the method below. The
+  14 that are copies of files already listed keep those files' values.
 - **Kept current:** `python3 scripts/scan_queue.py check` fails, naming the file, when a PDF in a
   body's folder is missing from the CSV, when the CSV names a file that does not exist, or when a
   file has changed since it was measured. `scripts/test_scan_queue.py` runs it in CI, so a new body
@@ -34,10 +36,10 @@ blank separator pages and short section dividers that have nothing to scan.
 | none | 4 | 3 | 7 |
 | partial | 11 | 0 | 11 |
 | poor | 0 | 0 | 0 |
-| good | 91 | 32 | 123 |
-| **Total** | 106 | 35 | 141 |
+| good | 110 | 32 | 142 |
+| **Total** | 125 | 35 | 160 |
 
-The 141 files have 84 different contents. Legistar attaches the same testimony packet, agenda or
+The 160 files have 89 different contents. Legistar attaches the same testimony packet, agenda or
 minutes to every bill heard that day, so some files are byte-identical copies (`dup_count`). Scan one
 copy and use the result for the others with the same `sha256`. Counted once each, 95 pages need OCR:
 62 in Council files and 33 in RABRC files.
@@ -62,8 +64,9 @@ copy and use the result for the others with the same `sha256`. Counted once each
    the April 29 packet. They carry members of the public's personal details. Decide how to handle
    those details before any text from them is published.
 
-Two stated-meeting minutes files (10 copies) have good text, but a chart on one page each (January 29,
-2026, page 12; February 12, 2026, page 34) is an image. `has_images_with_text_likely` marks them.
+Three stated-meeting minutes files (15 copies) have good text, but some content is an image: a chart on
+one page each (January 29, 2026, page 12; February 12, 2026, page 34) and zoning maps (February 24, 2026,
+pages 75, 111, 112 and 121, among others). `has_images_with_text_likely` marks them.
 
 ## Method
 

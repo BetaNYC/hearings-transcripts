@@ -530,7 +530,7 @@ class Audits20261019(unittest.TestCase):
         # "How this was made" and "Known limits" moved from index.html to about.html (#30).
         text = (REPO / "about.html").read_text(encoding="utf-8")
         self.assertNotIn("shown only for the Speaker", text)
-        self.assertIn("Zoom name labels on 2026-10-16 and 2026-09-30, read from video frames", text)
+        self.assertIn("Zoom name labels on 2026-12-15, 2026-10-16 and 2026-09-30, read from video frames", text)
         self.assertIn("the Council&#x27;s captions", text)
         self.assertNotIn("Some turns are labeled Unidentified", text)
         self.assertIn("each one&#x27;s README gives the count", text)

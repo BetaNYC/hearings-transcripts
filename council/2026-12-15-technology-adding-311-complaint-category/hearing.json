@@ -1,0 +1,128 @@
+{
+  "slug": "2026-12-15-technology-adding-311-complaint-category",
+  "title": "Hearing on six bills about 311 and City websites",
+  "body": "NYC Council Committee on Technology",
+  "date": "2026-12-15",
+  "start_time_local": "10:00",
+  "timezone": "America/New_York",
+  "location": "250 Broadway, 8th Floor, Hearing Room 2, New York, NY",
+  "legistar": {
+    "event_id": 22921,
+    "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22921&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+    "agenda_url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22921_A_Committee_on_Technology_26-12-15_Committee_Agenda.pdf"
+  },
+  "legistar_not_hosted": {
+    "int-0162-2026-hearing-testimony-12-15-26.pdf": "it includes witnesses' personal contact details",
+    "int-0169-2026-hearing-testimony-12-15-26.pdf": "it includes witnesses' personal contact details",
+    "int-0170-2026-hearing-testimony-12-15-26.pdf": "it includes witnesses' personal contact details",
+    "int-0487-2026-hearing-testimony-12-15-26.pdf": "it includes witnesses' personal contact details",
+    "int-0720-2026-hearing-testimony-12-15-26.pdf": "it includes witnesses' personal contact details",
+    "int-0852-2026-hearing-testimony-12-15-26.pdf": "it includes witnesses' personal contact details"
+  },
+  "video": {
+    "duration_hms": "00:43:44",
+    "council_source_url": "https://councilnyc.viebit.com/vod/?s=true&v=NYCC-250-8-2_261215-101454.mp4",
+    "internet_archive_url": "",
+    "archive_playable": false
+  },
+  "bills": [
+    {
+      "file": "Int 0162-2026",
+      "name": "Adding a 311 complaint category for dog runs",
+      "lead_sponsor": "Carmen De La Rosa"
+    },
+    {
+      "file": "Int 0169-2026",
+      "name": "Creating a mobile application to support the efficient handling of 311 service requests by city employees",
+      "lead_sponsor": "Eric Dinowitz"
+    },
+    {
+      "file": "Int 0170-2026",
+      "name": "Requiring the 311 customer service center to provide live chat functionality",
+      "lead_sponsor": "Eric Dinowitz"
+    },
+    {
+      "file": "Int 0487-2026",
+      "name": "Requiring human translation of the 311 app",
+      "lead_sponsor": "Sandra Ung"
+    },
+    {
+      "file": "Int 0720-2026",
+      "name": "A top-level domain name requirement for websites maintained by city agencies",
+      "lead_sponsor": "Yusef Salaam"
+    },
+    {
+      "file": "Int 0852-2026",
+      "name": "Requiring the 311 customer service center to indicate that an agency is unable to respond to a service request or complaint and implement protocols providing proof of action",
+      "lead_sponsor": "Nantasha Williams"
+    }
+  ],
+  "media": {
+    "audio_opus": {
+      "path": "media/hearing-audio-16k.opus",
+      "format": "Opus audio, 16 kbps mono"
+    },
+    "audio_mp3": {
+      "release_tag": "2026-12-15-technology-adding-311-complaint-category",
+      "release_url": "",
+      "asset_name": "hearing-audio-64k.mp3",
+      "bytes": 20998125,
+      "format": "MP3 audio, 64 kbps mono, 16 kHz",
+      "release_published": false
+    }
+  },
+  "transcription": {
+    "engine": "Deepgram",
+    "model": "nova-3",
+    "diarized": true,
+    "generated": "2026-12-26",
+    "keyterms": "council/2026-12-15-technology-adding-311-complaint-category/lexicon.txt (25 terms, sources in the file); BetaNYC's organization list not used.",
+    "turn_merge_rule": "Consecutive Deepgram segments merged into one turn when they share a speaker cluster and the gap between them is under 5 seconds.",
+    "runs": "One run (2026-12-26), with the hearing's own keyterm list."
+  },
+  "disclosure": "",
+  "context": {
+    "text": "The committee report states that the Committee on Technology, chaired by Council Member Carmen De La Rosa, would hold a hearing on six bills (Int. No. 162, De La Rosa; Int. Nos. 169 and 170, Dinowitz; Int. No. 487, Ung; Int. No. 720, Salaam; Int. No. 852, Deputy Speaker Williams), and that those invited to testify included representatives from the Office of Technology and Innovation (OTI), the 311 Customer Service Center, and members of the public. It states that OTI manages 311's operations and technology.",
+    "source": "Committee Report, Int 0162-2026, Committee on Technology, December 15, 2026, Introduction and Background (Legistar attachment, last modified 2026-12-15), legistar/int-0162-2026-committee-report-12-15-26.docx"
+  },
+  "chair": "Carmen De La Rosa",
+  "council_members_present": [
+    {
+      "name": "Carmen De La Rosa",
+      "role": "Council Member"
+    },
+    {
+      "name": "Yusef Salaam",
+      "role": "Council Member"
+    }
+  ],
+  "council_members_present_source": "From the speaker labels (who is heard on the recording), not the committee roster. The Council's meeting minutes list the same two as attending. Carmen De La Rosa chairs the Committee on Technology (Legistar). Council Member Sandra Ung, Int 0487's sponsor, did not attend; the chair read her statement as part of the opening (00:00:42).",
+  "mixed_turns": 26,
+  "naming_sources": "self-introductions, the chair calling on people, a Zoom name label read from a video frame, written testimony, the Council's own captions, and voice clusters",
+  "witness_spelling": "Joe Morrisroe's name and title (Deputy Commissioner, NYC 311) follow OTI's written testimony for this hearing, in Legistar. \"Lyon Amor Brave\" follows the witness's Zoom name label (video frame at 00:41:30) and signed written testimony in Legistar; the transcription heard \"Leon Amor Brave\". \"Irene Byhovsky\" follows the committee report. The Council had not posted its official transcript when this was made (2026-12-26). Corrections are welcome as GitHub issues.",
+  "known_gaps": [
+    "Speaker names, panels, the clean verbatim edit and the Q&A page were made by AI assistants and passed the automatic checks. A person has not yet reviewed every name and every meaning-changing edit against the video (docs/PIPELINE.md stage 8).",
+    "\"Kevin Conan\" is the spelling the transcription and the Council's captions both heard when the chair called the witness. No written source confirms it.",
+    "Turn 0 (00:00:01) is one stray sound before the hearing opens. Its speaker is not known.",
+    "The sponsor says Int 0720-2026 gives agencies 120 days before it takes effect (00:23:59). The bill text posted in Legistar says 180 days, and the committee report says six months.",
+    "At 00:28:09 the Deputy Commissioner offers to take something back to his colleagues; the word is not clear in the transcription (\"those quest\") or the captions, so the clean copy marks it [inaudible].",
+    "The word lists for this hearing's word clouds were not reviewed by hand. They reuse the stopwords made for the 2026-10-05 hearing."
+  ],
+  "stats": {
+    "turns": 54,
+    "speakers": 8,
+    "words": 7081,
+    "duration_sec": 2624.724,
+    "confidence_counts": {
+      "high": 53,
+      "medium": 0,
+      "low": 1
+    },
+    "unidentified_turns": 1,
+    "legistar_documents": 47
+  },
+  "license": {
+    "data": "CC-BY-4.0 (BetaNYC's transcripts, labels and exports)",
+    "public_records": "Video, audio and Legistar documents are public records produced by the New York City Council."
+  }
+}
