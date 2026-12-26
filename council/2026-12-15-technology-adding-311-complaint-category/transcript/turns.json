@@ -25,7 +25,7 @@
   "deepgram_cluster": 1,
   "text_clean": "Good morning, and welcome to today's New York City Council hearing for the Committee on Technology. At this time, we please ask that you silence all electronic devices. If you would like to fill out an appearance card, then please see one of the Sergeant-at-Arms officers, and we will gladly have you fill out one. Also, moving forward, notice who will approach the front desk. Chair, you may begin. Thank you.",
   "text_unedited": "Good morning, and welcome to today's New York City Council hearing for the committee on technology. At this time, we please ask that you silence all electronic devices. If you would like to fill out an appearance card, then please see one of the sergeant at armor officers, and we will gladly have you fill out one. Also, moving forward, notice who will approach the front desk. Chair, you may begin. Thank you.",
-  "mixed": false
+  "mixed": true
  },
  {
   "turn_id": 2,
@@ -51,7 +51,7 @@
   "speaker_role": "Committee Counsel",
   "confidence": "high",
   "deepgram_cluster": 2,
-  "text_clean": "Thank you, Chair. Good morning, everyone. Commissioner Morrisroe, before you begin, I'd like to ask you to raise your right hand. Thank you. Do you affirm to tell the truth and respond honestly to council member questions? Thank you. You may begin your testimony.",
+  "text_clean": "Thank you, Chair. Good morning, everyone. Commissioner Morrisroe, before you begin, I'd like to ask you to raise your right hand. Thank you. Do you affirm to tell the truth and respond honestly to council member questions? Thank you. May I begin your testimony?",
   "text_unedited": "Thank thank you, chair. Good morning, everyone. Commissioner Morrisrow, before you begin, I'd like to ask you to raise your right hand. Thank you. Do you affirm to tell the truth and respond honestly to council member questions? Thank you. May I begin your testimony?",
   "mixed": false
  },
@@ -457,7 +457,7 @@
   "speaker_role": "Witness — OTI",
   "confidence": "high",
   "deepgram_cluster": 3,
-  "text_clean": "Well, thank you for the recap, and thank you for the context. If I may, I would like to iterate what I mentioned earlier, that OTI agrees that it is a good practice to have a trusted and uniform URL for government websites and supports the concept of the legislation. I am representing my colleagues in the product development group who have more expertise at this. So I'll take those and the intro back to them. Thank you.",
+  "text_clean": "Well, thank you for the recap, and thank you for the context. If I may, I would like to iterate what I mentioned earlier, that OTI agrees that it is a good practice to have a trusted and uniform URL for government websites and supports the concept of the legislation. I am representing my colleagues in the product development group who have more expertise at this. So I'll take those [inaudible] and the intro back to them. Thank you.",
   "text_unedited": "Well, thank you for the recap, and thank you for the context. If I may, I I would like to iterate what I mentioned earlier that, the... That OTI agrees that it is a good practice to have a trusted and uniform URL for government websites and supports the concept of the of the legislation. I am representing my colleagues in the product development group who have more expertise at this. So I'll take those quest and the intro back to them. Thank you.",
   "mixed": false
  },
@@ -723,7 +723,7 @@
   "speaker_role": "Council Member",
   "confidence": "high",
   "deepgram_cluster": 0,
-  "text_clean": "All right. Thank you. Thank you so much for being here. Thank you. All right. Happy holidays. Thank you so much. Our next panelist is on Zoom, and it is Lyon Amor Brave. Lyon, when you're ready, you can unmute and begin. You should be able to begin now.",
+  "text_clean": "All right. Thank you. Thank you so much for being here. Thank you. Too. Have nice... All right. Happy holidays. Thank you so much. Our next panelist is on Zoom, and it is Lyon Amor Brave. Lyon, when you're ready, you can unmute and begin. You should be able to begin now.",
   "text_unedited": "Alright. Thank you. Thank you so much for being here. Thank you. Too. Have nice Alright. Happy holidays. Thank you so much. Our next panelist is on Zoom, and it is Leon Amor Brave. Leon, when you're ready, you can unmute and begin. You should be able to begin now.",
   "mixed": true
  },
@@ -753,6 +753,6 @@
   "deepgram_cluster": 0,
   "text_clean": "Thank you. Thank you, Ms. Brave, and happy holidays to you too. If I have inadvertently missed anyone who has registered to testify today and has yet to be called on, please use the Zoom raise hand function, and you will be called down in the order your hand has been raised. I see no one, and I wanna thank everyone for today's testimonies. This hearing is adjourned.",
   "text_unedited": "Thank you. Thank you, Ms. Brave, and happy holidays to you too. So if you have... If I have inadvertently missed anyone who has registered to testify today and has yet to be called on, please use the Zoom Zoom hand... Raise hand function, and you will be called down in the order your hand has been raised. I see no one, and I wanna thank everyone for today's testimonies. This hearing is adjourned.",
-  "mixed": false
+  "mixed": true
  }
 ]

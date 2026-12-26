@@ -74,7 +74,7 @@
           "Can people have their 311 app data deleted?"
         ],
         [
-          "00:15:36",
+          "00:15:59",
           "Who built the AI Smart Select tool, and what personal data does it hold?"
         ],
         [
@@ -96,6 +96,10 @@
         [
           "00:19:30",
           "How do agencies learn about a 311 complaint?"
+        ],
+        [
+          "00:20:57",
+          "Are new agency apps unnecessary because 311 is already the place to check on a complaint?"
         ],
         [
           "00:21:28",
@@ -142,7 +146,7 @@
           "What happens if no agency responds in the promised time?"
         ],
         [
-          "00:31:11",
+          "00:32:01",
           "Does the 311 website offer live chat now?"
         ],
         [
@@ -165,7 +169,7 @@
     }
   ],
   "speaker_notes": {
-    "6": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+    "6": "The chair says 'Mhmm' during this turn. It is in the full transcript, not in this cleaned text.",
     "7": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
     "8": "This turn also contains words from Joe Morrisroe or another speaker; the transcript did not split the speakers. Check the video.",
     "9": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
@@ -184,8 +188,8 @@
     "34": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
     "36": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
     "40": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
-    "42": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
-    "44": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
+    "42": "The chair says 'Mhmm' during this turn. It is in the full transcript, not in this cleaned text.",
+    "44": "The chair says 'Mhmm' during this turn. It is in the full transcript, not in this cleaned text.",
     "46": "This turn also contains a Council Member's words; the transcript did not split the speakers. Check the video.",
     "47": "This turn also contains words from Joe Morrisroe or another speaker; the transcript did not split the speakers. Check the video."
   },
@@ -205,13 +209,19 @@
     [
       "Joe Morrisroe",
       "Chair De La Rosa",
+      "Who built the AI Smart Select tool and what personal data it holds (he said OTI has the answers but he did not have them with him)",
+      "00:16:13"
+    ],
+    [
+      "Joe Morrisroe",
+      "Chair De La Rosa",
       "Cost estimates for human translation of the 311 app",
       "00:19:13"
     ],
     [
       "Joe Morrisroe",
       "Chair De La Rosa",
-      "Take the committee's .gov questions and Intro 720 back to OTI's product development team",
+      "Take Intro 720 back to OTI's product development team, after the chair listed .gov questions and asked for a meeting with Council Member Salaam",
       "00:28:09"
     ]
   ]

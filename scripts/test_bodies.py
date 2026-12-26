@@ -113,9 +113,12 @@ class Folders(unittest.TestCase):
 
 class Forwarding(unittest.TestCase):
     def test_every_old_folder_is_in_moved_json(self):
-        # A meeting added after the move (2026-12-18) never had a hearings/ address.
-        slugs = sorted(s for _, s, _ in bodies.meetings(REPO) if s[:10] < "2026-12-15")
-        self.assertEqual(sorted(o.removeprefix("hearings/").removesuffix("/") for o in MOVED), slugs)
+        # The 17 meetings published before the move (2026-12-18). The list is closed: a meeting added
+        # later, whatever its date, never had a hearings/ address.
+        slugs = {s for _, s, _ in bodies.meetings(REPO)}
+        old_slugs = {o.removeprefix("hearings/").removesuffix("/") for o in MOVED}
+        self.assertEqual(len(MOVED), 17)
+        self.assertEqual(old_slugs - slugs, set())
         for old, new in MOVED.items():
             meta = json.loads((REPO / new / "hearing.json").read_text(encoding="utf-8"))
             self.assertEqual(old, f"hearings/{meta['slug']}/")

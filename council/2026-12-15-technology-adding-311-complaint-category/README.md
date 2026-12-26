@@ -96,17 +96,17 @@ with the administration's answers from the transcript. Built by
 - 1 turns are labeled Unidentified: short interjections, audience
   remarks, off-mic presiding remarks, and a few witnesses whose names were not audible.
 - Speaker names come from self-introductions, the chair calling on people, a Zoom name label read from a video frame, written testimony, the Council's own captions, and voice clusters. Names were assigned by AI assistants working from these sources, at BetaNYC's direction. Elected officials were checked against Legistar and NYS Open Legislation. Other names were not individually verified by a person.
-- Joe Morrisroe's name and title (Deputy Commissioner, NYC 311) follow the 2026-09-30 hearing, where they were taken from OTI's written testimony. "Lyon Amor Brave" follows the witness's Zoom name label (video frame at 00:41:30) and signed written testimony in Legistar; the transcription heard "Leon Amor Brave". "Irene Byhovsky" follows the committee report. The Council had not posted its official transcript when this was made (2026-12-26). Corrections are welcome as GitHub issues.
+- Joe Morrisroe's name and title (Deputy Commissioner, NYC 311) follow OTI's written testimony for this hearing, in Legistar. "Lyon Amor Brave" follows the witness's Zoom name label (video frame at 00:41:30) and signed written testimony in Legistar; the transcription heard "Leon Amor Brave". "Irene Byhovsky" follows the committee report. The Council had not posted its official transcript when this was made (2026-12-26). Corrections are welcome as GitHub issues.
 - The clean verbatim copy edit was AI-assisted: fillers, stutters and false starts removed; punctuation, spelling and number formatting fixed; and words the transcription clearly misheard, including names, corrected. Speaker labels and timestamps are unchanged. The build checks that every turn's
   timestamp and speaker label match the unedited transcript, which is kept alongside in every
   export.
-- Talk time is approximate because 24 turns contain two voices. It runs from each turn's start to its end, so it
+- Talk time is approximate because 26 turns contain two voices. It runs from each turn's start to its end, so it
   includes short pauses (under 5 seconds) inside a turn. They are marked `mixed` in `turns.csv` and `[more than one voice]` after the name in the transcripts; check the video before quoting one of them.
 - Speaker names, panels, the clean verbatim edit and the Q&A page were made by AI assistants and passed the automatic checks. A person has not yet reviewed every name and every meaning-changing edit against the video (docs/PIPELINE.md stage 8).
 - "Kevin Conan" is the spelling the transcription and the Council's captions both heard when the chair called the witness. No written source confirms it.
 - Turn 0 (00:00:01) is one stray sound before the hearing opens. Its speaker is not known.
 - The sponsor says Int 0720-2026 gives agencies 120 days before it takes effect (00:23:59). The bill text posted in Legistar says 180 days, and the committee report says six months.
-- At 00:28:09 the Deputy Commissioner offers to take something back to his colleagues; the word is not clear in the transcription ("those quest") or the captions, so the clean copy leaves it out.
+- At 00:28:09 the Deputy Commissioner offers to take something back to his colleagues; the word is not clear in the transcription ("those quest") or the captions, so the clean copy marks it [inaudible].
 - The word lists for this hearing's word clouds were not reviewed by hand. They reuse the stopwords made for the 2026-10-05 hearing.
 - The video has not been uploaded to the Internet Archive yet.
 - The full-quality MP3 has not been published as a GitHub Release yet.
