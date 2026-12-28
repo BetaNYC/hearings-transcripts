@@ -61,6 +61,8 @@ class PublishedSite(unittest.TestCase):
         self.assertRegex(man["version"], r"^\d+\.\d+\.\d+$")  # exact, no range
         readme = (REPO / cn.NYSDS_DIR / "README.md").read_text(encoding="utf-8")
         self.assertIn(f"version **{man['version']}**", readme)
+        for doc in ("README.md", "scripts/README.md"):
+            self.assertIn(f"NYSDS {man['version']}", (REPO / doc).read_text(encoding="utf-8"), doc)
         for name, digest in man["files"].items():
             self.assertIn(f"`{digest}`", readme, name)
         self.assertTrue((REPO / cn.NYSDS_DIR / "LICENSE.md").is_file())

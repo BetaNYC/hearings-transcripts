@@ -1,14 +1,14 @@
 # New York State Design System, vendored
 
 Every page of this site is built on the [New York State Design System](https://designsystem.ny.gov/)
-(NYSDS, issue #76). These files are copied **unchanged** from the npm packages, version **1.24.0**
-(published 2026-11-27), and served from this repository: no CDN at runtime.
+(NYSDS, issue #76). These files are copied **unchanged** from the npm packages, version **1.24.2**
+(published 2026-12-10), and served from this repository: no CDN at runtime.
 
 | File | From | sha256 |
 |---|---|---|
-| `nysds-full.min.css` | `@nysds/styles@1.24.0`, `dist/nysds-full.min.css` | `f22338e56ea3d04b15573aa0c47cb57884b4dcd8204abdb1071749c8fa62ab6b` |
-| `nysds.js` | `@nysds/components@1.24.0`, `dist/nysds.js` | `1f626e9fa88c55efc0cf5915f4358e1716a0f4c424cd31d28f70b2ab49d11238` |
-| `LICENSE.md` | `@nysds/components@1.24.0`, `LICENSE.md` | `4a4d3c281f84368ff9a6786bb2e00571f53e1e98b678f5911d477a6e99b09fa6` |
+| `nysds-full.min.css` | `@nysds/styles@1.24.2`, `dist/nysds-full.min.css` | `7f2bb416492a1c595c2e7cce52a6fdd66692d99e81595024e3d504948ea52bdf` |
+| `nysds.js` | `@nysds/components@1.24.2`, `dist/nysds.js` | `6e9e8f516a2734a7a762826b2de28971335e3cd88652a6252207bf3945d594c7` |
+| `LICENSE.md` | `@nysds/components@1.24.2`, `LICENSE.md` | `4a4d3c281f84368ff9a6786bb2e00571f53e1e98b678f5911d477a6e99b09fa6` |
 
 `nysds.json` holds the same hashes and each package's npm integrity string.
 `scripts/check_nysds.py` fails when a file here differs from it, or when a page does not load the
@@ -31,7 +31,7 @@ why some are not, is in the repository README ("Design system and accessibility"
 Pick a version published at least two weeks ago, then, from a scratch folder outside the repository:
 
 ```sh
-V=1.24.0
+V=1.24.2
 npm pack @nysds/components@$V @nysds/styles@$V
 mkdir c s && tar -xzf nysds-components-$V.tgz -C c && tar -xzf nysds-styles-$V.tgz -C s
 cp s/package/dist/nysds-full.min.css c/package/dist/nysds.js c/package/LICENSE.md <repo>/assets/nysds/
