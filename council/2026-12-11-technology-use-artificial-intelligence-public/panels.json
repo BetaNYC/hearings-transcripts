@@ -1,0 +1,551 @@
+[
+  {
+    "panel_id": "opening",
+    "title": "Opening statements",
+    "start_hms": "00:00:28",
+    "end_hms": "00:13:52",
+    "turn_ids": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "members": [
+      {
+        "name": "Sergeant-at-Arms",
+        "role": "Sergeant-at-Arms",
+        "org": "NYC Council"
+      },
+      {
+        "name": "Lynn Schulman",
+        "role": "Council Member",
+        "org": "NYC Council"
+      },
+      {
+        "name": "Mercedes Narcisse",
+        "role": "Council Member",
+        "org": "NYC Council"
+      },
+      {
+        "name": "Carmen De La Rosa",
+        "role": "Council Member",
+        "org": "NYC Council"
+      }
+    ]
+  },
+  {
+    "panel_id": "panel-1-administration",
+    "title": "Panel 1: NYC Health + Hospitals, and the Health Department's statement, affirmation, testimony and Council questions",
+    "start_hms": "00:13:54",
+    "end_hms": "01:40:31",
+    "turn_ids": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165
+    ],
+    "members": [
+      {
+        "name": "Committee Counsel",
+        "role": "Committee Counsel",
+        "org": "NYC Council"
+      },
+      {
+        "name": "Ammu Menon",
+        "role": "Witness — NYC Health + Hospitals",
+        "org": "NYC Health + Hospitals"
+      },
+      {
+        "name": "Lynn Schulman",
+        "role": "Council Member",
+        "org": "NYC Council"
+      },
+      {
+        "name": "Unidentified Witness",
+        "role": "Witness — DOHMH",
+        "org": "DOHMH"
+      },
+      {
+        "name": "Mercedes Narcisse",
+        "role": "Council Member",
+        "org": "NYC Council"
+      },
+      {
+        "name": "Carmen De La Rosa",
+        "role": "Council Member",
+        "org": "NYC Council"
+      },
+      {
+        "name": "Selvena Brooks-Powers",
+        "role": "Council Member",
+        "org": "NYC Council"
+      },
+      {
+        "name": "Jennifer Gutiérrez",
+        "role": "Council Member",
+        "org": "NYC Council"
+      },
+      {
+        "name": "Shirley Aldebol",
+        "role": "Council Member",
+        "org": "NYC Council"
+      }
+    ]
+  },
+  {
+    "panel_id": "panel-2-public",
+    "title": "Panel 2: Met Council, Greater New York Hospital Association, MedRite, Public Health Solutions",
+    "start_hms": "01:40:32",
+    "end_hms": "01:56:17",
+    "turn_ids": [
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184
+    ],
+    "members": [
+      {
+        "name": "Lynn Schulman",
+        "role": "Council Member",
+        "org": "NYC Council"
+      },
+      {
+        "name": "Mercedes Narcisse",
+        "role": "Council Member",
+        "org": "NYC Council"
+      },
+      {
+        "name": "Jeffrey Yoskowitz",
+        "role": "Witness — Met Council",
+        "org": "Met Council"
+      },
+      {
+        "name": "Erin DuPree",
+        "role": "Witness — Greater New York Hospital Association",
+        "org": "Greater New York Hospital Association"
+      },
+      {
+        "name": "Mercy Mallari",
+        "role": "Witness — MedRite",
+        "org": "MedRite"
+      },
+      {
+        "name": "Zachariah Hennessey",
+        "role": "Witness — Public Health Solutions",
+        "org": "Public Health Solutions"
+      }
+    ]
+  },
+  {
+    "panel_id": "panel-3-public",
+    "title": "Panel 3: Who Decides, AI Now Institute, Lenox Hill Radiology / RadNet, Manhattan Central Medical Society",
+    "start_hms": "01:56:44",
+    "end_hms": "02:10:20",
+    "turn_ids": [
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      192,
+      193,
+      194,
+      195,
+      196,
+      197,
+      198,
+      199,
+      200,
+      201
+    ],
+    "members": [
+      {
+        "name": "Lynn Schulman",
+        "role": "Council Member",
+        "org": "NYC Council"
+      },
+      {
+        "name": "Anna Myers",
+        "role": "Witness — Who Decides",
+        "org": "Who Decides"
+      },
+      {
+        "name": "Victoria Bedell",
+        "role": "Witness — Lenox Hill Radiology / RadNet",
+        "org": "Lenox Hill Radiology / RadNet"
+      },
+      {
+        "name": "Mercedes Narcisse",
+        "role": "Council Member",
+        "org": "NYC Council"
+      },
+      {
+        "name": "Ajeet Singh",
+        "role": "Witness — AI Now Institute",
+        "org": "AI Now Institute"
+      },
+      {
+        "name": "Donna Kiel",
+        "role": "Witness — Manhattan Central Medical Society",
+        "org": "Manhattan Central Medical Society"
+      }
+    ]
+  },
+  {
+    "panel_id": "panel-4-public",
+    "title": "Panel 4: Rethink Food, 1199SEIU, DC 37 Local 3005",
+    "start_hms": "02:10:27",
+    "end_hms": "02:29:41",
+    "turn_ids": [
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216,
+      217,
+      218,
+      219,
+      220,
+      221,
+      222,
+      223,
+      224,
+      225
+    ],
+    "members": [
+      {
+        "name": "Lynn Schulman",
+        "role": "Council Member",
+        "org": "NYC Council"
+      },
+      {
+        "name": "Brigit Cann",
+        "role": "Witness — Rethink Food",
+        "org": "Rethink Food"
+      },
+      {
+        "name": "Alexandra Dahlberg",
+        "role": "Witness — 1199SEIU",
+        "org": "1199SEIU"
+      },
+      {
+        "name": "Devon Price",
+        "role": "Witness — DC 37 Local 3005",
+        "org": "DC 37 Local 3005"
+      },
+      {
+        "name": "Meghan Peterson",
+        "role": "Witness — DC 37 Local 3005",
+        "org": "DC 37 Local 3005"
+      },
+      {
+        "name": "Carmen De La Rosa",
+        "role": "Council Member",
+        "org": "NYC Council"
+      },
+      {
+        "name": "Mercedes Narcisse",
+        "role": "Council Member",
+        "org": "NYC Council"
+      }
+    ]
+  },
+  {
+    "panel_id": "panel-5-public",
+    "title": "Panel 5: Vision Urbana and members of the public",
+    "start_hms": "02:29:42",
+    "end_hms": "02:42:03",
+    "turn_ids": [
+      226,
+      227,
+      228,
+      229,
+      230,
+      231,
+      232,
+      233,
+      234
+    ],
+    "members": [
+      {
+        "name": "Lynn Schulman",
+        "role": "Council Member",
+        "org": "NYC Council"
+      },
+      {
+        "name": "Eric Diaz",
+        "role": "Witness — Vision Urbana",
+        "org": "Vision Urbana"
+      },
+      {
+        "name": "Damian Archbold",
+        "role": "Witness — public",
+        "org": "public"
+      },
+      {
+        "name": "Lyon Amor Brave",
+        "role": "Witness — public",
+        "org": "public"
+      },
+      {
+        "name": "Leon Crane",
+        "role": "Witness — public",
+        "org": "public"
+      },
+      {
+        "name": "Carmen De La Rosa",
+        "role": "Council Member",
+        "org": "NYC Council"
+      }
+    ]
+  },
+  {
+    "panel_id": "public-zoom",
+    "title": "Public testimony (Zoom)",
+    "start_hms": "02:42:06",
+    "end_hms": "02:50:18",
+    "turn_ids": [
+      235,
+      236,
+      237,
+      238,
+      239,
+      240,
+      241,
+      242,
+      243,
+      244,
+      245,
+      246
+    ],
+    "members": [
+      {
+        "name": "Lynn Schulman",
+        "role": "Council Member",
+        "org": "NYC Council"
+      },
+      {
+        "name": "Joseph Conte",
+        "role": "Witness — Staten Island PPS",
+        "org": "Staten Island PPS"
+      },
+      {
+        "name": "JP Pollak",
+        "role": "Witness — Cornell Tech",
+        "org": "Cornell Tech"
+      },
+      {
+        "name": "Demetre Daskalakis",
+        "role": "Witness — Callen-Lorde Community Health Center",
+        "org": "Callen-Lorde Community Health Center"
+      }
+    ]
+  },
+  {
+    "panel_id": "closing",
+    "title": "Closing remarks and adjournment",
+    "start_hms": "02:50:19",
+    "end_hms": "02:52:03",
+    "turn_ids": [
+      247,
+      248
+    ],
+    "members": [
+      {
+        "name": "Lynn Schulman",
+        "role": "Council Member",
+        "org": "NYC Council"
+      },
+      {
+        "name": "Mercedes Narcisse",
+        "role": "Council Member",
+        "org": "NYC Council"
+      }
+    ]
+  }
+]

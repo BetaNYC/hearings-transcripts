@@ -1,0 +1,66 @@
+{
+  "_comment": "Word cloud groups and people for the 2026-12-11 hearing. Inherits method, display, stopwords, capitalization and join terms from wordclouds.json (made for 2026-10-05); replaces groups, people and the method notes.",
+  "extends": "wordclouds.json",
+  "people_method": {
+    "min_person_count": 2,
+    "brief_threshold": 10,
+    "_comment": "Each person is compared with every other speaker at the hearing, including the rest of their own group.",
+    "intro": "Individual pages for the City's main witness and the three chairs, who asked most of the questions."
+  },
+  "groups": [
+    {
+      "slug": "council-members",
+      "nav": "Council Members",
+      "who": "Council Members",
+      "note": "Mostly the three chairs: Schulman (Health), Narcisse (Hospitals) and De La Rosa (Technology)",
+      "match": {
+        "category": "council"
+      }
+    },
+    {
+      "slug": "city-officials",
+      "nav": "City officials",
+      "who": "the City's witnesses",
+      "note": "Ammu Menon, Chief Data and AI Officer, NYC Health + Hospitals, and a Health Department representative who read a statement",
+      "match": {
+        "category": "city-official"
+      }
+    },
+    {
+      "slug": "public-witnesses",
+      "nav": "Public witnesses",
+      "who": "public witnesses",
+      "note": "Hospitals, health providers, unions, community groups and members of the public",
+      "match": {
+        "category": "witness"
+      }
+    }
+  ],
+  "people": [
+    {
+      "slug": "ammu-menon",
+      "name": "Ammu Menon",
+      "affiliation": "Chief Data and AI Officer, NYC Health + Hospitals",
+      "group": "city-officials"
+    },
+    {
+      "slug": "lynn-schulman",
+      "name": "Lynn Schulman",
+      "affiliation": "Council Member, chair of the Committee on Health",
+      "group": "council-members"
+    },
+    {
+      "slug": "mercedes-narcisse",
+      "name": "Mercedes Narcisse",
+      "affiliation": "Council Member, chair of the Committee on Hospitals",
+      "group": "council-members"
+    },
+    {
+      "slug": "carmen-de-la-rosa",
+      "name": "Carmen De La Rosa",
+      "affiliation": "Council Member, chair of the Committee on Technology",
+      "group": "council-members"
+    }
+  ],
+  "removed_note_html": "Common words, speakers&#x27; names, &ldquo;New York&rdquo;, &ldquo;city&rdquo;, &ldquo;AI&rdquo; and hearing boilerplate are left out, using the word lists made for the 2026-10-05 hearing, which include filler an AI assistant proposed cutting from that hearing&#x27;s lists. This hearing&#x27;s lists were not reviewed by hand. Word lists: <a href=\"https://github.com/BetaNYC/hearings-transcripts/blob/main/scripts/meta/wordclouds.json\">scripts/meta/wordclouds.json</a>; this hearing&#x27;s groups: <a href=\"https://github.com/BetaNYC/hearings-transcripts/blob/main/scripts/meta/2026-12-11-technology-use-artificial-intelligence-public-wordclouds.json\">scripts/meta/2026-12-11-technology-use-artificial-intelligence-public-wordclouds.json</a>."
+}

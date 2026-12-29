@@ -17,13 +17,13 @@
    "phrase": "models",
    "group_count": 85,
    "others_count": 76,
-   "z": 6.84
+   "z": 6.83
   },
   {
    "phrase": "incidents",
    "group_count": 49,
    "others_count": 25,
-   "z": 6.66
+   "z": 6.65
   },
   {
    "phrase": "federal",
@@ -35,7 +35,7 @@
    "phrase": "training",
    "group_count": 45,
    "others_count": 26,
-   "z": 6.14
+   "z": 6.13
   },
   {
    "phrase": "content",
@@ -71,7 +71,7 @@
    "phrase": "meta",
    "group_count": 31,
    "others_count": 15,
-   "z": 5.37
+   "z": 5.36
   },
   {
    "phrase": "approach",
@@ -149,13 +149,13 @@
    "phrase": "model",
    "group_count": 50,
    "others_count": 56,
-   "z": 4.39
+   "z": 4.38
   },
   {
    "phrase": "independent",
    "group_count": 33,
    "others_count": 29,
-   "z": 4.3
+   "z": 4.29
   },
   {
    "phrase": "commitment",
@@ -215,7 +215,7 @@
    "phrase": "privacy",
    "group_count": 27,
    "others_count": 24,
-   "z": 3.86
+   "z": 3.85
   },
   {
    "phrase": "processes",
@@ -227,13 +227,13 @@
    "phrase": "practices",
    "group_count": 13,
    "others_count": 4,
-   "z": 3.75
+   "z": 3.74
   },
   {
    "phrase": "results",
    "group_count": 13,
    "others_count": 4,
-   "z": 3.75
+   "z": 3.74
   },
   {
    "phrase": "muse",
@@ -245,7 +245,7 @@
    "phrase": "superintelligence",
    "group_count": 14,
    "others_count": 6,
-   "z": 3.71
+   "z": 3.7
   },
   {
    "phrase": "support",

@@ -7,6 +7,13 @@ This page lists the changes to BetaNYC's transcripts of NYC hearings and meeting
 
 These are machine transcripts, not an official record of the Council or of any other City body. To report a wrong name, a wrong word or a missing document, email [lab@beta.nyc](mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20and%20meeting%20transcripts) (no account needed) or, if you have a GitHub account, [open an issue](https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml). Both ways are on the [About page](https://betanyc.github.io/hearings-transcripts/about.html#corrections).
 
+## 2026-12-29: The December 11 hearing on AI in health care, and corrected names
+
+- **Tags:** Data, Correction
+- **What changed:** The NYC Council's December 11, 2026 hearing on artificial intelligence in public health and health care is on the site: 2 hours and 52 minutes, held by the Committees on Health, Hospitals and Technology. It has the full transcript with speaker names, a clean copy, who spoke panel by panel, word clouds and the Council's documents. AI assistants named the speakers and made the clean copy, and a person has not yet checked every name against the video. The written testimony is linked on the Council's site, not copied here, because it includes witnesses' contact details. We also corrected misheard names in the clean transcript of the October 5, 2026 hearing, each from a source we can point to: for example, one witness is Michelle Bernabe, not "Barnaby", and the bill on labeling AI-made content is Senator Gounardes's. The clean transcript of the March 31, 2022 meeting of the Report and Advisory Board Review Commission now has MOCS, not "MOCE".
+- **If you used the old numbers:** If you quoted a name from the October 5 transcript, check it again. Some public witnesses' names there are still spelled as the transcription heard them.
+- **More detail:** [The December 11 hearing](council/2026-12-11-technology-use-artificial-intelligence-public/index.html) · [The October 5 hearing](council/2026-10-05-committee-of-the-whole-ai/index.html) · [Issue 95](https://github.com/BetaNYC/hearings-transcripts/issues/95) · [Issue 96](https://github.com/BetaNYC/hearings-transcripts/issues/96)
+
 ## 2026-12-28: Clearer site menu
 
 - **Tags:** Site

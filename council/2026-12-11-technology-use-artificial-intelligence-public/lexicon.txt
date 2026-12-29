@@ -1,0 +1,71 @@
+# Deepgram keyterms for the 2026-12-11 hearing (Legistar event 22929): the 43 terms sent on 2026-12-29.
+# Written by AI assistants from this hearing's own sources and approved by BetaNYC before the run.
+# Rules: lexicon/README.md. Sources are in legistar/meeting-minutes.pdf (minutes) and the written testimony
+# packet on the Council's site (t2026-2980-hearing-testimony.pdf, PDF page numbers).
+#
+# source: Minutes pp. 1-2, attendance. Full names from draft roster.
+# Omit Riley and Won, recorded away. Gennaro, Farías, Sanchez and Menin
+# are not listed as attending. This is not a list of confirmed speakers.
+Carmen De La Rosa
+Jennifer Gutiérrez
+Shahana Hanif
+Lynn Schulman
+Joann Ariola
+Simcha Felder
+Christopher Marte
+Mercedes Narcisse
+Carl Wilson
+Shirley Aldebol
+Selvena Brooks-Powers
+Harvey Epstein
+
+# source: Testimony pp. 1-5, pp. 9-10, 19, 47, and local captions.
+# Dropped generic titles, stale boilerplate, single incidental references
+# and broad City Council terms. Keep specific agency names and acronyms.
+Ammu Menon
+NYC Health + Hospitals
+H+H
+DOHMH
+Department of Health and Mental Hygiene
+Mitchell Katz
+HIPAA
+Epic
+large language models
+ambient clinical documentation
+
+# source: Testimony pp. 12, 14, 16-19. Captions say Megan and Ajit.
+Alexandra Dahlberg
+1199SEIU
+DC 37
+Devon Price
+Meghan Peterson
+Ajeet Singh
+AI Now Institute
+
+# source: Testimony p. 38. Captions suggest Aaron.
+Erin DuPree
+Greater New York Hospital Association
+
+# source: Testimony pp. 54-55. Captions suggest Hennessy.
+Zachariah Hennessey
+Public Health Solutions
+WholeYouNYC
+Social Care Networks
+Medicaid 1115 waiver
+Met Council
+Rethink Food
+Brigit Cann
+
+# source: Testimony pp. 66 and 68. Captions suggest Keel and Pollack.
+Donna Kiel
+Manhattan Central Medical Society
+JP Pollak
+Cornell Tech
+
+# Unresolved caption suggestions, omitted rather than guessing spellings:
+# Jeffrey Oscar Wits (01:43:05), Marci Mallory (01:48:07), Victoria Beadle
+# (01:59:51), Eric Diaz (02:30:49), Damien Archbold (02:33:27).
+# Check against title cards when identifying speakers. Names in written
+# submissions alone do not establish spoken appearances. Other terms in
+# the draft including PCDC and Jumaane D. Williams appear on paper but
+# had insufficient evidence of spoken relevance to prioritize here.

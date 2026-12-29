@@ -81,7 +81,7 @@ class Registry(unittest.TestCase):
 class Folders(unittest.TestCase):
     def test_every_meeting_is_in_its_own_bodys_folder(self):
         found = bodies.meetings(REPO)  # raises on a meeting in the wrong body's folder
-        self.assertEqual(len(found), 18)
+        self.assertEqual(len(found), 19)
         for body, slug, d in found:
             meta = json.loads((d / "hearing.json").read_text(encoding="utf-8"))
             with self.subTest(slug=slug):

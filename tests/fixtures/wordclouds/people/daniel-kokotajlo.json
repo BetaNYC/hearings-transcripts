@@ -5,7 +5,7 @@
    "phrase": "ais",
    "group_count": 27,
    "others_count": 20,
-   "z": 13.16
+   "z": 13.15
   },
   {
    "phrase": "data centers",
@@ -23,7 +23,7 @@
    "phrase": "slow",
    "group_count": 5,
    "others_count": 10,
-   "z": 5.27
+   "z": 5.26
   },
   {
    "phrase": "maintain",
@@ -65,7 +65,7 @@
    "phrase": "research",
    "group_count": 8,
    "others_count": 67,
-   "z": 4.13
+   "z": 4.12
   },
   {
    "phrase": "train",
@@ -185,7 +185,7 @@
    "phrase": "development",
    "group_count": 5,
    "others_count": 52,
-   "z": 2.88
+   "z": 2.87
   },
   {
    "phrase": "planning",
@@ -215,7 +215,7 @@
    "phrase": "control",
    "group_count": 5,
    "others_count": 68,
-   "z": 2.4
+   "z": 2.39
   },
   {
    "phrase": "alignment",

@@ -140,7 +140,7 @@ AI_COMPANY_ORGS = {"openai", "anthropic", "meta", "google", "company panel", "sp
 CITY_AGENCY_ORGS = {"oti", "nyc cyber command / oti", "dcwp", "nyc emergency management",
                     "nyc equal employment practices commission",
                     # 2026 Committee on Technology backfill (2026-03-02 to 2026-09-09)
-                    "hpd", "nypd", "fdny", "nyc public schools",
+                    "hpd", "nypd", "fdny", "nyc public schools", "dohmh", "nyc health + hospitals",
                     "mayor's office to end domestic and gender-based violence (endgbv)",
                     "commission on gender equity (cge)"}
 ELECTED_WITNESS_ORGS = {"ny state senate"}
@@ -1729,7 +1729,7 @@ def how_made_html() -> str:
 <li><strong>Speaker names at Council hearings.</strong> AI assistants, working at BetaNYC&#x27;s direction, assigned names from:
 <ul>
 <li>self-introductions and the chair calling on people;</li>
-<li>on-screen labels: the Speaker&#x27;s name banner on 2026-10-05, and Zoom name labels on 2026-12-15, 2026-10-16 and 2026-09-30, read from video frames;</li>
+<li>on-screen labels: the Speaker&#x27;s name banner on 2026-10-05, and Zoom name labels on 2026-12-15, 2026-12-11, 2026-10-16 and 2026-09-30, read from video frames;</li>
 <li>the Council&#x27;s captions and, for 2026-09-30, the Council&#x27;s official transcript;</li>
 <li>voice clusters.</li>
 </ul>

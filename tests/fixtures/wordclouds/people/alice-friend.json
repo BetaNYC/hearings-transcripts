@@ -23,7 +23,7 @@
    "phrase": "safety",
    "group_count": 39,
    "others_count": 205,
-   "z": 4.48
+   "z": 4.47
   },
   {
    "phrase": "framework",
@@ -107,24 +107,12 @@
    "phrase": "frameworks",
    "group_count": 6,
    "others_count": 11,
-   "z": 3.54
-  },
-  {
-   "phrase": "trust",
-   "group_count": 7,
-   "others_count": 17,
-   "z": 3.39
+   "z": 3.53
   },
   {
    "phrase": "federal framework",
    "group_count": 4,
    "others_count": 1,
-   "z": 3.39
-  },
-  {
-   "phrase": "tool",
-   "group_count": 7,
-   "others_count": 17,
    "z": 3.39
   },
   {
@@ -152,6 +140,18 @@
    "z": 3.38
   },
   {
+   "phrase": "trust",
+   "group_count": 7,
+   "others_count": 17,
+   "z": 3.38
+  },
+  {
+   "phrase": "tool",
+   "group_count": 7,
+   "others_count": 17,
+   "z": 3.38
+  },
+  {
    "phrase": "security",
    "group_count": 14,
    "others_count": 60,
@@ -161,7 +161,7 @@
    "phrase": "national",
    "group_count": 6,
    "others_count": 14,
-   "z": 3.2
+   "z": 3.19
   },
   {
    "phrase": "technologies",

@@ -35,7 +35,7 @@
    "phrase": "skills",
    "group_count": 12,
    "others_count": 2,
-   "z": 3.42
+   "z": 3.43
   },
   {
    "phrase": "school",
@@ -44,22 +44,22 @@
    "z": 3.28
   },
   {
+   "phrase": "job",
+   "group_count": 19,
+   "others_count": 14,
+   "z": 3.17
+  },
+  {
    "phrase": "chatbot",
    "group_count": 12,
    "others_count": 5,
    "z": 3.16
   },
   {
-   "phrase": "job",
-   "group_count": 19,
-   "others_count": 14,
-   "z": 3.16
-  },
-  {
    "phrase": "digital",
    "group_count": 14,
    "others_count": 8,
-   "z": 3.08
+   "z": 3.09
   },
   {
    "phrase": "power",
@@ -170,6 +170,12 @@
    "z": 2.6
   },
   {
+   "phrase": "copic",
+   "group_count": 7,
+   "others_count": 1,
+   "z": 2.6
+  },
+  {
    "phrase": "employers",
    "group_count": 7,
    "others_count": 1,
@@ -258,12 +264,6 @@
    "group_count": 6,
    "others_count": 2,
    "z": 2.34
-  },
-  {
-   "phrase": "nyc",
-   "group_count": 12,
-   "others_count": 10,
-   "z": 2.32
   },
   {
    "phrase": "scale",

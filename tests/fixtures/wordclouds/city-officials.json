@@ -8,15 +8,15 @@
    "z": 10.61
   },
   {
-   "phrase": "agencies",
-   "group_count": 24,
-   "others_count": 25,
-   "z": 7.49
-  },
-  {
    "phrase": "oti",
    "group_count": 22,
    "others_count": 18,
+   "z": 7.48
+  },
+  {
+   "phrase": "agencies",
+   "group_count": 24,
+   "others_count": 25,
    "z": 7.48
   },
   {
@@ -29,7 +29,7 @@
    "phrase": "agency",
    "group_count": 17,
    "others_count": 13,
-   "z": 6.64
+   "z": 6.63
   },
   {
    "phrase": "cybersecurity",
@@ -113,19 +113,19 @@
    "phrase": "employment",
    "group_count": 6,
    "others_count": 3,
-   "z": 4.06
+   "z": 4.05
   },
   {
    "phrase": "breach",
    "group_count": 6,
    "others_count": 3,
-   "z": 4.06
+   "z": 4.05
   },
   {
    "phrase": "microsoft",
    "group_count": 6,
    "others_count": 3,
-   "z": 4.06
+   "z": 4.05
   },
   {
    "phrase": "office",
@@ -227,7 +227,7 @@
    "phrase": "impact",
    "group_count": 9,
    "others_count": 24,
-   "z": 3.11
+   "z": 3.1
   },
   {
    "phrase": "coordinate",
