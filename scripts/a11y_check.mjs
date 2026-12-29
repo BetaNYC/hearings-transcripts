@@ -18,6 +18,14 @@
 // (Google Fonts is the one known outside request; the pages fall back to system fonts without it).
 // Each page is checked after the NYSDS components are defined, so the check sees what a reader sees,
 // with every <details> opened, so nothing folded away goes unchecked.
+//
+// Color contrast axe cannot decide (issue #98): axe-core never decides the contrast of text inside an
+// SVG chart, a symbol such as an arrow, or a table cell partly scrolled out of view. For each of
+// those this script measures the contrast itself (measureContrast): the text's own color against the
+// page behind it and every shape drawn under it, keeping the lowest ratio. WCAG AA needs 4.5, or 3
+// for large text. A spot below that is a violation (`color-contrast-measured`). A spot that still
+// cannot be measured (a gradient, an image, a blend) is listed as undecided for a person. The spots
+// are printed grouped by kind, with the count, the pages and the lowest ratio.
 
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
@@ -85,6 +93,90 @@ function serve() {
   return new Promise((ok) => server.listen(0, "127.0.0.1", () => ok(server)));
 }
 
+// Runs in the page. `targets` are the CSS selectors of the elements axe could not decide.
+export function measureContrast(targets) {
+  const canvas = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  const parse = (c) => {
+    canvas.clearRect(0, 0, 1, 1);
+    canvas.fillStyle = "#000";
+    canvas.fillStyle = c;
+    canvas.fillRect(0, 0, 1, 1);
+    const [r, g, b, a] = canvas.getImageData(0, 0, 1, 1).data;
+    return [r, g, b, a / 255];
+  };
+  const over = (top, under) => [0, 1, 2].map((i) => top[i] * top[3] + under[i] * (1 - top[3])).concat(1);
+  const lum = ([r, g, b]) => [r, g, b].map((v) => v / 255)
+    .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+    .reduce((t, v, i) => t + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+  const hex = (c) => "#" + c.slice(0, 3).map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
+  const style = (e) => getComputedStyle(e);
+  // Opacity of the element and everything around it, up to (not including) `stop`.
+  const opacity = (e, stop) => { let o = 1; for (; e && e !== stop; e = e.parentElement) o *= Number(style(e).opacity); return o; };
+  const inSvg = (e) => e.namespaceURI === "http://www.w3.org/2000/svg";
+  const behindHtml = (e) => {
+    const layers = [];
+    for (; e; e = e.parentElement) {
+      const st = style(e);
+      if (st.backgroundImage !== "none" || st.filter !== "none" || st.mixBlendMode !== "normal") return null;
+      const c = parse(st.backgroundColor);
+      if (c[3] > 0) layers.push(c);
+      if (c[3] === 1) break;
+    }
+    return layers.reverse().reduce((under, top) => over(top, under), [255, 255, 255, 1]);
+  };
+  const name = (e) => e.localName + (e.classList[0] ? "." + e.classList[0] : "");
+  const where = (e) => {
+    const svg = e.closest("svg");
+    if (svg) return `chart text in ${name(svg)}`;
+    if (e.closest("td, th")) return "table cell partly out of view";
+    return `${name(e)} in ${e.parentElement ? name(e.parentElement) : "page"}`;
+  };
+  return targets.map((sel) => {
+    const e = document.querySelector(sel);
+    if (!e) return { kind: "element not found", ratio: null, need: 4.5, target: sel, why: "element not found" };
+    const out = { kind: where(e), target: sel, text: e.textContent.trim().slice(0, 60), ratio: null };
+    const st = style(e);
+    const svg = inSvg(e) ? e.closest("svg") : null;
+    const root = svg ? svg.ownerSVGElement || svg : null;
+    const scale = root && e.getScreenCTM ? Math.abs(e.getScreenCTM().a) : root ? Math.abs(root.getScreenCTM().a) : 1;
+    const px = parseFloat(st.fontSize) * scale;
+    // WCAG large text: 24 px, or 18.66 px and bold.
+    out.need = px >= 24 || (px >= 18.66 && Number(st.fontWeight) >= 700) ? 3 : 4.5;
+    const base = behindHtml(root ? root.parentElement : e);
+    if (!base || (root && style(root).backgroundImage !== "none")) return { ...out, why: "image, filter or blend behind the text" };
+    const page = root ? over(parse(style(root).backgroundColor), base) : base;
+    const paint = root ? st.fill : st.color;
+    if (/^url|^none|^context/.test(paint)) return { ...out, why: `text painted with ${paint}` };
+    const backs = [page];
+    if (root) {
+      const box = e.getBoundingClientRect();
+      for (const shape of root.querySelectorAll("rect, path, circle, ellipse, polygon, polyline, line, image, use, foreignObject")) {
+        if (!(shape.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING)) continue; // drawn after the text
+        const b = shape.getBoundingClientRect();
+        // One pixel of slack: a label that only touches a bar's edge is not on the bar.
+        if (b.right - 1 <= box.left || b.left + 1 >= box.right || b.bottom - 1 <= box.top || b.top + 1 >= box.bottom) continue;
+        const s = style(shape);
+        if (s.display === "none" || s.visibility === "hidden") continue;
+        if (/^(image|use|foreignObject)$/.test(shape.localName) || /^url/.test(s.fill)) return { ...out, why: `${shape.localName} under the text` };
+        // A <line> has no inside, so its fill (black unless set) never shows.
+        const paints = [[shape.localName === "line" ? "none" : s.fill, s.fillOpacity], [s.stroke, s.strokeOpacity]]
+          .filter(([c]) => c !== "none");
+        for (const [c, o] of paints) {
+          const col = parse(c);
+          col[3] *= Number(o) * opacity(shape, root);
+          if (col[3] > 0) backs.push(...backs.map((under) => over(col, under)));
+        }
+        if (backs.length > 512) return { ...out, why: "too many shapes under the text" };
+      }
+    }
+    const fg = parse(paint);
+    fg[3] *= (root ? Number(st.fillOpacity) : 1) * opacity(e, null);
+    const worst = backs.map((bg) => [ratio(over(fg, bg), bg), bg]).sort((a, b) => a[0] - b[0])[0];
+    return { ...out, ratio: Math.round(worst[0] * 100) / 100, fg: hex(over(fg, worst[1])), bg: hex(worst[1]) };
+  });
+}
+
 async function checkOne(browser, base, rel, width, blocked) {
   const page = await browser.newPage();
   try {
@@ -109,12 +201,49 @@ async function checkOne(browser, base, rel, width, blocked) {
       const r = await window.axe.run(document, { runOnly: { type: "tag", values: tags }, resultTypes: ["violations", "incomplete"] });
       return { violations: r.violations.map((v) => ({ id: v.id, impact: v.impact, help: v.help, helpUrl: v.helpUrl,
         nodes: v.nodes.map((n) => ({ target: n.target, html: n.html.slice(0, 300), summary: n.failureSummary })) })),
-        incomplete: Object.fromEntries(r.incomplete.map((v) => [v.id, v.nodes.length])) };
+        incomplete: Object.fromEntries(r.incomplete.map((v) => [v.id, v.nodes.length])),
+        undecided: r.incomplete.filter((v) => v.id === "color-contrast").flatMap((v) => v.nodes.map((n) => n.target.length === 1 ? n.target[0] : "")) };
     }, TAGS);
+    result.measured = result.undecided.length ? await page.evaluate(measureContrast, result.undecided) : [];
+    delete result.undecided;
+    const low = result.measured.filter((m) => m.ratio !== null && m.ratio < m.need);
+    if (low.length) {
+      result.violations.push({ id: "color-contrast-measured", impact: "serious",
+        help: "Text must have enough contrast with what is behind it (measured by a11y_check.mjs)", helpUrl: "",
+        nodes: low.map((m) => ({ target: [m.target], html: m.text, summary: `${m.kind}: ${m.fg} on ${m.bg} is ${m.ratio}, needs ${m.need}` })) });
+    }
+    // Settled spots leave the "needs review" count; only what could not be measured stays.
+    const left = result.measured.filter((m) => m.ratio === null).length;
+    if (left) result.incomplete["color-contrast"] = left;
+    else delete result.incomplete["color-contrast"];
     return result;
   } finally {
     await page.close();
   }
+}
+
+function addSpot(spots, page, width, m) {
+  const s = (spots[m.kind] ??= { elements: 0, pages: new Set(), pass: 0, fail: 0, undecided: 0, lowest: null });
+  s.elements++;
+  s.pages.add(page);
+  if (m.ratio === null) { s.undecided++; s.example ??= `${page} @${width}px ${m.target}: ${m.why}`; return; }
+  if (m.ratio >= m.need) s.pass++; else s.fail++;
+  // "Lowest" is the one with the least room above what it needs.
+  if (!s.lowest || m.ratio / m.need < s.lowest.ratio / s.lowest.need) {
+    s.lowest = { ratio: m.ratio, need: m.need, fg: m.fg, bg: m.bg, text: m.text, page, width };
+  }
+}
+
+function spotLines(spots) {
+  const all = Object.entries(spots).sort((a, b) => b[1].elements - a[1].elements || a[0].localeCompare(b[0]));
+  if (!all.length) return ["color contrast axe could not decide: none"];
+  const n = all.reduce((t, [, s]) => t + s.elements, 0);
+  return [`color contrast axe could not decide: ${n} element(s), ${all.length} kind(s) of spot, measured here:`,
+    ...all.map(([kind, s]) => {
+      const verdict = s.fail ? `FAIL ${s.fail}` : s.undecided ? `${s.undecided} UNDECIDED (${s.example})` : "pass";
+      const low = s.lowest ? `; lowest ${s.lowest.ratio}, needs ${s.lowest.need} (${s.lowest.fg} on ${s.lowest.bg}, "${s.lowest.text}", ${s.lowest.page})` : "";
+      return `  ${verdict}: ${kind}: ${s.elements} element(s) on ${s.pages.size} page(s)${low}`;
+    })];
 }
 
 async function main() {
@@ -127,19 +256,21 @@ async function main() {
     args: ["--no-sandbox", "--disable-gpu", "--font-render-hinting=none"] });
   const blocked = new Set();
   const report = [];
+  const spots = {};
   const jobs = [];
   for (const rel of pages) for (const w of o.widths) jobs.push([rel, w]);
   let next = 0;
   async function worker() {
     while (next < jobs.length) {
       const [rel, w] = jobs[next++];
-      let violations, incomplete = {};
+      let violations, incomplete = {}, measured = [];
       try {
-        ({ violations, incomplete } = await checkOne(browser, base, rel, w, blocked));
+        ({ violations, incomplete, measured } = await checkOne(browser, base, rel, w, blocked));
       } catch (e) {
         violations = [{ id: "check-failed", impact: "critical", help: String(e), nodes: [{ target: [], html: "", summary: "" }] }];
       }
       report.push({ page: rel, width: w, violations, incomplete });
+      for (const m of measured) addSpot(spots, rel, w, m);
       for (const v of violations) console.log(`${rel} @${w}px: ${v.id} (${v.impact}, ${v.nodes.length} element(s)): ${v.help}`);
     }
   }
@@ -154,16 +285,18 @@ async function main() {
     byRule[v.id].pages.add(`${r.page}@${r.width}`);
   }
   const total = Object.values(byRule).reduce((s, x) => s + x.elements, 0);
-  // "Needs review": what axe could not decide on its own (for example text over an image). Listed,
-  // not failed; a person looks at these.
+  // "Needs review": what neither axe nor measureContrast could decide. Listed, not failed; a person
+  // looks at these.
   const review = {};
   for (const r of report) for (const [id, n] of Object.entries(r.incomplete || {})) review[id] = (review[id] || 0) + n;
   console.log(`\naxe-core ${AXE_VERSION}, rules ${TAGS.join(", ")}; ${pages.length} pages x ${o.widths.length} widths (${o.widths.join(", ")} px)`);
   for (const [id, x] of Object.entries(byRule).sort()) console.log(`  ${id}: ${x.elements} element(s) on ${x.pages.size} page-width(s)`);
   const reviewLine = Object.entries(review).sort().map(([k, v]) => `${k} ${v}`).join(", ");
+  for (const line of spotLines(spots)) console.log(line);
   console.log(`needs review (not failed): ${reviewLine || "none"}`);
   console.log(`a11y_check: ${total} violation(s)` + (blocked.size ? `; outside hosts blocked: ${[...blocked].sort().join(", ")}` : ""));
   if (o.json) writeFileSync(o.json, JSON.stringify({ axe: AXE_VERSION, tags: TAGS, widths: o.widths, pages: report, needsReview: review,
+    contrastSpots: Object.fromEntries(Object.entries(spots).map(([k, v]) => [k, { ...v, pages: v.pages.size }])),
     byRule: Object.fromEntries(Object.entries(byRule).map(([k, v]) => [k, { elements: v.elements, pageWidths: v.pages.size }])) }, null, 1));
   process.exit(total ? 1 : 0);
 }
