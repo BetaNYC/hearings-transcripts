@@ -55,6 +55,7 @@ abe
 abear
 abel
 abena
+aber
 abet
 abeta
 abetted
@@ -74,6 +75,7 @@ abnormal
 abnormalities
 abnormality
 abnormally
+abo
 aboard
 abode
 abolish
@@ -446,6 +448,7 @@ adhesive
 adhesively
 adhesives
 adiponitrile
+adirondack
 adjacent
 adjoin
 adjoined
@@ -741,6 +744,7 @@ ahora
 ahrf
 ahri
 ahu
+ai
 aid
 aida
 aidan
@@ -4421,6 +4425,7 @@ ccc's
 ccccc
 cccr
 ccdc
+ccf
 cchr
 ccl
 cclf
@@ -4440,6 +4445,7 @@ cdf
 cdfi
 cdfis
 cdl
+cdpap
 cdrb
 cdrb's
 cdx
@@ -6722,6 +6728,7 @@ csb
 csbg
 csc
 csd
+csea
 csff
 csi
 csj
@@ -6998,6 +7005,7 @@ dangerous
 dangerously
 dangers
 daniel
+daniel's
 daniela
 daniella
 daniels
@@ -7031,6 +7039,7 @@ dashed
 dashes
 dasilva
 dasma
+dasny
 data
 database
 databases
@@ -7077,6 +7086,7 @@ dcla
 dcp
 dcp's
 dcpo
+dcs
 dcv
 dcvs
 dcwp
@@ -7857,6 +7867,7 @@ dhcr
 dhcr's
 dhe
 dhs
+dhses
 di
 dia
 diabase
@@ -8614,6 +8625,7 @@ dlp
 dls
 dm
 dmhhs
+dmna
 dmops
 dms
 dmss
@@ -8826,6 +8838,7 @@ dpfs
 dpm
 dppm
 dpr
+dps
 dq
 dr
 dra
@@ -9459,6 +9472,7 @@ elv
 elverton
 ely
 elzina
+em
 email
 emailed
 emailing
@@ -9836,6 +9850,7 @@ epa's
 epd
 epdm
 epeat
+epf
 ephrem's
 epic
 epichlorohydrin
@@ -9968,6 +9983,7 @@ escrow
 escrowed
 escutcheon
 escutcheons
+esd
 ese
 esfr
 esg
@@ -11635,6 +11651,7 @@ frontage
 frontages
 frontal
 fronted
+frontier
 frontiers
 fronting
 frontline
@@ -12870,6 +12887,7 @@ havens
 haviland
 having
 havlicek
+havp
 hawaiian
 hawk
 hawker
@@ -12897,6 +12915,7 @@ hcfc
 hco
 hco's
 hcr
+hcra
 hcvb
 hd
 hdc
@@ -13095,6 +13114,7 @@ hers
 herself
 herszdorfer
 hertz
+hesc
 hester
 heterosexual
 heterotrophic
@@ -13350,6 +13370,7 @@ hop
 hope
 hopkins
 hopkinson
+hopp
 hopper
 hoppers
 horace
@@ -13744,6 +13765,7 @@ illustrating
 illustration
 illustrations
 illustrative
+ils
 ilyau
 image
 imaged
@@ -14910,6 +14932,7 @@ iwsfg
 ix
 izquierdo
 j.f
+j.g
 jaakson
 jabari
 jaber
@@ -14975,6 +14998,7 @@ japanning
 jar
 jara
 jared
+jarett
 jarring
 jars
 jarvis
@@ -15014,6 +15038,7 @@ jeopardized
 jeopardizes
 jeopardizing
 jeopardy
+jereis
 jeremiah
 jeremy
 jerett
@@ -15273,6 +15298,7 @@ katz
 katzman
 kaufman
 kavanagh
+kawas
 kay
 kayak
 kayaks
@@ -15318,6 +15344,7 @@ kempisty
 ken
 kendall
 kendra
+kendra's
 kenmare
 kenmore
 kenna
@@ -16332,6 +16359,7 @@ loan's
 loaned
 loaning
 loans
+lob
 lobbia
 lobbied
 lobbies
@@ -18214,6 +18242,7 @@ mrna
 mrp
 mrs
 mrsa
+mrta
 ms
 msa
 msd
@@ -18343,6 +18372,7 @@ mutilated
 mutilation
 mutual
 mutually
+mutuel
 muzz
 muzzle
 muzzled
@@ -18668,6 +18698,7 @@ next
 nexus
 neyman
 nez
+nfib
 nfipa
 nfirs
 nfopa
@@ -18854,6 +18885,7 @@ nonconforming
 nonconsensual
 noncontact
 noncontaminated
+noncontroversial
 nonconventional
 noncorrodible
 noncorroding
@@ -18889,6 +18921,7 @@ nonfrangible
 nonfreezing
 nonfunctional
 nongas
+nongermane
 nongovernmental
 nonhabitable
 nonhazardous
@@ -19112,6 +19145,7 @@ number
 numbered
 numbering
 numbers
+numc
 numeral
 numerals
 numerator
@@ -19165,6 +19199,7 @@ nychrl
 nycida
 nycldc
 nycoa
+nycom
 nycpc
 nycps
 nycpus
@@ -19180,20 +19215,29 @@ nyfd
 nyiso
 nylon
 nymtc
+nypa
 nypd
 nypd's
 nypl
 nys
+nysac
+nysca
 nysci
 nysdec
 nysdoh
 nysdol
 nysdot
 nysdss
+nysed
+nyserda
+nyship
 nysid
+nysif
+nysna
 nysofa
 nysphl
 nystretch
+nysut
 nyw
 nywb
 nzingha
@@ -19226,6 +19270,7 @@ oaks
 oakum
 oakwood
 oars
+oasas
 oasis
 oata
 oath
@@ -19350,8 +19395,10 @@ oceanarium
 oceanic
 oceanography
 oceanview
+ocfs
 ochenta
 ochs
+ocm
 ocmc
 ocme
 ocmh
@@ -19440,9 +19487,11 @@ offspring
 often
 oftener
 ogden
+ogdensburg
 oge
 ognibene
 ogren
+ogs
 oh
 ohio
 ohm
@@ -19496,6 +19545,7 @@ ombudsperson
 ombudsperson's
 ombudspersons
 omh
+omig
 omission
 omissions
 omit
@@ -19726,10 +19776,12 @@ ostr
 osvaldo
 oswald
 oswaldo
+oswego
 ot
 otaq
 otc
 otcr
+otda
 other
 other's
 others
@@ -19905,6 +19957,7 @@ overweight
 overwhelming
 overwing
 ovington
+ovs
 owe
 owed
 owen
@@ -20136,6 +20189,7 @@ parge
 parged
 parging
 parham
+pari
 paris
 parish
 parisi
@@ -20434,6 +20488,7 @@ peephole
 peepholes
 peer
 peers
+pef
 peg
 pegen
 peggy
@@ -21442,6 +21497,7 @@ pp
 ppb
 ppe
 ppf
+ppgg
 ppm
 pppd
 pps
@@ -22749,6 +22805,7 @@ reapply
 reapplying
 reappointed
 reappointment
+reapportionment
 reappropriated
 reapproved
 rear
@@ -25961,6 +26018,7 @@ sky
 skylight
 skylights
 skyshine
+sla
 slab
 slabs
 slack
@@ -26160,6 +26218,7 @@ sodded
 sodding
 sodium
 sodomy
+sofa
 soffit
 soffits
 sofia
@@ -27401,6 +27460,7 @@ sunscreen
 sunset
 sunshade
 sunspaces
+suny
 sup
 supa
 super
@@ -29207,6 +29267,7 @@ ubt
 ubti
 ucc
 ucr
+ucs
 udaap
 udc
 ue
@@ -30651,6 +30712,7 @@ wbe
 wbe's
 wbes
 wc
+wcb
 wclib
 wcs
 wdma

@@ -24,6 +24,9 @@ Sources and how each is reached (see the folder README):
     limits only allow access through the MCP's own pacer.
   New York State legislators, from nys-openlegislation-mcp's local corpus
     (--nys-corpus): Senate and Assembly member names since the 2009 session.
+  New York State Legislature names (sources/nys-legislature.csv): committees, laws,
+    agencies, acronyms and floor words, compiled once from the State's own transcripts
+    and pages, one citation per row. pull never touches it.
   Word lists copied in by hand (lowercase words, words.txt only):
     sources/charter-code-rules.txt, sources/pdd-1993-reviewed.txt
 
@@ -238,7 +241,8 @@ def build(_args=None):
     (DIR / "words.txt").write_text("\n".join(sorted(words)) + "\n")
     # Hotwords: the names a speech-to-text model is likely to get wrong. Job titles
     # are ordinary words and stay out.
-    proper = {"council-member", "state-senator", "state-assembly-member", "neighborhood", "borough", "community-board", "acronym", "acronym-former", "agency", "agency-former"}
+    proper = {"council-member", "state-senator", "state-assembly-member", "neighborhood", "borough", "community-board", "acronym", "acronym-former", "agency", "agency-former",
+              "state-agency", "state-authority", "region"}
     hot = sorted((t for t, v in terms.items() if v["kinds"] & proper), key=str.lower)
     (DIR / "hotwords.txt").write_text("\n".join(hot) + "\n")
     print(f"terms.csv: {len(terms)} · words.txt: {len(words)} · hotwords.txt: {len(hot)}")

@@ -7,6 +7,12 @@ This page lists the changes to BetaNYC's transcripts of NYC hearings and meeting
 
 These are machine transcripts, not an official record of the Council or of any other City body. To report a wrong name, a wrong word or a missing document, email [lab@beta.nyc](mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20and%20meeting%20transcripts) (no account needed) or, if you have a GitHub account, [open an issue](https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml). Both ways are on the [About page](https://betanyc.github.io/hearings-transcripts/about.html#corrections).
 
+## 2026-12-29: State committees, laws and agencies in the civic dictionary
+
+- **Tags:** Data
+- **What changed:** The NYC civic dictionary now spells 4,709 names, up from 4,257. Most of the new ones come from BetaNYC's work on New York State Senate and Assembly records: Senate and Assembly committees, State laws, agencies and their acronyms (DOCCS, NYSERDA, CLCPA), regions, and words heard on the Senate floor ("Third Reading Calendar", "nongermane"). It adds two new State legislators, Aber Kawas and Frank Jereis, and the State Assembly's own spelling of each member's name. Each new State row says which record prints it, down to the transcript's page. Three City terms from recent Council hearings are new too: the Office of Algorithmic Accountability, the GUARD Act and Local Law 35 of 2022.
+- **More detail:** [The dictionary](lexicon/civic-dictionary/README.md) · [The State list](lexicon/civic-dictionary/sources/nys-legislature.csv) · [Issue 97](https://github.com/BetaNYC/hearings-transcripts/issues/97)
+
 ## 2026-12-29: The December 11 hearing on AI in health care, and corrected names
 
 - **Tags:** Data, Correction

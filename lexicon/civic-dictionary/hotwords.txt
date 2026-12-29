@@ -1,5 +1,7 @@
 311
 9/11 Memorial & Museum
+Aber Kawas
+ABO
 Abraham G. Gerges
 ACC
 ACPL
@@ -7,6 +9,7 @@ ACS
 Adam Bradley
 Adam Clayton Powell IV
 Addie Jenne
+Adirondack Park Agency
 Administration for Children's Services
 Adolfo Carrion
 Adriano Espaillat
@@ -17,6 +20,7 @@ AEDT
 Aileen Gunther
 AJC
 Al Graf
+Al Stirpe
 Al Taylor
 Alan J. Gerson
 Alan Maisel
@@ -43,12 +47,14 @@ American Museum of Natural History
 AMNH
 Amy Paulin
 Andrea Bailey
+Andrea K. Bailey
 Andrea Stewart-Cousins
 Andrew Cohen
 Andrew Goodell
 Andrew Gounardes
 Andrew Hevesi
 Andrew J. Lanza
+Andrew M. Molitor
 Andrew Molitor
 Andrew R. Garbarino
 Andrew Raia
@@ -60,6 +66,7 @@ Angela Wozniak
 Angelo J. Morinello
 Angelo Santabarbara
 Anil Beephan Jr.
+Anil Beephan, Jr.
 Animal Care Centers of NYC
 Ann Rabbitt
 Ann-Margaret Carrozza
@@ -78,6 +85,7 @@ Anthony Weiner
 Antoine M. Thompson
 Antonio Pagan
 Antonio Reynoso
+APA
 April Baskin
 Aravella Simotas
 ARB
@@ -85,6 +93,7 @@ Archie W. Spigner
 Archival Review Board
 Archives, Reference and Research Advisory Board
 Arden Heights-Rossville
+Ari Brown
 Ari Espinal
 Ari Kagan
 Aron Wieder
@@ -99,6 +108,7 @@ Auburndale
 Audit Committee
 Audrey Pheffer
 Aurelia Greene
+Authorities Budget Office
 Baisley Park
 BAM
 Banking Commission
@@ -107,6 +117,7 @@ Barbara Lifton
 Barren Island-Floyd Bennett Field
 Barry S. Grodenchik
 Bath Beach
+Battery Park City Authority
 Bay Ridge
 Bay Terrace-Clearview
 Bayside
@@ -136,6 +147,7 @@ Board of Correction
 Board of Education Retirement System
 Board of Elections
 Board of Health
+Board of Regents
 Board of Standards and Appeals
 Bob Antonacci
 BOC
@@ -214,6 +226,7 @@ Brooklyn Navy Yard Development Corporation
 Brooklyn Public Library
 Brownsville
 BSA
+Buffalo Fiscal Stability Authority
 Build NYC
 Build NYC Resource Corporation
 Bushwick (East)
@@ -229,6 +242,8 @@ Campaign Finance Board
 Canarsie
 Canarsie Park & Pier
 CAO
+Capital Region
+Carl E. Heastie
 Carl Heastie
 Carl Kruger
 Carl L. Marcellino
@@ -251,15 +266,18 @@ Catskill Watershed Corporation
 CB
 CBH
 CCDC
+CCF
 CCHR
 CCPC
 CCRB
 CCSC
+CDPAP
 CEC
 Cecilia Tkaczyk
 CECM
 Center for Brooklyn History
 Center for Innovation through Data Intelligence
+Central New York Regional Transportation Authority
 Central Park
 Central Park Conservancy
 CFB
@@ -268,6 +286,8 @@ Chad A. Lupinacci
 Chaim M. Deutsch
 Chantel Jackson
 Charles Barron
+Charles D. Fall
+Charles D. Lavine
 Charles Fall
 Charles J. Fuschillo Jr.
 Charles Lavine
@@ -278,8 +298,10 @@ Chi A. Ossé
 Chief Counsel to the Mayor and City Hall
 Chief of Staff to the Mayor
 Chinatown-Two Bridges
+CHIPS
 Chris Banks
 Chris Burdick
+Chris Eachus
 Chris Jacobs
 Chris Tague
 Christine C. Quinn
@@ -288,6 +310,7 @@ Christopher Eachus
 Christopher Friend
 Christopher Marte
 Christopher Ryan
+Christopher S. Friend
 CIDI
 CIRS
 City Clerk
@@ -303,6 +326,7 @@ Claire Valdez
 Claremont Park
 Claremont Village-Claremont (East)
 Claudia Tenney
+CLCPA
 Clifford Crouch
 Clinton Hill
 Clyde Vanel
@@ -311,6 +335,7 @@ COGE
 COIB
 Colin Schmitt
 College Point
+Commission on Ethics and Lobbying in Government
 Commission on Gender Equity
 Commission on Government Efficiency
 Commission on Human Rights
@@ -338,11 +363,13 @@ Crotona Park
 Crotona Park East
 Crown Heights (North)
 Crown Heights (South)
+Crystal D. Peoples-Stokes
 Crystal Hudson
 Crystal Peoples-Stokes
 CSB
 CSBG
 CSC
+CSEA
 CUCF
 Cultural Affairs Advisory Commission
 Cultural Institutions Retirement System
@@ -359,6 +386,7 @@ Dana Levenberg
 Daniel Burling
 Daniel Dromm
 Daniel J. Halloran III
+Daniel J. Norber
 Daniel L. Squadron
 Daniel Norber
 Daniel O'Donnell
@@ -370,10 +398,12 @@ Darlene Mealy
 Darma V. Diaz
 Darrel J. Aubertine
 Darryl Towns
+DASNY
 David Buchwald
 David Carlucci
 David DiPietro
 David G. Greenfield
+David G. McDonough
 David Gantt
 David I. Weprin
 David J. Valesky
@@ -387,15 +417,19 @@ David Weprin
 David Yassky
 DCA
 DCAS
+DCJS
 DCLA
 DCP
+DCS
 DCWP
 DDC
 Dean G. Skelos
 Dean Murray
 Deborah Glick
+Deborah J. Glick
 Deborah L. Rose
 Debt Service
+DEC
 Demond Meeks
 Dennis H. Gabryszak
 Dennis P. Gallagher
@@ -433,8 +467,12 @@ Deputy Mayor for Economic Justice
 Deputy Mayor for Health and Human Services
 Deputy Mayor for Housing and Planning
 Deputy Mayor for Operations
+DFS
 DFTA
+DHCR
 DHS
+DHSES
+Diana C. Moreno
 Diana I. Ayala
 Diana Moreno
 Diana Reyna
@@ -447,32 +485,45 @@ District Attorney - New York County
 District Attorney - Queens County
 District Attorney -Kings County
 District Attorney -Richmond County
+Division of Housing and Community Renewal
+Division of the Budget
 DMHHS
+DMNA
 DMOPS
+DMV
 DOB
 DOC
+DOCCS
 DOE
 DOF
 DOH
 DOHMH
 DOI
 DoITT
+DOL
 Domenic M. Recchia, Jr.
 Domestic Violence Fatality Review Committee
 Donald R. Miller
+Donna A. Lupardo
 Donna Lupardo
 Donovan J. Richards
 DOP
 DORIS
 DoRIS
+Dormitory Authority of the State of New York
+DOS
 DOT
 Doug Smith
 Douglaston-Little Neck
 Dov Hikind
 Downtown Brooklyn-DUMBO-Boerum Hill
 DPR
+DPS
+Dr. Anna R. Kelles
 DSNY
+DSP
 DSS
+DTF
 DVS
 DYCD
 Dyker Beach Park
@@ -500,8 +551,11 @@ Economic Development Corporation Life Sciences Advisory Council
 Eddie Gibbs
 Educational Construction Fund
 Edward Braunstein
+Edward C. Braunstein
 Edward Flood
+Edward Gibbs
 Edward Hennessey
+Edward P. Ra
 Edward Ra
 Edward Rath
 EEPC
@@ -514,9 +568,13 @@ Elmhurst
 Elsie Encarnación
 Emerita Torres
 Emily Gallagher
+Empire State Development
+Emérita Torres
 ENDGBV
 Enoch H. Williams
 Environmental Control Board
+Environmental Facilities Corporation
+EPF
 Equal Employment Opportunity
 Equal Employment Practices Commission
 Eric A. Ulrich
@@ -529,8 +587,10 @@ Eric T. Schneiderman
 Erik Bottcher
 Erik D. Bottcher
 Erik Dilan
+Erik M. Dilan
 Erik Martin Dilan
 Erik T. Bohen
+ESD
 Eva S. Moskowitz
 Far Rockaway-Bayswater
 Farah N. Louis
@@ -543,6 +603,7 @@ Fernando Ferrer
 Ferry Point Park-St. Raymond Cemetery
 Financial District-Battery Park City
 Financial Information Services Agency
+Finger Lakes
 Fire Department
 Fire Department of the City of New York
 Fire Department Pension Fund and Related Funds
@@ -568,6 +629,7 @@ Fort Wadsworth
 Francine DelMonte
 Francisco Moya
 Francisco P. Moya
+Frank Jereis
 Frank Morano
 Frank Padavan
 Frank Skartados
@@ -580,6 +642,7 @@ Freshkills Park (South)
 Fund for Public Schools
 G. Oliver Koppell
 Gabriela Rosa
+Gabriella A. Romero
 Gabriella Romero
 Gale A. Brewer
 Gary Finch
@@ -626,9 +689,13 @@ Harvey D. Epstein
 Harvey Epstein
 Harvey Weisenberg
 HASA
+HAVP
+HCR
+HCRA
 HDC
 Health and Hospitals Corporation
 Health Department
+HEAP
 Helen D. Foster
 Helen K. Rosenthal
 Helen M. Marshall
@@ -637,6 +704,7 @@ Helene Weinstein
 Hell's Kitchen
 Herbert E. Berman
 Herman D. Farrell
+HESC
 Highbridge
 Highbridge Park
 Highland Park-Cypress Hills Cemeteries (North)
@@ -648,6 +716,7 @@ HIV/AIDS Services Advisory Board
 Hoffman & Swinburne Islands
 Hollis
 Holy Cross Cemetery
+HOPP
 Housing Development Corporation
 Housing Preservation and Development
 Howard Beach-Lindenwood
@@ -657,6 +726,7 @@ HRA
 HRA DSS
 HRO
 Hudson River Park Trust
+Hudson Valley
 Hudson Yards Infrastructure Corporation
 Hugh T. Farley
 Human Resources Administration
@@ -667,6 +737,7 @@ I. Daneek Miller
 IA
 IBO
 IGA
+ILS
 Independent Budget Office
 Industrial Development Agency
 Inez Barron
@@ -676,6 +747,7 @@ Inna Vernikov
 Inwood
 Inwood Hill Park
 Israel Ruiz, Jr.
+ITS
 Iwen Chu
 J. Gary Pretlow
 Jabari Brisport
@@ -685,6 +757,7 @@ Jackson Heights
 Jacob Riis Park-Fort Tilden-Breezy Point Tip
 Jaime R. Williams
 Jake Ashby
+Jake Blumencranz
 Jake Ryan Blumencranz
 Jamaal Bailey
 Jamaica
@@ -713,6 +786,7 @@ Jamie Romeo
 Jane Corwin
 Janele Hyer-Spencer
 Janet Duprey
+Jarett Gandolfo
 Jazz at Lincoln Center
 JBRPC
 JCAL
@@ -731,6 +805,7 @@ Jerome X. O'Donovan
 Jerry L. Crispino
 Jesse Hamilton
 Jessica Gonzalez-Rojas
+Jessica González-Rojas
 Jessica Ramos
 Jessica S. Lappin
 Jessica Scarcella-Spanton
@@ -743,6 +818,7 @@ Joann Ariola
 Jodi Giglio
 Joe Angelino
 Joe DeStefano
+Joe Sempolinski
 Joel Miller
 Joel Rivera
 John A. DeFrancisco
@@ -764,9 +840,12 @@ John Salka
 John T. McDonald III
 John W. McGowan
 John Zaccaro Jr.
+John Zaccaro, Jr.
 Jonathan Bing
+Jonathan G. Jacobson
 Jonathan Jacobson
 Jonathan Rivera
+Jordan J.G. Wright
 Jordan Wright
 Jose M. Serrano
 Jose Rivera
@@ -796,6 +875,7 @@ Julie Won
 Julissa Ferreras-Copeland
 Jumaane D. Williams
 June M. Eisland
+Justice Center for the Protection of People with Special Needs
 Justin E. Sanchez
 Justin L. Brannan
 Juvenile Justice Advisory Board
@@ -812,8 +892,10 @@ Kayla Santosuosso
 KCPA
 Keith Brown
 Keith L.T. Wright
+Keith P. Brown
 Keith Powers
 Kemp Hannon
+Ken Blankenbush
 Kendall Stewart
 Kenneth Blankenbush
 Kenneth C. Mitchell
@@ -831,6 +913,7 @@ Kevin Thomas
 Kew Gardens
 Kew Gardens Hills
 Khaleel Anderson
+Khaleel M. Anderson
 Kieran Michael Lalor
 Kimberly Jean-Pierre
 Kings County District Attorney's Office
@@ -841,14 +924,18 @@ Kissena Park
 Kristen Gonzalez
 Kristin Richardson Jordan
 Kristy Marmorato
+Kwani B. O'Pharrow
 Kwani O'Pharrow
 LaGuardia Airport
+Lake George Park Commission
 Land Development Corporation
 Landmarks Preservation Commission
 Landon C. Dais
+Larinda C. Hooks
 Larinda Hooks
 Larry B. Seabrook
 Latoya Joyner
+Latrice M. Walker
 Latrice Walker
 Laurelton
 Laurie A. Cumbo
@@ -868,13 +955,19 @@ Lewis A. Fidler
 Lincoln Center Theater
 Lincoln Restler
 Lincoln Terrace Park
+Linda B. Rosenthal
 Linda Lee
 Linda Rosenthal
+LIPA
+LIRR
 Liz Krueger
 Lloyd Henry
 LMDC
+LOB
 LOFT
 Long Island City-Hunters Point
+Long Island Power Authority
+Long Island Rail Road
 Longwood
 Louis Tobacco
 Lower East Side
@@ -942,6 +1035,7 @@ MaryJane Shimsky
 Maspeth
 Mathieu Eugene
 Mathylde Frontus
+Matt Slater
 Matthew Simpson
 Matthew Slater
 Matthew Titone
@@ -1022,6 +1116,7 @@ Melrose
 Mercedes Narcisse
 Metropolitan Museum of Art
 Metropolitan Transportation Authority
+Micah C. Lasher
 Micah Kellner
 Micah Lasher
 Michael Benedetto
@@ -1044,6 +1139,8 @@ Michael J. Norris
 Michael Lawler
 Michael Montesano
 Michael Novakhov
+Michael Reilly
+Michael S. Cashman
 Michael Simanowitz
 Michael Tannousis
 Michael Venditto
@@ -1076,6 +1173,7 @@ MOEC
 MOECM
 MOERJ
 MOFP
+Mohawk Valley
 MOIA
 MOIGA
 MOIP
@@ -1106,8 +1204,10 @@ Mount Hebron & Cedar Grove Cemeteries
 Mount Hope
 Mount Olivet & All Faiths Cemeteries
 MOYE
+MRTA
 MSA
 MTA
+MTA Inspector General
 Municipal Division of Transitional Services
 Murray Hill-Broadway Flushing
 Murray Hill-Kips Bay
@@ -1122,6 +1222,8 @@ Nader Sayegh
 Nancy Calhoun
 Nantasha M. Williams
 Naomi Rivera
+Nassau County Interim Finance Authority
+Nassau Health Care Corporation
 Nathalia Fernandez
 National September 11 Memorial and Museum
 Neil D. Breslin
@@ -1156,6 +1258,7 @@ New York City Sports Commission
 New York City Tax Commission
 New York City Taxi and Limousine Commission
 New York City Tourism + Conventions
+New York City Transit Authority
 New York City Transit Authority Advisory Council
 New York City Transit Riders Council
 New York City Transitional Finance Authority
@@ -1165,8 +1268,66 @@ New York City Young Men's Initiative
 New York County District Attorney's Office
 New York County Public Administrator
 New York Hall of Science
+New York Power Authority
 New York Public Library
 New York Research Libraries
+New York State Assembly
+New York State Board of Elections
+New York State Bridge Authority
+New York State Commission of Correction
+New York State Commission on Ethics and Lobbying in Government
+New York State Council on Children and Families
+New York State Council on the Arts
+New York State Department of Agriculture and Markets
+New York State Department of Civil Service
+New York State Department of Corrections and Community Supervision
+New York State Department of Environmental Conservation
+New York State Department of Financial Services
+New York State Department of Health
+New York State Department of Labor
+New York State Department of Motor Vehicles
+New York State Department of Public Service
+New York State Department of State
+New York State Department of Taxation and Finance
+New York State Department of Transportation
+New York State Department of Veterans' Services
+New York State Division of Criminal Justice Services
+New York State Division of Homeland Security and Emergency Services
+New York State Division of Human Rights
+New York State Division of Military and Naval Affairs
+New York State Division of State Police
+New York State Division of Tax Appeals and Tax Appeals Tribunal
+New York State Division of the Budget
+New York State Education Department
+New York State Energy Research and Development Authority
+New York State Financial Control Board
+New York State Gaming Commission
+New York State Higher Education Services Corporation
+New York State Homes and Community Renewal
+New York State Insurance Fund
+New York State Liquor Authority
+New York State Office for People With Developmental Disabilities
+New York State Office for the Aging
+New York State Office for the Prevention of Domestic Violence
+New York State Office of Addiction Services and Supports
+New York State Office of Cannabis Management
+New York State Office of Children and Family Services
+New York State Office of Employee Relations
+New York State Office of General Services
+New York State Office of Indigent Legal Services
+New York State Office of Information Technology Services
+New York State Office of Mental Health
+New York State Office of Parks, Recreation and Historic Preservation
+New York State Office of Temporary and Disability Assistance
+New York State Office of the Medicaid Inspector General
+New York State Office of Victim Services
+New York State Public Employment Relations Board
+New York State Senate
+New York State Thruway Authority
+New York State Unified Court System
+New York State Workers Compensation Board
+NFIB
+Niagara Frontier Transportation Authority
 Nicole Malliotakis
 Nikki Lucas
 Nily Rozic
@@ -1175,8 +1336,10 @@ Noah Burroughs
 Nonprofit Advisory Council
 North & South Brother Islands
 North Corona
+North Country
 Norwood
 NPCC
+NUMC
 NYBG
 NYC & Company
 NYC AGING
@@ -1210,23 +1373,39 @@ NYCHA
 NYCIDA
 NYCLDC
 NYCOA
+NYCOM
 NYCPS
 NYCSSS
+NYCT
 NYCTAAC
 NYCTRC
+NYISO
+NYPA
 NYPD
 NYPL
+NYSAC
+NYSCA
 NYSCI
+NYSED
+NYSERDA
+NYSHIP
+NYSIF
+NYSNA
+NYSOFA
+NYSUT
 NYW
 NYWB
 Oakland Gardens-Hollis Hills
 Oakwood-Richmondtown
+OASAS
 OATA
 OATH
 OCA
 OCB
 OCCECE
 Ocean Hill
+OCFS
+OCM
 OCME
 OCMH
 ODA
@@ -1237,6 +1416,7 @@ Office Conversion Accelerator
 Office of Administrative Tax Appeals
 Office of Administrative Trials & Hearings
 Office of Administrative Trials and Hearings
+Office of Algorithmic Accountability
 Office of Capital Project Development
 Office of Collective Bargaining
 Office of Community Hiring
@@ -1252,6 +1432,7 @@ Office of Nightlife
 Office of not-for-profit organization services
 Office of Payroll Administration
 Office of Prosecution - Special Narcotics
+Office of Renewable Energy Siting
 Office of Scheduling and Executive Operations
 Office of Technology and Innovation
 Office of the Actuary
@@ -1270,10 +1451,13 @@ Office of the Inspector General for the NYPD
 Office of the Mayor
 Office of the Mayor of the City of New York
 Office of the New York City Comptroller
+Office of the New York State Comptroller
 Office of the Public Advocate
 Office of the Public Advocate for the City of New York
 Office of the Public Realm
 Office of the Special Narcotics Prosecutor
+Ogdensburg Bridge and Port Authority
+OGS
 OIG-NYPD
 OIGNYPD
 OIP
@@ -1281,16 +1465,22 @@ Old Astoria-Hallets Point
 OLR
 OM
 OMB
+OMH
+OMIG
 ONL
 OOM
 OPA
 OPGV
 OPHC
 OPS
+OPWDD
+ORES
 OSE
 OSP
 Oswald J. Feliz
+OTDA
 OTI
+OVS
 Owen H. Johnson
 Ozone Park
 Ozone Park (North)
@@ -1309,10 +1499,13 @@ Patricia Fahy
 Patrick Burke
 Patrick Chludzinski
 Patrick J. Carroll
+Patrick J. Chludzinski
 Patrick M. Gallivan
 Patty Ritchie
+Paul A. Bologna
 Paul A. Vallone
 Paula Bologna
+Paula Elaine Kay
 Paula Kay
 Pay Equity Cabinet
 PCDC
@@ -1320,6 +1513,7 @@ PDC
 Pedro Espada Jr.
 Pedro Espada, Jr.
 Pedro G. Espada
+PEF
 Pelham Bay Park
 Pelham Bay-Country Club-City Island
 Pelham Gardens
@@ -1339,8 +1533,10 @@ Peter Rivera
 PEU
 Phara Souffrant Forrest
 Phil Boyle
+Phil Ramos
 Phil Steck
 Phil Wong
+Philip A. Palmesano
 Philip Palmesano
 Philip Ramos
 Philip Reed
@@ -1350,9 +1546,12 @@ PLUTO
 Police Department
 Pomonok-Electchester-Hillcrest
 POPS
+Port of Oswego Authority
 Port Richmond
+Power Authority of the State of New York
 PPB
 PPF
+PPGG
 Primary Care Development Corporation
 Priscilla A. Wooten
 Procurement Policy Board
@@ -1361,6 +1560,7 @@ Prospect Lefferts Gardens-Wingate
 Prospect Park
 Prospect Park Alliance
 PS 1 Contemporary Art Center
+PSC
 PUB ADV
 Public Administrator of Queens County
 Public Administrator-Bronx County
@@ -1371,6 +1571,7 @@ Public Administrator-Richmond County
 Public Advocate
 Public Advocate Jumaane Williams
 Public Design Commission
+Public Service Commission
 Public Theater
 QBG
 QPL
@@ -1408,6 +1609,7 @@ Rafael Salamanca, Jr.
 Randall's Island
 Randall's Island Park Alliance
 Raymond Walter
+Rebecca A. Seawright
 Rebecca Kassay
 Rebecca Seawright
 Rego Park
@@ -1416,6 +1618,7 @@ Rent Guidelines Board
 Report and Advisory Board Review Commission
 Residential Mortgage Insurance Corporation
 RGB
+RGGI
 Rhoda Jacobs
 Rich Funke
 Richard Brodsky
@@ -1471,6 +1674,7 @@ Sal F. Albanese
 Sales Tax Asset Receivable Corporation
 Sam Berger
 Sam Hoyt
+Sam Pirozzolo
 Sam Roberts
 Sam Sutton
 Samra Brouk
@@ -1486,12 +1690,15 @@ SBS
 SCA
 School Construction Authority
 SCI
+SCOC
+Scott Bendett
 Scott Gray
 Scott H. Bendett
 Sean Ryan
 Sean T. Hanna
 Selvena N. Brooks-Powers
 Senior Advisory Council
+SEQR
 Shahana K. Hanif
 Shanel Thomas-Henry
 Shaun Abreu
@@ -1507,8 +1714,10 @@ Shirley L. Huntley
 Siela Bynoe
 Simcha Eichenstein
 Simcha Felder
+SLA
 Snug Harbor
 Snug Harbor Cultural Center and Botanical Garden
+SOFA
 SoHo-Little Italy-Hudson Square
 Soundview Park
 Soundview-Bruckner-Bronx River
@@ -1517,6 +1726,7 @@ South Jamaica
 South Ozone Park
 South Richmond Hill
 South Williamsburg
+Southern Tier
 Special Commissioner of Investigation for the New York City School District
 Spring Creek Park
 Spring Creek-Starrett City
@@ -1529,6 +1739,11 @@ St. Michael's Cemetery
 Stacey Pheffer Amato
 Stanley E. Michels
 STAR
+State Board of Elections
+State Commission of Correction
+State of New York Mortgage Agency
+State Office for the Aging
+State University of New York
 Staten Island
 Staten Island Children's Museum
 Staten Island Community Board 1
@@ -1557,18 +1772,21 @@ Steven Raga
 Street Harassment Prevention Advisory Board
 Studio Museum in Harlem
 Stuyvesant Town-Peter Cooper Village
+Suffolk County Water Authority
 Sunnyside
 Sunnyside Yards (North)
 Sunnyside Yards (South)
 Sunset Park (Central)
 Sunset Park (East)-Borough Park (West)
 Sunset Park (West)
+SUNY
 Susan D. Alter
 Susan John
 Susan Molinari
 Susan Serino
 Susan Zhuang
 Suzi Oppenheimer
+TAP
 Taskforce on Racial Inclusion and Equity
 Tax Appeals Tribunal
 Tax Commission
@@ -1608,6 +1826,7 @@ Toby Ann Stavisky
 Todd Kaminsky
 Todt Hill-Emerson Hill-Lighthouse Hill-Manor Heights
 Tom Libous
+Tommy John Schiavoni
 Tommy Schiavoni
 Tompkinsville-Stapleton-Clifton-Fox Hills
 Tony Avella
@@ -1624,9 +1843,11 @@ Trust for Cultural Resources
 Trust for Governors Island
 TSASC
 Ty Hankerson
+UCS
 ULURP
 Una Clarke
 UNDC
+Unified Court System
 United Nations
 United Nations Development Corporation
 Unity Project
@@ -1656,6 +1877,7 @@ Virginia Maloney
 Vito Fossella
 Vito Lopez
 Vivian Cook
+Vivian E. Cook
 Voter Assistance Advisory Committee
 Wakefield-Woodlawn
 Walter L. McCaffrey
@@ -1664,6 +1886,7 @@ Walter Ward
 Washington Heights (North)
 Washington Heights (South)
 Wave Hill
+WCB
 WCS
 Weeksville Heritage Center
 Wendell Foster
@@ -1675,6 +1898,7 @@ Westerleigh-Castleton Corners
 Whitestone-Beechhurst
 Wildlife Conservation Society
 William A. Barclay
+William B. Magnarelli
 William Boyland
 William Colton
 William Conrad
@@ -1691,6 +1915,7 @@ Windsor Terrace-South Slope
 Woodhaven
 Woodlawn Cemetery
 Woodside
+Workers' Compensation Board
 Workforce Development Board
 Workforce Development Council
 World Trade Center Memorial Foundation

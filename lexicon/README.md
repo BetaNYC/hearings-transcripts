@@ -19,9 +19,10 @@ Reference: Deepgram, Keyterm Prompting, https://developers.deepgram.com/docs/key
 | 1. NYC reference list | [`lexicon/civic-dictionary/`](civic-dictionary/) | Built 2026-12-02. |
 | 2. Per-hearing list | `<body>/<meeting>/lexicon.txt` (for example `council/<slug>/lexicon.txt`) | In use from the 2026-10-16 hearing on. |
 
-**Tier 1** is the [NYC civic dictionary](civic-dictionary/): about 4,100 correctly spelled
+**Tier 1** is the [NYC civic dictionary](civic-dictionary/): about 4,700 correctly spelled
 City names (agencies and their acronyms, titles, Council Members and committees, community
-boards and neighborhoods) and the names of State legislators, each with its public source. It is a list to pick from, not a list
+boards and neighborhoods) and State names (legislators, committees, laws and agencies), each with its
+public source. It is a list to pick from, not a list
 to send. It is also a word list for checking scanned documents.
 
 **Tier 2** is the list actually sent to Deepgram for one hearing: only the people,

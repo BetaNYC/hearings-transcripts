@@ -1793,6 +1793,7 @@ DICT_SOURCE_PHRASES = {
     "checkbook": "the Comptroller&#x27;s Checkbook NYC",
     "council": "the Council&#x27;s Legistar records",
     "nys": "NYS Open Legislation",
+    "nys-legislature": "the State Senate&#x27;s transcripts, the State Assembly&#x27;s website and BetaNYC&#x27;s registry of New York governments",
     "rabrc": "the Report and Advisory Board Review Commission&#x27;s meeting records",
     "civic-terms": "a hand-picked list of State and City laws and City web pages",
     "charter-code-rules": None,

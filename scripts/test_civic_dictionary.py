@@ -166,6 +166,40 @@ class CivicTermsSourceTest(unittest.TestCase):
             self.assertIn("civic-terms", built[r["term"]]["sources"].split(";"), r["term"])
 
 
+class StateLegislatureSourceTest(unittest.TestCase):
+    """sources/nys-legislature.csv: every row names the State record that prints it (issue #97)."""
+
+    D = ROOT / "lexicon" / "civic-dictionary"
+    KINDS = {"acronym", "organization", "program", "region", "state-agency", "state-assembly-committee",
+             "state-assembly-member", "state-authority", "state-law", "state-senate-committee", "term", "title"}
+
+    def rows(self):
+        return list(csv.DictReader(io.StringIO((self.D / "sources" / "nys-legislature.csv").read_text())))
+
+    def test_every_row_has_a_source_and_says_where(self):
+        rows = self.rows()
+        self.assertTrue(rows)
+        for r in rows:
+            self.assertIn(r["kind"], self.KINDS, r)
+            self.assertTrue(r["source_url"].startswith("https://"), r)
+            self.assertRegex(r["citation"], r"page \d+|\(read \d{4}-\d\d-\d\d\)|ny-gov-web-registry, entity ", r)
+            self.assertTrue(r["expansion"] or r["kind"] != "acronym", r)
+
+    def test_no_duplicates(self):
+        keys = [(r["term"], r["kind"]) for r in self.rows()]
+        self.assertEqual(len(keys), len(set(keys)))
+
+    def test_counts_match(self):
+        n = len(self.rows())
+        self.assertEqual(json.loads((self.D / "SOURCES.json").read_text())["nys-legislature"]["rows"], n)
+        self.assertIn(f"| {n} terms from BetaNYC's work", (self.D / "README.md").read_text())
+
+    def test_terms_reach_terms_csv(self):
+        built = {r["term"]: r for r in csv.DictReader(io.StringIO((self.D / "terms.csv").read_text()))}
+        for r in self.rows():
+            self.assertIn("nys-legislature", built[r["term"]]["sources"].split(";"), r["term"])
+
+
 class MisheardFilesTest(unittest.TestCase):
     """misheard.csv holds only rows a person checked against the recording. Rows an AI
     assistant checked against documents only go in misheard-unchecked.csv, and say so."""

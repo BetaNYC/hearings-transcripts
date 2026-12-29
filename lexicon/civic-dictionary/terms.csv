@@ -53,6 +53,9 @@ term,kind,expansion,sources
 9/11 Memorial & Museum,agency-former,National September 11 Memorial and Museum,agencies
 911 Operational Time Analysis Report,report,,rabrc
 9th Council District,division,,greenbook
+Abandoned Property Law,state-law,,nys-legislature
+Aber Kawas,state-senator,,nys
+ABO,acronym,Authorities Budget Office,nys-legislature
 Abraham G. Gerges,council-member,,council
 ACC,acronym,Animal Care Centers of NYC,agencies
 ACCO / Associate Commissioner,title,,greenbook
@@ -82,13 +85,15 @@ Acting DHS Administrator,title,,greenbook
 Acting Executive Director,title,,agencies;greenbook
 Acting First Deputy Commissioner/Chief Operating Officer,title,,greenbook
 Acting Inspector General,title,,greenbook
-Acting President,title,,greenbook
+Acting President,title,,greenbook;nys-legislature
 Acting Vice President of Finance and Administration,title,,greenbook
 "Acting, Deputy Chancellor",title,,greenbook
 Ad Code,legal-citation,,rabrc
 Adam Bradley,state-assembly-member,,nys
 Adam Clayton Powell IV,council-member;state-assembly-member,,council;nys
 Addie Jenne,state-assembly-member,,nys
+Adirondack Park,term,,nys-legislature
+Adirondack Park Agency,state-agency,,nys-legislature
 Adjudications,division,,greenbook
 Admin Code,legal-citation,,rabrc
 Administration,division,,greenbook
@@ -103,6 +108,7 @@ Administrative Law and Regulatory Litigation,division,,greenbook
 Administrative Law Judge,title,,greenbook
 Administrative Law Judge Division,division,,greenbook
 Administrative Manager,title,,greenbook
+Administrative Regulations Review,state-assembly-committee,"New York State Assembly page, legislative commissions",nys-legislature
 Administrative Services,division,,greenbook
 Administrator,title,,agencies;greenbook
 Administrator for County Clerk Operations,title,,greenbook
@@ -126,23 +132,28 @@ Agency Chief Contracting Officer (ACCO),title,,greenbook
 "Agency Chief Contracting Officer/Assistant Commissioner, Procurement Services",title,,greenbook
 Agency Chief of Staff/Chief Operations Officer,title,,greenbook
 Agency Discipline and Investigation/Parks Advocate,title,,greenbook
+Agriculture and Markets Law,state-law,,nys-legislature
+Aid to Localities,term,,nys-legislature
 Aileen Gunther,state-assembly-member,,nys
 AJC,acronym;acronym-former,Mayor's Office of Special Enforcement;Office of the Administrative Justice Coordinator,agencies
 Al Graf,state-assembly-member,,nys
-Al Taylor,state-assembly-member,,nys
+Al Stirpe,state-assembly-member,,nys-legislature
+Al Taylor,state-assembly-member,,nys;nys-legislature
 Alan J. Gerson,council-member,,council
 Alan Maisel,state-assembly-member,,nys
 Alan N. Maisel,council-member,,council
 Albert A. Stirpe,state-assembly-member,,nys
 Albert Vann,council-member,,council
-Alec Brook-Krasny,state-assembly-member,,nys
+Alcoholic Beverage Control Law,state-law,,nys-legislature
+Alcoholism and Drug Abuse,state-assembly-committee,New York State Assembly standing committee,nys-legislature
+Alec Brook-Krasny,state-assembly-member,,nys;nys-legislature
 Alessandra Biaggi,state-senator,,nys
-Alex Bores,state-assembly-member,,nys
+Alex Bores,state-assembly-member,,nys;nys-legislature
 Alexa Avilés,council-member,,council
 Alexis Weik,state-senator,,nys
 Alfred C. Cerullo III,council-member,,council
 Alice Cancel,state-assembly-member,,nys
-Alicia Hyndman,state-assembly-member,,nys
+Alicia Hyndman,state-assembly-member,,nys;nys-legislature
 Alicka Ampry-Samuel,council-member,,council
 "Allan W. Jennings, Jr.",council-member,,council
 Allerton,neighborhood,,neighborhoods
@@ -150,17 +161,19 @@ Alley Pond Park,neighborhood,,neighborhoods
 Alphonse Stabile,council-member,,council
 Althea V. Stevens,council-member,,council
 Amanda C. Farías,council-member,,council
-Amanda Septimo,state-assembly-member,,nys
+Amanda Septimo,state-assembly-member,,nys;nys-legislature
 American Museum of Natural History,agency;division,,agencies;greenbook
 AMNH,acronym,American Museum of Natural History,agencies
-Amy Paulin,state-assembly-member,,nys
+Amy Paulin,state-assembly-member,,nys;nys-legislature
 Andrea Bailey,state-assembly-member,,nys
+Andrea K. Bailey,state-assembly-member,,nys-legislature
 Andrea Stewart-Cousins,state-senator,,nys
 Andrew Cohen,council-member,,council
 Andrew Goodell,state-assembly-member,,nys
 Andrew Gounardes,state-senator,,nys
-Andrew Hevesi,state-assembly-member,,nys
+Andrew Hevesi,state-assembly-member,,nys;nys-legislature
 Andrew J. Lanza,council-member;state-senator,,council;nys
+Andrew M. Molitor,state-assembly-member,,nys-legislature
 Andrew Molitor,state-assembly-member,,nys
 Andrew R. Garbarino,state-assembly-member,,nys
 Andrew Raia,state-assembly-member,,nys
@@ -170,9 +183,10 @@ Andrew W. Mellon Director of the Research Libraries,title,,greenbook
 Andy L. King,council-member,,council
 Angel Rodriguez,council-member,,council
 Angela Wozniak,state-assembly-member,,nys
-Angelo J. Morinello,state-assembly-member,,nys
-Angelo Santabarbara,state-assembly-member,,nys
+Angelo J. Morinello,state-assembly-member,,nys;nys-legislature
+Angelo Santabarbara,state-assembly-member,,nys;nys-legislature
 Anil Beephan Jr.,state-assembly-member,,nys
+"Anil Beephan, Jr.",state-assembly-member,,nys-legislature
 Animal Care Centers of NYC,agency,,agencies
 Ann Rabbitt,state-assembly-member,,nys
 Ann-Margaret Carrozza,state-assembly-member,,nys
@@ -197,6 +211,7 @@ Anthony Weiner,council-member,,council
 Antoine M. Thompson,state-senator,,nys
 Antonio Pagan,council-member,,council
 Antonio Reynoso,council-member,,council
+APA,acronym,Adirondack Park Agency,nys-legislature
 Appeals,division,,greenbook
 Appellate Division,division,,greenbook
 "Appellate Term of Appellate Division, Second Department",division,,greenbook
@@ -210,16 +225,21 @@ Archival Review Board,agency,,agencies
 "Archives, Reference and Research Advisory Board",agency,,agencies
 Archivist in Charge,title,,greenbook
 Arden Heights-Rossville,neighborhood,,neighborhoods
+Ari Brown,state-assembly-member,,nys-legislature
 Ari Espinal,state-assembly-member,,nys
 Ari Kagan,council-member,,council
-Aron Wieder,state-assembly-member,,nys
+Aron Wieder,state-assembly-member,,nys;nys-legislature
 ARRAB,acronym,"Archives, Reference and Research Advisory Board",agencies
 Arson Strike Force,advisory-board,,rabrc
 Arson Strike Force Report,report,,rabrc
 Art Commission,agency-former,Public Design Commission,agencies
 Arthur J. Katzman,council-member,,council
 Article 214 Closings Report,report,,rabrc
+Article VII,term,,nys-legislature
 Artistic Director,title,,agencies;greenbook
+Arts and Cultural Affairs Law,state-law,,nys-legislature
+Asian Pacific American Task Force,state-assembly-committee,"New York State Assembly page, task forces and other entities",nys-legislature
+Assembly Ways and Means Committee,state-assembly-committee,,nys-legislature
 Assessment of city facilities regarding certain clean on-site power generation technologies,report,,rabrc
 Asset and Capital Management,division,,greenbook
 Assistant Bureau Chief,title,,greenbook
@@ -476,6 +496,7 @@ Astoria (Central),neighborhood,,neighborhoods
 Astoria (East)-Woodside (North),neighborhood,,neighborhoods
 Astoria (North)-Ditmars-Steinway,neighborhood,,neighborhoods
 Astoria Park,neighborhood,,neighborhoods
+Attorney General,title,,nys-legislature
 "Attorney Grievance Committee, First Judicial Department",division,,greenbook
 Attorney-in-Charge,title,,greenbook
 Auburndale,neighborhood,,neighborhoods
@@ -484,15 +505,18 @@ Audit Committee,agency,,agencies
 Audit Committee of the City of New York,division,,greenbook
 Audrey Pheffer,state-assembly-member,,nys
 Aurelia Greene,state-assembly-member,,nys
+Authorities Budget Office,state-agency,,nys-legislature
 automated employment decision tool,term,,civic-terms
 Baisley Park,neighborhood,,neighborhoods
 BAM,acronym,Brooklyn Academy of Music,agencies
 Banking Commission,agency,,agencies
+Banking Law,state-law,,nys-legislature
 Barbara Clark,state-assembly-member,,nys
 Barbara Lifton,state-assembly-member,,nys
 Barren Island-Floyd Bennett Field,neighborhood,,neighborhoods
 Barry S. Grodenchik,council-member,,council
 Bath Beach,neighborhood,,neighborhoods
+Battery Park City Authority,state-authority,,nys-legislature
 Bay Ridge,neighborhood,,neighborhoods
 Bay Terrace-Clearview,neighborhood,,neighborhoods
 Bayside,neighborhood,,neighborhoods
@@ -520,16 +544,19 @@ Bill Perkins,council-member;state-senator,,council;nys
 Bill Reilich,state-assembly-member,,nys
 Billy Jones,state-assembly-member,,nys
 BIN,acronym,Building Identification Number,civic-terms
+Black Task Force,state-assembly-committee,"New York State Assembly page, task forces and other entities",nys-legislature
+"Black, Puerto Rican, Hispanic & Asian Legislative Caucus",state-assembly-committee,"New York State Assembly page, task forces and other entities",nys-legislature
 BNYDC,acronym,Brooklyn Navy Yard Development Corporation,agencies
 Board Counsel,title,,greenbook
 Board of Correction,agency,,agencies;checkbook
 Board of Education Retirement System,agency,,agencies
 Board of Elections,agency,,agencies;checkbook
 Board of Health,agency,,agencies
+Board of Regents,state-agency,,nys-legislature
 Board of Standards and Appeals,agency,,agencies
 Bob Antonacci,state-senator,,nys
 BOC,acronym,Board of Correction,agencies;greenbook
-BOE,acronym,Board of Elections,agencies
+BOE,acronym,Board of Elections;New York State Board of Elections,agencies;nys-legislature
 BOENY,acronym,,greenbook
 Bollards Installation Report,report,,rabrc
 Borough Boards,agency,,agencies
@@ -564,13 +591,13 @@ Brad S. Lander,council-member,,council
 Breezy Point-Belle Harbor-Rockaway Park-Broad Channel,neighborhood,,neighborhoods
 Brian Barnwell,state-assembly-member,,nys
 Brian Benjamin,state-senator,,nys
-Brian Cunningham,state-assembly-member,,nys
-Brian D. Miller,state-assembly-member,,nys
+Brian Cunningham,state-assembly-member,,nys;nys-legislature
+Brian D. Miller,state-assembly-member,,nys;nys-legislature
 Brian F. Curran,state-assembly-member,,nys
 Brian Kavanagh,state-assembly-member;state-senator,,nys
 Brian Kolb,state-assembly-member,,nys
-Brian Maher,state-assembly-member,,nys
-Brian Manktelow,state-assembly-member,,nys
+Brian Maher,state-assembly-member,,nys;nys-legislature
+Brian Manktelow,state-assembly-member,,nys;nys-legislature
 Brian X. Foley,state-senator,,nys
 Bridge Capital Design & Construction Bureau,division,,greenbook
 "Bridge Maintenance, Inspections & Operations Bureau",division,,greenbook
@@ -651,6 +678,7 @@ Brownsville,neighborhood,,neighborhoods
 BSA,acronym,Board of Standards and Appeals,agencies;greenbook
 Budget,division,,greenbook
 Budget Office,division,,greenbook
+Buffalo Fiscal Stability Authority,state-authority,,nys-legislature
 Build NYC,agency-former,Build NYC Resource Corporation,agencies
 Build NYC Resource Corporation,agency,,agencies
 Bureau Chief,title,,greenbook
@@ -741,23 +769,29 @@ Bureau Operations,division,,greenbook
 Bureaus and ASOs,division,,greenbook
 Bushwick (East),neighborhood,,neighborhoods
 Bushwick (West),neighborhood,,neighborhoods
+Business Corporation Law,state-law,,nys-legislature
 Business Development and Special Events,division,,greenbook
 Business Information Technology,division,,greenbook
 Business Integrity Commission,agency,,agencies;checkbook
 C. Virginia Fields,council-member,,council
 CAAC,acronym,Cultural Affairs Advisory Commission,agencies
 CAB,acronym,Community Action Board at the NYC Department of Youth and Community Development,agencies
+Calendar Number,term,,nys-legislature
 Calvary & Mount Zion Cemeteries,neighborhood,,neighborhoods
 Calvert Vaux Park,neighborhood,,neighborhoods
 Cambria Heights,neighborhood,,neighborhoods
 Campaign Finance Board,agency,,agencies;checkbook
+Canal Law,state-law,,nys-legislature
 Canarsie,neighborhood,,neighborhoods
 Canarsie Park & Pier,neighborhood,,neighborhoods
+Cannabis Law,state-law,,nys-legislature
 CAO,acronym;title,Council for Airport Opportunity,agencies;greenbook
 Capital Planning,division,,greenbook
 "Capital Planning, Fiscal, Human Capital, IT, Planning Coordination",division,,greenbook
 Capital Program Delivery,division,,greenbook
 Capital Projects,division,,greenbook
+Capital Region,region,,nys-legislature
+Carl E. Heastie,state-assembly-member,,nys-legislature
 Carl Heastie,state-assembly-member,,nys
 Carl Kruger,state-senator,,nys
 Carl L. Marcellino,state-senator,,nys
@@ -770,10 +804,10 @@ Carmen N. De La Rosa,council-member,,council
 Carnegie Hall,agency;division,,agencies;greenbook
 Carol Greitzer,council-member,,council
 Carolyn Bosher Maloney,council-member,,council
-Carrie Woerner,state-assembly-member,,nys
+Carrie Woerner,state-assembly-member,,nys;nys-legislature
 Carroll Gardens-Cobble Hill-Gowanus-Red Hook,neighborhood,,neighborhoods
 Castle Hill-Unionport,neighborhood,,neighborhoods
-Catalina Cruz,state-assembly-member,,nys
+Catalina Cruz,state-assembly-member,,nys;nys-legislature
 Catharine Young,state-senator,,nys
 Catherine Nolan,state-assembly-member,,nys
 Catskill Watershed Corporation,agency,,agencies
@@ -789,10 +823,12 @@ Caucus - Women's Caucus,council-caucus,,council
 CB,acronym,Community Boards,agencies
 CBH,acronym,Center for Brooklyn History,agencies
 CCDC,acronym,Convention Center Development Corporation,agencies
+CCF,acronym,New York State Council on Children and Families,nys-legislature
 CCHR,acronym,City Commission on Human Rights,agencies;greenbook
 CCPC,acronym,Commission to Combat Police Corruption,agencies;greenbook
 CCRB,acronym,Civilian Complaint Review Board,agencies;greenbook
 CCSC,acronym,,greenbook
+CDPAP,acronym,Consumer Directed Personal Assistance Program,nys-legislature
 CEC,acronym,Civic Engagement Commission,agencies
 Cecilia Tkaczyk,state-senator,,nys
 CECM,acronym,Mayor's Office of Citywide Events Coordination and Management,agencies
@@ -803,6 +839,7 @@ Center for Innovation Through Data Intelligence (CIDI),division,,greenbook
 Center for Population Health Data Science,division,,greenbook
 Central Clerk's Office,division,,greenbook
 Central Development Programs,division,,greenbook
+Central New York Regional Transportation Authority,state-authority,,nys-legislature
 Central Park,neighborhood,,neighborhoods
 Central Park Conservancy,agency;division,,agencies;greenbook
 Central Park Zoo,division,,greenbook
@@ -823,8 +860,11 @@ Chair of the New York Public Library's Board of Trustees,title,,greenbook
 Chairperson (Commissioner & Chief Administrative Law Judge),title,,agencies
 Chancellor,title,,agencies;greenbook
 Chancellors Chief of Staff & Associate Vice Chancellor for Executive Office,title,,greenbook
-Chantel Jackson,state-assembly-member,,nys
+Chantel Jackson,state-assembly-member,,nys;nys-legislature
+chapter amendment,term,,nys-legislature
 Charles Barron,council-member;state-assembly-member,,council;nys
+Charles D. Fall,state-assembly-member,,nys-legislature
+Charles D. Lavine,state-assembly-member,,nys-legislature
 Charles Fall,state-assembly-member,,nys
 Charles J. Fuschillo Jr.,state-senator,,nys
 Charles Lavine,state-assembly-member,,nys
@@ -1011,17 +1051,21 @@ Child Protective Borough Offices,division,,greenbook
 Child Welfare Parent Advocate Advisory Committee,advisory-board,,rabrc
 Child Welfare Parent Advocate Advisory Committee Annual Report,report,,rabrc
 Childrens Center,division,,greenbook
+Children and Families,state-assembly-committee,New York State Assembly standing committee,nys-legislature
 Chinatown-Two Bridges,neighborhood,,neighborhoods
+CHIPS,acronym,Consolidated Local Street and Highway Improvement Program,nys-legislature
 Chris Banks,council-member,,council
-Chris Burdick,state-assembly-member,,nys
+Chris Burdick,state-assembly-member,,nys;nys-legislature
+Chris Eachus,state-assembly-member,,nys-legislature
 Chris Jacobs,state-senator,,nys
-Chris Tague,state-assembly-member,,nys
+Chris Tague,state-assembly-member,,nys;nys-legislature
 Christine C. Quinn,council-member,,council
 Christine Pellegrino,state-assembly-member,,nys
 Christopher Eachus,state-assembly-member,,nys
 Christopher Friend,state-assembly-member,,nys
 Christopher Marte,council-member,,council
 Christopher Ryan,state-senator,,nys
+Christopher S. Friend,state-assembly-member,,nys-legislature
 CIDI,acronym,Center for Innovation through Data Intelligence,agencies
 CIRS,acronym,Cultural Institutions Retirement System,agencies
 Citizens Union,organization,,rabrc
@@ -1034,7 +1078,7 @@ City Legislative Affairs,division,,greenbook
 City Legislative Affairs Director,title,,greenbook
 City Planning Commission,agency,,agencies
 City University Construction Fund,agency,,agencies
-City University of New York,agency,,agencies;checkbook
+City University of New York,agency;state-authority,,agencies;checkbook;nys-legislature
 City University of New York (CUNY) School of Medicine,division,,greenbook
 Citywide Administration,division,,greenbook
 Citywide Chief Business Diversity Officer,title,,agencies
@@ -1046,23 +1090,32 @@ Civil Claims & Small Claims,division,,greenbook
 Civil Court of the City Of New York,division,,greenbook
 Civil Justice Coordinator,title,,greenbook
 Civil Mechanical Claims,title,,greenbook
+Civil Practice Law and Rules,state-law,,nys-legislature
+Civil Rights Law,state-law,,nys-legislature
 Civil Service Commission,agency,,agencies;checkbook
+Civil Service Employees Association,organization,,nys-legislature
+Civil Service Law,state-law,,nys-legislature
 Civilian Complaint Review Board,agency,,agencies;checkbook
 Claims Support,title,,greenbook
-Claire Valdez,state-assembly-member,,nys
+Claire Valdez,state-assembly-member,,nys;nys-legislature
 Claremont Park,neighborhood,,neighborhoods
 Claremont Village-Claremont (East),neighborhood,,neighborhoods
 Class Size Report,report,,rabrc
 Claudia Tenney,state-assembly-member,,nys
+CLCPA,acronym,Climate Leadership and Community Protection Act,nys-legislature
+Clean Energy Fund,program,,nys-legislature
+Clean Water Infrastructure Act,state-law,,nys-legislature
 Cleaning Operations,division,,greenbook
 Clerk of Court,title,,greenbook
 Clerk of the County,title,,greenbook
 Clerk of the Court,title,,greenbook
 Clifford Crouch,state-assembly-member,,nys
+Climate Change Superfund Act,state-law,,nys-legislature
+Climate Leadership and Community Protection Act,state-law,,nys-legislature
 "Clinical Director, Diversion & Victim Services",title,,greenbook
 Clinton Hill,neighborhood,,neighborhoods
 Close to Home & Non-Secure Detention,division,,greenbook
-Clyde Vanel,state-assembly-member,,nys
+Clyde Vanel,state-assembly-member,,nys;nys-legislature
 Co-Chair,title,,council
 Co-chair,title,,greenbook
 Co-Counsel,title,,greenbook
@@ -1077,6 +1130,7 @@ College of Staten Island/CUNY,division,,greenbook
 College Point,neighborhood,,neighborhoods
 Commercial and Real Estate Litigation,division,,greenbook
 "Commercial, Real Estate, Property Damage, & Affirmative Claims Settlement & Adjudication",division,,greenbook
+Commission on Ethics and Lobbying in Government,state-agency,,nys-legislature
 Commission on Gender Equity,agency,,agencies
 Commission on Government Efficiency,agency,,civic-terms
 Commission on Human Rights,agency,,checkbook
@@ -1093,70 +1147,102 @@ Commissioner of Deeds & Oath of Office,title,,greenbook
 Commissioner/Chair,title,,agencies;greenbook
 Committee Member,title,,council
 Committee of the Whole,council-committee,,council
-Committee on Aging,council-committee,,council
+Committee on Aging,council-committee;state-senate-committee,New York State Senate committee,council;nys-legislature
+Committee on Agriculture,state-senate-committee,New York State Senate committee,nys-legislature
+Committee on Alcoholism and Substance Use Disorders,state-senate-committee,New York State Senate committee,nys-legislature
+Committee on Banks,state-senate-committee,New York State Senate committee,nys-legislature
+Committee on Budget and Revenue,state-senate-committee,New York State Senate committee,nys-legislature
 "Committee on Character and Fitness of Applicants for Admission to the Bar, First Judicial Department",division,,greenbook
+Committee on Children and Families,state-senate-committee,New York State Senate committee,nys-legislature
 Committee on Children and Youth,council-committee,,council
+Committee on Cities 1,state-senate-committee,New York State Senate committee,nys-legislature
+Committee on Cities 2,state-senate-committee,New York State Senate committee,nys-legislature
 Committee on Civil and Human Rights,council-committee,,council
 Committee on Civil Rights,council-committee,,council
 Committee on Civil Service and Labor,council-committee,,council
+Committee on Civil Service and Pensions,state-senate-committee,New York State Senate committee,nys-legislature
+Committee on Codes,state-senate-committee,New York State Senate committee,nys-legislature
+"Committee on Commerce, Economic Development and Small Business",state-senate-committee,New York State Senate committee,nys-legislature
 Committee on Community Development,council-committee,,council
 Committee on Consumer Affairs,council-committee,,council
 Committee on Consumer Affairs and Business Licensing,council-committee,,council
 Committee on Consumer and Worker Protection,council-committee,,council
+Committee on Consumer Protection,state-senate-committee,New York State Senate committee,nys-legislature
 Committee on Contracts,council-committee,,council
+"Committee on Corporations, Authorities and Commissions",state-senate-committee,New York State Senate committee,nys-legislature
 Committee on Courts and Legal Services,council-committee,,council
+"Committee on Crime Victims, Crime and Correction",state-senate-committee,New York State Senate committee,nys-legislature
 Committee on Criminal Justice,council-committee,,council
 Committee on Cultural Affairs and Libraries,council-committee,,council
 "Committee on Cultural Affairs, Libraries and International Intergroup Organizations",council-committee,,council
 "Committee on Cultural Affairs, Libraries and International Intergroup Relations",council-committee,,council
 "Committee on Cultural Affairs, Libraries and International Relations",council-committee,,council
-Committee on Disabilities,council-committee,,council
+"Committee on Cultural Affairs, Tourism, Parks and Recreation",state-senate-committee,New York State Senate committee,nys-legislature
+Committee on Disabilities,council-committee;state-senate-committee,New York State Senate committee,council;nys-legislature
 Committee on Economic Development,council-committee,,council
-Committee on Education,council-committee,,council
+Committee on Education,council-committee;state-senate-committee,New York State Senate committee,council;nys-legislature
+Committee on Elections,state-senate-committee,New York State Senate committee,nys-legislature
+Committee on Energy and Telecommunications,state-senate-committee,New York State Senate committee,nys-legislature
+Committee on Environmental Conservation,state-senate-committee,New York State Senate committee,nys-legislature
 Committee on Environmental Protection,council-committee,,council
 Committee on Environmental Protection and Waterfronts,council-committee,,council
 "Committee on Environmental Protection, Resiliency and Waterfronts",council-committee,,council
-Committee on Finance,council-committee,,council
+Committee on Finance,council-committee;state-senate-committee,New York State Senate committee,council;nys-legislature
 Committee on Fire and Criminal Justice Services,council-committee,,council
 Committee on Fire and Emergency Management,council-committee,,council
 Committee on For-Hire Vehicles,council-committee,,council
 Committee on General Welfare,council-committee,,council
 Committee on Governmental Operations,council-committee,,council
 "Committee on Governmental Operations, State & Federal Legislation",council-committee,,council
-Committee on Health,council-committee,,council
-Committee on Higher Education,council-committee,,council
+Committee on Health,council-committee;state-senate-committee,New York State Senate committee,council;nys-legislature
+Committee on Higher Education,council-committee;state-senate-committee,New York State Senate committee,council;nys-legislature
 Committee on Hospitals,council-committee,,council
 Committee on Housing and Buildings,council-committee,,council
+"Committee on Housing, Construction and Community Development",state-senate-committee,New York State Senate committee,nys-legislature
 Committee on Immigration,council-committee,,council
+Committee on Insurance,state-senate-committee,New York State Senate committee,nys-legislature
+Committee on Internet and Technology,state-senate-committee,New York State Senate committee,nys-legislature
+Committee on Investigations and Government Operations,state-senate-committee,New York State Senate committee,nys-legislature
+Committee on Judiciary,state-senate-committee,New York State Senate committee,nys-legislature
 Committee on Justice System,council-committee,,council
 Committee on Juvenile Justice,council-committee,,council
+Committee on Labor,state-senate-committee,New York State Senate committee,nys-legislature
 Committee on Land Use,council-committee,,council
+Committee on Libraries,state-senate-committee,New York State Senate committee,nys-legislature
+Committee on Local Government,state-senate-committee,New York State Senate committee,nys-legislature
 Committee on Lower Manhattan Redevelopment,council-committee,,council
+Committee on Mental Health,state-senate-committee,New York State Senate committee,nys-legislature
 Committee on Mental Health and Addiction,council-committee,,council
 Committee on Mental Health and Substance Use,council-committee,,council
 "Committee on Mental Health, Developmental Disability, Alcoholism, Substance Abuse amd Disability Services",council-committee,,council
 "Committee on Mental Health, Developmental Disability, Alcoholism, Substance Abuse and Disability Services",council-committee,,council
 "Committee on Mental Health, Disabilities and Addiction",council-committee,,council
+Committee on New York City Education,state-senate-committee,New York State Senate committee,nys-legislature
 Committee on Oversight and Investigations,council-committee,,council
 Committee on Parks and Recreation,council-committee,,council
+Committee on Procurement and Contracts,state-senate-committee,New York State Senate committee,nys-legislature
 Committee on Public Housing,council-committee,,council
 Committee on Public Safety,council-committee,,council
+"Committee on Racing, Gaming and Wagering",state-senate-committee,New York State Senate committee,nys-legislature
 Committee on Recovery and Resiliency,council-committee,,council
 Committee on Resiliency and Waterfronts,council-committee,,council
+Committee on Rules,state-senate-committee,New York State Senate committee,nys-legislature
 "Committee on Rules, Privileges and Elections",council-committee,,council
 "Committee on Rules, Privileges, Elections, Standards and Ethics",council-committee,,council
 Committee on Sanitation and Solid Waste Management,council-committee,,council
 Committee on Small Business,council-committee,,council
+Committee on Social Services,state-senate-committee,New York State Senate committee,nys-legislature
 Committee on Standards and Ethics,council-committee,,council
 Committee on State and Federal Legislation,council-committee,,council
 Committee on Technology,council-committee,,council
 Committee on Technology in Government,council-committee,,council
-Committee on Transportation,council-committee,,council
+Committee on Transportation,council-committee;state-senate-committee,New York State Senate committee,council;nys-legislature
 Committee on Transportation and Infrastructure,council-committee,,council
 Committee on Veterans,council-committee,,council
+"Committee on Veterans, Homeland Security and Military Affairs",state-senate-committee,New York State Senate committee,nys-legislature
 Committee on Waterfronts,council-committee,,council
 Committee on Women and Gender Equity,council-committee,,council
-Committee on Women's Issues,council-committee,,council
+Committee on Women's Issues,council-committee;state-senate-committee,New York State Senate committee,council;nys-legislature
 Committee on Workforce Development,council-committee,,council
 Committee on Youth Services,council-committee,,council
 Committee to Combat Hate,council-committee,,council
@@ -1180,13 +1266,18 @@ Compliance,division,,greenbook
 Comptroller,agency-former;title,Office of the New York City Comptroller,agencies;greenbook
 Comptroller/Chief Fiscal Officer,title,,greenbook
 Concourse-Concourse Village,neighborhood,,neighborhoods
+Concurrent Resolution,term,,nys-legislature
 Coney Island-Sea Gate,neighborhood,,neighborhoods
 Confidential Executive Associate,title,,greenbook
 Conflicts of Interest Board,agency,,agencies;checkbook
+congestion pricing,program,,nys-legislature
+Consolidated Local Street and Highway Improvement Program,program,,nys-legislature
 Constituent Affairs,title,,greenbook
 Construction,division,,greenbook
 Construction Borough Offices,division,,greenbook
 Consulting Engineer,title,,greenbook
+Consumer Affairs and Protection,state-assembly-committee,New York State Assembly standing committee,nys-legislature
+Consumer Directed Personal Assistance Program,program,,nys-legislature
 Consumers Council,advisory-board,,rabrc
 Contracts and Real Estate,division,,greenbook
 Controller,title,,greenbook
@@ -1202,6 +1293,8 @@ Corporate Compliance,division,,greenbook
 Corporate Officers,division,,greenbook
 Corporate Secretary,title,,greenbook
 Corporation Counsel,title,,agencies;greenbook
+"Corporations, Authorities and Commissions",state-assembly-committee,New York State Assembly standing committee,nys-legislature
+Correction Law,state-law,,nys-legislature
 Correctional Health,division,,greenbook
 Correctional Intelligence Unit,division,,greenbook
 Costa G. Constantinides,council-member,,council
@@ -1221,10 +1314,12 @@ County Clerk and Clerk of the Court,title,,greenbook
 "County Clerk and Clerk of the Supreme Court and Commissioner of Jurors, County of Kings.",title,,greenbook
 "County Clerk, Clerk of the Supreme Court, Commissioner of Jurors and Register",title,,greenbook
 County Clerk/Clerk of the Court,title,,greenbook
+County Law,state-law,,nys-legislature
 Court and Record Division,division,,greenbook
 Court Attorney Referee,title,,greenbook
 Court Clerk Specialist,title,,greenbook
 Court Clerk Specialist  TAP Coordinator,title,,greenbook
+Court of Claims Act,state-law,,nys-legislature
 Court Settlement Division,division,,greenbook
 CPC,acronym,City Planning Commission,agencies;greenbook
 Craig M. Johnson,state-senator,,nys
@@ -1232,22 +1327,25 @@ Craig Newmark Graduate School of Journalism at CUNY,division,,greenbook
 Criminal Court of the City of New York,division,,greenbook
 Criminal Justice Account Allocation of Funds Report,report,,rabrc
 Criminal Justice Bureau,division,,greenbook
+Criminal Procedure Law,state-law,,nys-legislature
 Crossroads Juvenile Center,division,,greenbook
 Crotona Park,neighborhood,,neighborhoods
 Crotona Park East,neighborhood,,neighborhoods
 Crown Heights (North),neighborhood,,neighborhoods
 Crown Heights (South),neighborhood,,neighborhoods
+Crystal D. Peoples-Stokes,state-assembly-member,,nys-legislature
 Crystal Hudson,council-member,,council
 Crystal Peoples-Stokes,state-assembly-member,,nys
 CSB,acronym,Community Services Board,agencies
 CSBG,acronym,Community Services Block Grant,rabrc
 CSC,acronym,Civil Service Commission,agencies
+CSEA,acronym,Civil Service Employees Association,nys-legislature
 CUCF,acronym,City University Construction Fund,agencies
 Cultural Affairs Advisory Commission,agency,,agencies
 Cultural Institutions Group,division,,greenbook
 Cultural Institutions Retirement System,agency,,agencies
 Cunningham Park,neighborhood,,neighborhoods
-CUNY,acronym,City University of New York,agencies;greenbook
+CUNY,acronym,City University of New York,agencies;greenbook;nys-legislature
 CUNY Graduate School of Public Health and Health Policy,division,,greenbook
 CUNY School of Labor and Urban Studies,division,,greenbook
 CUNY School of Law,division,,greenbook
@@ -1264,29 +1362,33 @@ Cypress Hills,neighborhood,,neighborhoods
 Dale M. Volker,state-senator,,nys
 Dan Quart,state-assembly-member,,nys
 Dan Stec,state-assembly-member;state-senator,,nys
-Dana Levenberg,state-assembly-member,,nys
+Dana Levenberg,state-assembly-member,,nys;nys-legislature
 Daniel Burling,state-assembly-member,,nys
 Daniel Dromm,council-member,,council
 Daniel J. Halloran III,council-member,,council
+Daniel J. Norber,state-assembly-member,,nys-legislature
 Daniel L. Squadron,state-senator,,nys
 Daniel Norber,state-assembly-member,,nys
 Daniel O'Donnell,state-assembly-member,,nys
 Daniel P. Losquadro,state-assembly-member,,nys
 Daniel R. Garodnick,council-member,,council
 Daniel Rosenthal,state-assembly-member,,nys
+Daniel's Law,state-law,,nys-legislature
 Daphne Jordan,state-senator,,nys
 Darlene Mealy,council-member,,council
 Darma V. Diaz,council-member,,council
 Darrel J. Aubertine,state-senator,,nys
 Darryl Towns,state-assembly-member,,nys
+DASNY,acronym,Dormitory Authority of the State of New York,nys-legislature
 Data Acquisition and Governance Manager,title,,greenbook
 David Buchwald,state-assembly-member,,nys
 David Carlucci,state-senator,,nys
-David DiPietro,state-assembly-member,,nys
+David DiPietro,state-assembly-member,,nys;nys-legislature
 David G. Greenfield,council-member,,council
+David G. McDonough,state-assembly-member,,nys-legislature
 David Gantt,state-assembly-member,,nys
 David H. Koch Theater (formerly New York State Theater),division,,greenbook
-David I. Weprin,council-member,,council
+David I. Weprin,council-member;state-assembly-member,,council;nys-legislature
 David J. Valesky,state-senator,,nys
 David Koon,state-assembly-member,,nys
 David M. Carr,council-member,,council
@@ -1299,11 +1401,13 @@ David Weprin,state-assembly-member,,nys
 David Yassky,council-member,,council
 DCA,acronym-former,Department of Consumer and Worker Protection,agencies
 DCAS,acronym,Department of Citywide Administrative Services,agencies;greenbook
+DCJS,acronym,New York State Division of Criminal Justice Services,nys-legislature
 DCLA,acronym,Department of Cultural Affairs,agencies;greenbook
 DCP,acronym,Department of City Planning,agencies;greenbook
 DCP City-Owned Property,report,,rabrc
 "DCPO of Compliance, Labor Relations and Payroll",title,,greenbook
 DCPO of People and Culture,title,,greenbook
+DCS,acronym,New York State Department of Civil Service,nys-legislature
 DCWP,acronym,Department of Consumer and Worker Protection,agencies
 DDC,acronym,Department of Design and Construction,agencies;greenbook
 Dean,title,,greenbook
@@ -1337,10 +1441,13 @@ Dean/Liberal Arts & Sciences,title,,greenbook
 Dean/Professional Studies,title,,greenbook
 Dean/Technology & Design,title,,greenbook
 Deborah Glick,state-assembly-member,,nys
+Deborah J. Glick,state-assembly-member,,nys-legislature
 Deborah L. Rose,council-member,,council
 Debt Service,agency,,checkbook
+DEC,acronym,New York State Department of Environmental Conservation,nys-legislature
 Democratic Conference of the Council of the City of New York,council-conference,,council
-Demond Meeks,state-assembly-member,,nys
+Demographic Research and Reapportionment,state-assembly-committee,"New York State Assembly page, task forces and other entities",nys-legislature
+Demond Meeks,state-assembly-member,,nys;nys-legislature
 Dennis H. Gabryszak,state-assembly-member,,nys
 Dennis P. Gallagher,council-member,,council
 DEP,acronym,Department of Environmental Protection,agencies;greenbook
@@ -1582,7 +1689,7 @@ Deputy General Counsel and Secretary to the Board of Health,title,,greenbook
 "Deputy General Counsel, Director of Representation, Information Officer",title,,greenbook
 "Deputy General Counsel, Ethics Officer",title,,greenbook
 "Deputy General Counsel, Executive Secretary",title,,greenbook
-Deputy Leader,title,,council
+Deputy Leader,title,,council;nys-legislature
 Deputy Mayor for Community Safety,agency;division;title,,agencies;greenbook
 Deputy Mayor for Economic Justice,agency;division;title,,agencies;greenbook
 Deputy Mayor for Health & Human Services,division,,greenbook
@@ -1606,7 +1713,9 @@ Design-Section 6,division,,greenbook
 Development & Technical Affairs,division,,greenbook
 Development HUB,division,,greenbook
 Development Inspections,division,,greenbook
+DFS,acronym,New York State Department of Financial Services,nys-legislature
 DFTA,acronym-former,Department for the Aging,agencies
+DHCR,acronym,Division of Housing and Community Renewal,nys-legislature
 DHS,acronym,Department of Homeless Services,agencies;greenbook
 DHS Chief of Staff,title,,greenbook
 DHS Chief Operating Officer,title,,greenbook
@@ -1618,12 +1727,14 @@ DHS Office of Program Development,division,,greenbook
 "DHS Office of Shelter Intake, Assessment & Operational Capacity",division,,greenbook
 DHS Office of Shelter Operations,division,,greenbook
 DHS Office of Street Homelessness Solutions,division,,greenbook
+DHSES,acronym,New York State Division of Homeland Security and Emergency Services,nys-legislature
+Diana C. Moreno,state-assembly-member,,nys-legislature
 Diana I. Ayala,council-member,,council
 Diana Moreno,state-assembly-member,,nys
 Diana Reyna,council-member,,council
 Diana Richardson,state-assembly-member,,nys
 Diane J. Savino,state-senator,,nys
-Didi Barrett,state-assembly-member,,nys
+Didi Barrett,state-assembly-member,,nys;nys-legislature
 Dierdre Scozzafava,state-assembly-member,,nys
 Director,title,,agencies;greenbook
 Director & Chief Curator,title,,agencies;greenbook
@@ -1841,6 +1952,7 @@ Division of Family Permanency Services,division,,greenbook
 Division of Finance,division,,greenbook
 Division of Financial Services,division,,greenbook
 "Division of Health Affairs, Compliance and Quality",division,,greenbook
+Division of Housing and Community Renewal,state-agency,,nys-legislature
 Division of Human Resources & Diversity Inclusion,division,,greenbook
 Division of Human Resources & Facilities Management,division,,greenbook
 Division of Human Resources & Staff Development,division,,greenbook
@@ -1861,42 +1973,54 @@ Division of Staff and Organizational Development Director,title,,greenbook
 Division of Staten Island Ferry,division,,greenbook
 Division of Strategic Operations,division,,greenbook
 Division of Supply Chain/Pharmacy Business Operations,division,,greenbook
+Division of the Budget,state-agency,,nys-legislature
 Division of Traffic Operations,division,,greenbook
 Division of Transportation Planning & Management,division,,greenbook
 Division of Youth & Family Justice,division,,greenbook
 Divison of Facility and Fleet Administration,division,,greenbook
 DMHHS,acronym,Deputy Mayor for Health and Human Services,agencies
+DMNA,acronym,New York State Division of Military and Naval Affairs,nys-legislature
 DMOPS,acronym,Deputy Mayor for Operations,agencies
-DOB,acronym,Department of Buildings,agencies;greenbook
+DMV,acronym,New York State Department of Motor Vehicles,nys-legislature
+DOB,acronym,Department of Buildings;New York State Division of the Budget,agencies;greenbook;nys-legislature
 DOC,acronym,Department of Correction,agencies;greenbook
 DOC Annual Programs Report,report,,rabrc
 DOC Monthly Security Indicators,report,,rabrc
 DOC PS and ESH Report,report,,rabrc
 DOC Quarterly Visitation Report,report,,rabrc
+DOCCS,acronym,New York State Department of Corrections and Community Supervision,nys-legislature
 DOE,acronym-former,New York City Public Schools,agencies
 DOF,acronym,Department of Finance,agencies;greenbook
-DOH,acronym-former,Department of Health and Mental Hygiene,agencies
+DOH,acronym;acronym-former,Department of Health and Mental Hygiene;New York State Department of Health,agencies;nys-legislature
 DOHMH,acronym,Department of Health and Mental Hygiene,agencies;greenbook
 DOI,acronym,Department of Investigation,agencies;greenbook
 DoITT,acronym-former,Office of Technology and Innovation,agencies
+DOL,acronym,New York State Department of Labor,nys-legislature
 "Domenic M. Recchia, Jr.",council-member,,council
+Domestic Relations Law,state-law,,nys-legislature
 Domestic Violence Fatality Review Committee,agency,,agencies
 Donald R. Miller,state-assembly-member,,nys
+Donna A. Lupardo,state-assembly-member,,nys-legislature
 Donna Lupardo,state-assembly-member,,nys
 Donovan J. Richards,council-member,,council
 DOP,acronym,Department of Probation,agencies;greenbook
 DORIS,acronym,Department of Records and Information Services,agencies
 DoRIS,acronym-former,Department of Records and Information Services,agencies
-DOT,acronym;acronym-former,New York City Department of Transportation,agencies;greenbook
+Dormitory Authority of the State of New York,state-authority,,nys-legislature
+DOS,acronym,New York State Department of State,nys-legislature
+DOT,acronym;acronym-former,New York City Department of Transportation;New York State Department of Transportation,agencies;greenbook;nys-legislature
 DOT Stray Voltage Report,report,,rabrc
-Doug Smith,state-assembly-member,,nys
+Doug Smith,state-assembly-member,,nys;nys-legislature
 Douglaston-Little Neck,neighborhood,,neighborhoods
 Dov Hikind,state-assembly-member,,nys
 Downtown Brooklyn-DUMBO-Boerum Hill,neighborhood,,neighborhoods
 DPR,acronym,Department of Parks and Recreation,agencies
+DPS,acronym,New York State Department of Public Service,nys-legislature
+Dr. Anna R. Kelles,state-assembly-member,,nys-legislature
 Drug Enforcement and Drug Abuse Task Force,advisory-board,,rabrc
 Drug Enforcement and Drug Abuse Task Force Report,report,,rabrc
 DSNY,acronym,New York City Department of Sanitation,agencies;greenbook
+DSP,acronym,New York State Division of State Police,nys-legislature
 DSS,acronym,Department of Social Services,agencies
 "DSS Chief Medical Officer, Office of the Medical Director",title,,greenbook
 DSS Chief of Staff,title,,greenbook
@@ -1917,7 +2041,8 @@ DSS Office of the First Deputy Commissioner,division,,greenbook
 DSS Office of the Medical Director,division,,greenbook
 "DSS Offices of Diversity, Equity and Inclusion",division,,greenbook
 DSS/HRA Commissioner,title,,greenbook
-DVS,acronym,Department of Veterans' Services,agencies;greenbook
+DTF,acronym,New York State Department of Taxation and Finance,nys-legislature
+DVS,acronym,Department of Veterans' Services;New York State Department of Veterans' Services,agencies;greenbook;nys-legislature
 DYCD,acronym,Department of Youth and Community Development,agencies;greenbook
 Dyker Beach Park,neighborhood,,neighborhoods
 Dyker Heights,neighborhood,,neighborhoods
@@ -1944,13 +2069,19 @@ ECF,acronym,Educational Construction Fund,agencies;greenbook
 Economic Development,division,,greenbook
 Economic Development Corporation,agency,,agencies
 Economic Development Corporation Life Sciences Advisory Council,agency,,agencies
+Economic Development Law,state-law,,nys-legislature
+"Economic Development, Job Creation, Commerce and Industry",state-assembly-committee,New York State Assembly standing committee,nys-legislature
 Economist At Large,title,,greenbook
 Eddie Gibbs,state-assembly-member,,nys
 Education & Outreach Director,title,,greenbook
+Education Law,state-law,,nys-legislature
 Educational Construction Fund,agency,,agencies
 Edward Braunstein,state-assembly-member,,nys
+Edward C. Braunstein,state-assembly-member,,nys-legislature
 Edward Flood,state-assembly-member,,nys
+Edward Gibbs,state-assembly-member,,nys-legislature
 Edward Hennessey,state-assembly-member,,nys
+Edward P. Ra,state-assembly-member,,nys-legislature
 Edward Ra,state-assembly-member,,nys
 Edward Rath,state-senator,,nys
 EEO & Diversity Officer,title,,greenbook
@@ -1962,6 +2093,8 @@ EEPC,acronym,Equal Employment Practices Commission,agencies;greenbook
 El Museo del Barrio,agency,,agencies
 El Museo Del Barrio,division,,greenbook
 Elaine Phillips,state-senator,,nys
+Elder Law,state-law,,nys-legislature
+Election Law,state-assembly-committee;state-law,New York State Assembly standing committee,nys-legislature
 Electric Vehicle Advisory Committee,advisory-board,,rabrc
 Electrical,title,,greenbook
 Elijah Reichlin-Melnick,state-senator,,nys
@@ -1973,13 +2106,19 @@ Emergency Children Services,division,,greenbook
 Emergency Feeding Program and SNAP Application Distribution,report,,rabrc
 Emergency Feeding Program and SNAP Application Distribution Report,report,,rabrc
 Emergency Medical Services Command,division,,greenbook
+Emergency Tenant Protection Act,state-law,,nys-legislature
 Emerita Torres,state-assembly-member,,nys
-Emily Gallagher,state-assembly-member,,nys
+Emily Gallagher,state-assembly-member,,nys;nys-legislature
+Empire AI,program,,nys-legislature
+Empire State Development,state-authority,,nys-legislature
+Empire State Plaza,term,,nys-legislature
 Employee Assistance Program (EAP),division,,greenbook
 Employee Benefit Program,division,,greenbook
 EMS Academy,division,,greenbook
 EMS Operations,division,,greenbook
+Emérita Torres,state-assembly-member,,nys-legislature
 ENDGBV,acronym,Mayor's Office to End Domestic and Gender-Based Violence,agencies
+Energy Law,state-law,,nys-legislature
 Energy Management,division,,greenbook
 Enforcement,division,,greenbook
 Engineering Audit Office,division,,greenbook
@@ -1990,8 +2129,14 @@ Engineering Services,division,,greenbook
 Enoch H. Williams,council-member,,council
 Enrollment,division,,greenbook
 Environment/Planning,division,,greenbook
+Environmental Bond Act,state-law,,nys-legislature
+Environmental Conservation,state-assembly-committee,New York State Assembly standing committee,nys-legislature
+Environmental Conservation Law,state-law,,nys-legislature
 Environmental Control Board,agency,,agencies
+Environmental Facilities Corporation,state-authority,,nys-legislature
 Environmental Law,division,,greenbook
+Environmental Protection Fund,program,,nys-legislature
+EPF,acronym,Environmental Protection Fund,nys-legislature
 Equal Employment Officer,title,,greenbook
 Equal Employment Opportunity,agency-former;division,Equal Employment Practices Commission,agencies;greenbook
 Equal Employment Opportunity (EEO) Officer,title,,greenbook
@@ -2008,9 +2153,14 @@ Eric T. Schneiderman,state-senator,,nys
 Erik Bottcher,state-senator,,nys
 Erik D. Bottcher,council-member,,council
 Erik Dilan,state-assembly-member,,nys
+Erik M. Dilan,state-assembly-member,,nys-legislature
 Erik Martin Dilan,council-member,,council
 Erik T. Bohen,state-assembly-member,,nys
+ESD,acronym,Empire State Development,nys-legislature
+Essential Plan,program,,nys-legislature
+"Estates, Powers and Trusts Law",state-law,,nys-legislature
 Ethics and Compliance,division,,greenbook
+Ethics and Guidance,state-assembly-committee,New York State Assembly standing committee,nys-legislature
 Eugenio María de Hostos Community College,division,,greenbook
 Eva S. Moskowitz,council-member,,council
 Ex-Officio,title,,council
@@ -2106,6 +2256,7 @@ Executive Director/Business Operations,title,,greenbook
 Executive Director/Counsel,title,,greenbook
 Executive Financial Officer,title,,greenbook
 Executive General Counsel and Labor Designee,title,,greenbook
+Executive Law,state-law,,nys-legislature
 Executive Legal Counsel & Labor Designee,title,,greenbook
 Executive Legal Counsel and Labor Designee,title,,greenbook
 Executive Office Administrator & Assistant to the Commissioner,title,,greenbook
@@ -2139,6 +2290,7 @@ Executive Vice President of Asset Management,title,,greenbook
 "Executive Vice President, Planning",title,,greenbook
 "Executive Vice President, Real Estate Transaction Services",title,,greenbook
 Executive Vice-President for Strategy & Innovation,title,,greenbook
+extended producer responsibility,term,,nys-legislature
 External Affairs,division,,greenbook
 External Affairs Bureau,division,,greenbook
 Facilities Management & Construction,division,,greenbook
@@ -2147,6 +2299,7 @@ Facilities Management Construction,division,,greenbook
 Facility Director & Curator of Animals,title,,greenbook
 Family Assistance Unit,division,,greenbook
 Family Court,division,,greenbook
+Family Court Act,state-law,,nys-legislature
 Family Court Administration,division,,greenbook
 Family Services Division,division,,greenbook
 Far Rockaway-Bayswater,neighborhood,,neighborhoods
@@ -2167,7 +2320,9 @@ Financial District-Battery Park City,neighborhood,,neighborhoods
 Financial Information Services Agency,agency,,agencies;checkbook
 Financial Management,division,,greenbook
 Financial Management & Administration,division,,greenbook
+Financial Services Law,state-law,,nys-legislature
 Financial Systems,division,,greenbook
+Finger Lakes,region,,nys-legislature
 Fiorello H. La Guardia Community College,division,,greenbook
 Fire Academy,division,,greenbook
 Fire Department,agency;agency-former,Fire Department of the City of New York,agencies;checkbook
@@ -2210,6 +2365,7 @@ FOIL,acronym,Freedom of Information Law,civic-terms
 FOIL Officer,division;title,,greenbook
 FOIL/Records Access,title,,greenbook
 Food Policy Report,report,,rabrc
+"Food, Farm & Nutrition Policy",state-assembly-committee,"New York State Assembly page, task forces and other entities",nys-legislature
 Ford Foundation Director and Chief Curator,title,,agencies
 Fordham Heights,neighborhood,,neighborhoods
 Forensic Operations & Investigations,division,,greenbook
@@ -2221,11 +2377,13 @@ Fort Greene,neighborhood,,neighborhoods
 Fort Hamilton,neighborhood,,neighborhoods
 Fort Totten,neighborhood,,neighborhoods
 Fort Wadsworth,neighborhood,,neighborhoods
+Foundation Aid,program,,nys-legislature
 Founder & President,title,,greenbook
 Founding Chairman,title,,greenbook
 Francine DelMonte,state-assembly-member,,nys
 Francisco Moya,state-assembly-member,,nys
 Francisco P. Moya,council-member,,council
+Frank Jereis,state-assembly-member,,nys;nys-legislature
 Frank Morano,council-member,,council
 Frank Padavan,state-senator,,nys
 Frank Skartados,state-assembly-member,,nys
@@ -2239,11 +2397,16 @@ Freshkills Park (North),neighborhood,,neighborhoods
 Freshkills Park (South),neighborhood,,neighborhoods
 Fulton Fish Market,report,,rabrc
 Fund for Public Schools,agency,,agencies
+Future of the Long Island Power Authority,state-assembly-committee,"New York State Assembly page, legislative commissions",nys-legislature
 G. Oliver Koppell,council-member,,council
 Gabriela Rosa,state-assembly-member,,nys
+Gabriella A. Romero,state-assembly-member,,nys-legislature
 Gabriella Romero,state-assembly-member,,nys
 Gale A. Brewer,council-member,,council
 Gary Finch,state-assembly-member,,nys
+General Business Law,state-law,,nys-legislature
+General City Law,state-law,,nys-legislature
+General Construction Law,state-law,,nys-legislature
 General Counsel,division;title,,greenbook
 General Counsel & Deputy Commissioner,title,,greenbook
 General Counsel and Chief Innovation Officer,title,,greenbook
@@ -2256,8 +2419,10 @@ General Counsel/Legal Affairs,division,,greenbook
 General Counsel/Records Access Officer,title,,greenbook
 General Litigation,division,,greenbook
 "General Manager, NYC Media",title,,greenbook
+General Municipal Law,state-law,,nys-legislature
+General Obligations Law,state-law,,nys-legislature
 General/Buildings,title,,greenbook
-George Alvarez,state-assembly-member,,nys
+George Alvarez,state-assembly-member,,nys;nys-legislature
 George Amedore,state-assembly-member;state-senator,,nys
 George Borrello,state-senator,,nys
 George D. Maziarz,state-senator,,nys
@@ -2270,8 +2435,12 @@ Gina Sillitti,state-assembly-member,,nys
 Ginny Fields,state-assembly-member,,nys
 Glen Oaks-Floral Park-New Hyde Park,neighborhood,,neighborhoods
 Glendale,neighborhood,,neighborhoods
+Good Cause Eviction,term,,nys-legislature
+Government Administration,state-assembly-committee,"New York State Assembly page, legislative commissions",nys-legislature
 Governmental Affairs,division,,greenbook
-Grace Lee,state-assembly-member,,nys
+Governmental Employees,state-assembly-committee,New York State Assembly standing committee,nys-legislature
+Governmental Operations,state-assembly-committee,New York State Assembly standing committee,nys-legislature
+Grace Lee,state-assembly-member,,nys;nys-legislature
 Grace Meng,state-assembly-member,,nys
 Gracie Mansion Conservancy,agency,,agencies
 "Graduate, Honors and Professional Colleges",division,,greenbook
@@ -2284,6 +2453,7 @@ Gravesend (South),neighborhood,,neighborhoods
 Gravesend (West),neighborhood,,neighborhoods
 Great Kills Park,neighborhood,,neighborhoods
 Great Kills-Eltingville,neighborhood,,neighborhoods
+Great Lakes Watershed Task Force,state-assembly-committee,"New York State Assembly page, task forces and other entities",nys-legislature
 Green Economy Advisory Council,agency,,agencies
 Green-Wood Cemetery,neighborhood,,neighborhoods
 Greenbelt Administrator & Greenbelt Conservancy Executive Director,title,,greenbook
@@ -2292,6 +2462,7 @@ Greenpoint,neighborhood,,neighborhoods
 Greenwich Village,neighborhood,,neighborhoods
 Greg Ball,state-assembly-member;state-senator,,nys
 GrowNYC,agency,,agencies
+GUARD Act,legal-citation,Local Law 188 of 2025,civic-terms
 Guillermo Linares,council-member;state-assembly-member,,council;nys
 Gustavo Rivera,state-senator,,nys
 Guttman Community College,division,,greenbook
@@ -2300,19 +2471,24 @@ Hakeem Jeffries,state-assembly-member,,nys
 Hamilton Heights-Sugar Hill,neighborhood,,neighborhoods
 Harlem (North),neighborhood,,neighborhoods
 Harlem (South),neighborhood,,neighborhoods
-Harry B. Bronson,state-assembly-member,,nys
+Harry B. Bronson,state-assembly-member,,nys;nys-legislature
 Hart Island,neighborhood,,neighborhoods
 Harvey D. Epstein,council-member,,council
 Harvey Epstein,state-assembly-member,,nys
 Harvey Weisenberg,state-assembly-member,,nys
 HASA,acronym,HIV/AIDS Services Advisory Board,agencies
+HAVP,acronym,Housing Access Voucher Program,nys-legislature
+HCR,acronym,New York State Homes and Community Renewal,nys-legislature
+HCRA,acronym,Health Care Reform Act,nys-legislature
 HDC,acronym,,greenbook
 Head of Investigations,title,,greenbook
 Heads of Household Aged 16-24 Report,report,,rabrc
 Health and Hospitals Corporation,agency,,checkbook
+Health Care Reform Act,state-law,,nys-legislature
 Health Department,agency-former,Department of Health and Mental Hygiene,agencies
 Health Management Division,division,,greenbook
 Health Strategy,division,,greenbook
+HEAP,acronym,Home Energy Assistance Program,nys-legislature
 Heavy Construction,title,,greenbook
 Helen D. Foster,council-member,,council
 Helen K. Rosenthal,council-member,,council
@@ -2323,12 +2499,15 @@ Hell's Kitchen,neighborhood,,neighborhoods
 Herbert E. Berman,council-member,,council
 Herbert H. Lehman College,division,,greenbook
 Herman D. Farrell,state-assembly-member,,nys
+HESC,acronym,New York State Higher Education Services Corporation,nys-legislature
 High Pedestrian Crash Location Report,report,,rabrc
 Highbridge,neighborhood,,neighborhoods
 Highbridge Park,neighborhood,,neighborhoods
+Higher Education,state-assembly-committee,New York State Assembly standing committee,nys-legislature
 Highland Park-Cypress Hills Cemeteries (North),neighborhood,,neighborhoods
 Highland Park-Cypress Hills Cemeteries (South),neighborhood,,neighborhoods
 Highway Inspection and Quality Assurance (HIQA) & Street Assessment/Newsracks,division,,greenbook
+Highway Law,state-law,,nys-legislature
 Hilton B. Clark,council-member,,council
 Hiram Monserrate,council-member;state-senator,,council;nys
 Historic House Trust of New York City,division,,greenbook
@@ -2337,10 +2516,14 @@ HIV/AIDS Services Advisory Board,agency,,agencies
 Hoffman & Swinburne Islands,neighborhood,,neighborhoods
 Hollis,neighborhood,,neighborhoods
 Holy Cross Cemetery,neighborhood,,neighborhoods
+Home Energy Assistance Program,program,,nys-legislature
 HOME-STAT,program,,rabrc
 Homeless Diversion Teams Report,report,,rabrc
+Homeowner Protection Program,program,,nys-legislature
+HOPP,acronym,Homeowner Protection Program,nys-legislature
 Horizon Juvenile Center,division,,greenbook
 Horse Drawn Cab Stand Report,report,,rabrc
+Housing Access Voucher Program,program,,nys-legislature
 Housing Assistance Corporation,division,,greenbook
 Housing Bureau,division,,greenbook
 Housing Claims,division,,greenbook
@@ -2362,6 +2545,7 @@ HRA Office of Programs,division,,greenbook
 HRA Office of Special Services,division,,greenbook
 HRO,acronym,Mayor's Office of Housing Recovery Operations,agencies
 Hudson River Park Trust,agency,,agencies
+Hudson Valley,region,,nys-legislature
 Hudson Yards Infrastructure Corporation,agency,,agencies
 Hugh T. Farley,state-senator,,nys
 Human Capital,division,,greenbook
@@ -2376,7 +2560,9 @@ I. Daneek Miller,council-member,,council
 IA,acronym,Mayor's Office for International Affairs,agencies
 IBO,acronym,Independent Budget Office,agencies;greenbook
 IGA,acronym-former,Office of Intergovernmental Affairs,agencies
+ILS,acronym,New York State Office of Indigent Legal Services,nys-legislature
 Independent Budget Office,agency,,agencies;checkbook
+Indian Law,state-law,,nys-legislature
 Industrial and Commercial Incentive Program Report,report,,rabrc
 Industrial Development Agency,agency,,agencies
 Inez Barron,state-assembly-member,,nys
@@ -2391,11 +2577,13 @@ Innovative Performance Management,division,,greenbook
 Inspections Quality Assurance,division,,greenbook
 Inspector General,division;title,,agencies;greenbook
 Inspector General for the Department of Health and Mental Hygiene,title,,greenbook
+Insurance Law,state-law,,nys-legislature
 Integrity & Standards,division,,greenbook
 Intelligence Unit (Intel),division,,greenbook
 Interagency Advisory Council on Towing,advisory-board,,rabrc
 Interagency Road Safety Plan,report,,rabrc
 Interagency Roadway Safety Plan,report,,rabrc
+Interborough Express,program,,nys-legislature
 Intergovernmental & Community Affairs,division,,greenbook
 Intergovernmental Affairs,division,,greenbook
 Intergovernmental Affairs Director,title,,greenbook
@@ -2440,15 +2628,17 @@ Inwood,neighborhood,,neighborhoods
 Inwood Hill Park,neighborhood,,neighborhoods
 "Israel Ruiz, Jr.",council-member,,council
 IT & Telecom,division,,greenbook
+ITS,acronym,New York State Office of Information Technology Services,nys-legislature
 Iwen Chu,state-senator,,nys
-J. Gary Pretlow,state-assembly-member,,nys
+J. Gary Pretlow,state-assembly-member,,nys;nys-legislature
 Jabari Brisport,state-senator,,nys
 Jack M. Martins,state-senator,,nys
 Jack Quinn III,state-assembly-member,,nys
 Jackson Heights,neighborhood,,neighborhoods
 Jacob Riis Park-Fort Tilden-Breezy Point Tip,neighborhood,,neighborhoods
-Jaime R. Williams,state-assembly-member,,nys
+Jaime R. Williams,state-assembly-member,,nys;nys-legislature
 Jake Ashby,state-assembly-member;state-senator,,nys
+Jake Blumencranz,state-assembly-member,,nys-legislature
 Jake Ryan Blumencranz,state-assembly-member,,nys
 Jamaal Bailey,state-senator,,nys
 Jamaica,neighborhood,,neighborhoods
@@ -2478,16 +2668,17 @@ Jamie Romeo,state-assembly-member,,nys
 Jane Corwin,state-assembly-member,,nys
 Janele Hyer-Spencer,state-assembly-member,,nys
 Janet Duprey,state-assembly-member,,nys
+Jarett Gandolfo,state-assembly-member,,nys-legislature
 Jazz at Lincoln Center,agency,,agencies
 JBRPC,acronym,"Jamaica Bay - Rockaway Parks Conservancy, Inc.",agencies
 JCAL,acronym,Jamaica Center for Arts and Learning,agencies
-Jeff Gallahan,state-assembly-member,,nys
+Jeff Gallahan,state-assembly-member,,nys;nys-legislature
 Jeffrey D. Klein,state-senator,,nys
-Jeffrey Dinowitz,state-assembly-member,,nys
+Jeffrey Dinowitz,state-assembly-member,,nys;nys-legislature
 Jeffrion Aubry,state-assembly-member,,nys
-Jen Lunsford,state-assembly-member,,nys
+Jen Lunsford,state-assembly-member,,nys;nys-legislature
 Jen Metzger,state-senator,,nys
-Jenifer Rajkumar,state-assembly-member,,nys
+Jenifer Rajkumar,state-assembly-member,,nys;nys-legislature
 Jennifer Gutiérrez,council-member,,council
 Jeremy Cooney,state-senator,,nys
 Jeremy Zellner,state-senator,,nys
@@ -2496,18 +2687,20 @@ Jerome X. O'Donovan,council-member,,council
 Jerry L. Crispino,council-member,,council
 Jesse Hamilton,state-senator,,nys
 Jessica Gonzalez-Rojas,state-assembly-member,,nys
+Jessica González-Rojas,state-assembly-member,,nys-legislature
 Jessica Ramos,state-senator,,nys
 Jessica S. Lappin,council-member,,council
 Jessica Scarcella-Spanton,state-senator,,nys
 Jim Gaughran,state-senator,,nys
-Jo Anne Simon,state-assembly-member,,nys
+Jo Anne Simon,state-assembly-member,,nys;nys-legislature
 Joan Christensen,state-assembly-member,,nys
 Joan Griffin Mccabe,council-member,,council
 Joan Millman,state-assembly-member,,nys
 Joann Ariola,council-member,,council
-Jodi Giglio,state-assembly-member,,nys
-Joe Angelino,state-assembly-member,,nys
-Joe DeStefano,state-assembly-member,,nys
+Jodi Giglio,state-assembly-member,,nys;nys-legislature
+Joe Angelino,state-assembly-member,,nys;nys-legislature
+Joe DeStefano,state-assembly-member,,nys;nys-legislature
+Joe Sempolinski,state-assembly-member,,nys-legislature
 Joel Miller,state-assembly-member,,nys
 Joel Rivera,council-member,,council
 John A. DeFrancisco,state-senator,,nys
@@ -2520,19 +2713,22 @@ John Fusco,council-member,,council
 John J. Bonacic,state-senator,,nys
 John J. Flanagan,state-senator,,nys
 John Jay College of Criminal Justice,division,,greenbook
-John K. Mikulin,state-assembly-member,,nys
+John K. Mikulin,state-assembly-member,,nys;nys-legislature
 John L. Sampson,state-senator,,nys
-John Lemondes,state-assembly-member,,nys
+John Lemondes,state-assembly-member,,nys;nys-legislature
 John Liu,state-senator,,nys
 John Mannion,state-senator,,nys
 John McEneny,state-assembly-member,,nys
 John Salka,state-assembly-member,,nys
-John T. McDonald III,state-assembly-member,,nys
+John T. McDonald III,state-assembly-member,,nys;nys-legislature
 John W. McGowan,state-assembly-member,,nys
 John Zaccaro Jr.,state-assembly-member,,nys
+"John Zaccaro, Jr.",state-assembly-member,,nys-legislature
 Jonathan Bing,state-assembly-member,,nys
+Jonathan G. Jacobson,state-assembly-member,,nys-legislature
 Jonathan Jacobson,state-assembly-member,,nys
-Jonathan Rivera,state-assembly-member,,nys
+Jonathan Rivera,state-assembly-member,,nys;nys-legislature
+Jordan J.G. Wright,state-assembly-member,,nys-legislature
 Jordan Wright,state-assembly-member,,nys
 Jose M. Serrano,council-member,,council
 Jose Rivera,council-member;state-assembly-member,,council;nys
@@ -2549,12 +2745,13 @@ Joseph P. Addabbo Jr.,state-senator,,nys
 "Joseph P. Addabbo, Jr.",council-member,,council
 Joseph Saladino,state-assembly-member,,nys
 Joseph Sempolinski,state-assembly-member,,nys
-Josh Jensen,state-assembly-member,,nys
+Josh Jensen,state-assembly-member,,nys;nys-legislature
 José M. Serrano,state-senator,,nys
 José Peralta,state-assembly-member;state-senator,,nys
 Juan Ardila,state-assembly-member,,nys
 Juanita E. Watkins,council-member,,council
-Judy Griffin,state-assembly-member,,nys
+Judiciary Law,state-law,,nys-legislature
+Judy Griffin,state-assembly-member,,nys;nys-legislature
 Julia Harrison,council-member,,council
 Julia Salazar,state-senator,,nys
 Julie Menin,council-member,,council
@@ -2563,26 +2760,30 @@ Julissa Ferreras-Copeland,council-member,,council
 Jumaane D. Williams,council-member,,council
 June M. Eisland,council-member,,council
 Jury Administrator,title,,greenbook
+Justice Center for the Protection of People with Special Needs,state-agency,,nys-legislature
 Justin E. Sanchez,council-member,,council
 Justin L. Brannan,council-member,,council
 Juvenile Justice Advisory Board,agency,,agencies
 Juvenile Operations,division,,greenbook
-Kalman Yeger,council-member;state-assembly-member,,council;nys
+Kalman Yeger,council-member;state-assembly-member,,council;nys;nys-legislature
 Kamillah Hanks,council-member,,council
 Karen Koslowitz,council-member,,council
-Karen McMahon,state-assembly-member,,nys
+Karen McMahon,state-assembly-member,,nys;nys-legislature
 Karim Camara,state-assembly-member,,nys
-Karines Reyes,state-assembly-member,,nys
-Karl Brabenec,state-assembly-member,,nys
+Karines Reyes,state-assembly-member,,nys;nys-legislature
+Karl Brabenec,state-assembly-member,,nys;nys-legislature
 Kathleen A. Marchione,state-senator,,nys
 Kathryn E. Freed,council-member,,council
 Kayla Santosuosso,council-member,,council
 KCPA,acronym,Kings County Public Administrator,agencies
 Keith Brown,state-assembly-member,,nys
 Keith L.T. Wright,state-assembly-member,,nys
-Keith Powers,council-member;state-assembly-member,,council;nys
+Keith P. Brown,state-assembly-member,,nys-legislature
+Keith Powers,council-member;state-assembly-member,,council;nys;nys-legislature
 Kemp Hannon,state-senator,,nys
+Ken Blankenbush,state-assembly-member,,nys-legislature
 Kendall Stewart,council-member,,council
+Kendra's Law,state-law,,nys-legislature
 Kenneth Blankenbush,state-assembly-member,,nys
 Kenneth C. Mitchell,council-member,,council
 Kenneth K. Fisher,council-member,,council
@@ -2599,6 +2800,7 @@ Kevin Thomas,state-senator,,nys
 Kew Gardens,neighborhood,,neighborhoods
 Kew Gardens Hills,neighborhood,,neighborhoods
 Khaleel Anderson,state-assembly-member,,nys
+Khaleel M. Anderson,state-assembly-member,,nys-legislature
 Kieran Michael Lalor,state-assembly-member,,nys
 Kimberly Jean-Pierre,state-assembly-member,,nys
 Kings County,division,,greenbook
@@ -2613,18 +2815,24 @@ Kissena Park,neighborhood,,neighborhoods
 Kristen Gonzalez,state-senator,,nys
 Kristin Richardson Jordan,council-member,,council
 Kristy Marmorato,council-member,,council
+Kwani B. O'Pharrow,state-assembly-member,,nys-legislature
 Kwani O'Pharrow,state-assembly-member,,nys
 Labor and Employment Law,division,,greenbook
+Labor Law,state-law,,nys-legislature
 Labor Relations & Discipline,division,,greenbook
 Laboratories,division,,greenbook
 LaGuardia Airport,neighborhood,,neighborhoods
+laid aside,term,,nys-legislature
+Lake George Park Commission,state-agency,,nys-legislature
 Land Development Corporation,agency,,agencies
 "Land Records, City Register",division,,greenbook
 Landmarks Preservation Commission,agency,,agencies;checkbook
-Landon C. Dais,state-assembly-member,,nys
+Landon C. Dais,state-assembly-member,,nys;nys-legislature
+Larinda C. Hooks,state-assembly-member,,nys-legislature
 Larinda Hooks,state-assembly-member,,nys
 Larry B. Seabrook,council-member,,council
 Latoya Joyner,state-assembly-member,,nys
+Latrice M. Walker,state-assembly-member,,nys-legislature
 Latrice Walker,state-assembly-member,,nys
 Laurelton,neighborhood,,neighborhoods
 Laurie A. Cumbo,council-member,,council
@@ -2650,20 +2858,30 @@ Legal Counsel & Labor Designee,title,,greenbook
 Legal Counsel to the President & General Counsel,title,,greenbook
 Legal/Compliance,division,,greenbook
 Legislative Director,title,,greenbook
+Legislative Ethics,state-assembly-committee,"New York State Assembly page, legislative commissions",nys-legislature
+Legislative Law,state-law,,nys-legislature
+Legislative Office Building,term,,nys-legislature
+Legislative Women's Caucus,state-assembly-committee,"New York State Assembly page, task forces and other entities",nys-legislature
 Leroy Comrie,state-senator,,nys
 "Leroy G. Comrie, Jr.",council-member,,council
-Lester Chang,state-assembly-member,,nys
+Lester Chang,state-assembly-member,,nys;nys-legislature
 Letitia James,council-member,,council
 Lewis A. Fidler,council-member,,council
 "Liaison, Parks and Transportation",title,,greenbook
+Libraries and Education Technology,state-assembly-committee,New York State Assembly standing committee,nys-legislature
 Licensing & Standards Division,division,,greenbook
+Lien Law,state-law,,nys-legislature
+Limited Liability Company Law,state-law,,nys-legislature
 "Lincoln Center for the Performing Arts, Inc.",division,,greenbook
 Lincoln Center Theater,agency,,agencies
 Lincoln Restler,council-member,,council
 Lincoln Terrace Park,neighborhood,,neighborhoods
+Linda B. Rosenthal,state-assembly-member,,nys-legislature
 Linda Lee,council-member,,council
 Linda Rosenthal,state-assembly-member,,nys
 LION,dataset,,civic-terms
+LIPA,acronym,Long Island Power Authority,nys-legislature
+LIRR,acronym,Long Island Rail Road,nys-legislature
 Litigation Support and Information Management,division,,greenbook
 Liz Krueger,state-senator,,nys
 "LL 19/1999, DHS Outreach Report",report,,rabrc
@@ -2671,9 +2889,14 @@ Liz Krueger,state-senator,,nys
 LL 40 Urban Renewal Plans,report,,rabrc
 Lloyd Henry,council-member,,council
 LMDC,acronym,Lower Manhattan Development Corporation,agencies;greenbook
+LOADinG Act,state-law,,nys-legislature
+LOB,acronym,Legislative Office Building,nys-legislature
+Local Finance Law,state-law,,nys-legislature
+Local Governments,state-assembly-committee,New York State Assembly standing committee,nys-legislature
 Local Law 144 of 2021,legal-citation,,civic-terms
 Local Law 24 of 2011 Compliance Report,report,,rabrc
 Local Law 26 of 2011 Compliance Report,report,,rabrc
+Local Law 35 of 2022,legal-citation,,civic-terms
 Local Law 38/2005 Annual Report,report,,rabrc
 "Local Law 39/2005, 73/2013 Annual Report",report,,rabrc
 Local Law 4 of 2012 Reporting Requirements,report,,rabrc
@@ -2682,6 +2905,8 @@ Local Law 64 of 2013 Compliance Report,report,,rabrc
 Local Law 77/2003 Annual Report,report,,rabrc
 LOFT,acronym,New York City Loft Board,agencies
 Long Island City-Hunters Point,neighborhood,,neighborhoods
+Long Island Power Authority,state-authority,,nys-legislature
+Long Island Rail Road,state-authority,,nys-legislature
 Longwood,neighborhood,,neighborhoods
 Louis Tobacco,state-assembly-member,,nys
 Lower East Side,neighborhood,,neighborhoods
@@ -2693,7 +2918,7 @@ Lynn C. Schulman,council-member,,council
 MACJ,acronym,Mayor's Advisory Committee on the Judiciary,agencies
 Madeline T. Provenzano,council-member,,council
 Madison,neighborhood,,neighborhoods
-Majority Leader,title,,council;greenbook
+Majority Leader,title,,council;greenbook;nys-legislature
 Majority Whip,title,,council;greenbook
 Malcolm A. Smith,state-senator,,nys
 Managed Care & Patient Growth,division,,greenbook
@@ -2724,13 +2949,13 @@ Manhattan District Attorney's Office,agency,,agencies
 Manhattan Family Court Unit,division,,greenbook
 Manhattan/Pedestrian Ramps Program,division,,greenbook
 Manhattanville-West Harlem,neighborhood,,neighborhoods
-Manny De Los Santos,state-assembly-member,,nys
+Manny De Los Santos,state-assembly-member,,nys;nys-legislature
 Mapleton-Midwood (West),neighborhood,,neighborhoods
 MapPLUTO,dataset,Primary Land Use Tax Lot Output - Map,civic-terms
 Marc Alessi,state-assembly-member,,nys
 Marc Butler,state-assembly-member,,nys
 Marc Panepinto,state-senator,,nys
-Marcela Mitaynes,state-assembly-member,,nys
+Marcela Mitaynes,state-assembly-member,,nys;nys-legislature
 MARCH Report,report,,rabrc
 Marcos Crespo,state-assembly-member,,nys
 Marcus Molinaro,state-assembly-member,,nys
@@ -2739,7 +2964,8 @@ Margaret S. Chin,council-member,,council
 Margarita Lopez,council-member,,council
 Maria Baez,council-member,,council
 Maria Del Carmen Arroyo,council-member,,council
-Marianne Buttenschon,state-assembly-member,,nys
+Marianne Buttenschon,state-assembly-member,,nys;nys-legislature
+Marijuana Regulation and Taxation Act,state-law,,nys-legislature
 Marina Kellen French Director and CEO,title,,agencies
 Marine Division,division,,greenbook
 Marine Park-Mill Basin-Bergen Beach,neighborhood,,neighborhoods
@@ -2747,7 +2973,7 @@ Marine Park-Plumb Island,neighborhood,,neighborhoods
 Mariner's Harbor-Arlington-Graniteville,neighborhood,,neighborhoods
 Mario Mattera,state-senator,,nys
 Marisol Alcantara,state-senator,,nys
-Maritza Davila,state-assembly-member,,nys
+Maritza Davila,state-assembly-member,,nys;nys-legislature
 Marjorie Byrnes,state-assembly-member,,nys
 Marjorie Velázquez,council-member,,council
 Mark C. Johns,state-assembly-member,,nys
@@ -2764,13 +2990,14 @@ Marriage Records,title,,greenbook
 Martin J. Golden,council-member;state-senator,,council;nys
 Martin Malave-Dilan,council-member,,council
 Martin Malavé Dilan,state-senator,,nys
-Mary Beth Walsh,state-assembly-member,,nys
+Mary Beth Walsh,state-assembly-member,,nys;nys-legislature
 Mary Pinkett,council-member,,council
-MaryJane Shimsky,state-assembly-member,,nys
+MaryJane Shimsky,state-assembly-member,,nys;nys-legislature
 Maspeth,neighborhood,,neighborhoods
 Mathieu Eugene,council-member,,council
 Mathylde Frontus,state-assembly-member,,nys
-Matthew Simpson,state-assembly-member,,nys
+Matt Slater,state-assembly-member,,nys-legislature
+Matthew Simpson,state-assembly-member,,nys;nys-legislature
 Matthew Slater,state-assembly-member,,nys
 Matthew Titone,state-assembly-member,,nys
 Mayor,title,,agencies
@@ -2858,6 +3085,7 @@ MCU,acronym,,greenbook
 Medgar Evers College,division,,greenbook
 Media Inquiries,title,,greenbook
 Media Relations,title,,greenbook
+Medical Aid in Dying,term,,nys-legislature
 Melinda R. Katz,council-member,,council
 Melissa Mark-Viverito,council-member,,council
 Melissa Miller,state-assembly-member,,nys
@@ -2865,14 +3093,18 @@ Melrose,neighborhood,,neighborhoods
 MEMBER,title,,council
 Member of City Council,title,,greenbook
 Members of the Council,division,,greenbook
+Mental Health,state-assembly-committee,New York State Assembly standing committee,nys-legislature
+Mental Hygiene Law,state-law,,nys-legislature
 Mercedes Narcisse,council-member,,council
 Merryl and James Tisch Director of Branch Libraries and Education,title,,greenbook
+message of necessity,term,,nys-legislature
 Metroplus Health,division,,greenbook
 Metropolitan Museum of Art,agency;division,,agencies;greenbook
-Metropolitan Transportation Authority,agency,,agencies
+Metropolitan Transportation Authority,agency;state-authority,,agencies;nys-legislature
+Micah C. Lasher,state-assembly-member,,nys-legislature
 Micah Kellner,state-assembly-member,,nys
 Micah Lasher,state-assembly-member,,nys
-Michael Benedetto,state-assembly-member,,nys
+Michael Benedetto,state-assembly-member,,nys;nys-legislature
 Michael Benjamin,state-assembly-member,,nys
 Michael Blake,state-assembly-member,,nys
 Michael C. Nelson,council-member,,council
@@ -2880,22 +3112,24 @@ Michael Cashman,state-assembly-member,,nys
 Michael Cusick,state-assembly-member,,nys
 Michael Demarco,council-member,,council
 Michael DenDekker,state-assembly-member,,nys
-Michael Durso,state-assembly-member,,nys
+Michael Durso,state-assembly-member,,nys;nys-legislature
 Michael E. McMahon,council-member,,council
 Michael F. Nozzolio,state-senator,,nys
 Michael G. Miller,state-assembly-member,,nys
 Michael Gianaris,state-assembly-member;state-senator,,nys
 Michael H. Ranzenhofer,state-senator,,nys
 Michael J. Abel,council-member,,council
-Michael J. Fitzpatrick,state-assembly-member,,nys
+Michael J. Fitzpatrick,state-assembly-member,,nys;nys-legislature
 Michael J. Norris,state-assembly-member,,nys
 Michael Lawler,state-assembly-member,,nys
 Michael Montesano,state-assembly-member,,nys
-Michael Novakhov,state-assembly-member,,nys
+Michael Novakhov,state-assembly-member,,nys;nys-legislature
+Michael Reilly,state-assembly-member,,nys-legislature
+Michael S. Cashman,state-assembly-member,,nys-legislature
 Michael Simanowitz,state-assembly-member,,nys
-Michael Tannousis,state-assembly-member,,nys
+Michael Tannousis,state-assembly-member,,nys;nys-legislature
 Michael Venditto,state-senator,,nys
-Michaelle C. Solages,state-assembly-member,,nys
+Michaelle C. Solages,state-assembly-member,,nys;nys-legislature
 Michele Titus,state-assembly-member,,nys
 Michelle Hinchey,state-senator,,nys
 Michelle Schimel,state-assembly-member,,nys
@@ -2911,9 +3145,10 @@ Mike LiPetri,state-assembly-member,,nys
 Mike Martucci,state-senator,,nys
 Mike Reilly,state-assembly-member,,nys
 Mike Spano,state-assembly-member,,nys
+Military Law,state-law,,nys-legislature
 Miller Field,neighborhood,,neighborhoods
 Minority (Republican) Conference of the Council of the City of New York,council-conference,,council
-Minority Leader,title,,council;greenbook
+Minority Leader,title,,council;greenbook;nys-legislature
 Minority Whip,title,,council;greenbook
 Miriam Friedlander,council-member,,council
 Miscellaneous,agency,,checkbook
@@ -2928,6 +3163,7 @@ MOEC,acronym,Mayor's Office of Environmental Coordination,agencies
 MOECM,acronym,Mayor's Office of Ethnic and Community Media,agencies
 MOERJ,acronym,Mayor's Office of Equity and Racial Justice,agencies;greenbook
 MOFP,acronym,Mayor's Office of Food Policy,agencies
+Mohawk Valley,region,,nys-legislature
 MOIA,acronym,Mayor's Office of Immigrant Affairs,agencies
 MOIGA,acronym,Office of Intergovernmental Affairs,agencies
 MOIP,acronym-former,Office of Information Privacy,agencies
@@ -2939,7 +3175,7 @@ MOME,acronym,Mayor's Office of Media and Entertainment,agencies;greenbook
 MoMI,acronym,Museum of the Moving Image,agencies
 Monica Martinez,state-senator,,nys
 Monica P. Wallace,state-assembly-member,,nys
-Monique Chandler-Waterman,state-assembly-member,,nys
+Monique Chandler-Waterman,state-assembly-member,,nys;nys-legislature
 MONS,acronym,Mayor's Office for Nonprofit Services,agencies
 Montefiore Cemetery,neighborhood,,neighborhoods
 Monthly Report on Directory Assistance Calls,report,,rabrc
@@ -2961,11 +3197,15 @@ Mount Hebron & Cedar Grove Cemeteries,neighborhood,,neighborhoods
 Mount Hope,neighborhood,,neighborhoods
 Mount Olivet & All Faiths Cemeteries,neighborhood,,neighborhoods
 MOYE,acronym,Mayor's Office of Youth Employment,agencies
+MRTA,acronym,Marijuana Regulation and Taxation Act,nys-legislature
 MSA,acronym,Mayor's Office of Municipal Services Assessment,agencies
-MTA,acronym,Metropolitan Transportation Authority,agencies
+MTA,acronym,Metropolitan Transportation Authority,agencies;nys-legislature
+MTA Inspector General,state-agency,,nys-legislature
+Multiple Dwelling Law,state-law,,nys-legislature
 Municipal Archives,division,,greenbook
 Municipal Division of Transitional Services,agency,,agencies
 Municipal Finance,division,,greenbook
+Municipal Home Rule Law,state-law,,nys-legislature
 Municipal Library,division,,greenbook
 Municipal Records Management Division,division,,greenbook
 Murray Hill-Broadway Flushing,neighborhood,,neighborhoods
@@ -2982,21 +3222,29 @@ Nader Sayegh,state-assembly-member,,nys
 Nancy Calhoun,state-assembly-member,,nys
 Nantasha M. Williams,council-member,,council
 Naomi Rivera,state-assembly-member,,nys
+Nassau County Interim Finance Authority,state-authority,,nys-legislature
+Nassau Health Care Corporation,state-authority,,nys-legislature
+Nassau University Medical Center,organization,,nys-legislature
 Nathalia Fernandez,state-assembly-member;state-senator,,nys
+National Federation of Independent Business,organization,,nys-legislature
 National September 11 Memorial and Museum,agency,,agencies
+Navigation Law,state-law,,nys-legislature
 Neighborhood Development Division,division,,greenbook
 Neighborhood Slow Zones Report,report,,rabrc
 Neil D. Breslin,state-senator,,nys
 Nelson Castro,state-assembly-member,,nys
 Nettie Mayersohn,state-assembly-member,,nys
+New Americans,state-assembly-committee,"New York State Assembly page, task forces and other entities",nys-legislature
 New Dorp-Midland Beach,neighborhood,,neighborhoods
 New Springville-Willowbrook-Bulls Head-Travis,neighborhood,,neighborhoods
 New York Aquarium,division,,greenbook
 New York Botanical Garden,agency;division,,agencies;greenbook
+New York Canada Relations,state-assembly-committee,"New York State Assembly page, task forces and other entities",nys-legislature
 New York City Ballet,agency;division,,agencies;greenbook
 New York City Center,agency;division,,agencies;greenbook
 New York City Charter,legal-citation,,rabrc
 New York City Children's Cabinet,agency,,agencies
+New York City Civil Court Act,state-law,,nys-legislature
 New York City College of Technology/CityTech,division,,greenbook
 New York City Comprehensive Wetlands Study and Protection Strategy,report,,rabrc
 New York City Council,agency,,agencies
@@ -3007,7 +3255,7 @@ New York City Emergency Management,agency,,agencies
 New York City Employee Retirement System,agency,,agencies
 New York City Gambling Control Commission Report,report,,rabrc
 New York City Gambling Control Commission Report-Shipboard Gambling,report,,rabrc
-New York City Housing Authority,agency,,agencies
+New York City Housing Authority,agency;state-authority,,agencies;nys-legislature
 New York City Housing Authority Board,agency,,agencies
 New York City Law Department,agency,,agencies
 New York City Loft Board,agency,,agencies
@@ -3027,34 +3275,105 @@ New York City Tax Appeals Tribunal,division,,greenbook
 New York City Tax Commission,agency,,agencies
 New York City Taxi and Limousine Commission,agency,,agencies
 New York City Tourism + Conventions,agency,,agencies
+New York City Transit Authority,state-authority,,nys-legislature
 New York City Transit Authority Advisory Council,agency-former,New York City Transit Riders Council,agencies
 New York City Transit Riders Council,agency,,agencies
 New York City Transitional Finance Authority,agency,,agencies
 New York City Water Board,agency,,agencies
 New York City Watershed Protection and Partnership Council,agency,,agencies
 New York City Young Men's Initiative,agency,,agencies
+New York Conference of Mayors,organization,,nys-legislature
 New York County,division,,greenbook
 New York County District Attorney's Office,agency-former,Manhattan District Attorney's Office,agencies
 New York County Family Court,division,,greenbook
 New York County Public Administrator,agency,,agencies
 "New York County, County Clerk",title,,greenbook
 New York Hall of Science,agency;division,,agencies;greenbook
+New York HEAT Act,state-law,,nys-legislature
+New York Independent System Operator,organization,,nys-legislature
 New York Police Department,division,,greenbook
+New York Power Authority,state-authority,,nys-legislature
 New York Public Library,agency,,agencies;checkbook
 New York Research Libraries,agency,,checkbook
+New York State Assembly,state-agency,,nys-legislature
+New York State Association of Counties,organization,,nys-legislature
+New York State Board of Elections,state-agency,,nys-legislature
+New York State Bridge Authority,state-authority,,nys-legislature
+New York State Commission of Correction,state-agency,,nys-legislature
+New York State Commission on Ethics and Lobbying in Government,state-agency,,nys-legislature
+New York State Council on Children and Families,state-agency,,nys-legislature
+New York State Council on the Arts,state-agency,,nys-legislature
+New York State Department of Agriculture and Markets,state-agency,,nys-legislature
+New York State Department of Civil Service,state-agency,,nys-legislature
+New York State Department of Corrections and Community Supervision,state-agency,,nys-legislature
+New York State Department of Environmental Conservation,state-agency,,nys-legislature
+New York State Department of Financial Services,state-agency,,nys-legislature
+New York State Department of Health,state-agency,,nys-legislature
+New York State Department of Labor,state-agency,,nys-legislature
+New York State Department of Motor Vehicles,state-agency,,nys-legislature
+New York State Department of Public Service,state-agency,,nys-legislature
+New York State Department of State,state-agency,,nys-legislature
+New York State Department of Taxation and Finance,state-agency,,nys-legislature
+New York State Department of Transportation,state-agency,,nys-legislature
+New York State Department of Veterans' Services,state-agency,,nys-legislature
+New York State Division of Criminal Justice Services,state-agency,,nys-legislature
+New York State Division of Homeland Security and Emergency Services,state-agency,,nys-legislature
+New York State Division of Human Rights,state-agency,,nys-legislature
+New York State Division of Military and Naval Affairs,state-agency,,nys-legislature
+New York State Division of State Police,state-agency,,nys-legislature
+New York State Division of Tax Appeals and Tax Appeals Tribunal,state-agency,,nys-legislature
+New York State Division of the Budget,state-agency,,nys-legislature
+New York State Education Department,state-agency,,nys-legislature
+New York State Energy Research and Development Authority,state-authority,,nys-legislature
+New York State Financial Control Board,state-agency,,nys-legislature
 New York State Food Purchasing,report,,rabrc
+New York State Gaming Commission,state-agency,,nys-legislature
+New York State Health Insurance Program,program,,nys-legislature
+New York State Higher Education Services Corporation,state-agency,,nys-legislature
+New York State Homes and Community Renewal,state-agency,,nys-legislature
+New York State Insurance Fund,state-agency,,nys-legislature
+New York State Liquor Authority,state-agency,,nys-legislature
+New York State Nurses Association,organization,,nys-legislature
+New York State Office for People With Developmental Disabilities,state-agency,,nys-legislature
+New York State Office for the Aging,state-agency,,nys-legislature
+New York State Office for the Prevention of Domestic Violence,state-agency,,nys-legislature
+New York State Office of Addiction Services and Supports,state-agency,,nys-legislature
+New York State Office of Cannabis Management,state-agency,,nys-legislature
+New York State Office of Children and Family Services,state-agency,,nys-legislature
+New York State Office of Employee Relations,state-agency,,nys-legislature
+New York State Office of General Services,state-agency,,nys-legislature
+New York State Office of Indigent Legal Services,state-agency,,nys-legislature
+New York State Office of Information Technology Services,state-agency,,nys-legislature
+New York State Office of Mental Health,state-agency,,nys-legislature
+"New York State Office of Parks, Recreation and Historic Preservation",state-agency,,nys-legislature
+New York State Office of Temporary and Disability Assistance,state-agency,,nys-legislature
+New York State Office of the Medicaid Inspector General,state-agency,,nys-legislature
+New York State Office of Victim Services,state-agency,,nys-legislature
+New York State Public Employment Relations Board,state-agency,,nys-legislature
+New York State Senate,state-agency,,nys-legislature
+New York State Thruway Authority,state-authority,,nys-legislature
+New York State Unified Court System,state-agency,,nys-legislature
+New York State United Teachers,organization,,nys-legislature
+New York State Workers Compensation Board,state-agency,,nys-legislature
+NFIB,acronym,National Federation of Independent Business,nys-legislature
+Niagara Frontier Transportation Authority,state-authority,,nys-legislature
 Nicole Malliotakis,state-assembly-member,,nys
-Nikki Lucas,state-assembly-member,,nys
-Nily Rozic,state-assembly-member,,nys
+Nikki Lucas,state-assembly-member,,nys;nys-legislature
+Nily Rozic,state-assembly-member,,nys;nys-legislature
 No-Fault Division,title,,greenbook
 Noach Dear,council-member,,council
-Noah Burroughs,state-assembly-member,,nys
+Noah Burroughs,state-assembly-member,,nys;nys-legislature
+noncontroversial,term,,nys-legislature
+nongermane,term,,nys-legislature
 Nonprofit Advisory Council,agency,,agencies
 North & South Brother Islands,neighborhood,,neighborhoods
 North Corona,neighborhood,,neighborhoods
+North Country,region,,nys-legislature
 Norwood,neighborhood,,neighborhoods
+Not-for-Profit Corporation Law,state-law,,nys-legislature
 Notify NYC,program,,rabrc
 NPCC,acronym,New York City Panel on Climate Change,agencies
+NUMC,acronym,Nassau University Medical Center,nys-legislature
 Nunez Compliance Unit,division,,greenbook
 Nursing,division,,greenbook
 NYBG,acronym,New York Botanical Garden,agencies
@@ -3095,15 +3414,19 @@ NYCCOC,acronym,Convention Center Operating Corporation (Javits),agencies
 NYCEDC,acronym,Economic Development Corporation,agencies;greenbook
 NYCEM,acronym,New York City Emergency Management,agencies;greenbook
 NYCERS,acronym,New York City Employee Retirement System,agencies;greenbook
-NYCHA,acronym,New York City Housing Authority,agencies;greenbook
+NYCHA,acronym,New York City Housing Authority,agencies;greenbook;nys-legislature
 NYCHDC Real Estate Corporation,division,,greenbook
 NYCIDA,acronym,Industrial Development Agency,agencies
 NYCLDC,acronym,Land Development Corporation,agencies
 NYCOA,acronym,New York City Office of the Actuary,agencies
+NYCOM,acronym,New York Conference of Mayors,nys-legislature
 NYCPS,acronym,New York City Public Schools,agencies
 NYCSSS,acronym,New York City School Support Services,agencies
+NYCT,acronym,New York City Transit Authority,nys-legislature
 NYCTAAC,acronym-former,New York City Transit Riders Council,agencies
 NYCTRC,acronym,New York City Transit Riders Council,agencies
+NYISO,acronym,New York Independent System Operator,nys-legislature
+NYPA,acronym,New York Power Authority,nys-legislature
 NYPD,acronym,New York City Police Department,agencies;greenbook
 NYPD Liaison,title,,greenbook
 NYPD Lieutenant,title,,greenbook
@@ -3116,28 +3439,41 @@ NYS Grievance Committee for the 9th Judicial District,division,,greenbook
 NYS Supreme Court - Bronx Supreme Civil Term,division,,greenbook
 NYS Supreme Court - Bronx Supreme Criminal Term,division,,greenbook
 NYS Supreme Court - Criminal Term,division,,greenbook
+NYSAC,acronym,New York State Association of Counties,nys-legislature
+NYSCA,acronym,New York State Council on the Arts,nys-legislature
 NYSCI,acronym,New York Hall of Science,agencies
+NYSED,acronym,New York State Education Department,nys-legislature
+NYSERDA,acronym,New York State Energy Research and Development Authority,nys-legislature
+NYSHIP,acronym,New York State Health Insurance Program,nys-legislature
+NYSIF,acronym,New York State Insurance Fund,nys-legislature
+NYSNA,acronym,New York State Nurses Association,nys-legislature
+NYSOFA,acronym,New York State Office for the Aging,nys-legislature
+NYSUT,acronym,New York State United Teachers,nys-legislature
 NYW,acronym,New York City Municipal Water Finance Authority,agencies
 NYWB,acronym,New York City Water Board,agencies
 Oakland Gardens-Hollis Hills,neighborhood,,neighborhoods
 Oakwood-Richmondtown,neighborhood,,neighborhoods
+OASAS,acronym,New York State Office of Addiction Services and Supports,nys-legislature
 OATA,acronym,Office of Administrative Tax Appeals,agencies;greenbook
 OATH,acronym,Office of Administrative Trials and Hearings,agencies;greenbook
 OCA,acronym,Office of Court Administration,rabrc
 OCB,acronym,Office of Collective Bargaining,agencies;greenbook
 OCCECE,acronym,Mayor's Office for Childcare and Early Childhood Education,agencies
 Ocean Hill,neighborhood,,neighborhoods
+OCFS,acronym,New York State Office of Children and Family Services,nys-legislature
+OCM,acronym,New York State Office of Cannabis Management,nys-legislature
 OCME,acronym,Office of the Chief Medical Examiner,agencies;greenbook
 OCMH,acronym;acronym-former,Mayor's Office of Community Mental Health,agencies
 ODA,acronym,Office of Data Analytics,agencies
 OEM,acronym-former,New York City Emergency Management,agencies
-OER,acronym,Mayor's Office of Environmental Remediation,agencies
+OER,acronym,Mayor's Office of Environmental Remediation;New York State Office of Employee Relations,agencies;nys-legislature
 OFCP,acronym,Mayor's Office of Faith-Based and Community Partnerships,agencies
 Office Conversion Accelerator,agency,,agencies
 Office for Legal Matters,division,,greenbook
 Office of Administrative Tax Appeals,agency,,agencies;checkbook
 Office of Administrative Trials & Hearings,agency,,checkbook
 Office of Administrative Trials and Hearings,agency,,agencies
+Office of Algorithmic Accountability,agency,,civic-terms
 Office of Asset & Property Management,division,,greenbook
 Office of Capital Project Development,agency,,agencies
 Office of Child and Family Health,division,,greenbook
@@ -3195,6 +3531,7 @@ Office of Policy & Strategy,division,,greenbook
 Office of Prosecution - Special Narcotics,agency,,checkbook
 Office of Public Affairs,division,,greenbook
 Office of Public Information,division,,greenbook
+Office of Renewable Energy Siting,state-agency,,nys-legislature
 Office of Risk Management and Compliance,division,,greenbook
 Office of Scheduling and Executive Operations,agency,,agencies
 Office of Special Events & Banner Unit,division,,greenbook
@@ -3231,6 +3568,7 @@ Office of the Inspector General for the NYPD,agency,,agencies
 Office of the Mayor,agency,,agencies
 Office of the Mayor of the City of New York,agency-former,Office of the Mayor,agencies
 Office of the New York City Comptroller,agency,,agencies
+Office of the New York State Comptroller,state-agency,,nys-legislature
 Office of the Public Advocate,agency,,agencies
 Office of the Public Advocate for the City of New York,agency-former,Office of the Public Advocate,agencies
 Office of the Public Realm,agency,,agencies
@@ -3239,6 +3577,8 @@ Office of the Sheriff,division,,greenbook
 Office of the Special Narcotics Prosecutor,agency,,agencies
 Office of Trials and Litigation,division,,greenbook
 Officers of the Council,division,,greenbook
+Ogdensburg Bridge and Port Authority,state-authority,,nys-legislature
+OGS,acronym,New York State Office of General Services,nys-legislature
 OIG-NYPD,acronym,Office of the Inspector General for the NYPD,agencies
 OIGNYPD,acronym-former,Office of the Inspector General for the NYPD,agencies
 OIP,acronym,Office of Information Privacy,agencies
@@ -3247,6 +3587,9 @@ OLR,acronym,Office of Labor Relations,agencies;greenbook
 OM,acronym,Office of the Mayor,agencies
 OMB,acronym,Mayor's Office of Management and Budget,agencies;greenbook
 "Ombudsperson, Food Safety Inspections",title,,greenbook
+OMH,acronym,New York State Office of Mental Health,nys-legislature
+OMIG,acronym,New York State Office of the Medicaid Inspector General,nys-legislature
+one-house budget,term,,nys-legislature
 ONL,acronym,Office of Nightlife,agencies
 OOM,acronym,,greenbook
 OPA,acronym,Office of Payroll Administration,agencies;greenbook
@@ -3259,14 +3602,20 @@ Operations Division,division,,greenbook
 Operations Management Division,division,,greenbook
 OPGV,acronym,Mayor's Office to Prevent Gun Violence,agencies
 OPHC,acronym,Mayor's Office for Prevention of Hate Crimes,agencies
+Opportunity Promise,program,,nys-legislature
 OPS,acronym,Mayor's Office of Operations,agencies
+OPWDD,acronym,New York State Office for People With Developmental Disabilities,nys-legislature
+ORES,acronym,Office of Renewable Energy Siting,nys-legislature
 Organizational Development & Human Resources,division,,greenbook
 OSE,acronym,Mayor's Office of Special Enforcement,agencies
 OSP,acronym,Mayor's Office of Strategic Partnerships,agencies
 Oswald J. Feliz,council-member,,council
+OTDA,acronym,New York State Office of Temporary and Disability Assistance,nys-legislature
 OTI,acronym,Office of Technology and Innovation,agencies;greenbook
 Outreach Materials Relating to Higher Education,report,,rabrc
 Outreach Programs Report,report,,rabrc
+"Oversight, Analysis and Investigation",state-assembly-committee,New York State Assembly standing committee,nys-legislature
+OVS,acronym,New York State Office of Victim Services,nys-legislature
 Owen H. Johnson,state-senator,,nys
 Ozone Park,neighborhood,,neighborhoods
 Ozone Park (North),neighborhood,,neighborhoods
@@ -3275,22 +3624,24 @@ PACNYC,acronym,Perelman Performing Arts Center,agencies
 PAD,acronym,Property Address Directory,civic-terms
 Pamela Harris,state-assembly-member,,nys
 Pamela Helming,state-senator,,nys
-Pamela J. Hunter,state-assembly-member,,nys
+Pamela J. Hunter,state-assembly-member,,nys;nys-legislature
 Panel on Educational Policy,agency,,agencies
 Park Administrator,title,,greenbook
 Park Slope,neighborhood,,neighborhoods
 Parkchester,neighborhood,,neighborhoods
 Parking Operations,division,,greenbook
 Parks,acronym-former,Department of Parks and Recreation,agencies
+"Parks, Recreation and Historic Preservation Law",state-law,,nys-legislature
 participatory budgeting,program,,civic-terms
 PASSPort,program,MOCS procurement system,rabrc
 PASSPort Public,program,MOCS data transparency portal,rabrc
 Patricia Canzoneri-Fitzpatrick,state-senator,,nys
 Patricia Eddington,state-assembly-member,,nys
 Patricia Fahy,state-assembly-member;state-senator,,nys
-Patrick Burke,state-assembly-member,,nys
+Patrick Burke,state-assembly-member,,nys;nys-legislature
 Patrick Chludzinski,state-assembly-member,,nys
-Patrick J. Carroll,state-assembly-member,,nys
+Patrick J. Carroll,state-assembly-member,,nys;nys-legislature
+Patrick J. Chludzinski,state-assembly-member,,nys-legislature
 Patrick M. Gallivan,state-senator,,nys
 Patrol Borough Bronx North,division,,greenbook
 Patrol Borough Bronx South,division,,greenbook
@@ -3302,8 +3653,10 @@ Patrol Borough Queens North,division,,greenbook
 Patrol Borough Queens South,division,,greenbook
 Patrol Borough Staten Island,division,,greenbook
 Patty Ritchie,state-senator,,nys
+Paul A. Bologna,state-assembly-member,,nys-legislature
 Paul A. Vallone,council-member,,council
 Paula Bologna,state-assembly-member,,nys
+Paula Elaine Kay,state-assembly-member,,nys-legislature
 Paula Kay,state-assembly-member,,nys
 Pay Equity Cabinet,agency,,agencies
 "Payments, Billings and Refunds",division,,greenbook
@@ -3313,16 +3666,20 @@ Pedestrian Ramp Program,division,,greenbook
 Pedro Espada Jr.,state-senator,,nys
 "Pedro Espada, Jr.",council-member,,council
 Pedro G. Espada,council-member,,council
+PEF,acronym,Public Employees Federation,nys-legislature
 Pelham Bay Park,neighborhood,,neighborhoods
 Pelham Bay-Country Club-City Island,neighborhood,,neighborhoods
 Pelham Gardens,neighborhood,,neighborhoods
 Pelham Parkway-Van Nest,neighborhood,,neighborhoods
+Penal Law,state-law,,nys-legislature
 Pension Contributions,agency,,checkbook
+People with Disabilities,state-assembly-committee,New York State Assembly standing committee,nys-legislature
 PEP,acronym,Panel on Educational Policy,agencies
 Perelman Performing Arts Center,agency,,agencies
 Performance & Asset Management,division,,greenbook
 Permanent Housing Needs Report,report,,rabrc
 Personal Injury Liability Claims,title,,greenbook
+Personal Property Law,state-law,,nys-legislature
 Personnel,division,,greenbook
 Pete Harckham,state-senator,,nys
 Peter A. Koo,council-member,,council
@@ -3334,10 +3691,12 @@ Peter Lopez,state-assembly-member,,nys
 Peter Oberacker,state-senator,,nys
 Peter Rivera,state-assembly-member,,nys
 PEU,acronym,Mayor's Public Engagement Unit,agencies
-Phara Souffrant Forrest,state-assembly-member,,nys
+Phara Souffrant Forrest,state-assembly-member,,nys;nys-legislature
 Phil Boyle,state-assembly-member;state-senator,,nys
-Phil Steck,state-assembly-member,,nys
+Phil Ramos,state-assembly-member,,nys-legislature
+Phil Steck,state-assembly-member,,nys;nys-legislature
 Phil Wong,council-member,,council
+Philip A. Palmesano,state-assembly-member,,nys-legislature
 Philip Palmesano,state-assembly-member,,nys
 Philip Ramos,state-assembly-member,,nys
 Philip Reed,council-member,,council
@@ -3356,10 +3715,13 @@ Policy Director,title,,greenbook
 Policy Division,division,,greenbook
 Pomonok-Electchester-Hillcrest,neighborhood,,neighborhoods
 POPS,acronym,Privately Owned Public Spaces,civic-terms
+Port of Oswego Authority,state-authority,,nys-legislature
 Port Richmond,neighborhood,,neighborhoods
 Post Acute Care,division,,greenbook
+Power Authority of the State of New York,state-authority,,nys-legislature
 PPB,acronym,Procurement Policy Board,agencies
 PPF,acronym,New York City Police Pension Fund,agencies
+PPGG,acronym,Public Protection and General Government,nys-legislature
 Preferred Source,report,,rabrc
 preliminary budget,term,,civic-terms
 Preliminary Mayor's Management Report,report,,rabrc
@@ -3390,6 +3752,7 @@ Principal Law Librarian,title,,greenbook
 Priority Area and Services Provided Report,report,,rabrc
 Priscilla A. Wooten,council-member,,council
 "Privacy & Records Access Unit, Deputy Counsel",title,,greenbook
+Private Housing Finance Law,state-law,,nys-legislature
 Privately Owned Public Spaces,dataset,,civic-terms
 Procurement,division,,greenbook
 Procurement & Contracts Administration,division,,greenbook
@@ -3417,6 +3780,7 @@ Provost & Senior Vice President for Academic Affairs,title,,greenbook
 Provost/Senior Vice President,title,,greenbook
 "Provost/Vice President, Academic Affairs",title,,greenbook
 PS 1 Contemporary Art Center,agency-former,MoMA PS1,agencies
+PSC,acronym,Public Service Commission,nys-legislature
 PUB ADV,acronym,Office of the Public Advocate,agencies
 Public Administrator,title,,agencies;greenbook
 Public Administrator - Bronx County,division,,greenbook
@@ -3435,18 +3799,29 @@ Public Advocate Jumaane Williams,council-member,,council
 Public Affairs,division,,greenbook
 Public Affairs & Communications,division,,greenbook
 Public Affairs and Customer Experience,division,,greenbook
+Public Authorities Law,state-law,,nys-legislature
 Public Buildings Division,division,,greenbook
+Public Buildings Law,state-law,,nys-legislature
 Public Design Commission,agency,,agencies
 Public Design Commission of the City of New York,division,,greenbook
+Public Employees Federation,organization,,nys-legislature
 Public Health Laboratory,division,,greenbook
+Public Health Law,state-law,,nys-legislature
+Public Housing Law,state-law,,nys-legislature
 Public Information,division,,greenbook
 Public Information Director,title,,greenbook
 Public Information Officer,title,,greenbook
+Public Lands Law,state-law,,nys-legislature
+Public Officers Law,state-law,,nys-legislature
 Public Online Database,report,,rabrc
 Public Programs and Urban Park Service,division,,greenbook
+Public Protection and General Government,term,,nys-legislature
 Public Resources,division,,greenbook
+Public Service Commission,state-agency,,nys-legislature
+Public Service Law,state-law,,nys-legislature
 Public Theater,agency,,agencies
 Public Theater (Shakespeare in the Park/Delacorte Theater),division,,greenbook
+Puerto Rican/Hispanic,state-assembly-committee,"New York State Assembly page, task forces and other entities",nys-legislature
 Purchasing and Contracts,division,,greenbook
 QBG,acronym,Queens Botanical Garden,agencies
 QPL,acronym,Queens Public Library,agencies;greenbook
@@ -3495,25 +3870,37 @@ Queensborough Community College,division,,greenbook
 Queensbridge-Ravenswood-Dutch Kills,neighborhood,,neighborhoods
 RABRC,acronym,Report and Advisory Board Review Commission,rabrc
 Rachel May,state-senator,,nys
+Racing and Wagering,state-assembly-committee,New York State Assembly standing committee,nys-legislature
+"Racing, Pari-Mutuel Wagering and Breeding Law",state-law,,nys-legislature
 Rafael Castaneira-Colon,council-member,,council
 Rafael Espinal,state-assembly-member,,nys
 "Rafael L. Espinal, Jr.",council-member,,council
 "Rafael Salamanca, Jr.",council-member,,council
+Railroad Law,state-law,,nys-legislature
+RAISE Act,state-law,,nys-legislature
+Raise the Age,term,,nys-legislature
 Randall's Island,neighborhood,,neighborhoods
 Randall's Island Park Alliance,agency;division,,agencies;greenbook
 Raymond Walter,state-assembly-member,,nys
 Readiness Bureau,division,,greenbook
 Real Estate,division,,greenbook
 Real Estate Services,division,,greenbook
-Rebecca Kassay,state-assembly-member,,nys
+Real Property Actions and Proceedings Law,state-law,,nys-legislature
+Real Property Law,state-law,,nys-legislature
+Real Property Tax Law,state-law,,nys-legislature
+Real Property Taxation,state-assembly-committee,New York State Assembly standing committee,nys-legislature
+Rebecca A. Seawright,state-assembly-member,,nys-legislature
+Rebecca Kassay,state-assembly-member,,nys;nys-legislature
 Rebecca Seawright,state-assembly-member,,nys
 Records & Archives Management,division,,greenbook
 Records Access Officer,title,,greenbook
 Records Access Officer & EEO Officer,title,,greenbook
 Records Management Liaison,title,,greenbook
 Red Hook Community Justice Center,division,,greenbook
+Regional Greenhouse Gas Initiative,program,,nys-legislature
 Rego Park,neighborhood,,neighborhoods
 Reinvent Albany,organization,,rabrc
+Religious Corporations Law,state-law,,nys-legislature
 Relocation Advisory Commission,advisory-board,,rabrc
 REMIC,acronym,Residential Mortgage Insurance Corporation,agencies
 Rent Guidelines Board,agency,,agencies
@@ -3531,15 +3918,19 @@ Report on the Implementation Status of a Sustainable Stormwater Management Plan,
 Report on the number of requests for changes in traffic flow,report,,rabrc
 "Report on the number, location, and nature/use of closings made in the previous year",report,,rabrc
 Report on Variances and Special Permits in the Fiscal Year,report,,rabrc
+Reproductive Health Act,state-law,,nys-legislature
 Rescue Operations,division,,greenbook
 Research,division,,greenbook
 Research & Administration Assistant,title,,greenbook
 Research Programs Director,title,,greenbook
 "Resident Services, Partnerships & Initiatives",division,,greenbook
 Residential Mortgage Insurance Corporation,agency,,agencies
+Resolution Calendar,term,,nys-legislature
 Resource Recovery Task Force,advisory-board,,rabrc
 Response Bureau,division,,greenbook
+Retirement and Social Security Law,state-law,,nys-legislature
 RGB,acronym,Rent Guidelines Board,agencies;greenbook
+RGGI,acronym,Regional Greenhouse Gas Initiative,nys-legislature
 Rhoda Jacobs,state-assembly-member,,nys
 Rich Funke,state-senator,,nys
 Richard Brodsky,state-assembly-member,,nys
@@ -3562,7 +3953,7 @@ Roadway Capital Program Management,division,,greenbook
 RoAnn Destito,state-assembly-member,,nys
 Rob Walker,state-assembly-member,,nys
 Robert Barra,state-assembly-member,,nys
-Robert C. Carroll,state-assembly-member,,nys
+Robert C. Carroll,state-assembly-member,,nys;nys-legislature
 Robert Castelli,state-assembly-member,,nys
 "Robert E. Cornegy, Jr.",council-member,,council
 Robert F. Holden,council-member,,council
@@ -3573,14 +3964,15 @@ Robert Oaks,state-assembly-member,,nys
 Robert Ortt,state-senator,,nys
 Robert Reilly,state-assembly-member,,nys
 Robert Rolison,state-senator,,nys
-Robert Smullen,state-assembly-member,,nys
+Robert Smullen,state-assembly-member,,nys;nys-legislature
 Robert Sweeney,state-assembly-member,,nys
 Robin Schimminger,state-assembly-member,,nys
 Rockaway Beach-Arverne-Edgemere,neighborhood,,neighborhoods
 Rockaway Community Park,neighborhood,,neighborhoods
-Rodneyse Bichotte Hermelyn,state-assembly-member,,nys
+Rockefeller Drug Laws,term,,nys-legislature
+Rodneyse Bichotte Hermelyn,state-assembly-member,,nys;nys-legislature
 Ron Castorina Jr.,state-assembly-member,,nys
-Ron Kim,state-assembly-member,,nys
+Ron Kim,state-assembly-member,,nys;nys-legislature
 Ronald Canestrari,state-assembly-member,,nys
 Ronay Menschel Director and President,title,,agencies
 Ronnie M. Eldridge,council-member,,council
@@ -3596,6 +3988,8 @@ Ruben Diaz,council-member;state-senator,,council;nys
 Ruben Diaz Jr.,state-assembly-member,,nys
 "Ruben Diaz, Sr.",council-member,,council
 Ruben Wills,council-member,,council
+Rules Committee,state-senate-committee,,nys-legislature
+Rural Resources,state-assembly-committee,"New York State Assembly page, legislative commissions",nys-legislature
 Ruth Hassell-Thompson,state-senator,,nys
 Ruth Messinger,council-member,,council
 Safety & Site Support Division,division,,greenbook
@@ -3603,8 +3997,9 @@ Safety and Training,division,,greenbook
 Safety Command,division,,greenbook
 Sal F. Albanese,council-member,,council
 Sales Tax Asset Receivable Corporation,agency,,agencies
-Sam Berger,state-assembly-member,,nys
+Sam Berger,state-assembly-member,,nys;nys-legislature
 Sam Hoyt,state-assembly-member,,nys
+Sam Pirozzolo,state-assembly-member,,nys-legislature
 Sam Roberts,state-assembly-member,,nys
 Sam Sutton,state-senator,,nys
 Samra Brouk,state-senator,,nys
@@ -3615,14 +4010,17 @@ Sandy Galef,state-assembly-member,,nys
 Sandy Nurse,council-member,,council
 Sanitation Enforcement,division,,greenbook
 Sara M. Gonzalez,council-member,,council
-Sarah Clark,state-assembly-member,,nys
-Sarahana Shrestha,state-assembly-member,,nys
+Sarah Clark,state-assembly-member,,nys;nys-legislature
+Sarahana Shrestha,state-assembly-member,,nys;nys-legislature
 SBS,acronym,Department of Small Business Services,agencies;greenbook
 SCA,acronym,School Construction Authority,agencies;greenbook
 Schomburg Center For Research In Black Culture,division,,greenbook
 School Construction Authority,agency,,agencies
 SCI,acronym,Special Commissioner of Investigation for the New York City School District,agencies
-Scott Gray,state-assembly-member,,nys
+Science & Technology,state-assembly-committee,New York State Assembly standing committee,nys-legislature
+SCOC,acronym,New York State Commission of Correction,nys-legislature
+Scott Bendett,state-assembly-member,,nys-legislature
+Scott Gray,state-assembly-member,,nys;nys-legislature
 Scott H. Bendett,state-assembly-member,,nys
 Seafood Distribution Areas Annual Report,report,,rabrc
 Seafood Distribution Areas/Fulton Fish Market Report,report,,rabrc
@@ -3651,6 +4049,7 @@ Select Committee on Waterfronts,council-committee,,council
 Selvena N. Brooks-Powers,council-member,,council
 Semiannual report for heads of household aged 16-20,report,,rabrc
 Semiannual Report on Heads of Household Aged 16-20,report,,rabrc
+Senate Finance Committee,state-senate-committee,,nys-legislature
 Senior Advisor,title,,greenbook
 Senior Advisor and Counsel to the Deputy Comptroller,title,,greenbook
 Senior Advisor for Intergovernmental Affairs and Health & Wellness,title,,greenbook
@@ -3729,6 +4128,7 @@ Senior Vice President of Asset Management,title,,greenbook
 "Senior Vice President, Utilities & Maintenance",title,,greenbook
 "Senior Vice President, Workforce Development",title,,greenbook
 Senior Vice President/Chief Medical Officer,title,,greenbook
+SEQR,acronym,State Environmental Quality Review,nys-legislature
 Shahana K. Hanif,council-member,,council
 Shanel Thomas-Henry,council-member,,council
 Shaun Abreu,council-member,,council
@@ -3746,15 +4146,21 @@ Shirley L. Huntley,state-senator,,nys
 Sidewalk Management Citywide Concrete Program,division,,greenbook
 Siela Bynoe,state-senator,,nys
 "Signals, Street Lighting & Systems Engineering",division,,greenbook
-Simcha Eichenstein,state-assembly-member,,nys
+Simcha Eichenstein,state-assembly-member,,nys;nys-legislature
 Simcha Felder,council-member;state-senator,,council;nys
+Skills Development and Career Education,state-assembly-committee,"New York State Assembly page, legislative commissions",nys-legislature
+SLA,acronym,New York State Liquor Authority,nys-legislature
+Small Business,state-assembly-committee,New York State Assembly standing committee,nys-legislature
 Small Purchase Report,report,,rabrc
 Small Purchases Report,report,,rabrc
 Snug Harbor,neighborhood,,neighborhoods
 Snug Harbor Cultural Center & Botanical Garden,division,,greenbook
 Snug Harbor Cultural Center and Botanical Garden,agency,,agencies
+Social Services,state-assembly-committee,New York State Assembly standing committee,nys-legislature
+Social Services Law,state-law,,nys-legislature
+SOFA,acronym,State Office for the Aging,nys-legislature
 SoHo-Little Italy-Hudson Square,neighborhood,,neighborhoods
-Solid Waste Management,division,,greenbook
+Solid Waste Management,division;state-assembly-committee,"New York State Assembly page, legislative commissions",greenbook;nys-legislature
 Soundview Park,neighborhood,,neighborhoods
 Soundview-Bruckner-Bronx River,neighborhood,,neighborhoods
 Soundview-Clason Point,neighborhood,,neighborhoods
@@ -3763,6 +4169,7 @@ South Ozone Park,neighborhood,,neighborhoods
 South Queens/Southeast Queens,division,,greenbook
 South Richmond Hill,neighborhood,,neighborhoods
 South Williamsburg,neighborhood,,neighborhoods
+Southern Tier,region,,nys-legislature
 Speaker,title,,agencies;council;greenbook
 Speaker of City Council,title,,greenbook
 Speaker of the City Council,title,,rabrc
@@ -3811,11 +4218,24 @@ St. Albans,neighborhood,,neighborhoods
 St. George-New Brighton,neighborhood,,neighborhoods
 St. John Cemetery,neighborhood,,neighborhoods
 St. Michael's Cemetery,neighborhood,,neighborhoods
-Stacey Pheffer Amato,state-assembly-member,,nys
+Stacey Pheffer Amato,state-assembly-member,,nys;nys-legislature
 Stanley E. Michels,council-member,,council
 STAR,acronym,Sales Tax Asset Receivable Corporation,agencies
+State Administrative Procedure Act,state-law,,nys-legislature
+State Board of Elections,state-agency,,nys-legislature
+State Commission of Correction,state-agency,,nys-legislature
+State Comptroller,title,,nys-legislature
+State Environmental Quality Review,program,,nys-legislature
+State Finance Law,state-law,,nys-legislature
+State Law,state-law,,nys-legislature
 State Legislative Affairs,division,,greenbook
 State Legislative Affairs Director,title,,greenbook
+State of New York Mortgage Agency,state-authority,,nys-legislature
+State Office for the Aging,state-agency,,nys-legislature
+State Technology Law,state-law,,nys-legislature
+State University of New York,state-authority,,nys-legislature
+State-Federal Relations,state-assembly-committee,"New York State Assembly page, task forces and other entities",nys-legislature
+State-Local Relations,state-assembly-committee,"New York State Assembly page, legislative commissions",nys-legislature
 Staten Island,borough;division,,greenbook;neighborhoods
 Staten Island Borough Command,division,,greenbook
 Staten Island Borough Commissioner,title,,greenbook
@@ -3834,24 +4254,24 @@ Staten Island Historical Society/Historic Richmond Town,division,,greenbook
 Staten Island Museum,agency;division,,agencies;greenbook
 Staten Island Zoo,division,,greenbook
 Staten Island Zoological Society,agency,,agencies
-Stefani Zinerman,state-assembly-member,,nys
+Stefani Zinerman,state-assembly-member,,nys;nys-legislature
 Step III Grievance,division,,greenbook
 Stephen A. Schwarzman Building,division,,greenbook
 Stephen DiBrienza,council-member,,council
-Stephen Hawley,state-assembly-member,,nys
+Stephen Hawley,state-assembly-member,,nys;nys-legislature
 Stephen J. Fiala,council-member,,council
 Stephen M. Saland,state-senator,,nys
 Stephen T. Chan,state-senator,,nys
 Stephen T. Levin,council-member,,council
 Steve Katz,state-assembly-member,,nys
 Steve Rhoads,state-senator,,nys
-Steve Stern,state-assembly-member,,nys
+Steve Stern,state-assembly-member,,nys;nys-legislature
 Steven Cymbrowitz,state-assembly-member,,nys
 Steven Englebright,state-assembly-member,,nys
 Steven Matteo,council-member,,council
 Steven McLaughlin,state-assembly-member,,nys
-Steven Otis,state-assembly-member,,nys
-Steven Raga,state-assembly-member,,nys
+Steven Otis,state-assembly-member,,nys;nys-legislature
+Steven Raga,state-assembly-member,,nys;nys-legislature
 Strategic Enforcement & Intragovernmental Relations,title,,greenbook
 Strategic Initiatives,division,,greenbook
 Strategic Operations & Performance Management,division,,greenbook
@@ -3891,12 +4311,14 @@ Subcommittee on Senior Centers and Food Security,council-committee,,council
 "Subcommittee on Small Business, Retail and Emerging Technologies",council-committee,,council
 Subcommittee on Substance Abuse,council-committee,,council
 Subcommittee on Zoning and Franchises,council-committee,,council
+Suffolk County Water Authority,state-authority,,nys-legislature
 Sunnyside,neighborhood,,neighborhoods
 Sunnyside Yards (North),neighborhood,,neighborhoods
 Sunnyside Yards (South),neighborhood,,neighborhoods
 Sunset Park (Central),neighborhood,,neighborhoods
 Sunset Park (East)-Borough Park (West),neighborhood,,neighborhoods
 Sunset Park (West),neighborhood,,neighborhoods
+SUNY,acronym,State University of New York,nys-legislature
 Supervising Clerk,title,,greenbook
 Supervising Court Attorney,title,,greenbook
 "Supervising Judge, Housing Court",title,,greenbook
@@ -3905,14 +4327,17 @@ Supervisor of Attorneys,title,,greenbook
 Support Services,division,,greenbook
 "Supreme Court -12th Judicial District, Bronx County",division,,greenbook
 Surrogate,title,,greenbook
+Surrogate's Court Procedure Act,state-law,,nys-legislature
 Susan D. Alter,council-member,,council
 Susan John,state-assembly-member,,nys
 Susan Molinari,council-member,,council
 Susan Serino,state-senator,,nys
 Susan Zhuang,council-member,,council
 Sustainability,division,,greenbook
+Sustainable Futures Program,program,,nys-legislature
 Sustainable Stormwater Management Plan Report,report,,rabrc
 Suzi Oppenheimer,state-senator,,nys
+TAP,acronym,Tuition Assistance Program,nys-legislature
 Task Force on Affordable Houisng Preservation,council-task-force,,council
 Task Force on BQX,council-task-force,,council
 Task Force on Census 2020,council-task-force,,council
@@ -3933,6 +4358,7 @@ Tax Appeals Tribunal,agency,,agencies
 Tax Audit & Enforcement Division,division,,greenbook
 "Tax Audit, Assistant Commissioner",title,,greenbook
 Tax Commission,agency-former,New York City Tax Commission,agencies
+Tax Law,state-law,,nys-legislature
 Tax Policy & Data Analytics,division,,greenbook
 TAXCOMM,acronym,New York City Tax Commission,agencies
 Taxi and Limousine Commission,agency-former,New York City Taxi and Limousine Commission,agencies
@@ -3946,6 +4372,7 @@ Technology & Safety,division,,greenbook
 Technology and Innovation,division,,greenbook
 Ted O'Brien,state-senator,,nys
 Temporary and Non-Standard Classroom Report,report,,rabrc
+Temporary President,title,,nys-legislature
 Temporary Task Force on Tax Liens,council-task-force,,council
 Tenant Relocation Activities Report,report,,rabrc
 Teresa Sayward,state-assembly-member,,nys
@@ -3971,6 +4398,7 @@ The Speaker,title,,council
 The Tax Commission,division,,greenbook
 The Thomas Yoseloff Business Center,division,,greenbook
 The Water Board,division,,greenbook
+Third Reading Calendar,term,,nys-legislature
 Thomas Abinanti,state-assembly-member,,nys
 Thomas Alfano,state-assembly-member,,nys
 Thomas Croci,state-senator,,nys
@@ -3984,6 +4412,7 @@ Thomas White,council-member,,council
 "Thomas White, Jr.",council-member,,council
 Three Quarter Housing Task Force,agency,,agencies
 Throgs Neck-Schuylerville,neighborhood,,neighborhoods
+Tier 6,term,,nys-legislature
 Tiffany L. Cabán,council-member,,council
 Timothy M. Kennedy,state-senator,,nys
 Timothy P. Gordon,state-assembly-member,,nys
@@ -3993,18 +4422,23 @@ Toby Ann Stavisky,state-senator,,nys
 Todd Kaminsky,state-assembly-member;state-senator,,nys
 Todt Hill-Emerson Hill-Lighthouse Hill-Manor Heights,neighborhood,,neighborhoods
 Tom Libous,state-senator,,nys
+Tommy John Schiavoni,state-assembly-member,,nys-legislature
 Tommy Schiavoni,state-assembly-member,,nys
 Tompkinsville-Stapleton-Clifton-Fox Hills,neighborhood,,neighborhoods
 Tony Avella,council-member;state-senator,,council;nys
 Tony Jordan,state-assembly-member,,nys
-Tony Simone,state-assembly-member,,nys
+Tony Simone,state-assembly-member,,nys;nys-legislature
 Tort,division,,greenbook
 Tort Settlement Division,division,,greenbook
 Torts,title,,greenbook
 Tottenville-Charleston,neighborhood,,neighborhoods
+"Tourism, Parks, Arts and Sports Development",state-assembly-committee,New York State Assembly standing committee,nys-legislature
+Town Law,state-law,,nys-legislature
+Toxic Substances and Hazardous Wastes,state-assembly-committee,"New York State Assembly page, legislative commissions",nys-legislature
 Tracy L. Boyland,council-member,,council
 Training and Development Division,division,,greenbook
 Transit Bureau,division,,greenbook
+Transportation Law,state-law,,nys-legislature
 Treasurer,title,,council;greenbook
 Treasurer of Treasury Operations,title,,greenbook
 Treasury,division,,greenbook
@@ -4018,11 +4452,17 @@ TRS,acronym,Teachers' Retirement System of City of New York,agencies
 Trust for Cultural Resources,agency,,agencies
 Trust for Governors Island,agency,,agencies
 TSASC,acronym,Tobacco Settlement Asset Securitization Corporation,agencies
+Tuition Assistance Program,program,,nys-legislature
 Ty Hankerson,council-member,,council
+UCS,acronym,New York State Unified Court System,nys-legislature
 Ultra Low Sulfur Diesel Fuel for Ferries Report,report,,rabrc
 ULURP,acronym,Uniform Land Use Review Procedure,rabrc
 Una Clarke,council-member,,council
 UNDC,acronym,United Nations Development Corporation,agencies;greenbook
+Unemployment Insurance Fund,program,,nys-legislature
+Unified Court System,state-agency,,nys-legislature
+Uniform City Court Act,state-law,,nys-legislature
+Uniform Justice Court Act,state-law,,nys-legislature
 Uniformed Services Bureau,division,,greenbook
 "Unit Chief, Alternatives to Incarceration",title,,greenbook
 "Unit Chief, Animal Cruelty",title,,greenbook
@@ -4051,9 +4491,12 @@ VAB,acronym,Veterans Advisory Board,agencies
 Van Cortlandt Park,neighborhood,,neighborhoods
 Vanessa Gibson,state-assembly-member,,nys
 Vanessa L. Gibson,council-member,,council
+Vehicle and Traffic Law,state-law,,nys-legislature
 Velmanette Montgomery,state-senator,,nys
 Vendor Integrity,division,,greenbook
 Veterans Advisory Board,agency,,agencies
+Veterans' Affairs,state-assembly-committee,New York State Assembly standing committee,nys-legislature
+Veterans' Services Law,state-law,,nys-legislature
 Vice Chair,title,,council
 Vice Chancellor for Career Engagement and Industry Partnerships,title,,greenbook
 Vice Chancellor for Enrollment Management,title,,greenbook
@@ -4180,6 +4623,7 @@ Vice President/Provost for Academic Affairs,title,,greenbook
 Vickie Paladino,council-member,,council
 Victor L. Robles,council-member,,council
 Victor M. Pichardo,state-assembly-member,,nys
+Village Law,state-law,,nys-legislature
 Vincent Ignizio,council-member,,council
 Vincent J. Gentile,council-member,,council
 Vincent L. Leibell,state-senator,,nys
@@ -4190,6 +4634,8 @@ Vision Zero View,program,,rabrc
 Vito Fossella,council-member,,council
 Vito Lopez,state-assembly-member,,nys
 Vivian Cook,state-assembly-member,,nys
+Vivian E. Cook,state-assembly-member,,nys-legislature
+Volunteer Firefighters' Benefit Law,state-law,,nys-legislature
 Voter Assistance Advisory Committee,agency,,agencies
 VP for Management Services Department,title,,greenbook
 VP for Public Housing Tenancy Operations,title,,greenbook
@@ -4203,6 +4649,8 @@ Walter Ward,council-member,,council
 Washington Heights (North),neighborhood,,neighborhoods
 Washington Heights (South),neighborhood,,neighborhoods
 Wave Hill,agency;division,,agencies;greenbook
+Ways and Means,state-assembly-committee,New York State Assembly standing committee,nys-legislature
+WCB,acronym,New York State Workers Compensation Board,nys-legislature
 WCS,acronym,Wildlife Conservation Society,agencies
 Weeksville Heritage Center,agency,,agencies
 Wendell Foster,council-member,,council
@@ -4213,10 +4661,11 @@ Westchester Square,neighborhood,,neighborhoods
 Westerleigh-Castleton Corners,neighborhood,,neighborhoods
 Whitestone-Beechhurst,neighborhood,,neighborhoods
 Wildlife Conservation Society,agency;division,,agencies;greenbook
-William A. Barclay,state-assembly-member,,nys
+William A. Barclay,state-assembly-member,,nys;nys-legislature
+William B. Magnarelli,state-assembly-member,,nys-legislature
 William Boyland,state-assembly-member,,nys
-William Colton,state-assembly-member,,nys
-William Conrad,state-assembly-member,,nys
+William Colton,state-assembly-member,,nys;nys-legislature
+William Conrad,state-assembly-member,,nys;nys-legislature
 William J. Larkin Jr.,state-senator,,nys
 William Magee,state-assembly-member,,nys
 William Magnarelli,state-assembly-member,,nys
@@ -4227,6 +4676,7 @@ William Weber,state-senator,,nys
 Williamsbridge-Olinville,neighborhood,,neighborhoods
 Williamsburg,neighborhood,,neighborhoods
 Windsor Terrace-South Slope,neighborhood,,neighborhoods
+Women's Issues,state-assembly-committee,"New York State Assembly page, task forces and other entities",nys-legislature
 Woodhaven,neighborhood,,neighborhoods
 Woodlawn Cemetery,neighborhood,,neighborhoods
 Woodside,neighborhood,,neighborhoods
@@ -4234,6 +4684,8 @@ Worker Cooperatives,report,,rabrc
 Worker Cooperatives Contracts Report,report,,rabrc
 Worker Cooperatives Report,report,,rabrc
 Workers Compensation,division,,greenbook
+Workers' Compensation Board,state-agency,,nys-legislature
+Workers' Compensation Law,state-law,,nys-legislature
 Workforce Development Board,agency,,agencies
 Workforce Development Council,agency,,agencies
 Workforce Engagement & Innovation (Work well NYC),division,,greenbook
@@ -4249,7 +4701,7 @@ YMI,acronym,New York City Young Men's Initiative,agencies
 York College,division,,greenbook
 Young Men's Initiative,agency-former,New York City Young Men's Initiative,agencies
 Youth Board,agency,,agencies
-Yudelka Tapia,state-assembly-member,,nys
+Yudelka Tapia,state-assembly-member,,nys;nys-legislature
 Yuh-Line Niou,state-assembly-member,,nys
 Yusef Salaam,council-member,,council
 Yvette D. Clarke,council-member,,council

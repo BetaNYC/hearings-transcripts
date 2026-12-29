@@ -27,15 +27,15 @@
     "compiled": "2026-12-19",
     "name": "Hand-picked civic terms with public sources",
     "note": "picked by hand from words BetaNYC uses in its civic work; each row links a public page that prints the term as written, and names the section or dataset in its citation column; no people's names",
-    "publisher": "several: New York State Senate (Open Legislation), American Legal Publishing (NYC Charter, Administrative Code and Rules), NYC Open Data, the Department of Consumer and Worker Protection and the Office of the Mayor",
-    "rows": 24,
+    "publisher": "several: New York City Council (a committee report), New York State Senate (Open Legislation), American Legal Publishing (NYC Charter, Administrative Code and Rules), NYC Open Data, the Department of Consumer and Worker Protection and the Office of the Mayor",
+    "rows": 27,
     "url": "https://github.com/BetaNYC/hearings-transcripts/blob/main/lexicon/civic-dictionary/sources/civic-terms.csv"
   },
   "council": {
-    "index_source": "jehiah/nyc_legislation@7d5cbe7d",
+    "index_source": "jehiah/nyc_legislation@c13f7daa",
     "name": "NYC Council members, committees and other bodies",
     "publisher": "New York City Council (Legistar), via jehiah/nyc_legislation and NYC Open Data uvw5-9znb",
-    "pulled": "2026-12-02",
+    "pulled": "2026-12-29",
     "rows": 413,
     "terms_dataset": "https://data.cityofnewyork.us/d/uvw5-9znb",
     "terms_fetched_at": "2026-11-13T02:13:52Z",
@@ -61,14 +61,22 @@
     "url": "https://data.cityofnewyork.us/d/9nt8-h7nd"
   },
   "nys": {
-    "corpus_synced_at": "2026-12-02T06:28:07-05:00",
+    "corpus_synced_at": "2026-12-29T04:28:07-05:00",
     "name": "New York State Senate and Assembly members",
     "publisher": "New York State Senate (Open Legislation)",
-    "pulled": "2026-12-02",
-    "rows": 538,
-    "sessions": "2009-2025",
+    "pulled": "2026-12-29",
+    "rows": 540,
+    "sessions": "2007-2027",
     "url": "https://legislation.nysenate.gov/",
     "via": "nys-openlegislation-mcp local corpus"
+  },
+  "nys-legislature": {
+    "compiled": "2026-12-29",
+    "name": "New York State Legislature names and terms",
+    "note": "compiled with AI assistants from copies BetaNYC already holds: 133 Senate floor transcripts and 16 hearing transcripts (2025-2026), the Open Legislation law list, the Assembly's member and committee pages (read 2026-12-13) and BetaNYC's registry of New York governments; each row's citation gives the page and line, page or registry entry that prints the term",
+    "publisher": "several: New York State Senate (floor and hearing transcripts, Open Legislation), New York State Assembly (nyassembly.gov) and BetaNYC (ny-gov-web-registry)",
+    "rows": 571,
+    "url": "https://github.com/BetaNYC/hearings-transcripts/blob/main/lexicon/civic-dictionary/sources/nys-legislature.csv"
   },
   "pdd-1993-reviewed": {
     "name": "1993 Public Data Directory, words a person checked against the scan",
