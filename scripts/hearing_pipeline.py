@@ -11,7 +11,7 @@ and pdftotext when present). Meant to be run on a schedule; every stage checks i
     python3 scripts/hearing_pipeline.py status  [<slug>]
     python3 scripts/hearing_pipeline.py unblock --by NAME
 
-Each hearing gets a folder `<root>/<slug>/` (BetaNYC: `~/Movies/BetaNYC/council-hearings/`, never
+Each hearing gets a folder `<root>/<slug>/` (BetaNYC: `~/Movies/council-hearings/`, never
 inside this repository) and a state file `pipeline.json` in it. Stages, in order:
 
 | stage | what happens | who moves it on |
@@ -62,7 +62,7 @@ from council_http import EXIT_BLOCKED, MIN_GAP_SEC  # noqa: E402
 
 STAGES = ["queued", "fetched", "lexicon-drafted", "approved", "transcribing", "transcribed",
           "drafts-ready", "needs-person"]
-DEFAULT_ROOT = Path.home() / "Movies" / "BetaNYC" / "council-hearings"
+DEFAULT_ROOT = Path.home() / "Movies" / "council-hearings"
 STATE = "pipeline.json"
 BLOCK_FILE = ".pipeline-blocked.json"
 LAST_RUN = ".pipeline-last-run.json"
@@ -647,7 +647,7 @@ def cmd_unblock(a) -> int:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--root", type=Path, default=Path(os.environ.get("HEARINGS_RAW_ROOT") or DEFAULT_ROOT),
-                    help="raw hearing folders (default $HEARINGS_RAW_ROOT or ~/Movies/BetaNYC/council-hearings)")
+                    help="raw hearing folders (default $HEARINGS_RAW_ROOT or ~/Movies/council-hearings)")
     ap.add_argument("--db", type=Path, default=wh.default_db(), help="Legistar index (default $LEGISTAR_DB_PATH)")
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run", help="find new hearings and advance every hearing")

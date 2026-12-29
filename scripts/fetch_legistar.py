@@ -62,7 +62,9 @@ GONE_CODES = (404, 410)  # an attachment Legistar lists but does not serve
 SCRIPT = "fetch_legistar"
 API = "https://webapi.legistar.com/v1/nyc"
 FILE_HOSTS = {"nyc.legistar1.com", "legistar.council.nyc.gov", "nyc.legistar.com"}
-USER_AGENT = "BetaNYC hearings-transcripts fetch_legistar.py (+https://github.com/BetaNYC/hearings-transcripts)"
+# No web address in here: Legistar refused (403) the versions that had one (issue #43). This one got
+# 200 on 2026-12-25.
+USER_AGENT = "BetaNYC-hearings-transcripts/1.0 (beta.nyc)"  # name/version, the shape nyc-council-mcp sends
 MANIFEST_COLUMNS = ["matter_file", "matter_title", "attachment_name", "legistar_url",
                     "last_modified_utc", "filename", "bytes"]
 

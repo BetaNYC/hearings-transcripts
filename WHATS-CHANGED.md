@@ -7,6 +7,30 @@ This page lists the changes to BetaNYC's transcripts of NYC hearings and meeting
 
 These are machine transcripts, not an official record of the Council or of any other City body. To report a wrong name, a wrong word or a missing document, email [lab@beta.nyc](mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20and%20meeting%20transcripts) (no account needed) or, if you have a GitHub account, [open an issue](https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml). Both ways are on the [About page](https://betanyc.github.io/hearings-transcripts/about.html#corrections).
 
+## 2026-12-28: Clearer site menu
+
+- **Tags:** Site
+- **What changed:** The menu marks the current page with bold text and a thicker underline. Each link has at least 24 pixels of space to tap, or 44 pixels of height in the mobile menu.
+- **More detail:** [Issue 93](https://github.com/BetaNYC/hearings-transcripts/issues/93)
+
+## 2026-12-26: The December 15 hearing on 311, dog runs and .gov websites
+
+- **Tags:** Data
+- **What changed:** The NYC Council Committee on Technology's December 15, 2026 hearing is on the site: 44 minutes on six bills, including a 311 category for dog runs, live chat and human translation for 311, and a rule that City websites use .gov. It has the full transcript with speaker names, a clean copy, who spoke panel by panel, word clouds, the Council's documents and a draft page of what the City said. AI assistants named the speakers and made the clean copy, and a person has not yet checked every name against the video. The written testimony is linked on the Council's site, not copied here, because it includes witnesses' contact details.
+- **More detail:** [The hearing](council/2026-12-15-technology-adding-311-complaint-category/index.html) · [What the City said](council/2026-12-15-technology-adding-311-complaint-category/city-qa.html)
+
+## 2026-12-19: More Report and Advisory Board Review Commission names in the civic dictionary
+
+- **Tags:** Data
+- **What changed:** We read the transcripts of the nine RABRC meetings for names the dictionary was missing, and kept only the ones printed in the commission's own PDFs. The NYC civic dictionary now spells 140 names from the records of the commission, up from 128: 103 report names and 11 advisory-board names, plus 12 new ones such as Vision Zero, Vision Zero View, the Community Services Block Grant (CSBG), the New York City Sports Commission, Citizens Union, the Administrative Code (also printed "Admin Code" and "Ad Code"), the New York City Charter and Speaker of the City Council. Each links the PDF it came from. Acronyms the PDFs print without saying what they stand for, such as MOA and EEO, are left out, and so are all people's names. `misheard-unchecked.csv` still lists 34 words.
+- **More detail:** [The dictionary](lexicon/civic-dictionary/README.md) · [Issue](https://github.com/BetaNYC/hearings-transcripts/issues/86)
+
+## 2026-12-19: Laws, City data names and COGE in the civic dictionary
+
+- **Tags:** Data
+- **What changed:** The NYC civic dictionary has 24 more terms, picked by hand from words BetaNYC uses in its civic work: the Freedom of Information Law (FOIL) and the Open Meetings Law; the Open Data Law; Local Law 144 of 2021 on automated employment decision tools (AEDT); participatory budgeting, the preliminary, executive and adopted budget, and district manager, as the NYC Charter writes them; the City datasets PLUTO, MapPLUTO, PAD, LION and POPS, and the BBL and BIN codes; and the Commission on Government Efficiency (COGE). Each term links a public page that prints it, such as the State law, the Charter section or the NYC Open Data page. No people's names are included. The About page now lists this new source.
+- **More detail:** [The dictionary](lexicon/civic-dictionary/README.md) · [Issue](https://github.com/BetaNYC/hearings-transcripts/issues/86)
+
 ## 2026-12-19: The site moves to transcripts.beta.nyc
 
 - **Tags:** Site

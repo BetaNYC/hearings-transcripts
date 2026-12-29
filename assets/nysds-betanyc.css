@@ -75,7 +75,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .site-bar .wrap { padding-top: var(--nys-space-150); padding-bottom: var(--nys-space-150); gap: var(--nys-space-100) var(--nys-space-250); }
 .site-bar nav ul { gap: var(--nys-space-50) var(--nys-space-250); }
 .site-bar nav li { margin: 0; }
-.site-bar nav a { font-weight: var(--nys-font-weight-semibold, 600); }
+/* POPS site navigation uses a 24px minimum. The mobile menu keeps its 44px targets. */
+.site-bar nav a {
+  display: inline-flex; align-items: center; min-width: 24px; min-height: 24px;
+  font-weight: var(--nys-font-weight-semibold, 600);
+}
+.site-bar nav a[aria-current=page] {
+  font-weight: var(--nys-font-weight-bold, 700);
+  text-underline-offset: .2em; text-decoration-thickness: .15em;
+}
 
 /* The Menu button and the search button: NYSDS's outline button on a dark background
    (nys-button variant=outline inverted): white border, transparent fill, semibold label. */

@@ -1,0 +1,160 @@
+[
+  {
+    "panel_id": "opening",
+    "title": "Opening statements",
+    "start_hms": "00:00:21",
+    "end_hms": "00:04:44",
+    "turn_ids": [
+      1,
+      2
+    ],
+    "members": [
+      {
+        "name": "Sergeant-at-Arms",
+        "role": "Sergeant-at-Arms",
+        "org": "NYC Council"
+      },
+      {
+        "name": "Carmen De La Rosa",
+        "role": "Council Member",
+        "org": "NYC Council"
+      }
+    ]
+  },
+  {
+    "panel_id": "panel-1-oti",
+    "title": "Panel 1: NYC 311 (OTI), affirmation, testimony and Council questions",
+    "start_hms": "00:04:45",
+    "end_hms": "00:36:47",
+    "turn_ids": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ],
+    "members": [
+      {
+        "name": "Irene Byhovsky",
+        "role": "Committee Counsel",
+        "org": "NYC Council"
+      },
+      {
+        "name": "Joe Morrisroe",
+        "role": "Witness — OTI",
+        "org": "OTI"
+      },
+      {
+        "name": "Carmen De La Rosa",
+        "role": "Council Member",
+        "org": "NYC Council"
+      },
+      {
+        "name": "Yusef Salaam",
+        "role": "Council Member",
+        "org": "NYC Council"
+      }
+    ]
+  },
+  {
+    "panel_id": "public-in-person",
+    "title": "Public testimony (in person)",
+    "start_hms": "00:36:58",
+    "end_hms": "00:41:01",
+    "turn_ids": [
+      48,
+      49,
+      50
+    ],
+    "members": [
+      {
+        "name": "Carmen De La Rosa",
+        "role": "Council Member",
+        "org": "NYC Council"
+      },
+      {
+        "name": "Kevin Conan",
+        "role": "Witness — public",
+        "org": "public"
+      }
+    ]
+  },
+  {
+    "panel_id": "public-zoom",
+    "title": "Public testimony (Zoom)",
+    "start_hms": "00:41:01",
+    "end_hms": "00:43:09",
+    "turn_ids": [
+      51,
+      52
+    ],
+    "members": [
+      {
+        "name": "Carmen De La Rosa",
+        "role": "Council Member",
+        "org": "NYC Council"
+      },
+      {
+        "name": "Lyon Amor Brave",
+        "role": "Witness — public",
+        "org": "public"
+      }
+    ]
+  },
+  {
+    "panel_id": "closing",
+    "title": "Closing remarks and adjournment",
+    "start_hms": "00:43:11",
+    "end_hms": "00:43:38",
+    "turn_ids": [
+      53
+    ],
+    "members": [
+      {
+        "name": "Carmen De La Rosa",
+        "role": "Council Member",
+        "org": "NYC Council"
+      }
+    ]
+  }
+]

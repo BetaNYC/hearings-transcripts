@@ -74,7 +74,7 @@ class MeetingPages(unittest.TestCase):
         """Since #63 a search result or shared link lands on the meeting's own page, so the warning is
         there, worded for the body (must-fix 3)."""
         pages = meeting_pages()
-        self.assertEqual(len(pages), 17)
+        self.assertEqual(len(pages), 18)
         for meta, page in pages:
             text = page.read_text(encoding="utf-8")
             note = bh.COUNCIL_PAGE_NOTE if bh.is_council(meta) else bh.BOARD_PAGE_NOTE
@@ -112,7 +112,7 @@ class Disclosure(unittest.TestCase):
 
     def test_qa_pages_say_ai_assistants_drafted_them(self):
         pages = sorted(REPO.glob("council/*/city-qa.html"))
-        self.assertEqual(len(pages), 7)
+        self.assertEqual(len(pages), 8)
         for p in pages:
             text = p.read_text(encoding="utf-8")
             self.assertIn("follow-up list were written for BetaNYC with AI assistants, from the transcript.", text, p)

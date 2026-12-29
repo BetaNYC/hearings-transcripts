@@ -1,0 +1,25 @@
+term,kind,expansion,source_url,citation
+Freedom of Information Law,legal-citation,,https://www.nysenate.gov/legislation/laws/PBO/84,"NYS Public Officers Law, Article 6"
+FOIL,acronym,Freedom of Information Law,https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCrules/0-0-0-1,52 RCNY § 17-01
+Open Meetings Law,legal-citation,,https://www.nysenate.gov/legislation/laws/PBO/100,"NYS Public Officers Law, Article 7"
+Open Data Law,legal-citation,,https://www.nyc.gov/opendata/get-started/what-is-open-data-,"NYC Open Data, What is open data"
+Local Law 144 of 2021,legal-citation,,https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page,"Department of Consumer and Worker Protection, Automated Employment Decision Tools (AEDT)"
+AEDT,acronym,Automated Employment Decision Tools,https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page,"Department of Consumer and Worker Protection, Automated Employment Decision Tools (AEDT)"
+automated employment decision tool,term,,https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCadmin/0-0-0-1,Admin. Code § 20-870
+participatory budgeting,program,,https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-1,NYC Charter § 225-a
+preliminary budget,term,,https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-1,NYC Charter § 236
+executive budget,term,,https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-1,NYC Charter § 249
+adopted budget,term,,https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-1,NYC Charter § 440
+district manager,title,,https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-1,NYC Charter § 2800
+PLUTO,acronym,Primary Land Use Tax Lot Output,https://data.cityofnewyork.us/d/64uk-42ks,NYC Open Data 64uk-42ks
+Primary Land Use Tax Lot Output,dataset,,https://data.cityofnewyork.us/d/64uk-42ks,NYC Open Data 64uk-42ks
+MapPLUTO,dataset,Primary Land Use Tax Lot Output - Map,https://data.cityofnewyork.us/d/f888-ni5f,NYC Open Data f888-ni5f
+BBL,acronym,"borough code, tax block and tax lot",https://data.cityofnewyork.us/d/64uk-42ks,"NYC Open Data 64uk-42ks, column BBL"
+BIN,acronym,Building Identification Number,https://data.cityofnewyork.us/d/5zhs-2jue,"NYC Open Data 5zhs-2jue, column BIN"
+PAD,acronym,Property Address Directory,https://data.cityofnewyork.us/d/bc8t-ecyu,NYC Open Data bc8t-ecyu
+Property Address Directory,dataset,,https://data.cityofnewyork.us/d/bc8t-ecyu,NYC Open Data bc8t-ecyu
+LION,dataset,,https://data.cityofnewyork.us/d/2v4z-66xt,NYC Open Data 2v4z-66xt
+Privately Owned Public Spaces,dataset,,https://data.cityofnewyork.us/d/rvih-nhyn,NYC Open Data rvih-nhyn
+POPS,acronym,Privately Owned Public Spaces,https://data.cityofnewyork.us/d/rvih-nhyn,NYC Open Data rvih-nhyn
+Commission on Government Efficiency,agency,,https://www.nyc.gov/mayors-office/news/2026/05/mayor-mamdani-announces-commission-on-government-efficiency-to-m,"Office of the Mayor, news release, May 28, 2026"
+COGE,acronym,Commission on Government Efficiency,https://www.nyc.gov/mayors-office/news/2026/05/mayor-mamdani-announces-commission-on-government-efficiency-to-m,"Office of the Mayor, news release, May 28, 2026"

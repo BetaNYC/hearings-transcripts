@@ -51,7 +51,9 @@ from council_http import EXIT_BLOCKED, CouncilBlocked, paced_urlopen  # noqa: E4
 
 SCRIPT = "fetch_media"
 ALLOWED_HOSTS = {"councilnyc.viebit.com", "vbfast-vod.viebit.com"}
-USER_AGENT = "BetaNYC hearings-transcripts fetch_media.py (+https://github.com/BetaNYC/hearings-transcripts)"
+# No web address in here: Legistar refused (403) the versions that had one (issue #43). This one got
+# 200 on 2026-12-25.
+USER_AGENT = "BetaNYC-hearings-transcripts/1.0 (beta.nyc)"  # name/version, the shape nyc-council-mcp sends
 FILENAME_RE = re.compile(r"^NYCC-[A-Z0-9-]+_\d{6}-\d{6}\.mp4$")
 CHUNK = 8 * 1024 * 1024
 

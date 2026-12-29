@@ -1,0 +1,82 @@
+# DRAFT Deepgram keyterms for the 2026-12-15 hearing (Legistar event 22921): Committee on Technology.
+# Written by scripts/hearing_lexicon.py from this hearing's own sources. A person reads it,
+# edits it and approves it (hearing_pipeline.py approve) before anything is sent to Deepgram.
+# Rules: lexicon/README.md. Commented-out lines are suggestions, not terms.
+# Topic: Adding a 311 complaint category for dog runs
+# NOTE: read 10 identical attachment copies once each.
+# NOTE: skipped 17 Stated Meeting file(s), not this hearing's: int-0162-2026-hearing-transcript-stated-meeting-1-29-26.pdf, int-0162-2026-january-29-2026-stated-meeting-agenda.pdf, int-0162-2026-minutes-of-the-stated-meeting-january-29-2026.pdf, int-0169-2026-hearing-transcript-stated-meeting-1-29-26.pdf, int-0169-2026-january-29-2026-stated-meeting-agenda.pdf, int-0169-2026-minutes-of-the-stated-meeting-january-29-2026.pdf, int-0170-2026-hearing-transcript-stated-meeting-1-29-26.pdf, int-0170-2026-january-29-2026-stated-meeting-agenda.pdf, int-0170-2026-minutes-of-the-stated-meeting-january-29-2026.pdf, int-0487-2026-hearing-transcript-stated-meeting-1-29-26.pdf, int-0487-2026-january-29-2026-stated-meeting-agenda.pdf, int-0487-2026-minutes-of-the-stated-meeting-january-29-2026.pdf, int-0720-2026-february-24-2026-stated-meeting-agenda.pdf, int-0720-2026-hearing-transcript-stated-meeting-2-24-26.pdf, int-0720-2026-minutes-of-the-stated-meeting-february-24-2026.pdf, int-0852-2026-april-16-2026-stated-meeting-agenda.pdf, int-0852-2026-hearing-transcript-stated-meeting-4-16-26.pdf.
+
+# source: Legistar OfficeRecords, Committee on Technology (body 5213), CHAIRPERSON, active 2026-12-15. Middle initials dropped: they are not spoken.
+Carmen De La Rosa
+
+# source: Legistar OfficeRecords, Committee on Technology (body 5213), Committee Member, active 2026-12-15. Middle initials dropped: they are not spoken.
+Jennifer Gutiérrez
+Shahana Hanif
+Kevin Riley
+Julie Won
+
+# source: Legistar OfficeRecords, City Council, The Speaker, active 2026-12-15. Middle initials dropped: they are not spoken.
+Julie Menin
+
+# source: NYC civic dictionary (lexicon tier 1), used 39 times in this hearing's sources (legistar/meeting-minutes.pdf: 15, legistar/int-0162-2026-hearing-testimony-12-15-26.pdf: 3, legistar/int-0162-2026-fiscal-impact-statement-city-council.docx: 2)
+City Council
+
+# source: NYC civic dictionary (lexicon tier 1), used 19 times in this hearing's sources (legistar/int-0162-2026-hearing-testimony-12-15-26.pdf: 3, legistar/meeting-minutes.pdf: 3, legistar/meeting-agenda.pdf: 2)
+New York City Council
+
+# source: NYC civic dictionary (lexicon tier 1), used 15 times in this hearing's sources (legistar/int-0162-2026-committee-report-12-15-26.docx: 5, legistar/int-0852-2026-fiscal-impact-statement-city-council.docx: 3, legistar/int-0852-2026-summary-of-int-no-852.docx: 3)
+NYC311
+
+# source: NYC civic dictionary (lexicon tier 1), used 13 times in this hearing's sources (legistar/int-0162-2026-committee-report-12-15-26.docx: 7, legistar/int-0162-2026-fiscal-impact-statement-city-council.docx: 1, legistar/int-0169-2026-fiscal-impact-statement-city-council.docx: 1)
+Department of Information Technology and Telecommunications
+
+# source: NYC civic dictionary (lexicon tier 1), used 5 times in this hearing's sources (legistar/int-0162-2026-hearing-testimony-12-15-26.pdf: 5)
+DHS
+
+# source: NYC civic dictionary (lexicon tier 1), used 5 times in this hearing's sources (legistar/int-0162-2026-hearing-testimony-12-15-26.pdf: 3, legistar/int-0162-2026-committee-report-12-15-26.docx: 2)
+NYPD
+
+# source: NYC civic dictionary (lexicon tier 1), used 4 times in this hearing's sources (legistar/int-0169-2026-memorandum-in-support.docx: 2, legistar/int-0170-2026-memorandum-in-support.docx: 2)
+Eric Dinowitz
+
+# source: NYC civic dictionary (lexicon tier 1), used 3 times in this hearing's sources (legistar/int-0162-2026-committee-report-12-15-26.docx: 2, legistar/int-0162-2026-hearing-testimony-12-15-26.pdf: 1)
+OTI
+
+# source: NYC civic dictionary (lexicon tier 1), used 2 times in this hearing's sources (legistar/int-0162-2026-committee-report-12-15-26.docx: 1, legistar/int-0162-2026-hearing-testimony-12-15-26.pdf: 1)
+Department of Sanitation
+
+# source: NYC civic dictionary (lexicon tier 1), used 2 times in this hearing's sources (legistar/int-0720-2026-memorandum-in-support.docx: 2)
+Yusef Salaam
+
+# source: NYC civic dictionary (lexicon tier 1), used once in this hearing's sources (legistar/int-0162-2026-committee-report-12-15-26.docx: 1)
+DSNY
+
+# source: NYC civic dictionary (lexicon tier 1), used once in this hearing's sources (legistar/int-0162-2026-hearing-testimony-12-15-26.pdf: 1)
+Department of Homeless Services
+
+# source: NYC civic dictionary (lexicon tier 1), used once in this hearing's sources (legistar/int-0162-2026-committee-report-12-15-26.docx: 1)
+Department of Housing Preservation and Development
+
+# source: NYC civic dictionary (lexicon tier 1), used once in this hearing's sources (legistar/int-0162-2026-hearing-testimony-12-15-26.pdf: 1)
+Department of Transportation
+
+# source: NYC civic dictionary (lexicon tier 1), used once in this hearing's sources (legistar/int-0162-2026-committee-report-12-15-26.docx: 1)
+HPD
+
+# source: NYC civic dictionary (lexicon tier 1), used once in this hearing's sources (legistar/int-0162-2026-committee-report-12-15-26.docx: 1)
+Housing Preservation and Development
+
+# source: NYC civic dictionary (lexicon tier 1), used once in this hearing's sources (legistar/int-0162-2026-committee-report-12-15-26.docx: 1)
+New York City Police Department
+
+# source: NYC civic dictionary (lexicon tier 1), used once in this hearing's sources (legistar/int-0162-2026-committee-report-12-15-26.docx: 1)
+Office of Technology and Innovation
+
+# source: NYC civic dictionary (lexicon tier 1), used once in this hearing's sources (legistar/int-0162-2026-committee-report-12-15-26.docx: 1)
+Police Department
+
+# Self-introductions in the Council's captions. Captions are in capitals: write the
+# spelling from another source (testimony, the committee report, a Zoom tile) before
+# un-commenting one. Never add a name from memory. One that matches a name in the
+# official transcript takes that spelling and is active.
+# suggestion (NYCC-250-8-2_261215-101454.vtt 00:41:31): BRAVE LET

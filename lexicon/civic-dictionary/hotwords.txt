@@ -13,6 +13,7 @@ Adriano Espaillat
 Adrienne E. Adams
 Advisory Council for the NYC Civil Court Housing Part
 Advisory Council on Procurement Lobbying
+AEDT
 Aileen Gunther
 AJC
 Al Graf
@@ -110,6 +111,7 @@ Bay Ridge
 Bay Terrace-Clearview
 Bayside
 BBG
+BBL
 BBP
 BCM
 Bedford Park
@@ -128,6 +130,7 @@ Bill Nojay
 Bill Perkins
 Bill Reilich
 Billy Jones
+BIN
 BNYDC
 Board of Correction
 Board of Education Retirement System
@@ -304,10 +307,12 @@ Clifford Crouch
 Clinton Hill
 Clyde Vanel
 Co-op City
+COGE
 COIB
 Colin Schmitt
 College Point
 Commission on Gender Equity
+Commission on Government Efficiency
 Commission on Human Rights
 Commission on Racial Equity
 Commission to Combat Police Corruption
@@ -336,6 +341,7 @@ Crown Heights (South)
 Crystal Hudson
 Crystal Peoples-Stokes
 CSB
+CSBG
 CSC
 CUCF
 Cultural Affairs Advisory Commission
@@ -550,6 +556,7 @@ Flushing Meadows Corona Park Alliance
 Flushing Meadows-Corona Park
 Flushing Town Hall
 Flushing-Willets Point
+FOIL
 Fordham Heights
 Forest Hills
 Forest Park
@@ -1145,6 +1152,7 @@ New York City Public Housing Preservation Trust
 New York City Public Schools
 New York City School Bus Umbrella Services, Inc.
 New York City School Support Services
+New York City Sports Commission
 New York City Tax Commission
 New York City Taxi and Limousine Commission
 New York City Tourism + Conventions
@@ -1287,6 +1295,7 @@ Owen H. Johnson
 Ozone Park
 Ozone Park (North)
 PACNYC
+PAD
 Pamela Harris
 Pamela Helming
 Pamela J. Hunter
@@ -1337,8 +1346,10 @@ Philip Ramos
 Philip Reed
 Phillip Goldfeder
 Pierina Ana Sanchez
+PLUTO
 Police Department
 Pomonok-Electchester-Hillcrest
+POPS
 Port Richmond
 PPB
 PPF

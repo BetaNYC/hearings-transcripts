@@ -179,7 +179,7 @@ def council_slugs() -> list[str]:
 
 class CouncilHearingsUnchanged(unittest.TestCase):
     def test_published_hearings_have_no_documents_folder(self):
-        self.assertEqual(len(council_slugs()), 8)
+        self.assertEqual(len(council_slugs()), 9)
         for slug in council_slugs():
             self.assertEqual(bh.read_documents(bh.meeting_dir(slug)), [], slug)
 

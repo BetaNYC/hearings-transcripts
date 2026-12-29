@@ -108,7 +108,11 @@ class RabrcSourceTest(unittest.TestCase):
         """The README and What's changed say how many names; keep them true (QA 2026-12-18)."""
         rows = self.rows()
         kinds = [r["kind"] for r in rows]
-        unchecked = list(csv.DictReader(io.StringIO((self.D / "misheard-unchecked.csv").read_text())))
+        # The entry's "lists N words" counts the RABRC rows it added. Other feeds add rows to the same file
+        # (the nightly Senate audio pipeline, #84), and a dated entry is never edited afterward
+        # (AGENTS.md), so count only the rows that entry is about.
+        unchecked = [r for r in csv.DictReader(io.StringIO((self.D / "misheard-unchecked.csv").read_text()))
+                     if r["note"].startswith("RABRC meeting")]
         entry = (ROOT / "WHATS-CHANGED.md").read_text().split("names in the civic dictionary", 1)[1].split("\n## ", 1)[0]
         self.assertIn(f"spells {len(rows)} names from the records", entry)
         self.assertIn(f"{kinds.count('report')} report names and {kinds.count('advisory-board')} advisory-board names",
@@ -129,6 +133,37 @@ class RabrcSourceTest(unittest.TestCase):
                 "Notify NYC": ("program", "")}
         for term, kind_exp in want.items():
             self.assertEqual(got.get(term), kind_exp, term)
+
+
+class CivicTermsSourceTest(unittest.TestCase):
+    """sources/civic-terms.csv is picked by hand; every row says where it is printed (issue #86)."""
+
+    D = ROOT / "lexicon" / "civic-dictionary"
+    KINDS = {"agency", "acronym", "legal-citation", "title", "term", "program", "dataset"}
+
+    def rows(self):
+        return list(csv.DictReader(io.StringIO((self.D / "sources" / "civic-terms.csv").read_text())))
+
+    def test_every_row_has_a_public_source_and_citation(self):
+        rows = self.rows()
+        self.assertTrue(rows)
+        for r in rows:
+            self.assertTrue(r["source_url"].startswith("https://"), r)
+            self.assertTrue(r["citation"].strip(), r)
+
+    def test_no_people(self):
+        for r in self.rows():
+            self.assertIn(r["kind"], self.KINDS, r)
+
+    def test_counts_match(self):
+        n = len(self.rows())
+        self.assertEqual(json.loads((self.D / "SOURCES.json").read_text())["civic-terms"]["rows"], n)
+        self.assertIn(f"| {n} terms that", (self.D / "README.md").read_text())
+
+    def test_terms_reach_terms_csv(self):
+        built = {r["term"]: r for r in csv.DictReader(io.StringIO((self.D / "terms.csv").read_text()))}
+        for r in self.rows():
+            self.assertIn("civic-terms", built[r["term"]]["sources"].split(";"), r["term"])
 
 
 class MisheardFilesTest(unittest.TestCase):

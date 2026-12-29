@@ -39,8 +39,8 @@ class Body(io.BytesIO):
         return "https://nyc.legistar1.com/x.pdf"
 
 
-def http_error(url, code):
-    return urllib.error.HTTPError(url, code, "x", {}, io.BytesIO(b""))
+def http_error(url, code, body=b""):
+    return urllib.error.HTTPError(url, code, "x", {}, io.BytesIO(body))
 
 
 class PacingTest(unittest.TestCase):
@@ -109,6 +109,43 @@ class PacingTest(unittest.TestCase):
                          "https://webapi.legistar.com/v1/nyc/events/1?EventItems=1&token=REDACTED")
 
 
+class RefusalTextTest(unittest.TestCase):
+    """A refusal says why, so a person can tell a bad token from a blocked client (issue #43)."""
+
+    def refused(self, body, token="s3cr+t/x"):
+        url = "https://webapi.legistar.com/v1/nyc/events/1?" + ch.urllib.parse.urlencode({"token": token})
+        with mock.patch.object(ch.urllib.request, "urlopen",
+                               mock.Mock(side_effect=http_error(url, 403, body))), \
+                self.assertRaises(ch.CouncilBlocked) as c:
+            ch.paced_urlopen(url, pacer=ch._Pacer())
+        return str(c.exception)
+
+    def test_the_page_is_quoted_as_one_line(self):
+        said = self.refused(b"<H1>Access Denied</H1>\n<p>Reference&#32;#18.abc</p>")
+        self.assertIn("The site said: Access Denied Reference #18.abc", said)
+
+    def test_the_token_never_survives(self):
+        for body in (b"no s3cr+t/x here", b"GET /v1?token=s3cr%2Bt%2Fx&a=1", b"token=s3cr%2bt%2fx",
+                     b"token&#61;s3cr&#43;t&#47;x",
+                     # Found in review: half-encoded, encoded twice, and a cut at an encoded "&".
+                     b"bad key s3cr%2Bt/x", b"ref=https%3A%2F%2Fx%2F%3Ftoken%253Ds3cr%252Bt%252Fx",
+                     b"GET /v1?token=s3cr%26part2/x"):
+            with self.subTest(body):
+                said = self.refused(body)
+                self.assertNotIn("s3cr", said)
+                self.assertNotIn("part2", said)
+
+    def test_a_page_encoded_too_many_times_is_not_quoted(self):
+        body = "s3cr+t/x"
+        for _ in range(9):
+            body = ch.urllib.parse.quote(body, safe="")
+        self.assertNotIn("s3cr", self.refused(body.encode()))
+
+    def test_a_long_page_is_cut_and_an_empty_one_adds_nothing(self):
+        self.assertLess(len(self.refused(b"x" * 9000)), 700)
+        self.assertNotIn("The site said", self.refused(b""))
+
+
 class FetchScriptsStopOnBlockTest(unittest.TestCase):
     """A 403 or 429 ends fetch_legistar.py and fetch_media.py with exit 4 after ONE request."""
 
@@ -144,6 +181,38 @@ class FetchScriptsStopOnBlockTest(unittest.TestCase):
             with self.assertRaises(ch.CouncilBlocked):
                 fm.download("https://vbfast-vod.viebit.com/counciln/x/a.mp4", Path(d) / "a.mp4", total=10)
         self.assertEqual(len(calls), 1)
+
+
+class UserAgentTest(unittest.TestCase):
+    """Legistar refused the User-Agents that had a web address in them (issue #43)."""
+
+    def sent_by(self, call):
+        """The User-Agent header on the one request `call` makes."""
+        reqs = []
+
+        def fake(req, timeout):
+            reqs.append(req)
+            raise http_error(req.full_url, 403)
+        with mock.patch.object(ch, "PACER", ch._Pacer()), \
+                mock.patch.object(ch.urllib.request, "urlopen", fake), \
+                self.assertRaises(ch.CouncilBlocked):
+            call()
+        self.assertEqual(len(reqs), 1)
+        return reqs[0].get_header("User-agent")
+
+    def test_no_request_sends_a_web_address(self):
+        never = Path("/nonexistent-never-written")
+        calls = {
+            "fetch_legistar.api_get": lambda: fl.api_get("/events/1", "t"),
+            "fetch_legistar.download": lambda: fl.download("https://nyc.legistar1.com/a.pdf", never),
+            "fetch_media.http": lambda: fm.http("https://councilnyc.viebit.com/vod/"),
+        }
+        for name, call in calls.items():
+            with self.subTest(name):
+                ua = self.sent_by(call)
+                self.assertIn("BetaNYC-hearings-transcripts/", ua)
+                for bad in ("http", "github", "://", "www."):
+                    self.assertNotIn(bad, ua.lower())
 
 
 if __name__ == "__main__":
