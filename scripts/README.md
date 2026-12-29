@@ -585,8 +585,13 @@ stylesheet, the theme after it, and the NYSDS script, each by a path that reache
 each page in an installed Chrome through puppeteer-core (no browser download; `CHROME_PATH` picks
 one), waits for the NYSDS components to be defined, opens every `<details>`, and runs axe-core's
 WCAG 2.0 and 2.1 A and AA rules. It blocks every request to another host and names them (only Google
-Fonts today). Any violation fails; there is no allow list. "Needs review" items (mostly text over a
-background axe cannot measure) are counted, not failed. `test_nysds.py` covers the checker, the
+Fonts today). Any violation fails; there is no allow list. axe never decides the contrast
+of SVG chart text, symbols such as the "↑" in "Back to top", or table cells partly out of view, so
+`measureContrast` compares each one's color with the page and every shape drawn under it, keeping the
+lowest ratio. Too low is a violation (`color-contrast-measured`). The log groups these spots by kind,
+with the count, pages and lowest ratio (`contrastSpots` in the `--json` report). On 2026-12-29 the
+14,042 spots were 6 kinds, all passing; the lowest was 5.61 where 4.5 is needed. What cannot be measured
+(a gradient or an image) stays "needs review": counted, not failed. `test_nysds.py` covers the checker, the
 frame, and (where Node, the packages and Chrome are installed) a page with a violation and a clean
 one. CI runs both in `.github/workflows/design-system.yml`.
 

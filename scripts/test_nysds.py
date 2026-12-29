@@ -197,6 +197,35 @@ class AccessibilityCheck(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertIn("a11y_check: 0 violation(s)", r.stdout)
 
+    @staticmethod
+    def chart(shapes: str, text: str) -> str:
+        return ('<main id="main"><h1>Hi</h1><p>A chart.</p>'
+                f'<svg class="bars" width="300" height="60" viewBox="0 0 300 60">{shapes}{text}</svg></main>')
+
+    def test_chart_text_too_faint_on_its_bar_fails(self):
+        """Issue #98: axe leaves SVG text undecided; the script measures it against the shape under it."""
+        r = self.run_check(self.chart('<rect x="0" y="0" width="300" height="60" fill="#999999"/>',
+                                      '<text x="20" y="35" font-size="14" fill="#777777">faint words</text>'))
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("color-contrast-measured", r.stdout)
+        self.assertIn("FAIL 1: chart text in svg.bars", r.stdout)
+
+    def test_readable_chart_text_passes_and_is_reported(self):
+        # The thin line has a default black fill that is never painted: it must not count.
+        r = self.run_check(self.chart('<line x1="0" y1="30" x2="300" y2="30" stroke="#e6e6e6"/>',
+                                      '<text x="20" y="35" font-size="14" fill="#414141">clear words</text>'))
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("pass: chart text in svg.bars: 1 element(s) on 1 page(s); lowest", r.stdout)
+        self.assertIn("needs review (not failed): none", r.stdout)
+
+    def test_chart_text_on_a_gradient_stays_undecided(self):
+        r = self.run_check(self.chart('<defs><linearGradient id="g"><stop offset="0" stop-color="#000"/><stop offset="1" '
+                                      'stop-color="#fff"/></linearGradient></defs><rect width="300" height="60" fill="url(#g)"/>',
+                                      '<text x="20" y="35" font-size="14" fill="#414141">some words</text>'))
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("1 UNDECIDED", r.stdout)
+        self.assertIn("needs review (not failed): color-contrast 1", r.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -244,8 +244,9 @@ node scripts/a11y_check.mjs        # axe-core, WCAG 2.0 and 2.1 A and AA, every 
 ```
 
 `a11y_check.mjs` drives an installed Google Chrome or Chromium (set `CHROME_PATH` if it is not found)
-and fails on any violation; it also lists what axe could not decide on its own ("needs review"), which
-a person looks at. CI (`.github/workflows/design-system.yml`) runs both on Linux and keeps the full
+and fails on any violation. axe cannot decide the contrast of text in a chart, an arrow or a table cell
+partly out of view, so the script measures those itself, fails on any that is too low, and prints them
+grouped by kind with the lowest ratio. Anything it cannot measure is listed as "needs review" for a person. CI (`.github/workflows/design-system.yml`) runs both on Linux and keeps the full
 report.
 
 **What the site uses.** NYSDS 1.24.2, served from this repository (`assets/nysds/`, copied unchanged
