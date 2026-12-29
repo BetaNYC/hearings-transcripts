@@ -1,16 +1,16 @@
 phrase,group_count,others_count,z
 openai,48,45,11.77
-safety,58,186,8.24
+safety,58,186,8.23
 results,13,4,6.22
 frontier safety,12,5,6.10
-evaluations,12,10,5.96
-third parties,11,5,5.86
-training,20,51,5.51
+evaluations,12,10,5.95
+third parties,11,5,5.85
+training,20,51,5.50
 committed,13,24,5.13
 chatgpt,9,9,5.02
 policymakers,13,1,4.91
-evaluate,8,8,4.74
-supported,11,21,4.66
+evaluate,8,8,4.73
+supported,11,21,4.65
 community,9,14,4.52
 federal,17,53,4.51
 safe,15,44,4.40
@@ -18,14 +18,14 @@ card,6,3,4.33
 investigation,6,4,4.29
 content,11,26,4.24
 national security,6,5,4.21
-decisions,8,13,4.21
+decisions,8,13,4.20
 regulation,14,42,4.19
-third party,15,49,4.11
+third party,15,49,4.10
 third party audits,6,6,4.10
 frameworks,7,10,4.09
 rsi,7,1,4.09
 misalignment,7,10,4.09
-safely,8,15,4.00
+safely,8,15,3.99
 safety frameworks,5,2,3.93
 policy team,5,2,3.93
 youth,5,4,3.86
@@ -38,10 +38,10 @@ teachers,5,6,3.61
 risks,19,86,3.54
 release,9,25,3.52
 safeguards,11,36,3.51
-website,5,7,3.48
 illinois,4,3,3.47
 investigators,4,3,3.47
-policies,9,26,3.44
+website,5,7,3.47
+policies,9,26,3.43
 robust,6,12,3.37
 retaliation,4,1,3.37
 usage policies,4,1,3.37
@@ -54,7 +54,7 @@ takes,5,9,3.21
 assessments,4,5,3.20
 assess,4,5,3.20
 incidents,14,60,3.20
-teams,8,24,3.17
+teams,8,24,3.16
 data,25,142,3.14
 follow,11,43,3.07
 release of models,3,2,3.03
@@ -75,8 +75,8 @@ responsibly,3,3,2.90
 improve,7,22,2.87
 benefits,6,17,2.84
 multiple,6,17,2.84
-support,12,54,2.83
 generated,5,12,2.83
+support,12,54,2.82
 internal,6,18,2.74
 clarifying,3,4,2.73
 cyber defense,3,4,2.73
@@ -118,7 +118,7 @@ doctors,2,1,2.50
 voluntary frameworks,2,1,2.50
 behave,2,1,2.50
 team,11,54,2.47
-help,10,48,2.42
+help,10,48,2.41
 communicate,3,6,2.38
 evaluating,3,6,2.38
 suicide,3,6,2.38
@@ -136,8 +136,8 @@ teen,2,2,2.37
 definition,2,2,2.37
 safety teams,2,2,2.37
 whether,9,42,2.36
-controls,4,11,2.36
 privacy,9,42,2.36
+controls,4,11,2.35
 opportunity,7,29,2.33
 literacy,4,12,2.24
 released,4,12,2.24
@@ -154,13 +154,13 @@ specifics,2,3,2.15
 violence,2,3,2.15
 referenced,2,3,2.15
 announced,2,3,2.15
-public,22,153,2.14
+public,22,153,2.13
 practices,4,13,2.12
-red,3,8,2.08
-strengthen,3,8,2.08
-proud,3,8,2.08
-prohibit,3,8,2.08
-enforce,3,8,2.08
-paying,3,8,2.08
-developed,4,14,2.02
+red,3,8,2.07
+strengthen,3,8,2.07
+proud,3,8,2.07
+prohibit,3,8,2.07
+enforce,3,8,2.07
+paying,3,8,2.07
+developed,4,14,2.01
 including,9,49,1.98

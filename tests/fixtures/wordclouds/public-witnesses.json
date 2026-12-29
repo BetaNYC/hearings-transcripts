@@ -35,7 +35,7 @@
    "phrase": "skills",
    "group_count": 12,
    "others_count": 2,
-   "z": 3.43
+   "z": 3.42
   },
   {
    "phrase": "school",
@@ -44,22 +44,22 @@
    "z": 3.28
   },
   {
-   "phrase": "job",
-   "group_count": 19,
-   "others_count": 14,
-   "z": 3.17
-  },
-  {
    "phrase": "chatbot",
    "group_count": 12,
    "others_count": 5,
    "z": 3.16
   },
   {
+   "phrase": "job",
+   "group_count": 19,
+   "others_count": 14,
+   "z": 3.16
+  },
+  {
    "phrase": "digital",
    "group_count": 14,
    "others_count": 8,
-   "z": 3.09
+   "z": 3.08
   },
   {
    "phrase": "power",
@@ -149,7 +149,7 @@
    "phrase": "researchers",
    "group_count": 11,
    "others_count": 7,
-   "z": 2.61
+   "z": 2.6
   },
   {
    "phrase": "developers",
@@ -245,25 +245,25 @@
    "phrase": "accountability",
    "group_count": 17,
    "others_count": 17,
-   "z": 2.37
+   "z": 2.36
   },
   {
    "phrase": "kill",
    "group_count": 6,
    "others_count": 2,
-   "z": 2.34
+   "z": 2.33
   },
   {
    "phrase": "leader",
    "group_count": 6,
    "others_count": 2,
-   "z": 2.34
+   "z": 2.33
   },
   {
    "phrase": "section",
    "group_count": 6,
    "others_count": 2,
-   "z": 2.34
+   "z": 2.33
   },
   {
    "phrase": "scale",

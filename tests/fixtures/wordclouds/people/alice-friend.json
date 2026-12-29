@@ -17,7 +17,7 @@
    "phrase": "approach",
    "group_count": 13,
    "others_count": 22,
-   "z": 5.36
+   "z": 5.35
   },
   {
    "phrase": "safety",
@@ -29,7 +29,7 @@
    "phrase": "framework",
    "group_count": 15,
    "others_count": 45,
-   "z": 4.42
+   "z": 4.41
   },
   {
    "phrase": "regulated",
@@ -41,19 +41,19 @@
    "phrase": "tools",
    "group_count": 22,
    "others_count": 91,
-   "z": 4.25
+   "z": 4.24
   },
   {
    "phrase": "illegal",
    "group_count": 6,
    "others_count": 5,
-   "z": 4.25
+   "z": 4.24
   },
   {
    "phrase": "federal",
    "group_count": 16,
    "others_count": 54,
-   "z": 4.23
+   "z": 4.22
   },
   {
    "phrase": "information",
@@ -77,7 +77,7 @@
    "phrase": "educators",
    "group_count": 5,
    "others_count": 2,
-   "z": 3.96
+   "z": 3.95
   },
   {
    "phrase": "content",
@@ -155,7 +155,7 @@
    "phrase": "security",
    "group_count": 14,
    "others_count": 60,
-   "z": 3.28
+   "z": 3.27
   },
   {
    "phrase": "national",
@@ -203,30 +203,30 @@
    "phrase": "external",
    "group_count": 5,
    "others_count": 11,
-   "z": 3.0
+   "z": 2.99
   },
   {
    "phrase": "development",
    "group_count": 11,
    "others_count": 46,
-   "z": 2.97
+   "z": 2.96
   },
   {
    "phrase": "control",
    "group_count": 13,
    "others_count": 60,
-   "z": 2.95
-  },
-  {
-   "phrase": "technical",
-   "group_count": 10,
-   "others_count": 40,
    "z": 2.94
   },
   {
    "phrase": "national security",
    "group_count": 4,
    "others_count": 7,
+   "z": 2.93
+  },
+  {
+   "phrase": "technical",
+   "group_count": 10,
+   "others_count": 40,
    "z": 2.93
   },
   {
@@ -269,7 +269,7 @@
    "phrase": "frontier safety",
    "group_count": 5,
    "others_count": 12,
-   "z": 2.88
+   "z": 2.87
   }
  ]
 }

@@ -17,7 +17,7 @@
    "phrase": "superintelligence",
    "group_count": 13,
    "others_count": 7,
-   "z": 7.37
+   "z": 7.36
   },
   {
    "phrase": "safely",
@@ -47,7 +47,7 @@
    "phrase": "accord",
    "group_count": 9,
    "others_count": 2,
-   "z": 5.59
+   "z": 5.58
   },
   {
    "phrase": "teams",
@@ -155,7 +155,7 @@
    "phrase": "external",
    "group_count": 5,
    "others_count": 11,
-   "z": 3.82
+   "z": 3.81
   },
   {
    "phrase": "approach",
@@ -260,13 +260,13 @@
    "z": 2.9
   },
   {
-   "phrase": "signed",
-   "group_count": 5,
-   "others_count": 21,
-   "z": 2.89
+   "phrase": "adversarial testing",
+   "group_count": 2,
+   "others_count": 1,
+   "z": 2.88
   },
   {
-   "phrase": "adversarial testing",
+   "phrase": "mute",
    "group_count": 2,
    "others_count": 1,
    "z": 2.88

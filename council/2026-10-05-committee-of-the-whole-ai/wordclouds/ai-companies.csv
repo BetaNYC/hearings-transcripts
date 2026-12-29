@@ -1,36 +1,36 @@
 phrase,group_count,others_count,z
-safety,140,104,9.79
+safety,140,104,9.78
 framework,51,9,7.51
 models,85,76,6.83
 incidents,49,25,6.65
-federal,47,23,6.59
+federal,47,23,6.58
 training,45,26,6.13
-content,30,7,5.78
+content,30,7,5.77
 committed,34,3,5.74
 users,32,12,5.74
 release,28,6,5.58
 team,39,26,5.40
 meta,31,15,5.36
 approach,26,9,5.23
-teams,30,2,5.18
-evaluators,24,6,5.16
-safeguards,30,17,5.04
-policies,25,10,5.02
-openai,48,45,4.96
-personal,22,6,4.92
-risks,52,53,4.85
-security,40,34,4.83
+teams,30,2,5.17
+evaluators,24,6,5.15
+safeguards,30,17,5.03
+policies,25,10,5.01
+openai,48,45,4.95
+personal,22,6,4.91
+risks,52,53,4.84
 supported,23,9,4.83
-safely,19,4,4.60
+security,40,34,4.82
+safely,19,4,4.59
 safe,33,26,4.58
 model,50,56,4.38
 independent,33,29,4.29
-commitment,17,6,4.22
+commitment,17,6,4.21
 transparent,16,3,4.21
-information,47,54,4.15
+information,47,54,4.14
 improve,19,10,4.10
 evaluations,21,1,4.09
-frameworks,14,3,3.95
+frameworks,14,3,3.94
 robust,14,4,3.91
 user,14,4,3.91
 third parties,14,2,3.88
@@ -46,36 +46,36 @@ teens,12,2,3.63
 external,12,4,3.57
 follow,27,27,3.54
 governments,13,6,3.51
-launch,11,2,3.49
 policymakers,13,1,3.48
+launch,11,2,3.48
 preparedness,11,3,3.47
-technical,25,25,3.41
+technical,25,25,3.40
 controls,11,4,3.38
-national,13,7,3.37
-economic,13,7,3.37
-small businesses,12,6,3.31
+national,13,7,3.36
+economic,13,7,3.36
+small businesses,12,6,3.30
 reports,18,15,3.27
-claude,13,8,3.22
-incident,26,29,3.17
+claude,13,8,3.21
 national security,10,1,3.16
+incident,26,29,3.16
 testing,12,7,3.15
 energy,9,3,3.09
-regulation,26,30,3.07
 ways,15,12,3.06
+regulation,26,30,3.06
 independent evaluators,9,1,3.04
-american,10,5,3.02
+american,10,5,3.01
 deployment,12,8,2.99
 advanced,14,11,2.98
 science,13,10,2.91
-research,32,43,2.88
-frontier,32,43,2.88
+research,32,43,2.87
+frontier,32,43,2.87
 usage,8,3,2.87
 monitoring,10,6,2.85
 released,10,6,2.85
-capabilities,18,19,2.77
 threat,9,5,2.77
-internal,13,11,2.76
+capabilities,18,19,2.76
 similarly,7,2,2.76
+internal,13,11,2.75
 case,11,8,2.75
 third party evaluators,7,1,2.74
 creators,7,1,2.74
@@ -85,7 +85,7 @@ website,8,4,2.70
 misalignment,10,7,2.67
 generated,10,7,2.67
 monitor,7,3,2.62
-including,25,33,2.60
+including,25,33,2.59
 businesses,16,17,2.59
 disclose,9,6,2.59
 widely,6,1,2.56
@@ -101,26 +101,26 @@ opt,6,2,2.52
 self harm,6,2,2.52
 colleges,6,2,2.52
 multiple,12,11,2.51
-publicly,13,13,2.46
+publicly,13,13,2.45
 responsible,22,29,2.44
-industry,23,31,2.43
-development,24,33,2.42
 scaling,19,0,2.42
+industry,23,31,2.42
 proud,7,4,2.42
-child,5,1,2.36
-endorsed,5,1,2.36
-approaches,5,1,2.36
-practice,6,3,2.34
-mitigate,6,3,2.34
-evaluating,6,3,2.34
-assess,6,3,2.34
-type,6,3,2.34
-incredibly,6,3,2.34
-card,6,3,2.34
-licensed,6,3,2.34
+development,24,33,2.41
+child,5,1,2.35
+endorsed,5,1,2.35
+approaches,5,1,2.35
+practice,6,3,2.33
+mitigate,6,3,2.33
+evaluating,6,3,2.33
+assess,6,3,2.33
+type,6,3,2.33
+incredibly,6,3,2.33
+card,6,3,2.33
+licensed,6,3,2.33
 organizations,8,6,2.31
-control,29,44,2.31
-frontier safety,17,0,2.29
+control,29,44,2.30
+frontier safety,17,0,2.28
 impacts,14,16,2.27
 critical infrastructure,5,2,2.24
 diseases,5,2,2.24
@@ -129,22 +129,22 @@ allows,5,2,2.24
 educators,5,2,2.24
 cybersecurity,16,20,2.21
 evaluation,7,5,2.21
-policy,28,44,2.14
-platform,8,7,2.12
+policy,28,44,2.13
 published,6,4,2.11
 regulated,6,4,2.11
 investigation,6,4,2.11
+platform,8,7,2.11
 benefits,11,12,2.10
 developed safely,4,1,2.10
 delayed,4,1,2.10
 parental,4,1,2.10
 imperative,4,1,2.10
 central,4,1,2.10
-data centers,19,27,2.06
+data centers,19,27,2.05
 chatgpt,9,9,2.04
-federal government,7,6,2.01
 incident reporting,5,3,2.01
 human control,5,3,2.01
 involve,5,3,2.01
+federal government,7,6,2.00
 scaling framework,13,0,2.00
 biological,13,0,2.00

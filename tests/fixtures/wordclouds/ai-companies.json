@@ -5,7 +5,7 @@
    "phrase": "safety",
    "group_count": 140,
    "others_count": 104,
-   "z": 9.79
+   "z": 9.78
   },
   {
    "phrase": "framework",
@@ -29,7 +29,7 @@
    "phrase": "federal",
    "group_count": 47,
    "others_count": 23,
-   "z": 6.59
+   "z": 6.58
   },
   {
    "phrase": "training",
@@ -41,7 +41,7 @@
    "phrase": "content",
    "group_count": 30,
    "others_count": 7,
-   "z": 5.78
+   "z": 5.77
   },
   {
    "phrase": "committed",
@@ -83,49 +83,43 @@
    "phrase": "teams",
    "group_count": 30,
    "others_count": 2,
-   "z": 5.18
+   "z": 5.17
   },
   {
    "phrase": "evaluators",
    "group_count": 24,
    "others_count": 6,
-   "z": 5.16
+   "z": 5.15
   },
   {
    "phrase": "safeguards",
    "group_count": 30,
    "others_count": 17,
-   "z": 5.04
+   "z": 5.03
   },
   {
    "phrase": "policies",
    "group_count": 25,
    "others_count": 10,
-   "z": 5.02
+   "z": 5.01
   },
   {
    "phrase": "openai",
    "group_count": 48,
    "others_count": 45,
-   "z": 4.96
+   "z": 4.95
   },
   {
    "phrase": "personal",
    "group_count": 22,
    "others_count": 6,
-   "z": 4.92
+   "z": 4.91
   },
   {
    "phrase": "risks",
    "group_count": 52,
    "others_count": 53,
-   "z": 4.85
-  },
-  {
-   "phrase": "security",
-   "group_count": 40,
-   "others_count": 34,
-   "z": 4.83
+   "z": 4.84
   },
   {
    "phrase": "supported",
@@ -134,10 +128,16 @@
    "z": 4.83
   },
   {
+   "phrase": "security",
+   "group_count": 40,
+   "others_count": 34,
+   "z": 4.82
+  },
+  {
    "phrase": "safely",
    "group_count": 19,
    "others_count": 4,
-   "z": 4.6
+   "z": 4.59
   },
   {
    "phrase": "safe",
@@ -161,7 +161,7 @@
    "phrase": "commitment",
    "group_count": 17,
    "others_count": 6,
-   "z": 4.22
+   "z": 4.21
   },
   {
    "phrase": "transparent",
@@ -173,7 +173,7 @@
    "phrase": "information",
    "group_count": 47,
    "others_count": 54,
-   "z": 4.15
+   "z": 4.14
   },
   {
    "phrase": "improve",
@@ -191,7 +191,7 @@
    "phrase": "frameworks",
    "group_count": 14,
    "others_count": 3,
-   "z": 3.95
+   "z": 3.94
   },
   {
    "phrase": "robust",
