@@ -1,0 +1,108 @@
+{
+  "slug": "2026-12-11-technology-use-artificial-intelligence-public",
+  "title": "Oversight - The Use of Artificial Intelligence in Public Health and Healthcare",
+  "body": "NYC Council Committee on Technology, jointly with the Committee on Health and the Committee on Hospitals",
+  "date": "2026-12-11",
+  "start_time_local": "10:00",
+  "timezone": "America/New_York",
+  "location": "250 Broadway, 8th Floor, Hearing Room 3, New York, NY",
+  "legistar": {
+    "event_id": 22929,
+    "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22929&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+    "agenda_url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22929_A_Committee_on_Technology_26-12-11_Committee_Agenda.pdf"
+  },
+  "legistar_not_hosted": {
+    "t2026-2980-hearing-testimony.pdf": "it includes witnesses' personal contact details",
+    "res-0777-2026-hearing-testimony-12-11-26.pdf": "it includes witnesses' personal contact details",
+    "res-0778-2026-hearing-testimony-12-11-26.pdf": "it includes witnesses' personal contact details"
+  },
+  "video": {
+    "duration_hms": "02:52:10",
+    "council_source_url": "https://councilnyc.viebit.com/vod/?s=true&v=NYCC-250-8-3_261211-100904.mp4",
+    "internet_archive_url": "",
+    "archive_playable": false
+  },
+  "bills": [
+    {
+      "file": "Res 0777-2026",
+      "name": "Calling on the Centers for Medicare & Medicaid Services to approve New York State's request for a five-year extension of its Medicaid Section 1115 Demonstration Waiver, including continued support for the Social Care Network program",
+      "lead_sponsor": "Lynn Schulman"
+    },
+    {
+      "file": "Res 0778-2026",
+      "name": "Calling on the United States Congress to pass and the President to sign H.R. 11193, known as the Patients Before Algorithms Act",
+      "lead_sponsor": "Lynn Schulman"
+    }
+  ],
+  "media": {
+    "audio_opus": {
+      "path": "media/hearing-audio-16k.opus",
+      "format": "Opus audio, 16 kbps mono"
+    },
+    "audio_mp3": {
+      "release_tag": "2026-12-11-technology-use-artificial-intelligence-public",
+      "release_url": "",
+      "asset_name": "hearing-audio-64k.mp3",
+      "bytes": 82643661,
+      "format": "MP3 audio, 64 kbps mono, 16 kHz",
+      "release_published": false
+    }
+  },
+  "transcription": {
+    "engine": "Deepgram",
+    "model": "nova-3",
+    "diarized": true,
+    "generated": "2026-12-29",
+    "keyterms": "council/2026-12-11-technology-use-artificial-intelligence-public/lexicon.txt (43 terms, sources in the file); BetaNYC's organization list not used.",
+    "turn_merge_rule": "Consecutive Deepgram segments merged into one turn when they share a speaker cluster and the gap between them is under 5 seconds.",
+    "runs": "One run (2026-12-29), with the hearing's own keyterm list."
+  },
+  "disclosure": "",
+  "context": {
+    "text": "The committee report states that the Committee on Health, chaired by Council Member Lynn Schulman, the Committee on Hospitals, chaired by Council Member Mercedes Narcisse, and the Committee on Technology, chaired by Council Member Carmen De La Rosa, would hold a hearing on the use of artificial intelligence in public health and healthcare, and on two resolutions sponsored by Council Member Schulman.",
+    "source": "Committee Report, T2026-2980, December 11, 2026, Introduction (Legistar attachment, last modified 2026-12-11), legistar/t2026-2980-committee-report.docx"
+  },
+  "chair": "Lynn Schulman, Mercedes Narcisse and Carmen De La Rosa",
+  "council_members_present": [
+    {
+      "name": "Lynn Schulman",
+      "role": "Council Member"
+    },
+    {
+      "name": "Mercedes Narcisse",
+      "role": "Council Member"
+    },
+    {
+      "name": "Carmen De La Rosa",
+      "role": "Council Member"
+    },
+    {
+      "name": "Selvena Brooks-Powers",
+      "role": "Council Member"
+    },
+    {
+      "name": "Jennifer Gutiérrez",
+      "role": "Council Member"
+    },
+    {
+      "name": "Shirley Aldebol",
+      "role": "Council Member"
+    }
+  ],
+  "council_members_present_source": "From the speaker labels (who is heard on the recording), not the committee roster. The Council's meeting minutes also list Council Members Ariola, Epstein, Felder, Hanif, Marte and Wilson as attending, and list Riley as absent and Won as on medical leave. The chair also greeted Council Members Gennaro and Farías, whom the minutes do not list. Schulman chairs the Committee on Health, Narcisse the Committee on Hospitals and De La Rosa the Committee on Technology.",
+  "mixed_turns": 104,
+  "naming_sources": "self-introductions, the chair calling on people, name plates and Zoom name labels read from video frames, the Council's meeting minutes, written testimony, the Council's own captions, and voice clusters",
+  "witness_spelling": "Names follow each witness's written testimony in Legistar where there is one: Ammu Menon, Jeffrey Yoskowitz (the transcription heard \"Oskowitz\"), Mercy Mallari (\"Mallory\"), Erin DuPree, Zachariah Hennessey, Ajeet Singh, Donna Kiel, Brigit Cann, Alexandra Dahlberg, Devon Price, Meghan Peterson, Lyon Amor Brave, JP Pollak and Demetre Daskalakis (\"Dmitry\"). Joseph Conte follows the Zoom name label at 02:42:50 (\"Conti\"). No written source was found for Anna Myers, Victoria Bedell, Eric Diaz, Damian Archbold or Leon Crane: those are the spellings the transcription heard, checked against the Council's captions, which disagree on Bedell (\"Beadle\") and Archbold (the chair read \"Archibald\"). The Council had not posted its official transcript when this was made (2026-12-29). Corrections are welcome as GitHub issues.",
+  "known_gaps": [
+    "Speaker names, panels and the clean verbatim edit were made by AI assistants and passed the automatic checks, and a second AI assistant compared the clean copy with the unedited one. A person has not yet reviewed every name and every meaning-changing edit against the video (docs/PIPELINE.md stage 8).",
+    "A Department of Health and Mental Hygiene (DOHMH) representative read the department's testimony (00:23:04). The chair did not give a name, so the turn is labeled Unidentified Witness.",
+    "Council staff named in the opening statements follow the committee report where it lists them. \"Frey Familia\" (00:10:06), \"Sammy New\", \"Jonathan Boucher\" and \"Kevin McAleer\" (00:00:56) and \"Hailey Bundridge\" (00:56:43) are as the transcription heard them, with no written source.",
+    "At 02:33:04 a witness cites a 2017 report whose name is not clear in the transcription (\"Neisner\") or the captions, so the clean copy marks it [inaudible]. Other unclear words are marked the same way.",
+    "There is no \"What the City said\" page for this hearing yet.",
+    "The word lists for this hearing's word clouds were not reviewed by hand. They reuse the stopwords made for the 2026-10-05 hearing."
+  ],
+  "oversight_topic": {
+    "file": "T2026-2980",
+    "name": "Oversight - The Use of Artificial Intelligence in Public Health and Healthcare"
+  }
+}

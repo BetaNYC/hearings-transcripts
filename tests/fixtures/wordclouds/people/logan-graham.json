@@ -23,7 +23,7 @@
    "phrase": "models",
    "group_count": 33,
    "others_count": 128,
-   "z": 6.14
+   "z": 6.13
   },
   {
    "phrase": "release",
@@ -47,13 +47,13 @@
    "phrase": "reports",
    "group_count": 11,
    "others_count": 22,
-   "z": 4.97
+   "z": 4.96
   },
   {
    "phrase": "science",
    "group_count": 9,
    "others_count": 14,
-   "z": 4.87
+   "z": 4.86
   },
   {
    "phrase": "user",
@@ -65,7 +65,7 @@
    "phrase": "capabilities",
    "group_count": 11,
    "others_count": 26,
-   "z": 4.65
+   "z": 4.64
   },
   {
    "phrase": "disclose",
@@ -131,7 +131,7 @@
    "phrase": "industry",
    "group_count": 12,
    "others_count": 42,
-   "z": 3.95
+   "z": 3.94
   },
   {
    "phrase": "remediate",
@@ -155,7 +155,7 @@
    "phrase": "secure",
    "group_count": 5,
    "others_count": 8,
-   "z": 3.6
+   "z": 3.59
   },
   {
    "phrase": "governments",
@@ -173,7 +173,7 @@
    "phrase": "teams",
    "group_count": 8,
    "others_count": 24,
-   "z": 3.53
+   "z": 3.52
   },
   {
    "phrase": "pacing",

@@ -1,9 +1,9 @@
 phrase,group_count,others_count,z
 cyber,43,32,10.61
-agencies,24,25,7.49
 oti,22,18,7.48
+agencies,24,25,7.48
 cyber command,19,9,7.23
-agency,17,13,6.64
+agency,17,13,6.63
 cybersecurity,17,19,6.19
 dcwp,14,4,6.07
 administration,13,11,5.72
@@ -17,9 +17,9 @@ complaints,7,3,4.38
 local law,8,8,4.35
 hiring,7,5,4.29
 software,9,12,4.29
-employment,6,3,4.06
-breach,6,3,4.06
-microsoft,6,3,4.06
+employment,6,3,4.05
+breach,6,3,4.05
+microsoft,6,3,4.05
 office,15,40,4.01
 management,6,5,3.89
 duties,5,2,3.70
@@ -36,7 +36,7 @@ protocols,6,10,3.24
 cyber attacks,4,3,3.22
 incident response,4,3,3.22
 compliant,4,1,3.20
-impact,9,24,3.11
+impact,9,24,3.10
 coordinate,4,4,3.08
 technology,25,117,3.05
 staff,6,12,2.99
@@ -65,7 +65,7 @@ commission,3,2,2.82
 notification,3,2,2.82
 director,7,18,2.80
 regulate,7,18,2.80
-risk,20,92,2.79
+risk,20,92,2.78
 decision making,4,6,2.75
 requirements,5,10,2.73
 roles,3,3,2.66
@@ -78,14 +78,14 @@ notify,3,3,2.66
 however,5,11,2.60
 issues,9,31,2.55
 commissioner,6,16,2.53
-cyber defense,3,4,2.48
-supports,3,4,2.48
-establish,3,4,2.48
-computer,3,4,2.48
-last week,3,4,2.48
-runs,3,4,2.48
-started,3,4,2.48
+cyber defense,3,4,2.47
+supports,3,4,2.47
+establish,3,4,2.47
+computer,3,4,2.47
+last week,3,4,2.47
+runs,3,4,2.47
 though,5,12,2.47
+started,3,4,2.47
 defense,4,8,2.44
 week,4,8,2.44
 civil,4,8,2.44

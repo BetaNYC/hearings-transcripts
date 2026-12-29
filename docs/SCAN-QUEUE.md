@@ -1,7 +1,7 @@
 # PDF scan queue
 
 Which hosted PDFs have pages with no usable text layer, so that a search or a screen reader finds
-nothing on them. [`SCAN-QUEUE.csv`](SCAN-QUEUE.csv) has one row per PDF in a body's folder (160
+nothing on them. [`SCAN-QUEUE.csv`](SCAN-QUEUE.csv) has one row per PDF in a body's folder (164
 files). Running OCR on these pages is a future task. Nothing has been scanned yet, and no published
 file has changed.
 
@@ -10,6 +10,8 @@ file has changed.
   file matched.
 - **Added 2026-12-26:** the 19 PDFs of the December 15, 2026 hearing, measured with the method below. The
   14 that are copies of files already listed keep those files' values.
+- **Added 2026-12-29:** the 4 PDFs of the December 11, 2026 hearing, measured with the method below. All have
+  good text. The two Stated Meeting agendas are the same file.
 - **Kept current:** `python3 scripts/scan_queue.py check` fails, naming the file, when a PDF in a
   body's folder is missing from the CSV, when the CSV names a file that does not exist, or when a
   file has changed since it was measured. `scripts/test_scan_queue.py` runs it in CI, so a new body
@@ -36,10 +38,10 @@ blank separator pages and short section dividers that have nothing to scan.
 | none | 4 | 3 | 7 |
 | partial | 11 | 0 | 11 |
 | poor | 0 | 0 | 0 |
-| good | 110 | 32 | 142 |
-| **Total** | 125 | 35 | 160 |
+| good | 114 | 32 | 146 |
+| **Total** | 129 | 35 | 164 |
 
-The 160 files have 89 different contents. Legistar attaches the same testimony packet, agenda or
+The 164 files have 92 different contents. Legistar attaches the same testimony packet, agenda or
 minutes to every bill heard that day, so some files are byte-identical copies (`dup_count`). Scan one
 copy and use the result for the others with the same `sha256`. Counted once each, 95 pages need OCR:
 62 in Council files and 33 in RABRC files.

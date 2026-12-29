@@ -74,7 +74,7 @@ class MeetingPages(unittest.TestCase):
         """Since #63 a search result or shared link lands on the meeting's own page, so the warning is
         there, worded for the body (must-fix 3)."""
         pages = meeting_pages()
-        self.assertEqual(len(pages), 18)
+        self.assertEqual(len(pages), 19)
         for meta, page in pages:
             text = page.read_text(encoding="utf-8")
             note = bh.COUNCIL_PAGE_NOTE if bh.is_council(meta) else bh.BOARD_PAGE_NOTE

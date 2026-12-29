@@ -5,7 +5,7 @@
    "phrase": "openai",
    "group_count": 48,
    "others_count": 45,
-   "z": 11.78
+   "z": 11.77
   },
   {
    "phrase": "safety",
@@ -53,7 +53,7 @@
    "phrase": "chatgpt",
    "group_count": 9,
    "others_count": 9,
-   "z": 5.03
+   "z": 5.02
   },
   {
    "phrase": "policymakers",
@@ -77,7 +77,7 @@
    "phrase": "community",
    "group_count": 9,
    "others_count": 14,
-   "z": 4.53
+   "z": 4.52
   },
   {
    "phrase": "federal",
@@ -221,7 +221,7 @@
    "phrase": "risks",
    "group_count": 19,
    "others_count": 86,
-   "z": 3.55
+   "z": 3.54
   },
   {
    "phrase": "release",

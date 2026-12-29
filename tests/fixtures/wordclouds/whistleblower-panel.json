@@ -11,13 +11,13 @@
    "phrase": "google",
    "group_count": 17,
    "others_count": 37,
-   "z": 6.74
+   "z": 6.73
   },
   {
    "phrase": "china",
    "group_count": 12,
    "others_count": 18,
-   "z": 6.27
+   "z": 6.26
   },
   {
    "phrase": "recursive self improvement",
@@ -83,7 +83,7 @@
    "phrase": "chinese",
    "group_count": 5,
    "others_count": 2,
-   "z": 4.37
+   "z": 4.36
   },
   {
    "phrase": "mechanisms",
@@ -143,7 +143,7 @@
    "phrase": "improving",
    "group_count": 5,
    "others_count": 10,
-   "z": 3.75
+   "z": 3.74
   },
   {
    "phrase": "maintain",
@@ -215,7 +215,7 @@
    "phrase": "plan",
    "group_count": 5,
    "others_count": 18,
-   "z": 2.94
+   "z": 2.93
   },
   {
    "phrase": "goals",
@@ -257,13 +257,13 @@
    "phrase": "california",
    "group_count": 3,
    "others_count": 10,
-   "z": 2.37
+   "z": 2.36
   },
   {
    "phrase": "science",
    "group_count": 4,
    "others_count": 19,
-   "z": 2.22
+   "z": 2.21
   },
   {
    "phrase": "demis",

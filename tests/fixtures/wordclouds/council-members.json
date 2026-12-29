@@ -59,7 +59,7 @@
    "phrase": "anthropic",
    "group_count": 13,
    "others_count": 44,
-   "z": 3.1
+   "z": 3.09
   },
   {
    "phrase": "plan",
@@ -89,49 +89,49 @@
    "phrase": "stronger",
    "group_count": 4,
    "others_count": 5,
-   "z": 2.91
+   "z": 2.9
   },
   {
    "phrase": "malicious",
    "group_count": 3,
    "others_count": 1,
-   "z": 2.84
+   "z": 2.83
   },
   {
    "phrase": "city resident",
    "group_count": 3,
    "others_count": 1,
-   "z": 2.84
+   "z": 2.83
   },
   {
    "phrase": "cloning",
    "group_count": 3,
    "others_count": 1,
-   "z": 2.84
+   "z": 2.83
   },
   {
    "phrase": "discourse",
    "group_count": 3,
    "others_count": 1,
-   "z": 2.84
+   "z": 2.83
   },
   {
    "phrase": "vendor clouds",
    "group_count": 3,
    "others_count": 1,
-   "z": 2.84
+   "z": 2.83
   },
   {
    "phrase": "consultants",
    "group_count": 3,
    "others_count": 1,
-   "z": 2.84
+   "z": 2.83
   },
   {
    "phrase": "hack",
    "group_count": 3,
    "others_count": 1,
-   "z": 2.84
+   "z": 2.83
   },
   {
    "phrase": "land",
@@ -191,7 +191,7 @@
    "phrase": "products",
    "group_count": 9,
    "others_count": 29,
-   "z": 2.69
+   "z": 2.68
   },
   {
    "phrase": "americans",

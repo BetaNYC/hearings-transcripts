@@ -107,25 +107,19 @@
    "phrase": "fight",
    "group_count": 4,
    "others_count": 3,
-   "z": 3.74
+   "z": 3.75
   },
   {
    "phrase": "speech",
    "group_count": 4,
    "others_count": 3,
-   "z": 3.74
+   "z": 3.75
   },
   {
    "phrase": "catastrophic",
    "group_count": 10,
    "others_count": 36,
    "z": 3.71
-  },
-  {
-   "phrase": "assembly",
-   "group_count": 5,
-   "others_count": 8,
-   "z": 3.7
   },
   {
    "phrase": "data center",
@@ -144,6 +138,12 @@
    "group_count": 4,
    "others_count": 4,
    "z": 3.64
+  },
+  {
+   "phrase": "assembly",
+   "group_count": 5,
+   "others_count": 9,
+   "z": 3.58
   },
   {
    "phrase": "guardrail",
@@ -227,7 +227,7 @@
    "phrase": "bill",
    "group_count": 14,
    "others_count": 78,
-   "z": 3.13
+   "z": 3.14
   },
   {
    "phrase": "communities",
@@ -269,7 +269,7 @@
    "phrase": "harms",
    "group_count": 8,
    "others_count": 36,
-   "z": 2.84
+   "z": 2.85
   }
  ]
 }
