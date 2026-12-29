@@ -560,7 +560,7 @@ records (with a fake third body) and `--check`.
 
 ## check_nysds.py and a11y_check.mjs: the design system and the accessibility check
 
-Issue #76. Every page is built on the New York State Design System (NYSDS 1.24.0, vendored in
+Issue #76. Every page is built on the New York State Design System (NYSDS 1.24.2, vendored in
 `assets/nysds/`, unchanged, with its license and hashes; see its README) and themed for BetaNYC by
 `assets/nysds-betanyc.css`. `site_menu.site_head()` loads, in this order, NYSDS's stylesheet, the
 template's `site.css`, `assets/search.css`, the BetaNYC theme, then NYSDS's components (a module

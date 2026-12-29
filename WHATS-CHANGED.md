@@ -7,6 +7,12 @@ This page lists the changes to BetaNYC's transcripts of NYC hearings and meeting
 
 These are machine transcripts, not an official record of the Council or of any other City body. To report a wrong name, a wrong word or a missing document, email [lab@beta.nyc](mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20and%20meeting%20transcripts) (no account needed) or, if you have a GitHub account, [open an issue](https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml). Both ways are on the [About page](https://betanyc.github.io/hearings-transcripts/about.html#corrections).
 
+## 2026-12-28: Clearer site menu
+
+- **Tags:** Site
+- **What changed:** The menu marks the current page with bold text and a thicker underline. Each link has at least 24 pixels of space to tap, or 44 pixels of height in the mobile menu.
+- **More detail:** [Issue 93](https://github.com/BetaNYC/hearings-transcripts/issues/93)
+
 ## 2026-12-26: The December 15 hearing on 311, dog runs and .gov websites
 
 - **Tags:** Data

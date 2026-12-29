@@ -1,13 +1,13 @@
 {
-  "version": "1.24.0",
-  "published": "2026-11-27",
+  "version": "1.24.2",
+  "published": "2026-12-10",
   "packages": {
-    "@nysds/components": "sha512-x/1YIei6FwE+kbeOUSpy5xN2VugcQ1IoXA9W59y0Lm1Ms8bNtKt1aV0r6PtN227C2FpWENylg3URMHEgmkuCPw==",
-    "@nysds/styles": "sha512-x2Q8vjgju+7vnHwj0dt+p/dR9zcgp2OzaGt7WeoRqMEH5uy9PUd2KLzDtjSP5yEsb2dTr43qd+APpKeEMSy3gA=="
+    "@nysds/components": "sha512-z73I6YCdMxZBF6M4mA/NpVqWabH0sRjV4Z2FBPY0wfMbeUazwYHsIxCAZkEmcEL1lD1HELqFcHo/w5Wb/5gOEg==",
+    "@nysds/styles": "sha512-KxzVLGnrLezrAMUloSChwW/Wjz/l6NYbggKVGEgP18BQFNxOk2Yd7DKdX/y1rcNt9czhg5rXUQ52q3D57JeJ/w=="
   },
   "files": {
     "LICENSE.md": "4a4d3c281f84368ff9a6786bb2e00571f53e1e98b678f5911d477a6e99b09fa6",
-    "nysds-full.min.css": "f22338e56ea3d04b15573aa0c47cb57884b4dcd8204abdb1071749c8fa62ab6b",
-    "nysds.js": "1f626e9fa88c55efc0cf5915f4358e1716a0f4c424cd31d28f70b2ab49d11238"
+    "nysds-full.min.css": "7f2bb416492a1c595c2e7cce52a6fdd66692d99e81595024e3d504948ea52bdf",
+    "nysds.js": "6e9e8f516a2734a7a762826b2de28971335e3cd88652a6252207bf3945d594c7"
   }
 }

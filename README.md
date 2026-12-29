@@ -248,7 +248,7 @@ and fails on any violation; it also lists what axe could not decide on its own (
 a person looks at. CI (`.github/workflows/design-system.yml`) runs both on Linux and keeps the full
 report.
 
-**What the site uses.** NYSDS 1.24.0, served from this repository (`assets/nysds/`, copied unchanged
+**What the site uses.** NYSDS 1.24.2, served from this repository (`assets/nysds/`, copied unchanged
 from the npm packages, with their license; no CDN). Every page loads NYSDS's stylesheet and components,
 then BetaNYC's theme for them, `assets/nysds-betanyc.css`, which sets NYSDS's theme and link tokens to
 BetaNYC Blue (#2359a8) and its font tokens to BetaNYC's fonts. From NYSDS:
