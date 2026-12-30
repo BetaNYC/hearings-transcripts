@@ -23,7 +23,7 @@
    "phrase": "recursive self improvement",
    "group_count": 10,
    "others_count": 9,
-   "z": 6.18
+   "z": 6.17
   },
   {
    "phrase": "control",
@@ -35,7 +35,7 @@
    "phrase": "humans",
    "group_count": 8,
    "others_count": 10,
-   "z": 5.3
+   "z": 5.29
   },
   {
    "phrase": "progress",
@@ -59,7 +59,7 @@
    "phrase": "misaligned",
    "group_count": 6,
    "others_count": 7,
-   "z": 4.64
+   "z": 4.63
   },
   {
    "phrase": "swarm",
@@ -107,7 +107,7 @@
    "phrase": "field",
    "group_count": 5,
    "others_count": 1,
-   "z": 4.0
+   "z": 3.99
   },
   {
    "phrase": "military",
@@ -203,7 +203,7 @@
    "phrase": "development",
    "group_count": 9,
    "others_count": 48,
-   "z": 3.06
+   "z": 3.05
   },
   {
    "phrase": "united states",

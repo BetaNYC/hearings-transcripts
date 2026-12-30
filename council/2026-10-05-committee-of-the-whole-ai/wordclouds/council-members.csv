@@ -9,10 +9,10 @@ raise act,11,31,3.29
 violations,4,3,3.21
 contracts,5,7,3.14
 anthropic,13,44,3.09
-plan,7,16,3.00
 data centers,11,35,3.00
+plan,7,16,2.99
 challenges,5,8,2.99
-automated,6,12,2.98
+automated,6,12,2.97
 stronger,4,5,2.90
 malicious,3,1,2.83
 city resident,3,1,2.83
@@ -55,15 +55,15 @@ sufficient,3,5,2.28
 second,9,35,2.25
 concerned,6,19,2.22
 students,6,19,2.22
-quickly,4,10,2.15
-seems,4,10,2.15
-went,4,10,2.15
+quickly,4,10,2.14
+seems,4,10,2.14
+went,4,10,2.14
 agents,8,31,2.13
-ever,5,15,2.12
 report,9,37,2.12
+ever,5,15,2.11
 money,3,6,2.10
 individuals,3,6,2.10
 impacting,3,6,2.10
 municipal,3,6,2.10
-seen,4,11,2.02
-improving,4,11,2.02
+seen,4,11,2.01
+improving,4,11,2.01

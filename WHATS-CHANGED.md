@@ -7,6 +7,13 @@ This page lists the changes to BetaNYC's transcripts of NYC hearings and meeting
 
 These are machine transcripts, not an official record of the Council or of any other City body. To report a wrong name, a wrong word or a missing document, email [lab@beta.nyc](mailto:lab@beta.nyc?subject=Correction%3A%20hearing%20and%20meeting%20transcripts) (no account needed) or, if you have a GitHub account, [open an issue](https://github.com/BetaNYC/hearings-transcripts/issues/new?template=correction.yml). Both ways are on the [About page](https://betanyc.github.io/hearings-transcripts/about.html#corrections).
 
+## 2026-12-29: Witness names corrected in the October 5 hearing
+
+- **Tags:** Data, Correction
+- **What changed:** We corrected the names of 20 witnesses at the NYC Council's October 5, 2026 hearing on artificial intelligence, using the Council's official transcript and the written testimony, which are now posted. Where a witness sent written testimony, we use the spelling they gave: for example, Toni Thai Sterrett (not "Tony Tye Serrat"), Shea Brown of BABL AI (not "Shay Brown" of "Babble AI"), Keri Faulhaber, Zach Praiss and Nazia Fyazi. For Scott Wisor, Brenna Leasor and Aissata Camara we use the spelling their own organizations or public records use. For Mayu Tobin-Miyaji, Sophie Cote and Nicholas Pierson we rely on the Council's official transcript, which misspells some other names. The clean copy also corrects people who were mentioned or called to speak, such as Daniel Selsam and Jiahao Chen. The words in the unedited transcript are unchanged; only its speaker names are corrected.
+- **If you used the old numbers:** If you quoted a witness from the October 5 transcript, check the name again. A few people who were called but did not speak are still spelled as the transcription heard them.
+- **More detail:** [The October 5 hearing](council/2026-10-05-committee-of-the-whole-ai/index.html) · [Issue 96](https://github.com/BetaNYC/hearings-transcripts/issues/96)
+
 ## 2026-12-29: State committees, laws and agencies in the civic dictionary
 
 - **Tags:** Data

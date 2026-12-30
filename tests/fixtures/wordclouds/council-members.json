@@ -62,16 +62,16 @@
    "z": 3.09
   },
   {
-   "phrase": "plan",
-   "group_count": 7,
-   "others_count": 16,
-   "z": 3.0
-  },
-  {
    "phrase": "data centers",
    "group_count": 11,
    "others_count": 35,
    "z": 3.0
+  },
+  {
+   "phrase": "plan",
+   "group_count": 7,
+   "others_count": 16,
+   "z": 2.99
   },
   {
    "phrase": "challenges",
@@ -83,7 +83,7 @@
    "phrase": "automated",
    "group_count": 6,
    "others_count": 12,
-   "z": 2.98
+   "z": 2.97
   },
   {
    "phrase": "stronger",

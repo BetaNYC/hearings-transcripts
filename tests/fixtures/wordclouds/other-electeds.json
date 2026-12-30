@@ -17,7 +17,7 @@
    "phrase": "raise act",
    "group_count": 12,
    "others_count": 30,
-   "z": 4.92
+   "z": 4.91
   },
   {
    "phrase": "governor",
@@ -107,13 +107,13 @@
    "phrase": "fight",
    "group_count": 4,
    "others_count": 3,
-   "z": 3.75
+   "z": 3.74
   },
   {
    "phrase": "speech",
    "group_count": 4,
    "others_count": 3,
-   "z": 3.75
+   "z": 3.74
   },
   {
    "phrase": "catastrophic",
@@ -161,13 +161,13 @@
    "phrase": "laws",
    "group_count": 7,
    "others_count": 20,
-   "z": 3.53
+   "z": 3.52
   },
   {
    "phrase": "pass",
    "group_count": 7,
    "others_count": 20,
-   "z": 3.53
+   "z": 3.52
   },
   {
    "phrase": "senate",
@@ -227,7 +227,7 @@
    "phrase": "bill",
    "group_count": 14,
    "others_count": 78,
-   "z": 3.14
+   "z": 3.13
   },
   {
    "phrase": "communities",
@@ -269,7 +269,7 @@
    "phrase": "harms",
    "group_count": 8,
    "others_count": 36,
-   "z": 2.85
+   "z": 2.84
   }
  ]
 }
